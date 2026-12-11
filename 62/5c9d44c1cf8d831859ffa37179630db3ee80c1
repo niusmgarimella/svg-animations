@@ -1,0 +1,218 @@
+Generate-Engine-Context.txt
+  h_66e6661b58dc06 1-197
+engine/machiavelli-appearance-vs-reality.js
+  s_48174478afd719::t_cf421b4d4b5bc0 1-4,6-96,98-106,108-131,135-244
+  s_48174478afd719::t_000bbcc3954041 5,291,457
+  s_48174478afd719::t_89d9eae8430e7f 97,107,263,269,285,351,390,394
+  s_48174478afd719::t_81a50266aa32f0 132-134,433-436,439,441,487
+  s_48174478afd719::t_373064c630f89b 245-262,264-268,270-284,286-290,292-350,352-389,391-393,395-432,437-438,440,442-456,458-486,488-503
+stories/Machiavelli-Appearance-vs-Reality.json
+  s_48174478afd719::t_a4c1019c83e835 1-68
+test.mjs
+  s_48174478afd719::t_976f6f9dde921f 37-42,44-45
+  s_48174478afd719::t_87498636639c7f 43,168,329
+  s_48174478afd719::t_d319c6880ada58 1-36,46-167,169-328,330-525
+generate.mjs
+  s_48174478afd719::t_466dad7b3bf444 15,19-20,22,29-30,33,41-42,45,50-85,94,122,146
+  s_48174478afd719::t_890590e39a9b91 12-14
+  s_48174478afd719::t_fb2971635c6c08 16-18
+  s_48174478afd719::t_7c7972cbf87d60 21
+  s_48174478afd719::t_3f50910915df6e 23-28
+  s_48174478afd719::t_a23acff12a2b2f 31-32
+  s_48174478afd719::t_21273220d242eb 34-36,38-40
+  s_48174478afd719::t_62363e4882ca85 43-44
+  s_48174478afd719::t_ecf152cf806663 46-49
+  s_48174478afd719::t_537016acb1c79e 86-88,91-93
+  s_48174478afd719::t_a51ea7529a9815 95-97,119-121
+  s_48174478afd719::t_e342d6bb965c3d 123-125,143-145
+  s_48174478afd719::t_97a3da0302e2e1 147-149
+  h_66e6661b58dc06 1-11,37,89-90,98-118,126-142,150-185
+Ideas/Machiavelli-Appearance-vs-Reality.txt
+  h_66e6661b58dc06 1-158
+exports/Machiavelli-Appearance-vs-Reality.html
+  s_48174478afd719::t_9cc2f1cf8d251d 432,785,951
+  s_48174478afd719::t_89d9eae8430e7f 591,601,757,763,779,845,884,888
+  s_48174478afd719::t_09d96f86256f81 626-628,927-930,933,935,981
+  s_48174478afd719::t_373064c630f89b 1-431,433-590,592-600,602-625,629-756,758-762,764-778,780-784,786-844,846-883,885-887,889-926,931-932,934,936-950,952-980,982-1101
+AGENTS.md
+  s_c3f0cd0bbcac13::t_fe375aa470d2d5 1-31
+assets/asset-preview.html
+  s_624fbb531576cf::t_50e3ea9f404aca 1-432
+assets/svg/characters.js
+  s_624fbb531576cf::t_8ec2adea536a86 1-33
+assets/svg/components.js
+  s_624fbb531576cf::t_4676796573bdb4 1-38
+assets/svg/environment.js
+  s_624fbb531576cf::t_ea39ea02f46d27 1-71
+assets/svg/expressions.js
+  s_624fbb531576cf::t_a214a32d733711 1-23
+assets/svg/objects.js
+  s_624fbb531576cf::t_744eee0943b052 1-27
+assets/svg/traffic.js
+  s_624fbb531576cf::t_26b52aadcd91a3 1-45
+assets/vehicle-preview.html
+  s_624fbb531576cf::t_fbb24272c989ea 1-107
+assets/vehicles/manifest.json
+  s_624fbb531576cf::t_bd979d21b0383e 1-1180
+engine/asset-loader.js
+  s_624fbb531576cf::t_fbdce795e4f5a8 1-50
+engine/asset-renderer.js
+  s_624fbb531576cf::t_8e6927488f5c26 1-35
+engine/free-left.js
+  s_c3f0cd0bbcac13::t_2b255f21a3eadf 1-65
+engine/friendship.html
+  s_c3f0cd0bbcac13::t_68b5aed15d1a5f 1-27
+engine/friendship.js
+  s_c3f0cd0bbcac13::t_d09c5aedc3da5c 1-73
+engine/red-light-violation.js
+  s_c3f0cd0bbcac13::t_6f245a6256f8e1 1-285
+engine/reduce-pollution.html
+  s_c3f0cd0bbcac13::t_6669cfbef39f05 1-34
+engine/reduce-pollution.js
+  s_c3f0cd0bbcac13::t_db846a08ef9fba 1-501
+engine/roadside-pickup.js
+  s_c3f0cd0bbcac13::t_6ed5dbbcbbccd6 1-319
+engine/save-money.html
+  s_c3f0cd0bbcac13::t_376df479dec2f9 1-75
+engine/save-money.js
+  s_c3f0cd0bbcac13::t_393ac0d1bcc98b 1-514
+engine/shared/braking.js
+  s_624fbb531576cf::t_4f8913e4b82d54 1-9
+engine/shared/classic-audio.js
+  s_c3f0cd0bbcac13::t_d87b05b495a999 1-7
+engine/shared/classic-end-card.js
+  s_c3f0cd0bbcac13::t_57a77958944577 1-8
+engine/shared/classic-player.js
+  s_c3f0cd0bbcac13::t_61ca4960361b55 1-19
+engine/shared/narration.js
+  s_624fbb531576cf::t_c94b08b961453b 1-2
+engine/shared/rewind-overlay.js
+  s_624fbb531576cf::t_7a672dc33d226a 1-4
+engine/shared/sound-effects.js
+  s_624fbb531576cf::t_4c78df658a6764 1-7
+engine/shared/typography.js
+  s_624fbb531576cf::t_c20cfc3cda94ee 1-8
+engine/shared/vehicle-sprites.js
+  s_624fbb531576cf::t_20b6dfb67c36af 1-49
+engine/shared/vehicles.js
+  s_c3f0cd0bbcac13::t_75dbaf4b0f7702 1-33
+engine/wrong-way.js
+  s_c3f0cd0bbcac13::t_8835cc23efb4bb 1-83
+exports/Reduce-Pollution.html
+  s_99de4944014df5::t_3f6cd5f99c382a 1-1135
+exports/Save-Money-By-Spending-It.html
+  s_667881d190a5b5::t_b4690c2529ec76 1-1096
+exports/red-light-violation.html
+  s_624fbb531576cf::t_ff7ec9306c96d3 1-919
+exports/roadside-pickup-svg.html
+  s_624fbb531576cf::t_93066a05b24818 1-906
+exports/roadside-pickup-vehicles.html
+  s_624fbb531576cf::t_29ef5d08238c88 1-730
+exports/roadside-pickup.html
+  s_624fbb531576cf::t_787e12d552eff8 1-663
+stories/red-light-violation.json
+  s_624fbb531576cf::t_301cf9cfaab5dd 1-52
+stories/roadside-pickup-svg.json
+  s_624fbb531576cf::t_1bbd53eb1f09ca 1-111
+stories/roadside-pickup-vehicles.json
+  s_624fbb531576cf::t_b33c5128392826 1-82
+stories/roadside-pickup.json
+  s_624fbb531576cf::t_b3bf6e7fa9ff1f 1-35
+Ideas/Jumping-Red-Signal.txt
+  h_66e6661b58dc06 1-332
+Ideas/Reduce-Pollution.txt
+  h_66e6661b58dc06 1-163
+Ideas/Save-Money-By-Spending-It.txt
+  h_66e6661b58dc06 1-149
+README.md
+  h_66e6661b58dc06 1-60
+Upgrade/Analyze-Token-Optimization.txt
+  h_66e6661b58dc06 1-41
+assets/manifest.json
+  h_66e6661b58dc06 1-84
+engine/asset-registry.mjs
+  h_66e6661b58dc06 1-45
+engine/shared/awareness-card.js
+  h_66e6661b58dc06 1-63
+engine/shared/player-controls.js
+  h_66e6661b58dc06 1-102
+engine/shared/streets.js
+  h_66e6661b58dc06 1-38
+engine/shared/timeline-audio.js
+  h_66e6661b58dc06 1-62
+exports/free-left.html
+  h_66e6661b58dc06 1-215
+exports/friendship.html
+  h_66e6661b58dc06 1-221
+exports/wrong-way.html
+  h_66e6661b58dc06 1-233
+package.json
+  h_66e6661b58dc06 1
+scripts/generate-asset-preview.mjs
+  h_66e6661b58dc06 1-124
+scripts/generate-vehicles.mjs
+  h_66e6661b58dc06 1-259
+stories/Save-Money-By-Spending-It.json
+  h_66e6661b58dc06 1-57
+stories/free-left.json
+  h_66e6661b58dc06 1-75
+stories/friendship.json
+  h_66e6661b58dc06 1-75
+stories/reduce-pollution.json
+  h_66e6661b58dc06 1-68
+stories/wrong-way.json
+  h_66e6661b58dc06 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "625c9d44c1cf8d831859ffa37179630db3ee80c1",
+  "prompts": {},
+  "humans": {
+    "h_66e6661b58dc06": {
+      "author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  },
+  "sessions": {
+    "s_48174478afd719": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26032-c55f-7342-a190-39c8e9cff691",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    },
+    "s_624fbb531576cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25643-2171-7ed3-87ba-64c483722563",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    },
+    "s_667881d190a5b5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a20-5ca3-7911-902c-3e2564e6c5b5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    },
+    "s_99de4944014df5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a258fd-02c9-7e33-8917-adbf4176a9ed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    },
+    "s_c3f0cd0bbcac13": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25a3a-4b93-7ad2-8e09-fc509138463d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  }
+}
