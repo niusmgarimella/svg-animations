@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Safety Asset Library</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#24344a;background:#eef2f6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}main{max-width:1220px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1{font-size:clamp(27px,5vw,46px);margin:0 0 16px;letter-spacing:-.035em}
+h2{font-size:20px;margin:26px 0 12px}h3{margin:0;font-size:19px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+nav a{color:#245c91;padding:6px 10px;border:1px solid #c3d1df;border-radius:7px;text-decoration:none;background:#fff}
+.inspector{display:grid;grid-template-columns:minmax(175px,260px) 1fr;gap:18px;padding:16px;background:white;border:1px solid #d1dae4;border-radius:12px}
+.checker{background:conic-gradient(#e0e7f0 25%,#f5f7fa 0 50%,#e0e7f0 0 75%,#f5f7fa 0) 0 0/16px 16px}
+.inspector canvas{width:100%;aspect-ratio:1;display:block;border-radius:8px}
+.details p{margin:6px 0 14px;color:#4e6480;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:12px}
+label{display:grid;gap:4px;align-content:start;font-size:13px;font-weight:650}
+input,select{max-width:100%;accent-color:#2363a0;font:inherit}
+input[type=number],select{padding:5px;border:1px solid #becddd;border-radius:5px;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px}
+.card{text-align:left;display:grid;gap:6px;padding:9px;background:#fff;border:1px solid #cdd9e5;border-radius:9px;color:inherit;cursor:pointer;font:inherit}
+.card[aria-pressed=true]{outline:2px solid #2c6dab;outline-offset:1px}
+.card:focus-visible,nav a:focus-visible{outline:2px solid #5288c7;outline-offset:2px}
+.card canvas{width:min(100%,156px);height:auto;aspect-ratio:1;justify-self:center;border-radius:5px}
+.card span{font-size:13px;font-weight:700}.card small{font-size:11px;color:#4f6278}
+@media(max-width:560px){.inspector{grid-template-columns:1fr}.inspector canvas{max-width:240px}}
+</style></head><body><main><h1>Road Safety Asset Library</h1>
+<nav aria-label="Asset categories"></nav>
+<aside class="inspector" aria-label="Asset inspector">
+<canvas id="preview" class="checker" width="520" height="520" aria-label="Selected asset preview"></canvas>
+<div class="details"><h3 id="name"></h3><p id="meta"></p>
+<div class="controls">
+<label>Rotation <output id="angle">0°</output><input id="rotation" type="range" min="-180" max="180" step="5" value="0"></label>
+<label>Scale <output id="factor">1×</output><input id="scale" type="range" min=".25" max="1.5" step=".05" value="1"></label>
+</div><div class="controls" id="properties"></div><p id="status" role="status"></p></div></aside>
+<div id="gallery"></div></main>
+<script>
+function svgTools() {
+  const ink='#26354b', glass='#42637b';
+  const rect=(x,y,w,h,r,fill,stroke='none',sw=1)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const ellipse=(x,y,rx,ry,fill,stroke='none',sw=1)=>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const path=(d,fill='none',stroke=ink,sw=3)=>
+    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const line=(d,stroke=ink,sw=3)=>path(d,'none',stroke,sw);
+  const text=(value,x,y,size,fill=ink)=>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-size="${size}" font-weight="bold" fill="${fill}">${value}</text>`;
+  return {ink,glass,rect,ellipse,path,line,text};
+}
+
+function svgMarkup(asset, template, properties) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${asset.width}" height="${asset.height}" viewBox="0 0 ${asset.width} ${asset.height}">${template(properties,svgTools())}</svg>`;
+}
+
+// Property names and defaults come from the registry. Reject unsupported or
+// unbounded values before passing them to an SVG template.
+function svgProperties(asset, config = {}) {
+  if (!config || typeof config !== 'object' || Array.isArray(config)) {
+    throw Error('SVG configuration must be an object');
+  }
+  const result = {...asset.defaults};
+  for (const [key, value] of Object.entries(config)) {
+    const rule = Object.hasOwn(asset.properties, key) && asset.properties[key];
+    const valid = rule && (
+      (rule.type === 'color' && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) ||
+      (rule.type === 'choice' && rule.values.includes(value)) ||
+      (rule.type === 'number' && Number.isInteger(value) && value >= rule.min && value <= rule.max) ||
+      (rule.type === 'decimal' && Number.isFinite(value) && value >= rule.min && value <= rule.max)
+    );
+    if (!valid) throw Error('Invalid SVG property: ' + key);
+    result[key] = rule.type === 'color' ? value.toLowerCase() : value;
+  }
+  return result;
+}
+
+const SVG_TEMPLATES={"environment/building":function building(p,{rect,ellipse,path,line,ink,glass}) {
+  const {kind,color,trim,buildingWidth:w,buildingHeight:h}=p, x=(120-w)/2,y=(120-h)/2;
+  const wall=rect(x,y+3,w,h,9,ink)+rect(x+2,y,w-4,h-4,8,trim)+rect(x+7,y+5,w-14,h-14,5,color);
+  const skylight=(a,b)=>rect(a,b,14,9,2,glass)+line(`M ${a+3} ${b+3} h 8`,'#99c5d9',1.5);
+  let details;
+  switch(kind){
+    case 'house':
+      details=path(`M ${x+8} ${y+17} L 60 ${y+7} L ${120-x-8} ${y+17} V ${y+h-16} H ${x+8} Z`,color,trim,3)+
+        Array.from({length:4},(_,i)=>line(`M ${x+12} ${y+22+i*10} H ${120-x-12}`,trim,1.3)).join('')+
+        line(`M 60 ${y+11} V ${y+h-18}`,ink,2)+rect(62,y+15,9,12,2,trim);
+      break;
+    case 'apartment':
+      details=rect(x+13,y+12,w-26,h-32,4,trim)+rect(x+18,y+17,w-36,h-42,4,color)+
+        ellipse(x+27,y+28,10,10,glass)+ellipse(x+25,y+26,5,5,'#9dc4da')+
+        skylight(61,y+19)+skylight(61,y+34)+rect(x+13,y+h-22,w-26,9,3,'#669f69');
+      break;
+    case 'office-building':
+      details=rect(x+12,y+12,w-24,h-31,5,glass)+
+        Array.from({length:3},(_,i)=>line(`M ${x+17} ${y+19+i*12} H ${120-x-17}`,'#92bdcf',2)).join('')+
+        line(`M 60 ${y+15} V ${y+h-22}`,'#92bdcf',2)+rect(x+18,y+h-24,18,12,3,'#dce8eb');
+      break;
+    case 'hospital':
+      details=rect(39,37,42,42,8,'#f3f7fb')+
+        path('M 55 43 H 65 V 53 H 75 V 63 H 65 V 73 H 55 V 63 H 45 V 53 H 55 Z','#df5260','none')+
+        skylight(x+12,y+11)+skylight(120-x-26,y+11);
+      break;
+    case 'school':
+      details=rect(x+11,y+11,w-22,h-32,5,trim)+rect(38,40,44,33,5,'#f8e6a9')+
+        line('M 60 44 V 70 M 46 49 H 55 M 65 49 H 74 M 46 55 H 55 M 65 55 H 74',glass,2)+
+        rect(x+14,y+h-22,w-28,9,3,'#318267');
+      break;
+    case 'petrol-station':
+      details=rect(x+9,y+14,w-18,h-36,4,'#e9eff0')+
+        rect(42,37,25,39,5,trim)+rect(46,41,17,11,2,glass)+
+        line('M 66 48 Q 83 48 77 64 H 72',ink,3)+rect(x+8,y+15,w-16,6,2,'#f6c34c');
+      break;
+    default:
+      details=skylight(x+13,y+15)+skylight(120-x-27,y+15)+
+        Array.from({length:6},(_,i)=>rect(x+8+i*(w-16)/6,y+h-23,(w-16)/6+0.2,17,2,i%2?trim:'#fff1d3')).join('');
+      if(kind==='restaurant') details+=ellipse(60,55,14,14,'#f6e4b8',trim,2)+
+        line('M 46 42 V 68 M 74 42 V 68 M 70 46 H 77',ink,2);
+  }
+  return wall+details;
+},
+"environment/greenery":function greenery(p,{ellipse,path,ink}) {
+  const {kind,color,trim,size}=p;
+  const art=kind==='bush'
+    ? ellipse(59,65,42,26,trim)+ellipse(40,58,23,19,color)+ellipse(71,54,25,23,color)+
+      ellipse(84,69,16,13,color)
+    : ellipse(60,61,43,43,trim,ink,2)+ellipse(45,44,25,24,color)+
+      ellipse(75,46,25,22,color)+ellipse(48,75,20,18,color)+ellipse(76,69,22,23,color)+
+      path('M 58 78 Q 56 62 66 53 M 58 72 L 46 62', 'none',trim,2.5);
+  return `<g transform="translate(60 60) scale(${size}) translate(-60 -60)">${art}
+    ${ellipse(48,43,11,7,'#ffffff20')}${ellipse(75,60,8,6,'#ffffff18')}</g>`;
+},
+"environment/streetFurniture":function streetFurniture(p,{rect,ellipse,path,line,ink,glass}) {
+  const {kind,color,trim}=p;
+  switch(kind){
+    case 'bus-stop': return rect(18,33,84,52,8,ink)+rect(21,28,78,49,7,color)+
+      rect(25,31,70,8,3,'#ffffff60')+rect(31,53,58,12,3,trim)+
+      rect(22,77,7,13,2,ink)+rect(91,77,7,13,2,ink)+line('M 40 59 H 80',ink,2);
+    case 'street-light': return ellipse(60,96,14,10,trim,ink,2)+line('M 60 94 V 33 Q 60 22 76 22 H 91',ink,6)+
+      rect(79,14,24,17,6,color,ink,2)+rect(84,18,14,8,3,'#fff3c2');
+    case 'bench': return rect(18,44,84,33,6,trim,ink,2)+rect(23,47,74,20,3,color)+
+      line('M 26 53 H 94 M 26 61 H 94',trim,2)+rect(22,39,7,42,2,ink)+rect(91,39,7,42,2,ink);
+    default: return rect(40,36,40,51,10,color,ink,2)+ellipse(60,38,22,16,trim,ink,2)+
+      ellipse(60,38,13,7,glass)+path('M 51 61 H 69 L 65 72 H 55 Z','#dce9ce','none');
+  }
+},
+"traffic/signal":function signal(p,{rect,ellipse,ink}) {
+  const colors=['#ff525d','#ffc742','#42df8e'], dim=['#753e4c','#775c36','#35665b'];
+  return rect(33,11,54,98,12,ink)+rect(38,15,44,89,9,'#3f4f63')+
+    ['red','yellow','green'].map((name,i)=>{
+      const y=30+i*30, active=p.state===name;
+      return ellipse(60,y,14,14,'#1b2534')+ellipse(60,y,10,10,active?colors[i]:dim[i])+
+        (active?ellipse(57,y-3,4,2.5,'#ffffff85'):'');
+    }).join('');
+},
+"traffic/sign":function sign(p,{rect,ellipse,path,line,text,ink}) {
+  const red='#ea4e56', white='#fff9ec', blue='#246bae';
+  const ring=ellipse(60,60,48,48,red,ink,2)+ellipse(60,60,38,38,white);
+  const slash=line('M 33 86 L 87 34',red,8);
+  const panel=(fill=blue)=>rect(11,20,98,80,11,fill,ink,2)+rect(17,26,86,68,8,'none','#ffffff8c',2);
+  const arrow=(fill=white)=>path('M 50 83 V 52 H 36 L 60 33 L 84 52 H 70 V 83 Z',fill,'none');
+  const people=line('M 51 51 L 60 61 L 72 58 M 60 60 L 55 70 L 46 79 M 56 69 L 69 78',ink,5)+ellipse(55,43,5,5,ink);
+  switch(p.kind){
+    case 'no-parking': return ring+text('P',60,76,45)+slash;
+    case 'no-stopping': return ellipse(60,60,48,48,red,ink,2)+ellipse(60,60,39,39,blue)+
+      line('M 32 32 L 88 88 M 32 88 L 88 32',red,8);
+    case 'no-entry': return ellipse(60,60,48,48,red,ink,2)+rect(30,53,60,14,3,white);
+    case 'one-way': return panel()+arrow();
+    case 'speed-limit': return ring+text(p.limit,60,74,p.limit>99?30:40);
+    case 'no-horn': return ring+path('M 38 55 H 49 L 73 43 V 75 L 49 65 H 38 Z',ink)+
+      line('M 46 66 L 51 77 M 80 54 Q 88 60 80 67',ink,3)+slash;
+    case 'pedestrian-crossing': return panel()+path('M 60 31 L 94 84 H 26 Z',white,'none')+people+
+      line('M 33 84 H 88',ink,2);
+    case 'school-zone': return path('M 60 13 Q 64 12 68 21 L 111 91 Q 115 100 104 102 H 16 Q 5 100 9 91 L 52 21 Q 56 12 60 13 Z',red,ink,2)+
+      path('M 60 30 L 97 91 H 23 Z',white,'none')+people+ellipse(75,60,4,4,ink)+line('M 77 67 L 80 77 L 75 85 M 80 77 L 87 85',ink,3);
+    case 'parking-sign': return panel()+text('P',60,78,54,white);
+    default: return panel('#187758')+text('P',45,74,44,white)+
+      path('M 67 53 H 84 V 46 L 97 60 L 84 73 V 66 H 67 Z',white,'none');
+  }
+},
+"traffic/workZone":function workZone(p,{rect,path,line,ink}) {
+  const {color,kind}=p, white='#fff1dc';
+  if(kind==='traffic-cone') return rect(26,85,68,18,5,ink)+
+    path('M 34 89 L 54 21 Q 60 12 66 21 L 86 89 Z',color,ink,2)+
+    path('M 49 42 H 71 L 76 57 H 44 Z M 41 66 H 79 L 83 78 H 37 Z',white,'none');
+  return line('M 30 67 L 21 100 H 40 M 88 67 L 99 100 H 80',ink,6)+
+    rect(10,38,100,32,6,color,ink,2)+
+    path('M 15 65 L 35 42 H 48 L 28 65 Z M 47 65 L 67 42 H 80 L 60 65 Z M 79 65 L 99 42 H 107 V 48 L 92 65 Z',white,'none');
+},
+"characters/character":function character(p,{rect,ellipse,line,path,ink}) {
+  const {clothing,skin,hair,kind,pose,gesture}=p;
+  const young=kind.startsWith('school-'), elderly=kind.startsWith('elderly-');
+  const female=['woman','elderly-woman','school-girl'].includes(kind);
+  const step=pose==='stride-left'?1:pose==='stride-right'?-1:0;
+  const wave=gesture==='wave', stop=gesture==='stop';
+  let extras='';
+  if(kind==='wheelchair-person') extras=rect(33,29,54,65,12,'#587585',ink,3)+
+    rect(27,41,10,50,5,ink)+rect(83,41,10,50,5,ink)+
+    rect(38,83,44,17,4,'#9eb8c6',ink,2)+line('M 39 45 H 80 M 42 88 H 78','#c4dadf',2);
+  const legs=kind==='wheelchair-person'
+    ? line('M 53 63 L 53 88 M 67 63 L 67 88','#334762',8)
+    : line(`M 53 67 L ${49-step*3} ${95-step*7} M 67 67 L ${71-step*3} ${95+step*7}`,'#344665',8)+
+      rect(43-step*3,91-step*7,12,12,4,ink)+rect(65-step*3,91+step*7,12,12,4,ink);
+  const rightX=wave?93:stop?96:85, rightY=wave?32:stop?53:73+step*6;
+  const arms=line(`M 45 49 Q 37 55 35 ${73-step*6} M 75 49 Q 86 59 ${rightX} ${rightY}`,clothing,9)+
+    ellipse(35,73-step*6,4.5,5,skin)+ellipse(rightX,rightY,4.5,5,skin);
+  const torso=rect(44,38,32,37,young?8:12,clothing,ink,1.4)+
+    path('M 49 66 Q 60 70 72 65 L 72 73 H 49 Z','#ffffff26','none');
+  const head=(female?ellipse(60,34,15,18,hair):'')+
+    ellipse(60,35,12,12,skin,ink,1)+ellipse(60,30,12,9,elderly?'#b6bac0':hair)+
+    path('M 51 28 Q 61 23 71 28 Q 67 34 54 33 Z',elderly?'#d9d9dc':hair,'none');
+  let kit='';
+  if(young||kind==='delivery-person') kit=rect(49,56,22,18,5,kind==='delivery-person'?'#df9a43':'#416d9c',ink,1.5)+
+    line('M 53 61 H 67','#ffffff80',2);
+  if(kind==='traffic-police') kit=rect(49,25,22,12,4,'#f4efe1',ink,1.5)+
+    line('M 47 55 L 72 59','#f6f4e6',4);
+  if(kind==='office-worker') kit=rect(27,68,15,14,3,'#393e52',ink,1.5);
+  if(elderly&&kind!=='wheelchair-person') kit+=line('M 35 76 L 31 103','#876245',3);
+  if(kind==='school-girl') kit+=path('M 45 63 H 75 L 80 79 H 40 Z',clothing,ink,1.5);
+  if(kind==='pedestrian') kit+=rect(77,68,16,19,4,'#eeb257',ink,1);
+  return extras+legs+arms+torso+head+kit;
+},
+"expressions/expression":function expression(p,{rect,ellipse,path,line,ink}) {
+  const mood=p.mood, eyes=(y=51)=>ellipse(45,y,3.7,4.2,ink)+ellipse(75,y,3.7,4.2,ink);
+  const frame=path('M 77 96 Q 69 101 60 101 C 34 101 17 84 17 60 S 34 18 60 18 S 103 35 103 60 Q 103 79 92 89 L 97 103 Z','#fffdf5',ink,3)+
+    ellipse(60,59,34,34,p.color,ink,1.4)+ellipse(47,37,11,4,'#ffffff32');
+  let features;
+  switch(mood){
+    case 'happy': features=line('M 40 51 Q 45 44 50 51 M 70 51 Q 75 44 80 51')+
+      path('M 44 64 Q 60 72 76 64 Q 72 82 60 81 Q 49 82 44 64 Z',ink);break;
+    case 'angry': features=eyes(54)+line('M 38 43 L 50 49 M 82 43 L 70 49 M 49 74 Q 60 63 71 74');break;
+    case 'frustrated': features=line('M 39 44 L 51 51 L 40 55 M 81 44 L 69 51 L 80 55')+
+      rect(48,64,24,11,4,'#fff6e7',ink,3)+line('M 55 65 V 73 M 64 65 V 73',ink,1.4);break;
+    case 'worried': features=eyes()+line('M 38 45 Q 43 40 50 41 M 70 41 Q 77 40 82 45 M 49 74 Q 60 67 71 74')+
+      path('M 85 52 Q 93 63 84 67 Q 76 63 85 52 Z','#4aa8db','none');break;
+    case 'shocked': features=ellipse(45,49,7,8,'#fff',ink,2)+ellipse(75,49,7,8,'#fff',ink,2)+eyes(51)+ellipse(60,70,8,10,ink);break;
+    case 'sad': features=eyes(53)+line('M 39 46 L 50 42 M 70 42 L 81 46 M 49 74 Q 60 63 71 74')+
+      path('M 42 58 Q 49 69 42 72 Q 35 69 42 58 Z','#4aa8db','none');break;
+    case 'confused': features=eyes()+line('M 39 43 Q 46 36 52 45 M 68 45 H 81 M 50 73 Q 57 67 70 72');break;
+    case 'relaxed': features=line('M 39 50 Q 45 57 51 50 M 69 50 Q 75 57 81 50 M 51 66 Q 60 74 69 66');break;
+    case 'sleepy': features=line('M 38 51 H 52 M 68 51 H 82')+ellipse(61,69,5,6,ink)+line('M 85 30 H 95 L 85 39 H 95', '#35618b',2);break;
+    default: features=eyes()+line('M 50 70 H 70');
+  }
+  return frame+features;
+},
+"objects/object":function object(p,{rect,ellipse,path,line,ink,glass}) {
+  const {kind,color}=p;
+  switch(kind){
+    case 'mobile-phone': return rect(33,12,54,96,10,ink)+rect(37,16,46,86,7,color)+
+      rect(41,24,38,63,4,'#b4daeb')+line('M 46 69 L 73 36 M 58 73 L 74 55','#dff2f7',3)+
+      rect(53,91,14,5,2,ink)+rect(56,18,9,3,1,ink);
+    case 'helmet': return path('M 20 67 C 20 38 36 20 62 20 C 85 20 103 40 102 61 L 94 89 H 40 L 24 78 Z',color,ink,3)+
+      path('M 29 56 Q 59 43 92 58 L 87 72 Q 55 68 30 74 Z',glass,ink,2)+
+      line('M 38 53 Q 51 48 68 50','#a1c4da',2)+line('M 53 89 Q 59 101 72 91',ink,4);
+    case 'seat-belt': return line('M 26 22 L 81 84 L 97 103',ink,14)+line('M 26 22 L 81 84',color,9)+
+      rect(72,69,25,29,5,'#a6bac9',ink,2)+rect(78,74,13,8,2,ink)+rect(82,84,11,7,2,'#f76865');
+    case 'water-puddle': return path('M 13 64 Q 18 50 39 47 Q 49 24 66 37 Q 73 45 89 43 Q 110 49 108 62 Q 110 80 81 78 Q 59 93 39 83 Q 14 87 13 64 Z',color,'#4182a3',2)+
+      line('M 34 60 Q 50 50 62 58 M 61 73 Q 72 67 87 68','#e2f7fa',2)+ellipse(99,89,8,3,color);
+    case 'pothole': return path('M 12 62 L 26 48 L 42 49 L 50 32 L 66 42 L 86 39 L 109 57 L 101 73 L 83 78 L 73 90 L 55 85 L 39 94 L 20 78 Z',color,ink,2)+
+      path('M 29 64 L 46 54 L 64 52 L 83 55 L 93 63 L 78 72 L 58 74 L 42 76 Z','#283141','none')+
+      line('M 20 48 L 10 39 M 79 78 L 91 91 M 45 87 L 37 100','#53647c',2);
+    case 'garbage-bag': return path('M 55 34 L 45 18 L 58 21 L 64 16 L 70 20 L 66 34 C 84 40 92 55 96 77 Q 101 99 82 104 H 40 Q 18 99 23 79 C 27 54 40 41 55 34 Z',color,ink,3)+
+      line('M 50 34 Q 60 39 71 34 M 44 63 Q 38 76 42 90 M 76 57 Q 85 69 82 84','#ffffff66',2);
+    case 'shopping-bag': return path('M 41 43 V 33 Q 41 18 60 18 Q 79 18 79 33 V 43','none',ink,4)+
+      path('M 27 40 H 93 L 100 104 H 20 Z',color,ink,3)+
+      path('M 81 42 H 93 L 100 103 H 83 Z','#00000018','none')+
+      ellipse(42,46,3,3,ink)+ellipse(78,46,3,3,ink);
+    default: return rect(47,11,26,98,6,color,ink,2)+ellipse(60,60,25,25,ink)+
+      ellipse(60,60,19,19,'#f3f4e7')+line('M 60 47 V 60 L 69 66',ink,3)+
+      ellipse(60,60,2.5,2.5,ink)+rect(84,56,5,8,2,ink);
+  }
+}};
+
+function drawAssetSprite(ctx, sprite, {x, y, rotation = 0, scale = 1, opacity = 1}) {
+  if (!sprite) return false;
+  const {image, width, height, anchor, renderWidth, renderHeight} = sprite;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha *= opacity;
+  ctx.drawImage(image, -renderWidth * anchor.x / width, -renderHeight * anchor.y / height,
+    renderWidth, renderHeight);
+  ctx.restore();
+  return true;
+}
+
+function drawBoundPng(ctx, sprite, x, y, width, height, heading = 'fixed') {
+  if (!sprite || sprite.format === 'svg') return false;
+  if (heading === sprite.orientation) {
+    ctx.drawImage(sprite.image, x, y, width, height);
+    return true;
+  }
+  const headings = ['up', 'right', 'down', 'left'];
+  const source = headings.indexOf(sprite.orientation);
+  const target = headings.indexOf(heading);
+  if (source === -1 || target === -1) return false;
+  const turns = target - source;
+  const sideways = Math.abs(turns) % 2 === 1;
+  const drawWidth = sideways ? height : width;
+  const drawHeight = sideways ? width : height;
+  ctx.save();
+  ctx.translate(x + width / 2, y + height / 2);
+  ctx.rotate(turns * Math.PI / 2);
+  ctx.drawImage(sprite.image, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+  ctx.restore();
+  return true;
+}
+
+// A single cache serves both formats. Cache pending decodes as well as
+// resolved images so simultaneous requests for one variant share a decode.
+function createAssetCache(images, templates = {}) {
+  const cache = new Map();
+  return function prepare(id, config) {
+    const asset = images[id];
+    const vector = asset.format === 'svg';
+    const properties = vector ? svgProperties(asset, config) : null;
+    const key = JSON.stringify([id, properties]);
+    if (!cache.has(key)) {
+      const pending = (async () => {
+        const image = new Image();
+        image.src = vector
+          ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup(asset, templates[asset.template], properties))
+          : asset.src;
+        await image.decode();
+        return {...asset, image};
+      })();
+      cache.set(key, pending);
+    }
+    return cache.get(key);
+  };
+}
+
+async function startWithEmbeddedAssets({slots, images}, start) {
+  const controls = ['pp', 'rp', 'snd', 'seek'].map(id => document.getElementById(id));
+  const hint = document.getElementById('hint');
+  const readyHint = hint.textContent;
+  hint.textContent = 'Loading artwork…';
+  hint.setAttribute('aria-live', 'polite');
+  controls.forEach(control => { control.disabled = true; });
+
+  const prepare = createAssetCache(images, typeof SVG_TEMPLATES === 'undefined' ? {} : SVG_TEMPLATES);
+  const sprites = new Map();
+  const results = await Promise.allSettled(Object.entries(slots).map(async ([slot, selection]) => {
+    const {id, config} = typeof selection === 'string' ? {id:selection} : selection;
+    sprites.set(slot, await prepare(id, config));
+  }));
+
+  const drawEmbeddedPng = (ctx, slot, ...box) => drawBoundPng(ctx, sprites.get(slot), ...box);
+  const drawEmbeddedVehicle = typeof drawVehicleSprite === 'function'
+    ? (ctx, slot, state) => drawVehicleSprite(ctx, sprites.get(slot), state)
+    : undefined;
+  const drawEmbeddedAsset = (ctx, slot, pose) => drawAssetSprite(ctx, sprites.get(slot), pose);
+  start(drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset);
+  hint.textContent = results.some(result => result.status === 'rejected')
+    ? 'Some artwork could not load. Click Play to use the Canvas artwork.'
+    : readyHint;
+  controls.forEach(control => { control.disabled = false; });
+}
+
+const ASSETS={"car-blue":{"id":"car-blue","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-blue.png"},"car-red":{"id":"car-red","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-red.png"},"car-white":{"id":"car-white","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-white.png"},"car-yellow":{"id":"car-yellow","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-yellow.png"},"car-green":{"id":"car-green","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-green.png"},"car-black":{"id":"car-black","type":"car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/car-black.png"},"suv":{"id":"suv","type":"suv","width":256,"height":512,"renderWidth":70.76422764227642,"renderHeight":141.52845528455285,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-19.040000000000003,53],[19.040000000000003,53]],"headlights":[[-19.040000000000003,-51],[19.040000000000003,-51]],"indicators":[[-26.52,-48],[26.52,-48],[-26.52,51],[26.52,51]],"emergency":[]},"collision":{"x":-34,"y":-58,"width":68,"height":116},"category":"vehicles","format":"png","properties":{},"src":"vehicles/suv.png"},"motorcycle-blue":{"id":"motorcycle-blue","type":"motorcycle","width":128,"height":256,"renderWidth":33.300813008130085,"renderHeight":66.60162601626017,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,27]],"headlights":[[0,-25]],"indicators":[[-9.3,-19],[9.3,-19],[-4,25],[4,25]],"emergency":[]},"collision":{"x":-15,"y":-32,"width":30,"height":64},"category":"vehicles","format":"png","properties":{},"src":"vehicles/motorcycle-blue.png"},"motorcycle-red":{"id":"motorcycle-red","type":"motorcycle","width":128,"height":256,"renderWidth":33.300813008130085,"renderHeight":66.60162601626017,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,27]],"headlights":[[0,-25]],"indicators":[[-9.3,-19],[9.3,-19],[-4,25],[4,25]],"emergency":[]},"collision":{"x":-15,"y":-32,"width":30,"height":64},"category":"vehicles","format":"png","properties":{},"src":"vehicles/motorcycle-red.png"},"motorcycle-orange":{"id":"motorcycle-orange","type":"motorcycle","width":128,"height":256,"renderWidth":33.300813008130085,"renderHeight":66.60162601626017,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,27]],"headlights":[[0,-25]],"indicators":[[-9.3,-19],[9.3,-19],[-4,25],[4,25]],"emergency":[]},"collision":{"x":-15,"y":-32,"width":30,"height":64},"category":"vehicles","format":"png","properties":{},"src":"vehicles/motorcycle-orange.png"},"motorcycle-black":{"id":"motorcycle-black","type":"motorcycle","width":128,"height":256,"renderWidth":33.300813008130085,"renderHeight":66.60162601626017,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,27]],"headlights":[[0,-25]],"indicators":[[-9.3,-19],[9.3,-19],[-4,25],[4,25]],"emergency":[]},"collision":{"x":-15,"y":-32,"width":30,"height":64},"category":"vehicles","format":"png","properties":{},"src":"vehicles/motorcycle-black.png"},"scooter":{"id":"scooter","type":"scooter","width":128,"height":256,"renderWidth":31.45762711864407,"renderHeight":62.91525423728814,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,24.5]],"headlights":[[0,-22.5]],"indicators":[[-8.99,-16.5],[8.99,-16.5],[-4,22.5],[4,22.5]],"emergency":[]},"collision":{"x":-14.5,"y":-29.5,"width":29,"height":59},"category":"vehicles","format":"png","properties":{},"src":"vehicles/scooter.png"},"bicycle":{"id":"bicycle","type":"bicycle","width":128,"height":256,"renderWidth":30.699186991869915,"renderHeight":61.39837398373983,"orientation":"up","anchor":{"x":64,"y":128},"lights":{"brake":[[0,24.5]],"headlights":[[0,-22.5]],"indicators":[],"emergency":[]},"collision":{"x":-12.5,"y":-29.5,"width":25,"height":59},"category":"vehicles","format":"png","properties":{},"src":"vehicles/bicycle.png"},"auto-rickshaw":{"id":"auto-rickshaw","type":"auto-rickshaw","width":256,"height":384,"renderWidth":52.021390374331546,"renderHeight":78.03208556149733,"orientation":"up","anchor":{"x":128,"y":192},"lights":{"brake":[[-13.72,33],[13.72,33]],"headlights":[[0,-31]],"indicators":[[-11,-28],[11,-28],[-19.11,31],[19.11,31]],"emergency":[]},"collision":{"x":-24.5,"y":-38,"width":49,"height":76},"category":"vehicles","format":"png","properties":{},"src":"vehicles/auto-rickshaw.png"},"city-bus":{"id":"city-bus","type":"city-bus","width":256,"height":768,"renderWidth":86.79683377308707,"renderHeight":260.3905013192612,"orientation":"up","anchor":{"x":128,"y":384},"lights":{"brake":[[-21.28,123.5],[21.28,123.5]],"headlights":[[-21.28,-121.5],[21.28,-121.5]],"indicators":[[-29.64,-118.5],[29.64,-118.5],[-29.64,121.5],[29.64,121.5]],"emergency":[]},"collision":{"x":-38,"y":-128.5,"width":76,"height":257},"category":"vehicles","format":"png","properties":{},"src":"vehicles/city-bus.png"},"school-bus":{"id":"school-bus","type":"school-bus","width":256,"height":768,"renderWidth":74.30079155672823,"renderHeight":222.9023746701847,"orientation":"up","anchor":{"x":128,"y":384},"lights":{"brake":[[-19.880000000000003,105],[19.880000000000003,105]],"headlights":[[-19.880000000000003,-103],[19.880000000000003,-103]],"indicators":[[-27.69,-100],[27.69,-100],[-27.69,103],[27.69,103]],"emergency":[]},"collision":{"x":-35.5,"y":-110,"width":71,"height":220},"category":"vehicles","format":"png","properties":{},"src":"vehicles/school-bus.png"},"ambulance":{"id":"ambulance","type":"ambulance","width":256,"height":512,"renderWidth":72.41434262948206,"renderHeight":144.82868525896413,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-18.48,66],[18.48,66]],"headlights":[[-18.48,-64],[18.48,-64]],"indicators":[[-25.740000000000002,-61],[25.740000000000002,-61],[-25.740000000000002,64],[25.740000000000002,64]],"emergency":[[-9,-33],[9,-33]]},"collision":{"x":-33,"y":-71,"width":66,"height":142},"category":"vehicles","format":"png","properties":{},"src":"vehicles/ambulance.png"},"police-car":{"id":"police-car","type":"police-car","width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"orientation":"up","anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[[-10,7],[10,7]]},"collision":{"x":-32,"y":-52,"width":64,"height":104},"category":"vehicles","format":"png","properties":{},"src":"vehicles/police-car.png"},"fire-engine":{"id":"fire-engine","type":"fire-engine","width":256,"height":768,"renderWidth":79.08943089430895,"renderHeight":237.2682926829268,"orientation":"up","anchor":{"x":128,"y":384},"lights":{"brake":[[-21.28,106.5],[21.28,106.5]],"headlights":[[-21.28,-104.5],[21.28,-104.5]],"indicators":[[-29.64,-101.5],[29.64,-101.5],[-29.64,104.5],[29.64,104.5]],"emergency":[[-10,-67.5],[10,-67.5]]},"collision":{"x":-38,"y":-111.5,"width":76,"height":223},"category":"vehicles","format":"png","properties":{},"src":"vehicles/fire-engine.png"},"truck":{"id":"truck","type":"truck","width":256,"height":768,"renderWidth":83.41952506596306,"renderHeight":250.2585751978892,"orientation":"up","anchor":{"x":128,"y":384},"lights":{"brake":[[-20.720000000000002,118.5],[20.720000000000002,118.5]],"headlights":[[-20.720000000000002,-116.5],[20.720000000000002,-116.5]],"indicators":[[-28.86,-113.5],[28.86,-113.5],[-28.86,116.5],[28.86,116.5]],"emergency":[]},"collision":{"x":-37,"y":-123.5,"width":74,"height":247},"category":"vehicles","format":"png","properties":{},"src":"vehicles/truck.png"},"house":{"id":"house","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":116,"renderHeight":116,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"house","color":"#dc9e7b","trim":"#a76552","buildingWidth":88,"buildingHeight":89},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"apartment":{"id":"apartment","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"apartment","color":"#c6bae4","trim":"#7763a5","buildingWidth":101,"buildingHeight":99},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"office-building":{"id":"office-building","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"office-building","color":"#83adbf","trim":"#4b7194","buildingWidth":104,"buildingHeight":101},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"shop":{"id":"shop","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"shop","color":"#f6cc88","trim":"#c75d55","buildingWidth":85,"buildingHeight":80},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"hospital":{"id":"hospital","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"hospital","color":"#e0edf2","trim":"#7eacba","buildingWidth":107,"buildingHeight":102},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"school":{"id":"school","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"school","color":"#e9bf79","trim":"#b8794c","buildingWidth":105,"buildingHeight":100},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"restaurant":{"id":"restaurant","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"restaurant","color":"#e9aa8a","trim":"#ad5260","buildingWidth":88,"buildingHeight":83},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"petrol-station":{"id":"petrol-station","type":"svg","category":"environment","template":"environment/building","width":120,"height":120,"renderWidth":132,"renderHeight":132,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"petrol-station","color":"#eee9cb","trim":"#32776c","buildingWidth":108,"buildingHeight":90},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"buildingWidth":{"type":"number","min":76,"max":112},"buildingHeight":{"type":"number","min":76,"max":112}},"format":"svg"},"tree-large":{"id":"tree-large","type":"svg","category":"environment","template":"environment/greenery","width":120,"height":120,"renderWidth":60,"renderHeight":60,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"tree-large","color":"#71b77a","trim":"#428555","size":1},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"size":{"type":"decimal","min":0.48,"max":1.12}},"format":"svg"},"tree-small":{"id":"tree-small","type":"svg","category":"environment","template":"environment/greenery","width":120,"height":120,"renderWidth":45,"renderHeight":45,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"tree-small","color":"#8cc287","trim":"#599869","size":0.76},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"size":{"type":"decimal","min":0.48,"max":1.12}},"format":"svg"},"bush":{"id":"bush","type":"svg","category":"environment","template":"environment/greenery","width":120,"height":120,"renderWidth":42,"renderHeight":42,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"bush","color":"#8fc470","trim":"#508a48","size":0.7},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"size":{"type":"decimal","min":0.48,"max":1.12}},"format":"svg"},"bus-stop":{"id":"bus-stop","type":"svg","category":"environment","template":"environment/streetFurniture","width":120,"height":120,"renderWidth":77,"renderHeight":77,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"bus-stop","color":"#678db2","trim":"#f2bd68"},"properties":{"color":{"type":"color"},"trim":{"type":"color"}},"format":"svg"},"street-light":{"id":"street-light","type":"svg","category":"environment","template":"environment/streetFurniture","width":120,"height":120,"renderWidth":53,"renderHeight":53,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"street-light","color":"#d0e3e9","trim":"#7e9aa9"},"properties":{"color":{"type":"color"},"trim":{"type":"color"}},"format":"svg"},"bench":{"id":"bench","type":"svg","category":"environment","template":"environment/streetFurniture","width":120,"height":120,"renderWidth":42,"renderHeight":42,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"bench","color":"#c28b59","trim":"#805f52"},"properties":{"color":{"type":"color"},"trim":{"type":"color"}},"format":"svg"},"dustbin":{"id":"dustbin","type":"svg","category":"environment","template":"environment/streetFurniture","width":120,"height":120,"renderWidth":29,"renderHeight":29,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"dustbin","color":"#56a68b","trim":"#337d6b"},"properties":{"color":{"type":"color"},"trim":{"type":"color"}},"format":"svg"},"signal-red":{"id":"signal-red","type":"svg","category":"traffic","template":"traffic/signal","width":120,"height":120,"renderWidth":45,"renderHeight":45,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"state":"red"},"properties":{"state":{"type":"choice","values":["red","yellow","green"]}},"format":"svg"},"signal-yellow":{"id":"signal-yellow","type":"svg","category":"traffic","template":"traffic/signal","width":120,"height":120,"renderWidth":45,"renderHeight":45,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"state":"yellow"},"properties":{"state":{"type":"choice","values":["red","yellow","green"]}},"format":"svg"},"signal-green":{"id":"signal-green","type":"svg","category":"traffic","template":"traffic/signal","width":120,"height":120,"renderWidth":45,"renderHeight":45,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"state":"green"},"properties":{"state":{"type":"choice","values":["red","yellow","green"]}},"format":"svg"},"no-parking":{"id":"no-parking","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"no-parking"},"properties":{},"format":"svg"},"no-stopping":{"id":"no-stopping","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"no-stopping"},"properties":{},"format":"svg"},"no-entry":{"id":"no-entry","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"no-entry"},"properties":{},"format":"svg"},"one-way":{"id":"one-way","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"one-way"},"properties":{},"format":"svg"},"speed-limit":{"id":"speed-limit","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"speed-limit","limit":40},"properties":{"limit":{"type":"number","min":10,"max":120}},"format":"svg"},"no-horn":{"id":"no-horn","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"no-horn"},"properties":{},"format":"svg"},"pedestrian-crossing":{"id":"pedestrian-crossing","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"pedestrian-crossing"},"properties":{},"format":"svg"},"school-zone":{"id":"school-zone","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"school-zone"},"properties":{},"format":"svg"},"parking-sign":{"id":"parking-sign","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"parking-sign"},"properties":{},"format":"svg"},"pickup-area":{"id":"pickup-area","type":"svg","category":"traffic","template":"traffic/sign","width":120,"height":120,"renderWidth":35,"renderHeight":35,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"pickup-area"},"properties":{},"format":"svg"},"traffic-cone":{"id":"traffic-cone","type":"svg","category":"traffic","template":"traffic/workZone","width":120,"height":120,"renderWidth":34,"renderHeight":34,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"traffic-cone","color":"#fa8937"},"properties":{"color":{"type":"color"}},"format":"svg"},"barricade":{"id":"barricade","type":"svg","category":"traffic","template":"traffic/workZone","width":120,"height":120,"renderWidth":66,"renderHeight":66,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"barricade","color":"#ef554a"},"properties":{"color":{"type":"color"}},"format":"svg"},"man":{"id":"man","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"man","clothing":"#4d89c7","skin":"#bd825f","hair":"#302c36","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"woman":{"id":"woman","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"woman","clothing":"#d65f74","skin":"#ab6e51","hair":"#332c3b","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"elderly-man":{"id":"elderly-man","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"elderly-man","clothing":"#7a9c76","skin":"#c38c68","hair":"#a7a9b1","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"elderly-woman":{"id":"elderly-woman","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"elderly-woman","clothing":"#9b75aa","skin":"#bb805f","hair":"#a7a9b1","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"school-boy":{"id":"school-boy","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"school-boy","clothing":"#6095cf","skin":"#cb9570","hair":"#393139","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"school-girl":{"id":"school-girl","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"school-girl","clothing":"#6680be","skin":"#a76f51","hair":"#2a2634","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"office-worker":{"id":"office-worker","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"office-worker","clothing":"#8b7094","skin":"#bd805c","hair":"#302c36","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"traffic-police":{"id":"traffic-police","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"traffic-police","clothing":"#bc9a68","skin":"#aa6e53","hair":"#2d2d34","pose":"standing","gesture":"stop"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"delivery-person":{"id":"delivery-person","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"delivery-person","clothing":"#538b75","skin":"#bd805f","hair":"#362e33","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"friend-waving":{"id":"friend-waving","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"friend-waving","clothing":"#eb9749","skin":"#b6724e","hair":"#292028","pose":"standing","gesture":"wave"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"pedestrian":{"id":"pedestrian","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"pedestrian","clothing":"#678ab0","skin":"#cb9069","hair":"#353240","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"wheelchair-person":{"id":"wheelchair-person","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"wheelchair-person","clothing":"#c56a77","skin":"#a66d51","hair":"#292c3d","pose":"standing","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]}},"format":"svg"},"happy":{"id":"happy","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"happy","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"neutral":{"id":"neutral","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"neutral","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"angry":{"id":"angry","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"angry","color":"#f69380"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"frustrated":{"id":"frustrated","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"frustrated","color":"#f69380"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"worried":{"id":"worried","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"worried","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"shocked":{"id":"shocked","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"shocked","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"sad":{"id":"sad","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"sad","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"confused":{"id":"confused","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"confused","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"relaxed":{"id":"relaxed","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"relaxed","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"sleepy":{"id":"sleepy","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"sleepy","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"},"mobile-phone":{"id":"mobile-phone","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"mobile-phone","color":"#657f9e"},"properties":{"color":{"type":"color"}},"format":"svg"},"helmet":{"id":"helmet","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"helmet","color":"#edac4d"},"properties":{"color":{"type":"color"}},"format":"svg"},"seat-belt":{"id":"seat-belt","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"seat-belt","color":"#62738b"},"properties":{"color":{"type":"color"}},"format":"svg"},"water-puddle":{"id":"water-puddle","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"water-puddle","color":"#8bc6df"},"properties":{"color":{"type":"color"}},"format":"svg"},"pothole":{"id":"pothole","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"pothole","color":"#536077"},"properties":{"color":{"type":"color"}},"format":"svg"},"garbage-bag":{"id":"garbage-bag","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"garbage-bag","color":"#575a6d"},"properties":{"color":{"type":"color"}},"format":"svg"},"shopping-bag":{"id":"shopping-bag","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"shopping-bag","color":"#dba55d"},"properties":{"color":{"type":"color"}},"format":"svg"},"wrist-watch":{"id":"wrist-watch","type":"svg","category":"objects","template":"objects/object","width":120,"height":120,"renderWidth":38,"renderHeight":38,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"wrist-watch","color":"#6a86ac"},"properties":{"color":{"type":"color"}},"format":"svg"}};
+const groups={vehicles:'Vehicles',environment:'Environment',traffic:'Traffic infrastructure',
+ characters:'Characters',expressions:'Expressions',objects:'Special objects'};
+const names={buildingWidth:'Building width',buildingHeight:'Building height',clothing:'Clothing colour',
+ skin:'Skin tone',hair:'Hair colour',color:'Primary colour',trim:'Trim colour',size:'Tree size',limit:'Speed limit',
+ state:'Signal state',pose:'Walking pose',gesture:'Hand gesture',mood:'Expression'};
+const $=id=>document.getElementById(id);
+const title=id=>id.split('-').map(part=>part[0].toUpperCase()+part.slice(1)).join(' ');
+const prepare=createAssetCache(ASSETS,SVG_TEMPLATES);
+const gallery=$('gallery'), preview=$('preview'), buttons=new Map(), inspector=document.querySelector('.inspector');
+let active='car-blue', config={}, revision=0;
+function measure(value){return Number(value.toFixed(1));}
+function paint(canvas,sprite,rotation=0,scale=1){
+ const ctx=canvas.getContext('2d');
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ const fit=Math.min(canvas.width,canvas.height)*.66/Math.hypot(sprite.renderWidth,sprite.renderHeight);
+ drawAssetSprite(ctx,sprite,{x:canvas.width/2,y:canvas.height/2,rotation,scale:fit*scale});
+}
+async function refresh(){
+ const ticket=++revision;
+ const angle=Number($('rotation').value), scale=Number($('scale').value);
+ $('angle').value=angle+'°';$('factor').value=scale+'×';
+ try {
+  const sprite=await prepare(active,config);
+  if(ticket===revision){paint(preview,sprite,angle*Math.PI/180,scale);$('status').textContent='';}
+ } catch {if(ticket===revision)$('status').textContent='This asset could not be displayed.';}
+}
+function choose(id,scroll){
+ active=id;config={};
+ const asset=ASSETS[id];
+ $('name').textContent=title(id);
+ $('meta').textContent=id+' · '+asset.format.toUpperCase()+' · '+measure(asset.renderWidth)+' × '+measure(asset.renderHeight)+' world units';
+ for(const [key,button] of buttons)button.setAttribute('aria-pressed',key===id);
+ $('properties').replaceChildren();
+ for(const [key,rule] of Object.entries(asset.properties)){
+  const label=document.createElement('label');
+  label.textContent=names[key]??title(key);
+  const input=document.createElement(rule.type==='choice'?'select':'input');
+  if(rule.type==='choice'){
+   for(const choice of rule.values)input.add(new Option(title(choice),choice));
+  }else{
+   input.type=rule.type==='color'?'color':'number';
+   if(input.type==='number'){input.min=rule.min;input.max=rule.max;input.step=rule.type==='decimal'?.01:1;}
+  }
+  input.value=asset.defaults[key];
+  input.addEventListener('change',()=>{
+   if(!input.checkValidity()||!input.value)return;
+   config[key]=input.type==='number'?Number(input.value):input.value;
+   refresh();
+  });
+  label.append(input);$('properties').append(label);
+ }
+ if(scroll)inspector.scrollIntoView({block:'nearest'});
+ refresh();
+}
+for(const [category,label] of Object.entries(groups)){
+ const link=document.createElement('a');link.href='#'+category;link.textContent=label;document.querySelector('nav').append(link);
+ const section=document.createElement('section'), heading=document.createElement('h2'), cards=document.createElement('div');
+ heading.id=category;heading.textContent=label;cards.className='cards';section.append(heading,cards);gallery.append(section);
+ for(const [id,asset] of Object.entries(ASSETS)){
+  if(asset.category!==category)continue;
+  const button=document.createElement('button'), canvas=document.createElement('canvas');
+  const name=document.createElement('span'), meta=document.createElement('small');
+  button.className='card';button.type='button';button.setAttribute('aria-pressed','false');
+  canvas.className='checker';canvas.width=256;canvas.height=256;canvas.setAttribute('aria-hidden','true');
+  name.textContent=title(id);meta.textContent=id+' · '+measure(asset.renderWidth)+' × '+measure(asset.renderHeight);
+  button.append(canvas,name,meta);buttons.set(id,button);cards.append(button);
+  button.addEventListener('click',()=>choose(id,true));
+  prepare(id).then(sprite=>paint(canvas,sprite),()=>{meta.textContent='Image unavailable';});
+ }
+}
+for(const id of ['rotation','scale'])$(id).addEventListener('input',refresh);
+choose(active,false);
+</script></body></html>

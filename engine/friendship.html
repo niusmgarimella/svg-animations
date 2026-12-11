@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{title}}</title>
+{{description}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef0f4;--fg:#15171c;--pn:#fff;--ac:#e63946;--bd:#cfd3dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f14;--fg:#eef0f4;--pn:#1a1d25;--bd:#333846}}
+:root[data-theme="dark"]{--bg:#0d0f14;--fg:#eef0f4;--pn:#1a1d25;--bd:#333846}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+#frame{height:min(calc(100dvh - 150px),calc((100vw - 20px)*16/9));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 40px rgba(0,0,0,.45);max-width:100%}
+canvas{width:100%;height:100%;display:block}
+#bar{width:min(460px,100%);background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:14px}
+button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+#tm{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+#hint{font-size:12px;opacity:.7;margin:0;text-align:center}
+</style></head><body>
+<div id="frame"><canvas id="c" width="{{width}}" height="{{height}}" aria-label="{{canvasLabel}}"></canvas></div>
+<div id="bar">
+<div class="row"><button id="pp">▶ Play</button><button id="rp" class="s">↺ Replay</button><button id="snd" class="s">🔊 Sound on</button><span id="tm">0:00 / {{totalTime}}</span></div>
+<input id="seek" type="range" min="0" max="{{seekMax}}" value="0" aria-label="Progress">
+</div>
+<p id="hint">Click Play to start animation and audio. 9:16 frame, ready for screen recording.</p>

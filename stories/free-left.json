@@ -1,0 +1,75 @@
+{
+  "template": "free-left",
+  "title": "Free Left – Don’t Block the Way",
+  "voice": {
+    "lang": "te-IN",
+    "gender": "female"
+  },
+  "narration": [
+    [
+      0.3,
+      4.9,
+      "సిగ్నల్ ఎరుపు. కానీ ఫ్రీ లెఫ్ట్ తెరిచి ఉంది."
+    ],
+    [
+      5.2,
+      9.7,
+      "ఒక బైక్ తప్పు లేన్‌లో ఆగింది."
+    ],
+    [
+      10.2,
+      14.6,
+      "ఒక్కరి వల్ల అందరికీ ట్రాఫిక్ సమస్య."
+    ],
+    [
+      15.2,
+      19.6,
+      "మీ నిరీక్షణ అందరికీ అడ్డంకి కాకూడదు."
+    ],
+    [
+      20.2,
+      24.7,
+      "సరైన లేన్‌లో ఆగండి. ఇతరులకు దారి ఇవ్వండి."
+    ],
+    [
+      25.4,
+      29.8,
+      "ఫ్రీ లెఫ్ట్‌ను బ్లాక్ చేయకండి."
+    ]
+  ],
+  "scenes": [
+    [
+      0,
+      "1 · SMOOTH TRAFFIC",
+      "#2ec4b6"
+    ],
+    [
+      5,
+      "2 · THE WRONG LANE",
+      "#ff9f1c"
+    ],
+    [
+      10,
+      "3 · TRAFFIC BLOCKAGE",
+      "#ff4d4d"
+    ],
+    [
+      15,
+      "4 · THE CONSEQUENCES",
+      "#ff4d4d"
+    ],
+    [
+      20,
+      "5 · THE RIGHT DECISION",
+      "#3ddc84"
+    ]
+  ],
+  "text": {
+    "headline": "YOU WANT TO GO STRAIGHT.",
+    "warning": "OTHERS WANT TO TURN LEFT.",
+    "banner": "DON’T BLOCK THE FREE LEFT.",
+    "hashtags": "#KeepLeftClear  #RoadSafety",
+    "intro": "FREE LEFT – DON’T BLOCK THE WAY",
+    "tagline": "Your wait should not become everyone’s wait."
+  }
+}

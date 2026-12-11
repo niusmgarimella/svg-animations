@@ -1,0 +1,197 @@
+# Generate Animation Engine Context
+
+Analyze the existing road-safety-engine project and generate a comprehensive but concise technical reference document named ENGINE-CONTEXT.md in the project root.
+
+The purpose of this document is to provide another AI assistant with sufficient knowledge of the existing animation engine to generate compatible video stories, JSON configurations and implementation instructions while minimizing Codex token consumption.
+
+## 1. Project Overview
+
+Document:
+- Project purpose.
+- Technologies used.
+- Folder structure.
+- Animation generation workflow.
+- Standalone HTML export process.
+
+## 2. Engine Architecture
+
+Document:
+- Core engine modules.
+- Shared modules.
+- Responsibilities of each module.
+- Dependencies between modules.
+- Existing reusable functionality.
+- Rendering mechanism.
+- Timeline management.
+- Playback and replay mechanisms.
+
+## 3. Reusable Functions
+
+For every relevant reusable function, document:
+- Function name.
+- Source file path.
+- Purpose.
+- Parameters and data types.
+- Return value.
+- Supported options.
+- Minimal usage example.
+
+Include existing functionality related to:
+- Character movements.
+- Vehicle movements.
+- Object movements.
+- Facial expressions.
+- Scene transitions.
+- Camera movements.
+- Captions.
+- Text animations.
+- Counters.
+- Charts.
+- Asset rendering.
+- Background rendering.
+- Timeline management.
+
+Only document functionality that actually exists. Clearly identify unsupported functionality.
+
+## 4. Asset Catalog
+
+Document all available reusable assets, including:
+- Vehicles.
+- Characters.
+- Buildings.
+- Roads.
+- Traffic signals.
+- Trees.
+- Furniture.
+- Objects.
+- Backgrounds.
+- Other available assets.
+
+For each asset, include:
+- Asset identifier.
+- File path.
+- Asset format.
+- Dimensions or viewBox, where applicable.
+- Supported customization options.
+- Intended usage.
+
+Do not embed PNG data, Base64 content or complete SVG source code.
+
+## 5. Story Schema
+
+Analyze the stories directory and document:
+- Existing story formats.
+- JSON schema, if available.
+- Required properties.
+- Optional properties.
+- Supported actions.
+- Supported animation types.
+- Coordinate system.
+- Timing conventions.
+- Scene definitions.
+- Validation rules.
+
+Provide one minimal valid story example using the existing implementation.
+
+If JSON-driven animation is not supported, explicitly mention it. Do not invent a schema.
+
+## 6. Scene Creation Guidelines
+
+Document:
+- Canvas dimensions.
+- Aspect ratio.
+- Coordinate conventions.
+- Layering and z-index conventions.
+- Character positioning.
+- Asset scaling.
+- Animation timing.
+- Scene transitions.
+- Caption placement.
+- Existing visual style conventions.
+
+## 7. Generation Workflow
+
+Document the exact steps and commands required to:
+- Create a new video.
+- Register a story.
+- Reuse existing assets.
+- Generate standalone HTML.
+- Preview an animation.
+- Test an animation.
+- Export the final output.
+
+Include actual commands from the existing project.
+
+## 8. Project Instructions
+
+Summarize relevant instructions from AGENTS.md, including:
+- Mandatory rules.
+- Coding conventions.
+- Asset reuse requirements.
+- Animation quality requirements.
+- Export requirements.
+- Restrictions.
+
+## 9. AI Integration Guidelines
+
+Explain how another AI assistant should prepare:
+- Video concepts.
+- Storyboards.
+- Scene descriptions.
+- Story JSON, if supported.
+- Codex implementation prompts.
+
+Identify which information must be supplied for each new video and which functionality is already handled by the engine.
+
+## 10. Limitations
+
+Document:
+- Currently unsupported animation features.
+- Features requiring custom JavaScript.
+- Existing architectural limitations.
+- Situations requiring new assets.
+- Situations requiring engine modifications.
+
+## Analysis Scope
+
+Prioritize:
+- AGENTS.md
+- README.md
+- package.json
+- generate.mjs
+- test.mjs
+- engine/shared/
+- engine/asset-loader.js
+- engine/asset-registry.mjs
+- engine/asset-renderer.js
+- stories/
+- scripts/
+- Asset directory structure and metadata.
+- Representative video-specific HTML and JavaScript files.
+
+Avoid:
+- Reading generated exports unless necessary.
+- Reading raw binary image content.
+- Reading node_modules.
+- Reading Git history.
+- Including complete source code.
+- Including duplicate information.
+- Making unsupported assumptions.
+
+## Restrictions
+
+- Do not modify existing source code.
+- Do not modify existing assets.
+- Do not implement new functionality.
+- Do not refactor the engine.
+- Do not invent functions, assets or schemas.
+- Keep the document token-efficient.
+- Use compact tables where appropriate.
+- Reference actual source file paths.
+- Clearly distinguish implemented functionality from proposed functionality.
+
+## Expected Output
+
+Create ENGINE-CONTEXT.md in the project root.
+
+This must be the only file created or modified.

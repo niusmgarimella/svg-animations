@@ -1,0 +1,41 @@
+# Animation Engine Token Optimization Analysis
+
+Analyze the existing project architecture to identify opportunities to reduce Codex token consumption when generating new animated videos.
+
+Previous video generation token usage:
+- Input tokens: 673820
+- Cached input tokens: 626688
+- Output tokens: 16563
+- Total tokens: 690383
+
+Review the following:
+- AGENTS.md
+- generate.mjs
+- engine/shared/
+- Asset loader, registry and renderer
+- Existing video-specific HTML and JavaScript files
+- stories/
+- Existing generation and export workflow
+
+Identify:
+
+1. Existing reusable animation functionality.
+2. Duplicate code across video-specific files.
+3. Functionality that can be moved into shared modules.
+4. Whether the existing engine supports JSON-driven animation.
+5. Whether a declarative story schema can reduce video-specific JavaScript generation.
+6. Whether assets are being unnecessarily read or regenerated.
+7. Whether project instructions cause unnecessary context consumption.
+8. Whether standalone HTML exports can be generated entirely through a local build script.
+9. Opportunities to reduce input and output tokens without compromising animation quality.
+10. A phased optimization plan with minimal architectural changes.
+
+Prioritize existing functionality over creating new abstractions.
+
+Avoid reading generated HTML exports unless necessary.
+
+Do not modify any files.
+Do not implement changes.
+Do not generate new assets.
+
+Provide only the analysis, findings and recommended implementation plan.

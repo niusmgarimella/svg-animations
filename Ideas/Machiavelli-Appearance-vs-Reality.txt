@@ -1,0 +1,158 @@
+# Animation: Appearance vs Reality
+
+## 1. Concept
+
+**Quote:** “Everyone sees what you appear to be, few experience what you really are.”
+
+— Niccolò Machiavelli, The Prince
+
+**Theme:** People judge others based on appearances without understanding their true character, struggles or intentions.
+
+**Duration:** 60 seconds.
+
+**Visual Style:** 2D cartoon animation, cinematic storytelling, expressive characters and smooth transitions.
+
+## 2. Characters
+
+- **Character A – Rich-looking man:** Expensive suit, luxury car, stylish watch and confident appearance.
+- **Character B – Ordinary man:** Simple clothes, old bicycle and humble appearance.
+- **Public:** People who judge both characters based on their appearance.
+- **Elderly man:** A person who needs help crossing the road.
+
+## 3. Scene-by-Scene Script
+
+### Scene 1: First Impression (0–8 seconds)
+
+**Visual:**
+A luxury car arrives on a busy street. Character A steps out wearing an expensive suit. People admire him.
+
+Character B arrives on an old bicycle. Nobody pays attention to him.
+
+**Narration:**
+“We live in a world where people often judge what they see.”
+
+**Animation:**
+- Moving car and bicycle.
+- People turning their heads.
+- Sparkling effects around the luxury car.
+- Contrasting reactions from the crowd.
+
+### Scene 2: Public Perception (8–16 seconds)
+
+**Visual:**
+Display thought bubbles above the crowd.
+
+For Character A:
+- Successful
+- Powerful
+- Respectable
+
+For Character B:
+- Ordinary
+- Unsuccessful
+- Unimportant
+
+**Narration:**
+“Expensive clothes, luxury cars and confidence can create an impression of greatness.”
+
+### Scene 3: The Real Test (16–28 seconds)
+
+**Visual:**
+An elderly man struggles to cross a busy road. His shopping bag falls, scattering groceries.
+
+Character A notices him but checks his watch and walks away.
+
+Character B stops his bicycle and rushes to help.
+
+**Narration:**
+“But appearances cannot always reveal a person's true character.”
+
+**Animation:**
+- Falling groceries.
+- Moving traffic.
+- Character A walking away.
+- Character B collecting groceries and helping the elderly man.
+
+### Scene 4: Behind the Appearance (28–40 seconds)
+
+**Visual:**
+Create a split-screen animation.
+
+Left side:
+Character A stands before a mirror, adjusting his expensive suit and practising a confident smile.
+
+Right side:
+Character B helps elderly people, feeds a stray dog and shares food with someone in need.
+
+**Narration:**
+“Some people invest in how the world sees them. Others invest in who they truly are.”
+
+### Scene 5: The Mask (40–50 seconds)
+
+**Visual:**
+Show a symbolic crowd of people wearing smiling theatrical masks.
+
+The camera slowly zooms towards one character. The mask moves away, revealing a different expression underneath.
+
+Transition into a dark background with two words:
+
+**APPEARANCE**
+**REALITY**
+
+Create a visible separation between them.
+
+**Narration:**
+“What we see is often only the surface. Reality lies beneath it.”
+
+### Scene 6: Machiavelli's Quote (50–57 seconds)
+
+**Visual:**
+Show a stylized cartoon portrait of Niccolò Machiavelli against a Renaissance-inspired background.
+
+Gradually reveal the quote:
+
+“Everyone sees what you appear to be, few experience what you really are.”
+
+— Niccolò Machiavelli
+
+**Narration:**
+Read the complete quote slowly and thoughtfully.
+
+### Scene 7: Final Message (57–60 seconds)
+
+**Visual:**
+Character B rides his bicycle into the sunset.
+
+Fade into a dark background.
+
+**On-screen text:**
+
+Don't confuse appearance with character.
+
+**Narration:**
+“Observe actions, not just appearances.”
+
+## 4. Audio Requirements
+
+- Soft cinematic background music.
+- Street ambience.
+- Car and bicycle sound effects.
+- Falling grocery sound effects.
+- Emotional music during the helping scene.
+- Dramatic transition during the mask scene.
+- Calm music during the final quote.
+
+## 5. Technical Instructions
+
+- Follow the existing animation engine architecture and project conventions.
+- Read ENGINE-CONTEXT.md if available.
+- Reuse existing vehicle, character and environmental assets wherever possible.
+- Maintain consistent character appearance across all scenes.
+- Use smooth character movements and camera transitions.
+- Synchronize narration, subtitles and animations.
+- Avoid unnecessary external dependencies.
+- Preserve standalone HTML compatibility.
+- Do not modify the shared animation engine unnecessarily.
+- Avoid duplicating existing reusable assets.
+- Generate only the files required for this animation.
+- Validate scene timings, asset references and playback before completion.

@@ -1,0 +1,149 @@
+# Save Money by Spending It
+
+## Objective
+
+Create an engaging 2D cartoon animated educational video explaining how smart upfront spending on durable products and energy-efficient appliances can reduce long-term expenses.
+
+## Video Configuration
+
+- Title: Save Money by Spending It
+- Duration: 60 seconds
+- Style: 2D cartoon animation
+- Characters: Ravi and Arjun
+- Theme: Financial awareness and smart spending
+- Output: Save-Money-By-Spending-It.html
+
+## Scene 1: The Shopping Decision (0–8 seconds)
+
+- Create a backpack store with shelves, products, price tags and a billing counter.
+- Ravi and Arjun enter the store.
+- Ravi selects a cheap backpack priced at ₹500.
+- Arjun selects a durable backpack priced at ₹1,200.
+- Animate both characters purchasing their backpacks.
+- Ravi smiles proudly, thinking he saved ₹700.
+- Arjun smiles confidently.
+
+Caption: "Is buying cheaper always saving money?"
+
+## Scene 2: Three Months Later (8–16 seconds)
+
+- Transition using an animated calendar.
+- Show both characters walking with their backpacks.
+- Ravi's backpack suddenly tears.
+- Books and stationery fall onto the ground.
+- Ravi looks disappointed.
+- Show Ravi purchasing another ₹500 backpack.
+- Arjun continues using his original backpack.
+
+Caption: "Cheap products can lead to repeated expenses."
+
+## Scene 3: One Year Later (16–28 seconds)
+
+- Animate calendar pages progressing through one year.
+- Show Ravi repeatedly purchasing replacement backpacks.
+- Display four backpacks beside Ravi.
+- Display one durable backpack beside Arjun.
+- Animate the accumulated expenses.
+
+Ravi:
+- First backpack: ₹500
+- Second backpack: ₹500
+- Third backpack: ₹500
+- Fourth backpack: ₹500
+- Total: ₹2,000
+
+Arjun:
+- Durable backpack: ₹1,200
+- Total: ₹1,200
+
+Display an animated bar chart comparing both expenses.
+
+Highlight:
+- Money saved: ₹800
+- Total spending reduced by 40%.
+
+Caption: "Spend once. Save over time."
+
+## Scene 4: Energy-Efficient Products (28–40 seconds)
+
+- Create two identical rooms using a split-screen layout.
+- Ravi's room uses a traditional incandescent bulb.
+- Arjun's room uses an energy-efficient LED bulb.
+- Display illustrative purchase prices:
+  - Traditional bulb: ₹30
+  - LED bulb: ₹100
+- Display electricity consumption:
+  - Traditional bulb: 60W
+  - LED bulb: 9W
+- Both bulbs should provide approximately equivalent brightness.
+- Animate electricity meters running at different speeds.
+- Animate electricity bills accumulating.
+- Show the LED bulb's higher upfront cost being recovered through lower electricity expenses.
+
+Caption: "Higher upfront cost. Lower running cost."
+
+## Scene 5: The Realization (40–50 seconds)
+
+- Show Ravi comparing his total expenses with Arjun's.
+- Ravi looks surprised and realizes his mistake.
+- Show Arjun depositing saved money into a piggy bank.
+- Animate coins moving into the piggy bank.
+- Ravi decides to consider durability, quality and running costs before future purchases.
+
+Caption: "Think beyond the price tag."
+
+## Scene 6: Final Message (50–60 seconds)
+
+- Create a clean background with animated coins, a piggy bank and a growing savings chart.
+- Display the following messages sequentially:
+  - Buy durable products.
+  - Choose energy-efficient appliances.
+  - Avoid repeated replacement costs.
+  - Consider long-term expenses.
+  - Buy what you need, not simply what costs more.
+
+End with a prominent animated message:
+
+"SAVE MONEY BY SPENDING IT"
+
+"Spend wisely today. Save more tomorrow."
+
+## Animation Requirements
+
+- Maintain consistent character designs throughout the video.
+- Use expressive facial expressions and natural body movements.
+- Animate walking, purchasing, carrying backpacks and handling objects.
+- Include realistic object interactions.
+- Use smooth transitions between scenes.
+- Synchronize captions with character actions.
+- Animate price tags, currency, counters and comparison charts.
+- Avoid static scenes wherever meaningful animation is possible.
+- Ensure characters and objects do not overlap unintentionally.
+- Maintain consistent proportions, colors and visual style.
+- Clearly communicate the story without requiring voice-over.
+- Ensure sufficient reading time for all captions.
+- Treat all prices and replacement frequencies as illustrative examples.
+
+## Technical Requirements
+
+- Follow all existing project-level instructions and conventions.
+- Reuse existing assets, SVG definitions, animation utilities and templates wherever applicable.
+- Do not recreate assets that already exist.
+- Create new assets only when necessary.
+- Use inline SVG for newly required graphical elements.
+- Generate a single self-contained HTML file using HTML, CSS and JavaScript.
+- Embed any required existing PNG assets if necessary to keep the final HTML independent.
+- Avoid external libraries, CDN dependencies and external asset references.
+- Do not modify existing shared assets or unrelated files.
+- Ensure animation timing is deterministic.
+- Ensure playback and replay work correctly.
+- Reset all animation states during replay.
+- Validate scene transitions, positioning, calculations and animation timing.
+- Follow the existing project output directory structure.
+- Do not generate unnecessary documentation or duplicate files.
+
+## Expected Output
+
+Save-Money-By-Spending-It.html
+
+Generate the complete working animation, not just a storyboard or implementation plan.

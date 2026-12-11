@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#0f191b}
+body{min-height:100dvh;margin:0;display:grid;place-items:center;padding:12px;color:#e8f5ed;font:14px system-ui,sans-serif}
+#player{width:min(1200px,100%,max(320px,calc((100dvh - 130px)*16/9)));display:grid;gap:10px}
+#player:fullscreen{width:100%;align-content:center;justify-items:center;padding:12px;background:#0f191b;grid-template-columns:minmax(0,1fr)}
+#player:fullscreen #frame,#player:fullscreen #bar{width:min(100%,max(300px,calc((100dvh - 128px)*16/9)))}
+#frame{width:100%;aspect-ratio:16/9;background:#172b2c;border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+#bar{display:grid;gap:6px;background:#1b2a2c;border:1px solid #36544d;border-radius:12px;padding:9px 12px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{border:1px solid #527469;border-radius:7px;background:#243b35;color:inherit;padding:7px 10px;cursor:pointer;font:700 13px system-ui,sans-serif}
+button:disabled{opacity:.55;cursor:default}
+#pp{background:#a8e2a5;border-color:#a8e2a5;color:#142b21;min-width:72px}
+#tm{margin-left:auto;font-variant-numeric:tabular-nums}
+#seek{width:100%;margin:0;accent-color:#a8e2a5}
+#hint{margin:0;text-align:center;color:#bdd2c6;font-size:12px}
+</style>
+</head>
+<body>
+<main id="player">
+  <div id="frame"><canvas id="c" width="{{width}}" height="{{height}}" aria-label="A Small Change, A Cleaner Tomorrow animated film"></canvas></div>
+  <div id="bar">
+    <div class="row"><button id="pp" disabled>▶ Play</button><button id="rp" disabled>↺ Replay</button><button id="snd" disabled>Sound on</button><button id="fullscreen">Fullscreen</button><span id="tm">0:00 / {{totalTime}}</span></div>
+    <input id="seek" type="range" min="0" max="{{seekMax}}" value="0" aria-label="Playback position" disabled>
+  </div>
+  <p id="hint">Press Play to start the film and narration.</p>
+</main>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#101a24}
+body{margin:0;padding:10px;min-height:100dvh;display:grid;place-items:center;color:#fff7e1;font:14px system-ui,sans-serif}
+#player{width:min(100%,540px,max(252px,calc((100dvh - 132px)*9/16)));display:grid;gap:8px}
+#player:fullscreen{width:100%;align-content:center;justify-items:center;padding:10px;background:#101a24}
+#player:fullscreen #frame,#player:fullscreen #bar{width:min(100%,540px,max(252px,calc((100dvh - 104px)*9/16)))}
+#frame{width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#163b3c}
+canvas{display:block;width:100%;height:100%}
+#bar{display:grid;gap:8px;border:1px solid #3c5357;border-radius:12px;padding:8px;background:#1c2b35}
+.row{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+button{font:700 12px system-ui,sans-serif;color:inherit;border:1px solid #52696d;background:#2a4047;border-radius:6px;padding:6px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+#pp{background:#a7ebcc;color:#173933;border-color:#a7ebcc}
+#seek{width:100%;margin:0;accent-color:#a7ebcc}
+#tm{font-variant-numeric:tabular-nums;font-size:12px}
+#hint{margin:0;text-align:center;font-size:12px;color:#bfd2d1}
+</style>
+</head>
+<body>
+<main id="player">
+  <div id="frame"><canvas id="c" width="{{width}}" height="{{height}}" aria-label="Save Money by Spending It animated film"></canvas></div>
+  <div id="bar">
+    <div class="row">
+      <button id="pp" disabled>▶ Play</button><button id="rp" disabled>↺ Replay</button>
+      <button id="snd" disabled>🔊 Sound on</button><button id="fullscreen" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+      <span id="tm">0:00 / {{totalTime}}</span>
+    </div>
+    <input id="seek" type="range" min="0" max="{{seekMax}}" value="0" aria-label="Playback position" disabled>
+  </div>
+  <p id="hint">Press Play to start. Captions are always visible.</p>
+</main>
+
+<!-- Story-specific vector props, centered in 100 × 100 view boxes. -->
+<svg width="0" height="0" aria-hidden="true" id="savings-props">
+  <symbol id="backpack" viewBox="-50 -50 100 100">
+    <path d="M-13-28v-7a13 9 0 0 1 26 0v7 M-27-15q-19 11-14 45l10 4 M27-15q19 11 14 45l-10 4" fill="none" stroke="#243744" stroke-width="5"/>
+    <path d="M-32 28v-33a23 23 0 0 1 23-23h18a23 23 0 0 1 23 23v33q0 13-13 13h-38q-13 0-13-13z" fill="currentColor" stroke="#243744" stroke-width="4"/>
+    <path d="M-24 11h48v16q0 7-7 7h-34q-7 0-7-7z" fill="#ffffff40" stroke="#243744" stroke-width="3"/>
+    <path d="M-20 10h40m-5 1v7M-21-11q6-10 15-10" fill="none" stroke="#fff6df" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="tear" viewBox="-50 -50 100 100">
+    <path d="M29 1L17 10l12 6-17 9 13 3-9 13 16-6-1-21z" fill="#243744" stroke="#fff4ce" stroke-width="2"/>
+  </symbol>
+  <symbol id="book" viewBox="-50 -50 100 100">
+    <path d="M-33-28h57q9 0 9 9v47h-62q-7 0-7-8v-41q0-7 3-7z" fill="currentColor" stroke="#243744" stroke-width="4"/>
+    <path d="M-25 17h57v11h-59q-7 0-7-6t9-5z" fill="#fff6de" stroke="#243744" stroke-width="3"/>
+    <path d="M-16-14h26m-26 8H2" fill="none" stroke="#fff6de" stroke-width="3"/>
+  </symbol>
+  <symbol id="pencil" viewBox="-50 -50 100 100">
+    <path d="M-35-7h61l13 7-13 7h-61q-4 0-4-4v-6q0-4 4-4z" fill="#f5bb54" stroke="#243744" stroke-width="4"/>
+    <path d="M23-7l16 7-16 7z" fill="#ffe2bc" stroke="#243744" stroke-width="3"/>
+  </symbol>
+  <symbol id="incandescent" viewBox="-50 -50 100 100">
+    <path d="M0-39a25 25 0 0 0-19 42q7 8 7 23h24q0-15 7-23A25 25 0 0 0 0-39z" fill="#fff0b7" stroke="#263c45" stroke-width="4"/>
+    <path d="M-11 0l11 11L11 0M0 10v14" fill="none" stroke="#ba7441" stroke-width="3"/>
+    <path d="M-12 23h24v12l-6 6H-6l-6-6z M-10 30h20" fill="#a6b5b7" stroke="#263c45" stroke-width="4"/>
+  </symbol>
+  <symbol id="led" viewBox="-50 -50 100 100">
+    <path d="M-27-9a27 27 0 0 1 54 0q-1 8-7 14H-20q-6-6-7-14z" fill="#fff0b7" stroke="#263c45" stroke-width="4"/>
+    <path d="M-23 1h46q-3 13-11 25h-24Q-20 14-23 1z" fill="#e6edea" stroke="#263c45" stroke-width="4"/>
+    <path d="M-12 25h24v10l-6 6H-6l-6-6z M-10 31h20" fill="#a6b5b7" stroke="#263c45" stroke-width="4"/>
+  </symbol>
+  <symbol id="piggy-bank" viewBox="-50 -50 100 100">
+    <path d="M-38 2q-10 0-9-9t8-4 M-35 6q-1-27 29-28 10 0 17 3l15-12 2 19q10 4 12 14l7 0v15l-13 3-4 14H19l-3-9h-33l-3 9h-11l-4-15q-4-8 0-13z" fill="#f28e9f" stroke="#482e43" stroke-width="4"/>
+    <path d="M-17-13H1m27 13h1" fill="none" stroke="#482e43" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-29 3q2-8 9-10" fill="none" stroke="#ffd4da" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>

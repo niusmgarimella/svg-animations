@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Safety Vehicle Library</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f5;color:#202c3b;font:16px system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:24px}
+h1{margin:0 0 12px;font-size:clamp(24px,4vw,40px)}
+label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+input{width:min(230px,100%);accent-color:#286abd}output{font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+article{background:#fff;border:1px solid #d4dce6;border-radius:12px;padding:14px}
+h2{font-size:17px;margin:0 0 12px}p{font-size:12px;margin:12px 0 0}
+.stage{height:290px;display:grid;place-items:center;overflow:hidden;border-radius:8px;
+ background:conic-gradient(#dce3ed 25%,#f4f6fa 0 50%,#dce3ed 0 75%,#f4f6fa 0) 0 0/16px 16px}
+img{display:block;object-fit:contain;transform:rotate(var(--rotation,0deg)) scale(.9)}
+@media(max-width:340px){img{transform:rotate(var(--rotation,0deg)) scale(.65)}}
+</style>
+<main><h1>Road Safety Vehicle Library</h1>
+<label>Rotation <input id="rotation" type="range" min="0" max="360" step="5" value="0"><output>0°</output></label>
+<section aria-label="Vehicle sprites"><article><h2>Car Blue</h2><div class="stage">
+<img src="vehicles/car-blue.png" alt="Car Blue, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Car Red</h2><div class="stage">
+<img src="vehicles/car-red.png" alt="Car Red, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Car White</h2><div class="stage">
+<img src="vehicles/car-white.png" alt="Car White, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Car Yellow</h2><div class="stage">
+<img src="vehicles/car-yellow.png" alt="Car Yellow, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Car Green</h2><div class="stage">
+<img src="vehicles/car-green.png" alt="Car Green, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Car Black</h2><div class="stage">
+<img src="vehicles/car-black.png" alt="Car Black, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>SUV</h2><div class="stage">
+<img src="vehicles/suv.png" alt="SUV, overhead view" width="256" height="512"
+ style="width:70.76422764227642px;height:141.52845528455285px"></div>
+<p>256 × 512 PNG · 70.8 × 141.5 world units</p></article>
+<article><h2>Motorcycle Blue</h2><div class="stage">
+<img src="vehicles/motorcycle-blue.png" alt="Motorcycle Blue, overhead view" width="128" height="256"
+ style="width:33.300813008130085px;height:66.60162601626017px"></div>
+<p>128 × 256 PNG · 33.3 × 66.6 world units</p></article>
+<article><h2>Motorcycle Red</h2><div class="stage">
+<img src="vehicles/motorcycle-red.png" alt="Motorcycle Red, overhead view" width="128" height="256"
+ style="width:33.300813008130085px;height:66.60162601626017px"></div>
+<p>128 × 256 PNG · 33.3 × 66.6 world units</p></article>
+<article><h2>Motorcycle Orange</h2><div class="stage">
+<img src="vehicles/motorcycle-orange.png" alt="Motorcycle Orange, overhead view" width="128" height="256"
+ style="width:33.300813008130085px;height:66.60162601626017px"></div>
+<p>128 × 256 PNG · 33.3 × 66.6 world units</p></article>
+<article><h2>Motorcycle Black</h2><div class="stage">
+<img src="vehicles/motorcycle-black.png" alt="Motorcycle Black, overhead view" width="128" height="256"
+ style="width:33.300813008130085px;height:66.60162601626017px"></div>
+<p>128 × 256 PNG · 33.3 × 66.6 world units</p></article>
+<article><h2>Scooter</h2><div class="stage">
+<img src="vehicles/scooter.png" alt="Scooter, overhead view" width="128" height="256"
+ style="width:31.45762711864407px;height:62.91525423728814px"></div>
+<p>128 × 256 PNG · 31.5 × 62.9 world units</p></article>
+<article><h2>Bicycle</h2><div class="stage">
+<img src="vehicles/bicycle.png" alt="Bicycle, overhead view" width="128" height="256"
+ style="width:30.699186991869915px;height:61.39837398373983px"></div>
+<p>128 × 256 PNG · 30.7 × 61.4 world units</p></article>
+<article><h2>Auto Rickshaw</h2><div class="stage">
+<img src="vehicles/auto-rickshaw.png" alt="Auto Rickshaw, overhead view" width="256" height="384"
+ style="width:52.021390374331546px;height:78.03208556149733px"></div>
+<p>256 × 384 PNG · 52.0 × 78.0 world units</p></article>
+<article><h2>City Bus</h2><div class="stage">
+<img src="vehicles/city-bus.png" alt="City Bus, overhead view" width="256" height="768"
+ style="width:86.79683377308707px;height:260.3905013192612px"></div>
+<p>256 × 768 PNG · 86.8 × 260.4 world units</p></article>
+<article><h2>School Bus</h2><div class="stage">
+<img src="vehicles/school-bus.png" alt="School Bus, overhead view" width="256" height="768"
+ style="width:74.30079155672823px;height:222.9023746701847px"></div>
+<p>256 × 768 PNG · 74.3 × 222.9 world units</p></article>
+<article><h2>Ambulance</h2><div class="stage">
+<img src="vehicles/ambulance.png" alt="Ambulance, overhead view" width="256" height="512"
+ style="width:72.41434262948206px;height:144.82868525896413px"></div>
+<p>256 × 512 PNG · 72.4 × 144.8 world units</p></article>
+<article><h2>Police Car</h2><div class="stage">
+<img src="vehicles/police-car.png" alt="Police Car, overhead view" width="256" height="512"
+ style="width:66.60162601626017px;height:133.20325203252034px"></div>
+<p>256 × 512 PNG · 66.6 × 133.2 world units</p></article>
+<article><h2>Fire Engine</h2><div class="stage">
+<img src="vehicles/fire-engine.png" alt="Fire Engine, overhead view" width="256" height="768"
+ style="width:79.08943089430895px;height:237.2682926829268px"></div>
+<p>256 × 768 PNG · 79.1 × 237.3 world units</p></article>
+<article><h2>Truck</h2><div class="stage">
+<img src="vehicles/truck.png" alt="Truck, overhead view" width="256" height="768"
+ style="width:83.41952506596306px;height:250.2585751978892px"></div>
+<p>256 × 768 PNG · 83.4 × 250.3 world units</p></article></section></main>
+<script>
+const rotation=document.querySelector('input'), angle=document.querySelector('output');
+rotation.addEventListener('input',()=>{
+ document.documentElement.style.setProperty('--rotation',rotation.value+'deg');
+ angle.value=rotation.value+'°';
+});
+</script></html>

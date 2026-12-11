@@ -1,0 +1,35 @@
+{
+  "template": "roadside-pickup",
+  "title": "Your Convenience. Everyone's Inconvenience.",
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male"
+  },
+  "assets": {
+    "leadCar": "blue-car",
+    "pickupBay": "pickup-bay"
+  },
+  "narration": [
+    [0.15, 4.95, "Everyone is on their way, until one person decides to stop."],
+    [5.1, 9.95, "He stops in the middle of the road to pick up a friend."],
+    [10.1, 14.95, "One minute for him becomes wasted time for everyone behind."],
+    [15.1, 19.3, "Your time is valuable. So is everyone else's."],
+    [20.15, 24.8, "Pull over safely. Respect others."],
+    [25.15, 29.95, "Your convenience should never become someone else's inconvenience."]
+  ],
+  "scenes": [
+    [0, "EVERYONE HAS SOMEWHERE TO GO.", "#2ec4b6"],
+    [5, "IT'S JUST ONE MINUTE!", "#ff9f1c"],
+    [10, "YOUR CONVENIENCE. THEIR DELAY.", "#ff4848"],
+    [15, "THE ROAD DOES NOT BELONG TO YOU ALONE.", "#ff4848"],
+    [20, "SAME PICKUP. BETTER DECISION.", "#3ddc84"]
+  ],
+  "text": {
+    "headline": "YOUR CONVENIENCE.",
+    "warning": "EVERYONE'S INCONVENIENCE.",
+    "banner": "STOP RESPONSIBLY. RESPECT OTHERS.",
+    "hashtags": "#RoadSafety #CivicSense #RespectOthers",
+    "intro": "YOUR CONVENIENCE. EVERYONE'S INCONVENIENCE.",
+    "tagline": "Your time is not more valuable than someone else's."
+  }
+}

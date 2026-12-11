@@ -1,0 +1,52 @@
+{
+  "template": "red-light-violation",
+  "title": "Just One Red Light",
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "assets": {
+    "leadCar": "car-blue",
+    "whiteCar": "car-white",
+    "motorcycle": "motorcycle-orange",
+    "rickshaw": "auto-rickshaw",
+    "walkPerson": "pedestrian",
+    "walkLeft": {"id": "pedestrian", "config": {"pose": "stride-left"}},
+    "walkRight": {"id": "pedestrian", "config": {"pose": "stride-right"}},
+    "neutral": "neutral",
+    "frustrated": "frustrated",
+    "angry": "angry",
+    "shocked": "shocked",
+    "worried": "worried",
+    "relaxed": "relaxed",
+    "house": "house",
+    "apartment": "apartment",
+    "shop": "shop",
+    "treeLarge": "tree-large",
+    "treeSmall": "tree-small",
+    "streetLight": "street-light",
+    "red": "signal-red",
+    "yellow": "signal-yellow",
+    "green": "signal-green"
+  },
+  "narration": [
+    [0.15, 4.95, "Everyone is waiting patiently for the signal to turn green."],
+    [5.10, 9.95, "But one rider thinks a few seconds are too precious to waste."],
+    [10.10, 14.95, "His impatience puts everyone else's safety at risk."],
+    [15.10, 19.70, "Are a few seconds really worth risking someone's life?"],
+    [20.12, 24.90, "Wait for your turn. A little patience can save a life."],
+    [25.15, 29.75, "Respect the signal. Respect life."]
+  ],
+  "scenes": [
+    [0, "EVERYONE IS FOLLOWING THE RULES.", "#2ec4b6"],
+    [5, "JUST A FEW SECONDS...", "#ff9f1c"],
+    [10, "ONE WRONG DECISION.\nMANY LIVES AT RISK.", "#ff4848"],
+    [15, "IS IT REALLY WORTH IT?", "#ff4848"],
+    [20, "A LITTLE PATIENCE SAVES LIVES.", "#3ddc84"]
+  ],
+  "text": {
+    "headline": "SAVE A FEW SECONDS?",
+    "warning": "RISK SOMEONE'S LIFE?",
+    "banner": "STOP. WAIT. LIVE.",
+    "hashtags": "#RoadSafety #RespectTheSignal #CivicSense",
+    "intro": "JUST ONE RED LIGHT",
+    "tagline": "Being late is better than never arriving."
+  }
+}

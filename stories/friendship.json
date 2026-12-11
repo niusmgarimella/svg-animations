@@ -1,0 +1,75 @@
+{
+  "template": "friendship",
+  "title": "Friendship Is Good – Share the Road",
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male"
+  },
+  "narration": [
+    [
+      0.2,
+      4.9,
+      "Riding with your friends is always fun."
+    ],
+    [
+      5.1,
+      9.8,
+      "But riding side by side can block the road."
+    ],
+    [
+      10.1,
+      14.9,
+      "Your conversation could be wasting someone else's time."
+    ],
+    [
+      15.1,
+      19.9,
+      "Someone may be in a hurry. Someone may need emergency care."
+    ],
+    [
+      20.1,
+      24.8,
+      "Be good friends. Be responsible riders."
+    ],
+    [
+      25.1,
+      29.9,
+      "Friendship is good. Blocking the road isn't. Share the road."
+    ]
+  ],
+  "scenes": [
+    [
+      0,
+      "1 · TWO FRIENDS",
+      "#2ec4b6"
+    ],
+    [
+      5,
+      "2 · BLOCKING THE ROAD",
+      "#ff9f1c"
+    ],
+    [
+      10,
+      "3 · TRAFFIC BLOCKAGE",
+      "#ff4d4d"
+    ],
+    [
+      15,
+      "4 · THE CONSEQUENCES",
+      "#ff4d4d"
+    ],
+    [
+      20,
+      "5 · THE RIGHT DECISION",
+      "#3ddc84"
+    ]
+  ],
+  "text": {
+    "headline": "FRIENDSHIP IS GOOD.",
+    "warning": "BLOCKING THE ROAD ISN’T.",
+    "banner": "SHARE THE ROAD. DON’T BLOCK IT.",
+    "hashtags": "#ResponsibleRiding  #RoadSafety",
+    "intro": "FRIENDSHIP IS GOOD – SHARE THE ROAD",
+    "tagline": "Enjoy friendship. Respect others’ time."
+  }
+}

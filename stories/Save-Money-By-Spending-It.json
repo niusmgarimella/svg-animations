@@ -1,0 +1,57 @@
+{
+  "template": "save-money",
+  "title": "Save Money by Spending It",
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "narration": [
+    [0.5, 7.8, "Ravi saves seven hundred rupees at checkout. But will his backpack last?"],
+    [8.6, 15.9, "Three months later, Ravi's backpack tears. He pays another five hundred rupees."],
+    [16.7, 27.8, "Four backpacks cost Ravi two thousand rupees. Arjun spends twelve hundred and saves eight hundred."],
+    [28.6, 39.8, "Both bulbs give about the same light. The LED uses less power, enough to pay back its higher price."],
+    [40.6, 49.8, "Ravi compares the totals. Next time, he'll check durability, quality and running costs."],
+    [50.4, 60, "Buy what you need and think about what it costs over time. Spend wisely today. Save more tomorrow."]
+  ],
+  "subtitles": [
+    [0, 8, "Is buying cheaper always saving money?"],
+    [8, 16, "Cheap products can lead to repeated expenses."],
+    [16, 28, "Spend once. Save over time."],
+    [28, 40, "Higher upfront cost. Lower running cost."],
+    [40, 50, "Think beyond the price tag."]
+  ],
+  "scenes": [
+    [0, "The Shopping Decision", "#f2af65"],
+    [8, "Three Months Later", "#f2af65"],
+    [16, "One Year Later", "#86debc"],
+    [28, "Energy-Efficient Products", "#f6ca70"],
+    [40, "The Realization", "#86debc"]
+  ],
+  "takeaways": [
+    "Buy durable products.",
+    "Choose energy-efficient appliances.",
+    "Avoid repeated replacement costs.",
+    "Consider long-term expenses.",
+    "Buy what you need, not simply what costs more."
+  ],
+  "text": {
+    "intro": "Save Money by Spending It",
+    "headline": "SAVE MONEY BY SPENDING IT",
+    "warning": "THINK LONG TERM",
+    "tagline": "Spend wisely today. Save more tomorrow.",
+    "banner": "Compare the total cost.",
+    "hashtags": "#SmartSpending   #SaveMoney"
+  },
+  "assets": {
+    "ravi": {"id": "man", "config": {"clothing": "#d86f51"}},
+    "raviLeft": {"id": "man", "config": {"clothing": "#d86f51", "pose": "stride-left"}},
+    "raviRight": {"id": "man", "config": {"clothing": "#d86f51", "pose": "stride-right"}},
+    "arjun": {"id": "man", "config": {"clothing": "#34a892", "skin": "#9e604b"}},
+    "arjunLeft": {"id": "man", "config": {"clothing": "#34a892", "skin": "#9e604b", "pose": "stride-left"}},
+    "arjunRight": {"id": "man", "config": {"clothing": "#34a892", "skin": "#9e604b", "pose": "stride-right"}},
+    "cashier": {"id": "woman", "config": {"clothing": "#846fb1"}},
+    "happy": "happy",
+    "sad": "sad",
+    "shocked": "shocked",
+    "tree": "tree-small",
+    "bench": "bench",
+    "phone": "mobile-phone"
+  }
+}

@@ -1,0 +1,163 @@
+# Generate Animation: Reduce Pollution
+
+Create a 60-second, high-quality 2D cartoon animation titled **"A Small Change, A Cleaner Tomorrow."**
+
+## 1. General Instructions
+
+- Follow the existing common animation instructions and project standards.
+- Inspect and reuse existing vehicle PNGs, SVG assets, utility functions and animation components.
+- Do not regenerate assets that already exist.
+- Generate a single standalone HTML file named `Reduce-Pollution.html`.
+- Embed all required assets within the final HTML to eliminate external dependencies.
+- Use HTML, CSS, SVG and JavaScript.
+- Maintain consistent character designs, vehicle proportions, colours and visual style.
+- Use smooth animations and natural movements.
+- Avoid unnecessary libraries and duplicate code.
+- Do not modify existing assets or previous animations.
+
+## 2. Video Configuration
+
+- Duration: 60 seconds
+- Aspect ratio: 16:9
+- Resolution: 1920 × 1080
+- Style: Professional 2D cartoon animation
+- Environment: Urban city
+- Theme: Environmental awareness
+- Camera: Smooth transitions and controlled zoom effects
+- Playback controls: Play, Pause, Replay and Fullscreen
+
+## 3. Scene Instructions
+
+### Scene 1: The Polluted City (0–10 seconds)
+
+Create a busy urban environment with buildings, factories, roads, footpaths and vehicles.
+
+- Cars, motorcycles and buses move along the road.
+- Vehicles release dark exhaust smoke.
+- Factory chimneys continuously release smoke.
+- Plastic waste is scattered beside the road.
+- Plastic bags move gently with the wind.
+- A pedestrian covers his nose and coughs.
+- The sky appears grey and polluted.
+- Use muted colours to communicate an unhealthy environment.
+
+Subtitle: "Every day, our choices contribute to the pollution around us."
+
+### Scene 2: A Better Choice (10–20 seconds)
+
+- Show a man walking out of his house.
+- A car and bicycle are parked outside.
+- The man initially approaches the car.
+- He notices the polluted environment and changes his decision.
+- He puts away his car keys and chooses the bicycle.
+- Animate him riding the bicycle along the road.
+- Ensure realistic wheel rotation and pedalling movements.
+- Introduce slightly brighter environmental colours.
+
+Subtitle: "Choose cycling, walking or public transport whenever possible."
+
+### Scene 3: Say No to Plastic (20–30 seconds)
+
+- Show a small grocery shop beside the road.
+- A shopkeeper offers a plastic bag to a customer.
+- The customer politely refuses the plastic bag.
+- The customer takes out a reusable cloth bag.
+- The shopkeeper places groceries inside the cloth bag.
+- Another citizen picks up litter and places it inside a dustbin.
+- Animate character hand movements and object interactions naturally.
+
+Subtitle: "Reduce single-use plastic and dispose of waste responsibly."
+
+### Scene 4: Plant More Trees (30–40 seconds)
+
+- Show adults and children planting saplings in designated green spaces beside the road.
+- A child waters a sapling using a watering can.
+- Animate water droplets falling onto the soil.
+- Use a time-lapse effect to show saplings gradually growing into trees.
+- Animate leaves moving gently with the wind.
+- Introduce birds flying across the sky.
+- Gradually improve the environmental colours.
+
+Subtitle: "Plant more trees and protect our green spaces."
+
+### Scene 5: The City Transforms (40–55 seconds)
+
+Show a gradual transformation of the original polluted city over time.
+
+- Transition the grey sky into a clear blue sky.
+- Gradually reduce vehicle exhaust and factory emissions.
+- Remove roadside litter.
+- Increase greenery along the roads.
+- Introduce cyclists and pedestrians.
+- Show an electric bus moving along the road.
+- Citizens appear healthy and happy.
+- Add birds, gently moving clouds and sunlight.
+- Maintain the same city layout to clearly communicate the before-and-after transformation.
+
+Subtitle: "When we change our habits together, we can build a cleaner and healthier world."
+
+### Scene 6: Final Awareness Message (55–60 seconds)
+
+- Transition to a clean, green environment.
+- Display a rotating or gently floating Earth.
+- Surround the Earth with trees, leaves and environmental symbols.
+- Animate the final message with smooth fade-in and scale effects.
+
+Display the following text:
+
+**REDUCE POLLUTION**
+
+**PROTECT OUR PLANET**
+
+Small Actions. Big Impact.
+
+A cleaner tomorrow begins with you, today.
+
+## 4. Animation Quality Requirements
+
+- Avoid sudden object appearances or disappearances.
+- Avoid overlapping characters and vehicles unintentionally.
+- Ensure vehicles follow proper road lanes.
+- Ensure pedestrians use footpaths.
+- Maintain correct object layering and perspective.
+- Synchronize subtitles with scene timings.
+- Ensure characters interact naturally with surrounding objects.
+- Use reusable animation functions wherever possible.
+- Ensure smooth scene transitions.
+- Avoid unnecessary visual clutter.
+- Do not use emojis as visual assets.
+- Ensure replay resets all animation states.
+- Ensure pause freezes all timeline-based animations and resume continues from the same position.
+
+## 5. Asset Reusability
+
+Use existing assets wherever available:
+
+- Cars
+- Motorcycles
+- Buses
+- Bicycles
+- Human characters
+- Buildings
+- Roads
+- Footpaths
+- Trees
+- Factories
+- Dustbins
+- Plastic bags
+- Cloth bags
+- Birds
+- Clouds
+- Watering cans
+
+Create only genuinely missing assets using lightweight SVG or CSS.
+
+## 6. Final Output
+
+- Generate `Reduce-Pollution.html`.
+- Ensure the animation works independently in a browser without internet access.
+- Validate all scene timings, asset references, animations and playback controls.
+- Fix any visual or functional issues before completing the task.
+- Do not generate unnecessary documentation.
+- Do not create duplicate asset files.
+- Provide a brief summary of the generated file, reused assets, newly created assets and any limitations.

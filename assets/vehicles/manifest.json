@@ -1,0 +1,1180 @@
+{
+  "car-blue": {
+    "id": "car-blue",
+    "file": "car-blue.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "car-red": {
+    "id": "car-red",
+    "file": "car-red.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "car-white": {
+    "id": "car-white",
+    "file": "car-white.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "car-yellow": {
+    "id": "car-yellow",
+    "file": "car-yellow.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "car-green": {
+    "id": "car-green",
+    "file": "car-green.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "car-black": {
+    "id": "car-black",
+    "file": "car-black.png",
+    "type": "car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "suv": {
+    "id": "suv",
+    "file": "suv.png",
+    "type": "suv",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 70.76422764227642,
+    "renderHeight": 141.52845528455285,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -19.040000000000003,
+          53
+        ],
+        [
+          19.040000000000003,
+          53
+        ]
+      ],
+      "headlights": [
+        [
+          -19.040000000000003,
+          -51
+        ],
+        [
+          19.040000000000003,
+          -51
+        ]
+      ],
+      "indicators": [
+        [
+          -26.52,
+          -48
+        ],
+        [
+          26.52,
+          -48
+        ],
+        [
+          -26.52,
+          51
+        ],
+        [
+          26.52,
+          51
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -34,
+      "y": -58,
+      "width": 68,
+      "height": 116
+    }
+  },
+  "motorcycle-blue": {
+    "id": "motorcycle-blue",
+    "file": "motorcycle-blue.png",
+    "type": "motorcycle",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 33.300813008130085,
+    "renderHeight": 66.60162601626017,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          27
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -25
+        ]
+      ],
+      "indicators": [
+        [
+          -9.3,
+          -19
+        ],
+        [
+          9.3,
+          -19
+        ],
+        [
+          -4,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -15,
+      "y": -32,
+      "width": 30,
+      "height": 64
+    }
+  },
+  "motorcycle-red": {
+    "id": "motorcycle-red",
+    "file": "motorcycle-red.png",
+    "type": "motorcycle",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 33.300813008130085,
+    "renderHeight": 66.60162601626017,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          27
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -25
+        ]
+      ],
+      "indicators": [
+        [
+          -9.3,
+          -19
+        ],
+        [
+          9.3,
+          -19
+        ],
+        [
+          -4,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -15,
+      "y": -32,
+      "width": 30,
+      "height": 64
+    }
+  },
+  "motorcycle-orange": {
+    "id": "motorcycle-orange",
+    "file": "motorcycle-orange.png",
+    "type": "motorcycle",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 33.300813008130085,
+    "renderHeight": 66.60162601626017,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          27
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -25
+        ]
+      ],
+      "indicators": [
+        [
+          -9.3,
+          -19
+        ],
+        [
+          9.3,
+          -19
+        ],
+        [
+          -4,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -15,
+      "y": -32,
+      "width": 30,
+      "height": 64
+    }
+  },
+  "motorcycle-black": {
+    "id": "motorcycle-black",
+    "file": "motorcycle-black.png",
+    "type": "motorcycle",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 33.300813008130085,
+    "renderHeight": 66.60162601626017,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          27
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -25
+        ]
+      ],
+      "indicators": [
+        [
+          -9.3,
+          -19
+        ],
+        [
+          9.3,
+          -19
+        ],
+        [
+          -4,
+          25
+        ],
+        [
+          4,
+          25
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -15,
+      "y": -32,
+      "width": 30,
+      "height": 64
+    }
+  },
+  "scooter": {
+    "id": "scooter",
+    "file": "scooter.png",
+    "type": "scooter",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 31.45762711864407,
+    "renderHeight": 62.91525423728814,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          24.5
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -22.5
+        ]
+      ],
+      "indicators": [
+        [
+          -8.99,
+          -16.5
+        ],
+        [
+          8.99,
+          -16.5
+        ],
+        [
+          -4,
+          22.5
+        ],
+        [
+          4,
+          22.5
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -14.5,
+      "y": -29.5,
+      "width": 29,
+      "height": 59
+    }
+  },
+  "bicycle": {
+    "id": "bicycle",
+    "file": "bicycle.png",
+    "type": "bicycle",
+    "width": 128,
+    "height": 256,
+    "renderWidth": 30.699186991869915,
+    "renderHeight": 61.39837398373983,
+    "orientation": "up",
+    "anchor": {
+      "x": 64,
+      "y": 128
+    },
+    "lights": {
+      "brake": [
+        [
+          0,
+          24.5
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -22.5
+        ]
+      ],
+      "indicators": [],
+      "emergency": []
+    },
+    "collision": {
+      "x": -12.5,
+      "y": -29.5,
+      "width": 25,
+      "height": 59
+    }
+  },
+  "auto-rickshaw": {
+    "id": "auto-rickshaw",
+    "file": "auto-rickshaw.png",
+    "type": "auto-rickshaw",
+    "width": 256,
+    "height": 384,
+    "renderWidth": 52.021390374331546,
+    "renderHeight": 78.03208556149733,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 192
+    },
+    "lights": {
+      "brake": [
+        [
+          -13.72,
+          33
+        ],
+        [
+          13.72,
+          33
+        ]
+      ],
+      "headlights": [
+        [
+          0,
+          -31
+        ]
+      ],
+      "indicators": [
+        [
+          -11,
+          -28
+        ],
+        [
+          11,
+          -28
+        ],
+        [
+          -19.11,
+          31
+        ],
+        [
+          19.11,
+          31
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -24.5,
+      "y": -38,
+      "width": 49,
+      "height": 76
+    }
+  },
+  "city-bus": {
+    "id": "city-bus",
+    "file": "city-bus.png",
+    "type": "city-bus",
+    "width": 256,
+    "height": 768,
+    "renderWidth": 86.79683377308707,
+    "renderHeight": 260.3905013192612,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 384
+    },
+    "lights": {
+      "brake": [
+        [
+          -21.28,
+          123.5
+        ],
+        [
+          21.28,
+          123.5
+        ]
+      ],
+      "headlights": [
+        [
+          -21.28,
+          -121.5
+        ],
+        [
+          21.28,
+          -121.5
+        ]
+      ],
+      "indicators": [
+        [
+          -29.64,
+          -118.5
+        ],
+        [
+          29.64,
+          -118.5
+        ],
+        [
+          -29.64,
+          121.5
+        ],
+        [
+          29.64,
+          121.5
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -38,
+      "y": -128.5,
+      "width": 76,
+      "height": 257
+    }
+  },
+  "school-bus": {
+    "id": "school-bus",
+    "file": "school-bus.png",
+    "type": "school-bus",
+    "width": 256,
+    "height": 768,
+    "renderWidth": 74.30079155672823,
+    "renderHeight": 222.9023746701847,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 384
+    },
+    "lights": {
+      "brake": [
+        [
+          -19.880000000000003,
+          105
+        ],
+        [
+          19.880000000000003,
+          105
+        ]
+      ],
+      "headlights": [
+        [
+          -19.880000000000003,
+          -103
+        ],
+        [
+          19.880000000000003,
+          -103
+        ]
+      ],
+      "indicators": [
+        [
+          -27.69,
+          -100
+        ],
+        [
+          27.69,
+          -100
+        ],
+        [
+          -27.69,
+          103
+        ],
+        [
+          27.69,
+          103
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -35.5,
+      "y": -110,
+      "width": 71,
+      "height": 220
+    }
+  },
+  "ambulance": {
+    "id": "ambulance",
+    "file": "ambulance.png",
+    "type": "ambulance",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 72.41434262948206,
+    "renderHeight": 144.82868525896413,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -18.48,
+          66
+        ],
+        [
+          18.48,
+          66
+        ]
+      ],
+      "headlights": [
+        [
+          -18.48,
+          -64
+        ],
+        [
+          18.48,
+          -64
+        ]
+      ],
+      "indicators": [
+        [
+          -25.740000000000002,
+          -61
+        ],
+        [
+          25.740000000000002,
+          -61
+        ],
+        [
+          -25.740000000000002,
+          64
+        ],
+        [
+          25.740000000000002,
+          64
+        ]
+      ],
+      "emergency": [
+        [
+          -9,
+          -33
+        ],
+        [
+          9,
+          -33
+        ]
+      ]
+    },
+    "collision": {
+      "x": -33,
+      "y": -71,
+      "width": 66,
+      "height": 142
+    }
+  },
+  "police-car": {
+    "id": "police-car",
+    "file": "police-car.png",
+    "type": "police-car",
+    "width": 256,
+    "height": 512,
+    "renderWidth": 66.60162601626017,
+    "renderHeight": 133.20325203252034,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 256
+    },
+    "lights": {
+      "brake": [
+        [
+          -17.92,
+          47
+        ],
+        [
+          17.92,
+          47
+        ]
+      ],
+      "headlights": [
+        [
+          -17.92,
+          -45
+        ],
+        [
+          17.92,
+          -45
+        ]
+      ],
+      "indicators": [
+        [
+          -24.96,
+          -42
+        ],
+        [
+          24.96,
+          -42
+        ],
+        [
+          -24.96,
+          45
+        ],
+        [
+          24.96,
+          45
+        ]
+      ],
+      "emergency": [
+        [
+          -10,
+          7
+        ],
+        [
+          10,
+          7
+        ]
+      ]
+    },
+    "collision": {
+      "x": -32,
+      "y": -52,
+      "width": 64,
+      "height": 104
+    }
+  },
+  "fire-engine": {
+    "id": "fire-engine",
+    "file": "fire-engine.png",
+    "type": "fire-engine",
+    "width": 256,
+    "height": 768,
+    "renderWidth": 79.08943089430895,
+    "renderHeight": 237.2682926829268,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 384
+    },
+    "lights": {
+      "brake": [
+        [
+          -21.28,
+          106.5
+        ],
+        [
+          21.28,
+          106.5
+        ]
+      ],
+      "headlights": [
+        [
+          -21.28,
+          -104.5
+        ],
+        [
+          21.28,
+          -104.5
+        ]
+      ],
+      "indicators": [
+        [
+          -29.64,
+          -101.5
+        ],
+        [
+          29.64,
+          -101.5
+        ],
+        [
+          -29.64,
+          104.5
+        ],
+        [
+          29.64,
+          104.5
+        ]
+      ],
+      "emergency": [
+        [
+          -10,
+          -67.5
+        ],
+        [
+          10,
+          -67.5
+        ]
+      ]
+    },
+    "collision": {
+      "x": -38,
+      "y": -111.5,
+      "width": 76,
+      "height": 223
+    }
+  },
+  "truck": {
+    "id": "truck",
+    "file": "truck.png",
+    "type": "truck",
+    "width": 256,
+    "height": 768,
+    "renderWidth": 83.41952506596306,
+    "renderHeight": 250.2585751978892,
+    "orientation": "up",
+    "anchor": {
+      "x": 128,
+      "y": 384
+    },
+    "lights": {
+      "brake": [
+        [
+          -20.720000000000002,
+          118.5
+        ],
+        [
+          20.720000000000002,
+          118.5
+        ]
+      ],
+      "headlights": [
+        [
+          -20.720000000000002,
+          -116.5
+        ],
+        [
+          20.720000000000002,
+          -116.5
+        ]
+      ],
+      "indicators": [
+        [
+          -28.86,
+          -113.5
+        ],
+        [
+          28.86,
+          -113.5
+        ],
+        [
+          -28.86,
+          116.5
+        ],
+        [
+          28.86,
+          116.5
+        ]
+      ],
+      "emergency": []
+    },
+    "collision": {
+      "x": -37,
+      "y": -123.5,
+      "width": 74,
+      "height": 247
+    }
+  }
+}

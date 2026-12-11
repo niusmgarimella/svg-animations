@@ -1,0 +1,68 @@
+{
+  "template": "machiavelli-appearance-vs-reality",
+  "title": "Appearance vs Reality",
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "narration": [
+    [0.55, 7.4, "We live in a world where people often judge what they see."],
+    [8.5, 15.5, "Expensive clothes, luxury cars and confidence can create an impression of greatness."],
+    [16.65, 25.5, "But appearances cannot always reveal a person's true character."],
+    [28.45, 39.4, "Some people invest in how the world sees them. Others invest in who they truly are."],
+    [40.5, 49.6, "What we see is often only the surface. Reality lies beneath it."],
+    [50.18, 57, "Everyone sees what you appear to be, few experience what you really are."],
+    [57.05, 60, "Observe actions, not just appearances."]
+  ],
+  "subtitles": [
+    [0, 8, "We live in a world where people often judge what they see."],
+    [8, 16, "Expensive clothes, luxury cars and confidence can create an impression of greatness."],
+    [16, 28, "But appearances cannot always reveal a person's true character."],
+    [28, 40, "Some people invest in how the world sees them. Others invest in who they truly are."],
+    [40, 50, "What we see is often only the surface. Reality lies beneath it."],
+    [50, 57, "Everyone sees what you appear to be, few experience what you really are."],
+    [57, 60, "Observe actions, not just appearances."]
+  ],
+  "scenes": [
+    [0, "First Impression", "#efac80"],
+    [8, "Public Perception", "#efac80"],
+    [16, "The Real Test", "#82d4ba"],
+    [28, "Behind the Appearance", "#82d4ba"],
+    [40, "The Mask", "#efac80"],
+    [50, "The Prince", "#e7c281"],
+    [57, "Final Message", "#e7c281"]
+  ],
+  "text": {
+    "intro": "Appearance vs Reality",
+    "headline": "REALITY",
+    "warning": "APPEARANCE",
+    "tagline": "— Niccolò Machiavelli",
+    "banner": "Don't confuse appearance with character.",
+    "hashtags": "#AppearanceVsReality",
+    "suitImpressions": "Successful, Powerful, Respectable",
+    "riderImpressions": "Ordinary, Unsuccessful, Unimportant"
+  },
+  "assets": {
+    "leadCar": "car-black",
+    "trafficCar": "car-white",
+    "bicycle": "bicycle",
+    "suited": {"id": "office-worker", "config": {"clothing": "#323952"}},
+    "suitedLeft": {"id": "office-worker", "config": {"clothing": "#323952", "pose": "stride-left"}},
+    "suitedRight": {"id": "office-worker", "config": {"clothing": "#323952", "pose": "stride-right"}},
+    "rider": {"id": "man", "config": {"clothing": "#d67b44", "skin": "#9e604b"}},
+    "riderLeft": {"id": "man", "config": {"clothing": "#d67b44", "skin": "#9e604b", "pose": "stride-left"}},
+    "riderRight": {"id": "man", "config": {"clothing": "#d67b44", "skin": "#9e604b", "pose": "stride-right"}},
+    "riderReach": {"id": "man", "config": {"clothing": "#d67b44", "skin": "#9e604b", "gesture": "wave"}},
+    "elder": "elderly-man",
+    "elderLeft": {"id": "elderly-man", "config": {"pose": "stride-left"}},
+    "elderRight": {"id": "elderly-man", "config": {"pose": "stride-right"}},
+    "neighbor": "elderly-woman",
+    "observer": "woman",
+    "shop": "shop",
+    "office": "office-building",
+    "tree": "tree-large",
+    "bench": "bench",
+    "happy": "happy",
+    "worried": "worried",
+    "bag": "shopping-bag",
+    "watch": {"id": "wrist-watch", "config": {"color": "#dcb866"}},
+    "crossing": "pedestrian-crossing"
+  }
+}

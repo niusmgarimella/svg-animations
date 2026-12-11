@@ -1,0 +1,68 @@
+{
+  "template": "reduce-pollution",
+  "title": "A Small Change, A Cleaner Tomorrow.",
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "narration": [
+    [0.6, 9.9, "Every day, our choices contribute to the pollution around us."],
+    [10.6, 19.9, "Choose cycling, walking or public transport whenever possible."],
+    [20.6, 29.9, "Reduce single-use plastic and dispose of waste responsibly."],
+    [30.6, 39.9, "Plant more trees and protect our green spaces."],
+    [40.6, 54.9, "When we change our habits together, we can build a cleaner and healthier world."],
+    [55.4, 60, "A cleaner tomorrow begins with you, today."]
+  ],
+  "subtitles": [
+    [0, 10, "Every day, our choices contribute to the pollution around us."],
+    [10, 20, "Choose cycling, walking or public transport whenever possible."],
+    [20, 30, "Reduce single-use plastic and dispose of waste responsibly."],
+    [30, 40, "Plant more trees and protect our green spaces."],
+    [40, 55, "When we change our habits together, we can build a cleaner and healthier world."]
+  ],
+  "scenes": [
+    [0, "The Polluted City", "#d8bb84"],
+    [10, "A Better Choice", "#86d9d5"],
+    [20, "Say No to Plastic", "#f0c581"],
+    [30, "Plant More Trees", "#a7df97"],
+    [40, "The City Transforms", "#8fddaa"]
+  ],
+  "text": {
+    "headline": "REDUCE POLLUTION",
+    "warning": "PROTECT OUR PLANET",
+    "tagline": "Small Actions. Big Impact.",
+    "banner": "A cleaner tomorrow begins with you, today.",
+    "hashtags": "#ReducePollution   #CleanerTomorrow",
+    "intro": "A Small Change, A Cleaner Tomorrow."
+  },
+  "assets": {
+    "leadCar": "car-blue",
+    "trafficCar": "car-yellow",
+    "motorcycle": "motorcycle-orange",
+    "bus": "city-bus",
+    "bicycle": "bicycle",
+    "house": "house",
+    "office": "office-building",
+    "shop": "shop",
+    "tree": "tree-large",
+    "bush": "bush",
+    "bin": "dustbin",
+    "bench": "bench",
+    "stop": "bus-stop",
+    "plastic": {"id": "garbage-bag", "config": {"color": "#d5dce4"}},
+    "cloth": {"id": "shopping-bag", "config": {"color": "#cd963b"}},
+    "man": "man",
+    "walkLeft": {"id": "man", "config": {"pose": "stride-left"}},
+    "walkRight": {"id": "man", "config": {"pose": "stride-right"}},
+    "customer": "woman",
+    "customerLeft": {"id": "woman", "config": {"pose": "stride-left"}},
+    "customerRight": {"id": "woman", "config": {"pose": "stride-right"}},
+    "refuse": {"id": "woman", "config": {"gesture": "stop"}},
+    "vendor": {"id": "office-worker", "config": {"clothing": "#c56a48"}},
+    "child": "school-boy",
+    "childLeft": {"id": "school-boy", "config": {"pose": "stride-left"}},
+    "childRight": {"id": "school-boy", "config": {"pose": "stride-right"}},
+    "citizen": "pedestrian",
+    "citizenLeft": {"id": "pedestrian", "config": {"pose": "stride-left"}},
+    "citizenRight": {"id": "pedestrian", "config": {"pose": "stride-right"}},
+    "worried": "worried",
+    "happy": "happy"
+  }
+}

@@ -1,0 +1,332 @@
+# Generate Road Safety Video – Just One Red Light
+
+Follow the existing instructions in AGENTS.md.
+
+Reuse existing PNG vehicles, SVG assets, animation behaviours, audio engine, playback controls and standalone HTML export functionality.
+
+Do not regenerate existing assets or modify unrelated functionality.
+
+## Video Specifications
+
+- Title: Just One Red Light
+- Duration: 30 seconds
+- Resolution: 1080 × 1920
+- Aspect ratio: 9:16
+- Style: Top-down 2D cartoon
+- Environment: Indian urban roads
+- Traffic direction: Left-hand traffic
+- Narration: English male voice
+- Subtitles: English
+- Theme: Traffic discipline, patience and road safety
+
+## Environment Setup
+
+Create a four-way road intersection containing:
+
+- Two-way roads.
+- Traffic signals.
+- Zebra crossings.
+- Clearly visible stop lines.
+- Road lane markings.
+- Buildings and roadside trees.
+- Streetlights and footpaths.
+
+Maintain consistent visual styling with previous videos.
+
+## Scene 1 — Everyone Follows the Rules (0–5 seconds)
+
+### Visuals
+
+- Show the complete intersection from a top-down perspective.
+- Display a red traffic signal for the main road.
+- Show a blue car, white car, orange motorcycle and auto-rickshaw waiting behind the stop line.
+- Allow cross-direction traffic to move through its green signal.
+- Show a pedestrian waiting near the zebra crossing.
+- Maintain realistic spacing between vehicles.
+- Keep the environment calm and orderly.
+
+### Voiceover
+
+“Everyone is waiting patiently for the signal to turn green.”
+
+### Sound Effects
+
+- Light traffic ambience.
+- Subtle vehicle engine sounds.
+
+### On-Screen Text
+
+EVERYONE IS FOLLOWING THE RULES.
+
+## Scene 2 — The Impatient Rider (5–10 seconds)
+
+### Visuals
+
+- Display a frustrated expression above the orange motorcycle rider.
+- The motorcycle slowly moves out of the waiting queue.
+- The rider overtakes the stationary vehicles.
+- The motorcycle crosses the stop line while the signal remains red.
+- Highlight the red traffic signal.
+- Gradually zoom towards the motorcycle.
+- Other vehicles remain stationary.
+
+### Voiceover
+
+“But one rider thinks a few seconds are too precious to waste.”
+
+### Sound Effects
+
+- Motorcycle acceleration.
+- Subtle tension sound.
+
+### On-Screen Text
+
+JUST A FEW SECONDS...
+
+## Scene 3 — The Consequences (10–15 seconds)
+
+### Visuals
+
+- The orange motorcycle enters the intersection illegally.
+- A blue car approaching from the cross-direction has a green signal.
+- The blue car brakes suddenly to avoid the motorcycle.
+- The motorcycle stops abruptly.
+- A pedestrian crossing during a permitted pedestrian phase at the appropriate crossing stops in fear.
+- Display shocked and worried expressions.
+- Show brake lights and honking effects.
+- Briefly disrupt the traffic flow.
+- Maintain realistic vehicle positions.
+- Do not show an actual collision, injury or accident.
+
+### Voiceover
+
+“His impatience puts everyone else's safety at risk.”
+
+### Sound Effects
+
+- Sudden braking.
+- Short horn sounds.
+- Dramatic tension effect.
+
+### On-Screen Text
+
+ONE WRONG DECISION.
+MANY LIVES AT RISK.
+
+## Scene 4 — The Realization (15–20 seconds)
+
+### Visuals
+
+- Freeze the animation at the near-miss moment.
+- Slightly darken the surrounding environment.
+- Highlight the orange motorcycle, blue car and pedestrian.
+- Slowly zoom towards the motorcycle.
+- Display a shocked expression above the rider.
+- Keep the red signal clearly visible.
+- Gradually reduce background sounds.
+
+### Voiceover
+
+“Are a few seconds really worth risking someone's life?”
+
+### On-Screen Text
+
+IS IT REALLY WORTH IT?
+
+## Scene 5 — The Correct Behaviour (20–25 seconds)
+
+### Visuals
+
+- Apply the existing rewind animation effect.
+- Return vehicles to their original positions.
+- The orange motorcycle now waits patiently behind the stop line.
+- Allow the pedestrian to complete the crossing during the permitted phase.
+- Stop conflicting traffic before changing the main signal to green.
+- Once the intersection is clear, turn the main traffic signal green.
+- All vehicles accelerate smoothly.
+- Show a relaxed expression above the motorcycle rider.
+- Restore normal camera position.
+- Show smooth and safe traffic movement.
+
+### Voiceover
+
+“Wait for your turn. A little patience can save a life.”
+
+### Sound Effects
+
+- Rewind sound.
+- Soft positive transition sound.
+- Normal traffic ambience.
+
+### On-Screen Text
+
+A LITTLE PATIENCE SAVES LIVES.
+
+## Scene 6 — Final Awareness Screen (25–30 seconds)
+
+Reuse the existing final awareness screen component.
+
+### Background
+
+Dark navy: #090B13
+
+### Illustration
+
+- Display a large traffic signal with the red light illuminated.
+- Reuse the existing traffic signal SVG.
+- Apply a subtle red glow.
+
+### Primary Heading
+
+SAVE A FEW SECONDS?
+
+Colour: White  
+Font: Bold, uppercase
+
+### Secondary Heading
+
+RISK SOMEONE'S LIFE?
+
+Colour: #FF4848  
+Font: Bold, uppercase
+
+### Supporting Message
+
+Being late is better than never arriving.
+
+Colour: Light grey  
+Style: Italic
+
+### Awareness Banner
+
+STOP. WAIT. LIVE.
+
+Background: #FFD400  
+Text: Black, bold, uppercase
+
+### Hashtags
+
+#RoadSafety #RespectTheSignal #CivicSense
+
+### Voiceover
+
+“Respect the signal. Respect life.”
+
+### Sound Effects
+
+- Soft inspirational closing sound.
+- Fade out all audio before the video ends.
+
+## Existing Assets to Reuse
+
+### Vehicle PNGs
+
+- motorcycle-orange
+- car-blue
+- car-white
+- auto-rickshaw
+
+### Character SVGs
+
+- pedestrian
+
+### Expression SVGs
+
+- neutral
+- frustrated
+- angry
+- shocked
+- worried
+- relaxed
+
+### Environment SVGs
+
+- house
+- apartment
+- shop
+- tree-large
+- tree-small
+- street-light
+
+### Traffic SVGs
+
+- signal-red
+- signal-yellow
+- signal-green
+
+### Existing Canvas Components
+
+- Roads
+- Lane markings
+- Zebra crossings
+- Stop lines
+- Vehicle shadows
+- Brake lights
+- Honking effects
+
+Verify actual asset IDs against the existing asset manifest before implementation.
+
+## Animation Requirements
+
+- Reuse existing vehicle movement and braking functions.
+- Reuse existing expression bubbles.
+- Reuse camera zoom, freeze and rewind effects.
+- Reuse existing narration and subtitle functionality.
+- Implement reusable traffic signal-controlled intersection behaviour only if it does not already exist.
+- Synchronize traffic signals across all directions.
+- Prevent conflicting green signals.
+- Prevent unintended vehicle overlapping.
+- Maintain consistent vehicle sizes.
+- Ensure smooth transitions between scenes.
+- Synchronize narration with visual actions.
+- Keep all important text within mobile-safe viewing areas.
+- Do not introduce an ambulance or unrelated accident.
+
+## Token Optimization
+
+- Read asset metadata instead of complete asset source code when sufficient.
+- Do not regenerate existing PNG or SVG assets.
+- Do not print SVG markup or Base64 content.
+- Reuse existing animation modules.
+- Prefer story JSON configuration over new JavaScript code.
+- Avoid unnecessary dependencies and refactoring.
+
+## Output Files
+
+Create:
+
+- stories/red-light-violation.json
+- exports/red-light-violation.html
+
+Follow the existing project structure if it differs.
+
+The generated HTML must be completely self-contained, with all required PNGs, SVGs, CSS and JavaScript embedded automatically.
+
+Preserve all previously generated videos.
+
+## Validation
+
+- Verify the complete 30-second timeline.
+- Verify traffic signal synchronization.
+- Verify vehicle movements.
+- Verify pedestrian safety behaviour.
+- Verify narration and subtitle synchronization.
+- Verify freeze, zoom and rewind effects.
+- Verify final awareness screen.
+- Verify standalone HTML playback.
+- Check browser console errors.
+- Run existing regression tests.
+- Report any unavailable voice or browser testing limitations.
+
+## Final Response
+
+Report only:
+
+1. Generated HTML file.
+2. Existing assets reused.
+3. New reusable behaviours implemented.
+4. Files created or modified.
+5. Test results.
+6. Known limitations.
+
+Proceed with implementation.

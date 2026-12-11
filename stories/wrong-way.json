@@ -1,0 +1,75 @@
+{
+  "template": "wrong-way",
+  "title": "One Wrong Turn – Everyone’s Problem",
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male"
+  },
+  "narration": [
+    [
+      0.3,
+      4.9,
+      "When everyone follows the rules, everyone moves forward."
+    ],
+    [
+      5.2,
+      9.7,
+      "But one rider decides to take a shortcut."
+    ],
+    [
+      10.2,
+      14.6,
+      "One wrong turn. An entire road blocked."
+    ],
+    [
+      15.2,
+      19.6,
+      "Your shortcut could cost someone their life."
+    ],
+    [
+      20.2,
+      24.7,
+      "One responsible decision makes a difference."
+    ],
+    [
+      25.4,
+      29.8,
+      "Follow the right route. Respect others. Save lives."
+    ]
+  ],
+  "scenes": [
+    [
+      0,
+      "1 · SMOOTH TRAFFIC",
+      "#2ec4b6"
+    ],
+    [
+      5,
+      "2 · THE WRONG TURN",
+      "#ff9f1c"
+    ],
+    [
+      10,
+      "3 · TRAFFIC BLOCKAGE",
+      "#ff4d4d"
+    ],
+    [
+      15,
+      "4 · THE CONSEQUENCES",
+      "#ff4d4d"
+    ],
+    [
+      20,
+      "5 · THE RIGHT DECISION",
+      "#3ddc84"
+    ]
+  ],
+  "text": {
+    "headline": "ONE WRONG TURN.",
+    "warning": "EVERYONE STOPS.",
+    "banner": "STOP WRONG-SIDE DRIVING.",
+    "hashtags": "#OneWrongTurn  #RoadSafety",
+    "intro": "ONE WRONG TURN – EVERYONE’S PROBLEM",
+    "tagline": "Your shortcut is everyone else’s problem."
+  }
+}
