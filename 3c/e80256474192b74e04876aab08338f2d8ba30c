@@ -1,0 +1,36 @@
+mcp-server/package.json
+  s_0848cc527a6113::t_b5547710fbf971 1-20
+mcp-server/src/project.ts
+  s_0848cc527a6113::t_3fe8f5157f5fa1 1-18,21-31,34-43,47-138
+  s_0848cc527a6113::t_8d7c003f9f769c 19-20,32-33,44-46
+mcp-server/test/mcp.test.mjs
+  s_0848cc527a6113::t_f438accf896a74 1-142
+mcp-server/src/tools.ts
+  s_0848cc527a6113::t_3fe8f5157f5fa1 1-113
+mcp-server/.gitignore
+  s_0848cc527a6113::t_b5547710fbf971 1-2
+mcp-server/src/http.ts
+  s_0848cc527a6113::t_6cac58fab1b54d 1-68
+mcp-server/README.md
+  s_0848cc527a6113::t_f438accf896a74 1-82
+mcp-server/src/index.ts
+  s_0848cc527a6113::t_6cac58fab1b54d 1-14
+mcp-server/tsconfig.json
+  s_0848cc527a6113::t_b5547710fbf971 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ce80256474192b74e04876aab08338f2d8ba30c",
+  "prompts": {},
+  "sessions": {
+    "s_0848cc527a6113": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26544-d467-79b3-8d0b-827048eb2ad2",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  }
+}
