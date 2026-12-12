@@ -1,0 +1,282 @@
+# Animation: Consistency Beats Sudden Hard Work
+
+## 1. Video Configuration
+
+- Title: Consistency Beats Sudden Hard Work
+- Duration: Exactly 30 seconds
+- Aspect ratio: 9:16
+- Resolution: 1080 × 1920
+- Frame rate: 30 FPS
+- Total scenes: 1 continuous scene
+- Camera views: Front and side
+- Style: Clean SVG cartoon animation
+- Environment: Outdoor running track
+- Output: Self-contained HTML animation
+
+## 2. Engine Instructions
+
+Use the existing animation project architecture.
+
+- Use Scene Engine to create the environment.
+- Use Actor Engine to create three characters with front and side views.
+- Use Motion Engine for jumping, running, walking and exhaustion animations.
+- Reuse existing assets, motion presets and utilities wherever possible.
+- Use existing camera and timeline functionality.
+- Read the relevant engine documentation before implementation.
+- Do not create duplicate engines.
+- Do not modify core engines unless absolutely necessary.
+- Do not scan unrelated project files.
+
+## 3. Environment
+
+Create a visually appealing outdoor running track with:
+
+- Three parallel running lanes.
+- Starting line and finishing line.
+- Green grass surrounding the track.
+- Trees, blue sky and clouds.
+- Subtle ground shadows.
+- Clear lane separation.
+- Consistent background across camera perspectives.
+
+The track should support horizontal camera tracking within the portrait viewport.
+
+## 4. Characters
+
+Create three male cartoon characters with similar body proportions but different clothing colours.
+
+### Character 1 — Overactive
+
+- Red T-shirt.
+- Dark trousers or sports shorts.
+- Initially energetic and overconfident.
+- Moves forward by repeatedly jumping approximately 2–3 feet per jump.
+- Initially moves faster than the normal runner.
+- Gradually becomes exhausted.
+- Stops before reaching the finish line.
+- Bends forward with hands on knees.
+- Shows sweating and heavy breathing.
+
+### Character 2 — Consistent
+
+- Green T-shirt.
+- Dark trousers or sports shorts.
+- Calm and focused facial expression.
+- Runs at a sustainable, constant speed.
+- Maintains a natural running cycle.
+- Never stops or suddenly accelerates.
+- Overtakes the exhausted jumping character.
+- Reaches the finish line first.
+- Celebrates with a simple victory gesture.
+
+### Character 3 — Slow
+
+- Blue T-shirt.
+- Dark trousers or sports shorts.
+- Relaxed facial expression.
+- Walks at a constant, slower speed.
+- Does not run or jump.
+- Eventually overtakes the exhausted jumping character.
+- Reaches the finish line second.
+
+## 5. Animation Timeline
+
+### 00–03 seconds — Starting position
+
+Camera: Front view.
+
+- Show all three characters standing at the same starting line.
+- Characters must be fully visible.
+- Show a short countdown: 3, 2, 1.
+- Display “GO!”.
+- Transition smoothly to the side view.
+
+### 03–10 seconds — Three different approaches
+
+Camera: Side view.
+
+- Red character performs repeated forward jumps.
+- Green character runs normally at a constant speed.
+- Blue character walks normally.
+- Red character quickly takes the lead.
+- Green character remains in second position.
+- Blue character remains in third position.
+- Camera tracks the race while maintaining clear character visibility.
+
+Display small character labels:
+
+- Red: Extreme Effort
+- Green: Consistent Effort
+- Blue: Minimal Effort
+
+### 10–14 seconds — Exhaustion
+
+Camera: Side view.
+
+- Red character gradually reduces jumping frequency and distance.
+- Red character lands and stops.
+- Show visible exhaustion, sweat and heavy breathing.
+- Red character bends forward with hands on knees.
+- Green and blue characters continue moving without interruption.
+
+### 14–17 seconds — Consequences
+
+Camera: Front view.
+
+- Focus on the exhausted red character.
+- Show facial expressions, sweat and breathing.
+- Green character continues running.
+- Blue character continues walking.
+- Preserve all character positions and movement progress during camera transitions.
+
+### 17–21 seconds — Consistency wins
+
+Camera: Side view.
+
+- Green character overtakes the red character.
+- Green character maintains the original running speed.
+- Green character crosses the finish line first.
+- Show a subtle victory celebration.
+- Red character remains exhausted at the same location.
+- Blue character continues walking.
+
+Display:
+
+“Consistency Wins!”
+
+### 21–26 seconds — Slow progress
+
+Camera: Side view.
+
+- Blue character overtakes the exhausted red character.
+- Blue character eventually crosses the finish line.
+- Green character waits near the finish line.
+- Red character remains behind and does not finish.
+
+Display:
+
+“Slow progress is still progress.”
+
+### 26–30 seconds — Final message
+
+Camera: Front view of the finish area.
+
+- Show the green character celebrating.
+- Show the blue character standing beside the green character.
+- If showing the red character, preserve his actual position farther back on the track. Do not teleport him to the finish line.
+- Gradually display the motivational message.
+
+“Don't be too lazy.”
+
+“Don't burn yourself out.”
+
+“BE CONSISTENT.”
+
+Highlight the final message:
+
+“Consistency beats sudden bursts of hard work.”
+
+## 6. Motion Requirements
+
+### Jumping
+
+- Repeated forward parabolic jumps.
+- Natural knee bending before takeoff.
+- Arm movement during takeoff.
+- Forward displacement of approximately 2–3 feet per jump.
+- Natural landing and knee compression.
+- Ground shadow responds to jump height.
+- Gradual reduction in jump intensity before exhaustion.
+
+### Running
+
+- Natural alternating arm and leg movement.
+- Slight forward body lean.
+- Constant forward speed.
+- Proper foot-ground contact.
+- No foot sliding.
+- Smooth transition from running to stopping at the finish line.
+
+### Walking
+
+- Natural alternating arm and leg movement.
+- Upright body posture.
+- Constant walking speed.
+- Proper foot-ground contact.
+- Smooth transition to standing at the finish line.
+
+### Exhaustion
+
+- Hands resting on knees.
+- Forward-bending body posture.
+- Repeated subtle chest and shoulder movement.
+- Sweat droplets.
+- Tired facial expression.
+
+## 7. Camera Requirements
+
+- Support front and side views.
+- Use smooth camera transitions.
+- Maintain character identity across perspectives.
+- Preserve world coordinates during camera transitions.
+- Do not restart motion cycles when changing views.
+- Use camera tracking when necessary.
+- Keep important characters within the portrait viewport.
+- Avoid unnecessary zooming or camera shaking.
+- Ensure characters do not overlap visually.
+
+## 8. Visual Requirements
+
+- Maintain consistent character proportions.
+- Maintain consistent clothing and colours.
+- Use expressive cartoon faces.
+- Use smooth body-part animations.
+- Avoid stiff robotic movements.
+- Avoid unnecessary decorative elements.
+- Maintain readable text within portrait safe areas.
+- Keep the animation suitable for YouTube Shorts and Instagram Reels.
+
+## 9. Technical Requirements
+
+- Reuse existing engine APIs.
+- Prefer declarative scene and timeline configuration where supported.
+- Keep SVG assets self-contained.
+- No external PNGs, images, fonts or CDN dependencies.
+- Do not duplicate existing reusable assets.
+- Ensure deterministic timeline playback.
+- Ensure replay resets all character and camera states correctly.
+- Support existing playback and export functionality.
+- Complete the animation within exactly 30 seconds.
+
+## 10. Acceptance Criteria
+
+- All three characters start at the same starting line.
+- Red character initially takes the lead through jumping.
+- Red character becomes exhausted and stops before the finish line.
+- Green character maintains consistent running speed and finishes first.
+- Blue character maintains consistent walking speed and finishes second.
+- Front and side views work correctly.
+- Camera transitions preserve character positions.
+- No teleportation, foot sliding or unexpected motion resets.
+- Final motivational message is clearly visible.
+- Animation works in 9:16 portrait format.
+- Existing engine functionality remains unaffected.
+
+## 11. Implementation Strategy
+
+Inspect only the required engine documentation and APIs.
+
+Reuse existing capabilities before implementing new functionality. If a required capability is missing, implement the smallest reusable extension necessary and update the relevant existing documentation.
+
+Generate the animation, validate the timeline and verify the acceptance criteria.
+
+Provide a concise implementation summary containing:
+
+- Generated files.
+- Reused engines.
+- Reused motion presets.
+- New capabilities added, if any.
+- Validation results.
+- Known limitations.
+
+Do not provide lengthy explanations or perform unrelated refactoring.

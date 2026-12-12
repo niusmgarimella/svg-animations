@@ -1,0 +1,269 @@
+# Video: Paradox of Choice
+
+## 1. Objective
+
+Create a 40-second educational SVG animation explaining the Paradox of Choice:
+
+Having too many options can overwhelm people and leave them less satisfied than having fewer choices.
+
+Demonstrate this concept through two friends buying ice cream.
+
+## 2. Video Configuration
+
+- Duration: 40 seconds.
+- Aspect ratio: 9:16.
+- Resolution: 1080 × 1920.
+- Character style: Joint-based stick figures.
+- Environment: Ice cream shop.
+- Camera angles: Front view, side view and split-screen view.
+- Visual style: Minimal, clean and colourful.
+- Background: Light and consistent.
+- Output: Self-contained HTML animation.
+
+## 3. Existing Engine Usage
+
+Read the existing project documentation, engine context, available engines, character definitions and asset libraries before implementation.
+
+Reuse existing functionality from:
+
+- Scene Engine
+- Actor Engine
+- Motion Engine
+- Timeline Engine
+- Camera Engine
+- Animation Engine
+- Interaction Engine
+
+Use other existing engines wherever applicable.
+
+Do not recreate existing engines, characters, movement functions or reusable assets.
+
+Use the existing engine APIs and follow the established project architecture.
+
+## 4. Characters
+
+### Character A — Overwhelmed Customer
+
+- Blue stick figure.
+- Initially excited.
+- Gradually becomes confused.
+- Frequently changes his attention between available options.
+- Scratches his head.
+- Shows hesitation and dissatisfaction.
+
+### Character B — Satisfied Customer
+
+- Green stick figure.
+- Initially excited.
+- Quickly makes a decision.
+- Shows relaxed body language.
+- Happily enjoys his ice cream.
+
+Both characters must have consistent body proportions throughout the video.
+
+Use articulated shoulder, elbow, hip and knee joints for body movements.
+
+## 5. Scene-by-Scene Timeline
+
+### Scene 1 — Entering the Ice Cream Shop (0–5 seconds)
+
+Camera: Side view.
+
+- Display an ice cream shop with a visible entrance and signboard.
+- Both friends walk towards the shop.
+- Animate alternating hand and leg movements.
+- Both characters stop near the entrance.
+- Transition to the shop interior.
+
+On-screen text:
+
+"Two friends. One simple decision."
+
+### Scene 2 — Too Many Choices (5–13 seconds)
+
+Camera: Front view.
+
+- Show Character A standing before a large ice cream display.
+- Display 24 different ice cream options in an organised grid.
+- Use different colours to distinguish flavours.
+- Character A looks from left to right.
+- Character A points towards one flavour, hesitates and points towards another.
+- Character A scratches his head.
+- Gradually introduce question marks around his head.
+- Show his expression changing from excitement to confusion.
+
+On-screen text:
+
+"24 flavours. Which one should I choose?"
+
+### Scene 3 — Fewer Choices (13–20 seconds)
+
+Camera: Front view.
+
+- Show Character B standing before a smaller ice cream display.
+- Display only three flavours: vanilla, chocolate and strawberry.
+- Character B briefly examines the options.
+- Character B points towards chocolate.
+- Animate the selection and receiving of the ice cream.
+- Character B smiles.
+
+On-screen text:
+
+"3 flavours. An easier decision."
+
+### Scene 4 — Same Choice, Different Satisfaction (20–32 seconds)
+
+Camera: Split-screen view.
+
+Left side:
+
+- Character A finally selects chocolate ice cream.
+- Character A holds the ice cream but looks dissatisfied.
+- Display a thought bubble containing alternative ice cream flavours.
+- Character A looks back towards the available options.
+- Show hesitation and regret.
+
+Thought bubble:
+
+"What if another flavour was better?"
+
+Right side:
+
+- Character B holds the same chocolate ice cream.
+- Animate Character B bringing the ice cream towards his mouth.
+- Character B smiles and enjoys the ice cream.
+- Maintain relaxed body language.
+
+Thought bubble:
+
+"Delicious!"
+
+On-screen text:
+
+"Same ice cream. Different satisfaction."
+
+### Scene 5 — Conclusion (32–40 seconds)
+
+Camera: Front view.
+
+- Display both characters side by side.
+- Character A looks confused with multiple options appearing above his head.
+- Character B looks happy with three options appearing above his head.
+- Gradually fade out unnecessary visual elements.
+- Reveal the title and final message.
+
+Title:
+
+"THE PARADOX OF CHOICE"
+
+Final message:
+
+"More choices don't always mean more happiness."
+
+Supporting message:
+
+"Sometimes, less is more."
+
+Hold the final message long enough for viewers to read.
+
+## 6. Animation Requirements
+
+- Use existing joint-based stick figure characters.
+- Animate hands and legs during walking.
+- Use natural head rotation and body gestures.
+- Support pointing, scratching the head, holding objects and eating.
+- Attach ice cream objects to the appropriate hand joints.
+- Keep attached objects synchronised with hand movements.
+- Avoid character teleportation.
+- Avoid sliding feet during stationary poses.
+- Avoid unnecessary camera movements.
+- Use simple transitions between scenes.
+- Maintain consistent character sizes, colours and proportions.
+- Prioritise storytelling clarity over complex animation effects.
+
+## 7. Voice-over Script
+
+Two friends wanted to buy ice cream.
+
+The first friend had twenty-four flavours to choose from. He became confused and struggled to decide.
+
+The second friend had only three options. He quickly chose chocolate.
+
+Eventually, both selected the same flavour.
+
+But while one enjoyed his ice cream, the other wondered whether he had made the right choice.
+
+This is called the Paradox of Choice.
+
+Sometimes, fewer choices bring greater happiness.
+
+Synchronise captions and visual actions with the voice-over timeline. Do not introduce external audio dependencies unless supported by the existing project.
+
+## 8. Performance and Reusability
+
+- Maximise the usage of existing local engines and assets.
+- Do not generate duplicate SVG character definitions.
+- Reuse ice cream assets with configurable colours.
+- Prefer declarative scene and timeline configurations supported by existing engines.
+- Avoid unnecessary DOM creation during animation frames.
+- Avoid unnecessary external libraries.
+- Do not modify core engines unless an essential capability is missing.
+- If a capability is missing, prefer a small reusable extension over a video-specific engine.
+- Do not regenerate unrelated project files.
+
+## 9. Playback Requirements
+
+Support the existing project playback controls:
+
+- Play
+- Pause
+- Restart
+- Timeline seeking
+- Duration indicator
+- Fullscreen, if already supported
+
+Ensure timeline seeking correctly restores character positions, poses, object attachments, captions and camera states.
+
+## 10. Output Requirements
+
+Create the final animation as:
+
+`Paradox-of-Choice.html`
+
+Follow the existing project output directory conventions.
+
+The final HTML must be independently playable without external network dependencies. Use the existing bundling or export mechanism to include required local engines and assets.
+
+Keep reusable source files separate from the generated standalone output wherever supported by the project architecture.
+
+## 11. Validation
+
+Before completing the implementation, verify:
+
+- Total duration is exactly 40 seconds.
+- Aspect ratio is 9:16.
+- Character A has 24 options.
+- Character B has 3 options.
+- Both characters select chocolate ice cream.
+- Character expressions clearly communicate the contrast.
+- Hand and leg movements work correctly.
+- Ice cream objects remain attached to character hands.
+- Captions remain inside the visible area.
+- Timeline seeking and restarting work correctly.
+- No browser console errors.
+- No unnecessary engine duplication.
+- Final HTML works independently.
+
+## 12. Implementation Summary
+
+After implementation, provide a concise summary containing:
+
+- Generated file paths.
+- Existing engines reused.
+- Existing assets reused.
+- New assets created.
+- Engine modifications, if any.
+- Validation results.
+- Known limitations.
+
+Do not provide only an implementation plan. Implement and validate the actual animation.

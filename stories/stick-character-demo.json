@@ -1,0 +1,109 @@
+{
+  "template": "scene-engine",
+  "title": "A Morning at the Practice Park",
+  "resolution": {"width": 1440, "height": 810},
+  "playback": {"frameRate": 30},
+  "camera": {"minZoom": 1, "maxZoom": 1.6, "bounds": {"minX": 0, "minY": 0, "maxX": 1440, "maxY": 810}},
+  "assets": {"oak": "tree-large", "small-tree": "tree-small", "bench": "bench", "marker": "traffic-cone"},
+  "actors": [
+    {
+      "id": "maya", "view": "front", "x": 285, "y": 410, "scale": 1.72,
+      "rig": {"renderer": "stick", "preset": "adult-woman", "build": "athletic", "height": 105},
+      "appearance": {"bodyColor": "#273e4a", "headColor": "#db9e78", "lineWidth": 3.5, "face": "happy",
+        "hair": "#47352f", "hairStyle": "bun", "clothingStyle": "jacket", "clothing": "#c66453", "shoes": "#273e4a"},
+      "attachments": [{"id": "bag", "asset": "shopping-bag", "anchor": "right-hand", "y": 8, "scale": 0.66}]
+    },
+    {
+      "id": "dev", "view": "front", "x": 1090, "y": 590, "scale": 1.62,
+      "rig": {"renderer": "stick", "preset": "teenager", "build": "slim"},
+      "appearance": {"bodyColor": "#244d52", "headColor": "#b97959", "lineWidth": 3.2, "face": "determined",
+        "hair": "#392f31", "hairStyle": "short", "clothingStyle": "shirt", "clothing": "#4d9d99"},
+      "attachments": [{"id": "cap", "asset": "character-cap", "anchor": "head", "y": -8, "scale": 0.7}]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "practice-park",
+      "background": {"type": "linear-gradient", "space": "world", "matte": "#e9dec6", "from": [0,0], "to": [0,1],
+        "stops": [[0,"#f6ebd2"], [0.29,"#e5edcf"], [0.29,"#ccd8bb"], [0.39,"#ccd8bb"],
+          [0.39,"#e6a68d"], [0.57,"#e9b7a1"], [0.57,"#fff1df"], [0.575,"#fff1df"],
+          [0.575,"#dca087"], [0.76,"#e9b49b"], [0.76,"#d9e2c3"], [1,"#c4d3b4"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "oak", "x": 129, "y": 244, "scale": 2.65}, {"asset": "small-tree", "x": 1266, "y": 250, "scale": 2.4},
+          {"asset": "bench", "x": 674, "y": 283, "scale": 2.1}, {"asset": "marker", "x": 925, "y": 433, "scale": 1.25}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "maya", "x": 0, "y": 0}, {"actor": "dev", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "end-card", "background": {"type": "solid", "color": "#1d3b40"},
+      "layers": [{"zIndex": 0, "elements": [{"asset": "marker", "x": 720, "y": 261, "scale": 5.2}]}]
+    }
+  ],
+  "timeline": {
+    "duration": 26,
+    "actions": [
+      {"id": "open", "type": "scene", "duration": 0, "params": {"scene": "practice-park"}},
+      {"id": "title", "type": "text", "duration": 3.6, "params": {
+        "text": "A morning at the practice park", "x": 720, "y": 107, "size": 61, "color": "#25434a"}},
+      {"id": "track", "type": "camera", "start": 2.2, "duration": 14, "params": {
+        "mode": "follow", "target": "maya", "offset": [80, 7], "lookAhead": 25, "blend": 1.1}},
+      {"id": "zoom", "type": "camera", "start": 4.4, "duration": 2.1, "params": {"mode": "zoom", "to": 1.21, "easing": "ease-in-out"}},
+      {"id": "warm-up", "type": "sequence", "start": 2, "actions": [
+        {"id": "two-walkers", "type": "parallel", "actions": [
+          {"id": "walk-across", "type": "walk", "actor": "maya", "duration": 3, "params": {"to": [510,410], "rig": {"strideLength": 40}}},
+          {"id": "dev-walk", "type": "walk", "actor": "dev", "duration": 3, "params": {"to": [796,590]}}
+        ]},
+        {"id": "walk-in-place", "type": "walk", "actor": "maya", "duration": 2, "params": {"rig": {"variant": "walking-in-place"}}},
+        {"id": "two-runners", "type": "parallel", "actions": [
+          {"id": "run-across", "type": "run", "actor": "maya", "duration": 3, "params": {"to": [810,410]}},
+          {"id": "dev-run", "type": "run", "actor": "dev", "duration": 3, "params": {"to": [1155,590], "rig": {"variant": "sprinting"}}}
+        ]},
+        {"id": "run-in-place", "type": "run", "actor": "maya", "duration": 2, "params": {"rig": {"variant": "running-in-place"}}},
+        {"id": "jump-up", "type": "jump", "actor": "maya", "duration": 1.8,
+          "params": {"height": 91, "projection": "side", "landing": {"duration": 0.3}}},
+        {"id": "jump-over-marker", "type": "jump", "actor": "maya", "duration": 2.2,
+          "params": {"height": 108, "projection": "side", "displacement": [243,0], "landing": {"duration": 0.4}}}
+      ]},
+      {"id": "land-ding", "type": "sound", "start": 15.6, "duration": 0.4, "params": {"effect": "ding"}},
+      {"id": "rest-and-wave", "type": "sequence", "dependsOn": ["warm-up"], "delay": 0.3, "actions": [
+        {"id": "sit", "type": "sit", "actor": "maya", "duration": 1.4, "params": {"initial": {"view": "right"}}},
+        {"id": "stand", "type": "stand", "actor": "maya", "duration": 1.2},
+        {"id": "show-views", "type": "parallel", "actions": [
+          {"id": "turn-views", "type": "pose", "actor": "maya", "duration": 3,
+            "params": {"to": "standing", "keyframes": [
+              {"at": 0, "state": {"view": "front"}},
+              {"at": 0.42, "state": {"view": "right"}},
+              {"at": 0.70, "state": {"view": "back"}}
+            ]}},
+          {"id": "wave", "type": "wave", "actor": "maya", "duration": 2.7}
+        ]}
+      ]},
+      {"id": "close", "type": "scene", "dependsOn": ["rest-and-wave"], "delay": 0.3,
+        "duration": 0.6, "params": {"scene": "end-card", "transition": "crossfade"}},
+      {"id": "end-title", "type": "text", "dependsOn": ["close"], "duration": 3.2,
+        "params": {"text": "Practice at your own pace", "x": 720, "y": 435, "size": 76}},
+      {"id": "end-warning", "type": "text", "dependsOn": ["close"], "duration": 3.2,
+        "params": {"text": "Keep the practice area clear", "x": 720, "y": 510, "size": 36, "color": "#ff9b87"}},
+      {"id": "end-banner", "type": "text", "dependsOn": ["close"], "duration": 3.2,
+        "params": {"text": "Warm up. Move safely.", "x": 720, "y": 574, "size": 34, "color": "#203940", "background": "#f5d374"}},
+      {"id": "end-tag", "type": "text", "dependsOn": ["close"], "duration": 3.2,
+        "params": {"text": "#PracticeSafe", "x": 720, "y": 630, "size": 22, "color": "#d5e2dd"}}
+    ]
+  },
+  "narration": [
+    [0.25, 2, "It is a quiet morning at the park."],
+    [2.15, 4.8, "Maya and Dev start with a walk."],
+    [7.1, 9.75, "Both pick up the pace."],
+    [12.1, 15.75, "Maya jumps up, then forward over the marker."],
+    [16.5, 18.85, "She sits, then stands to wave."],
+    [23, 25.7, "Warm up and move safely."]
+  ],
+  "subtitles": [
+    [0, 2, "A quiet morning at the practice park."], [2, 5, "Two walkers warm up."],
+    [5, 7, "Walk in place."], [7, 10, "Both pick up the pace."],
+    [10, 12, "Run in place."], [12, 13.8, "Jump straight up."], [13.8, 16, "Jump forward and land."],
+    [16.3, 18.9, "Sit, then stand."], [18.9, 21.9, "Wave from the front, side, and back."]
+  ]
+}

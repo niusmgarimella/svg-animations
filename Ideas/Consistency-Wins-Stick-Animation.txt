@@ -1,0 +1,380 @@
+# Consistency Wins — 40-Second Stick Animation
+
+## 1. Objective
+
+Create a 40-second motivational stick figure animation demonstrating that consistent, sustainable effort is more effective than sudden bursts of extreme effort.
+
+Show three people participating in the same race, each following a different approach.
+
+Use the existing production animation engines. Prefer declarative story JSON over custom JavaScript.
+
+## 2. Video configuration
+
+- Duration: 40 seconds.
+- Resolution: 1080 × 1920.
+- Aspect ratio: 9:16 portrait.
+- Frame rate: 30 FPS.
+- Template: scene-engine.
+- Character renderer: stick.
+- Number of scenes: 1.
+- Number of characters: 3.
+- Primary camera: side view.
+- Secondary camera: front or front-angled view.
+- Animation style: simple articulated stick figures.
+- Environment: outdoor running track.
+- Output: standalone offline HTML.
+
+## 3. Engine reuse
+
+Use the existing implementations of:
+
+- Scene Engine.
+- Actor Engine.
+- Character Rig.
+- Stick Character Renderer.
+- Motion Engine.
+- Timeline Engine.
+- Camera Engine.
+- Animation Engine.
+- Existing asset registry and renderer.
+
+Use the common 22-joint character skeleton with `rig.renderer: "stick"`.
+
+Reuse registered walking, running, jumping, standing and gesture motions.
+
+Do not implement another skeleton, custom animation loop, renderer or duplicate motion engine.
+
+## 4. Environment
+
+Create one continuous outdoor race environment.
+
+Include:
+
+- Three parallel running lanes.
+- Common starting line.
+- Common finishing line.
+- Simple green surroundings.
+- Trees and minimal background scenery.
+- Clearly visible lane boundaries.
+- Finish line marker.
+
+Keep the environment simple so the characters and their movements remain the primary focus.
+
+Use registered assets and supported scene elements wherever possible.
+
+## 5. Characters
+
+### Character A — Extreme effort
+
+- Red stick figure.
+- Starts with excessive enthusiasm.
+- Performs repeated forward jumps approximately 2–3 feet high.
+- Initially moves faster than the other characters.
+- Gradually loses energy.
+- Jump height and forward distance decrease.
+- Eventually stops before reaching the destination.
+- Displays an exhausted expression and bent-forward resting posture.
+
+### Character B — Consistent effort
+
+- Green stick figure.
+- Runs at a moderate and sustainable speed.
+- Uses coordinated alternating arm and leg movements.
+- Maintains approximately the same pace throughout the race.
+- Overtakes Character A after A becomes exhausted.
+- Reaches the finish line first.
+- Celebrates by raising both hands.
+
+### Character C — Slow effort
+
+- Blue stick figure.
+- Walks at a relaxed pace.
+- Uses normal alternating hand and leg movements.
+- Does not stop during the race.
+- Eventually overtakes the exhausted jumper.
+- Reaches the finish line second.
+
+All three characters should have comparable body proportions and start from the same distance relative to the finish line.
+
+## 6. Detailed timeline
+
+### 0–4 seconds — Introduction
+
+Show all three characters standing at the starting line.
+
+Display the title:
+
+"Three People. Three Approaches."
+
+Show a short countdown:
+
+3... 2... 1... GO!
+
+Use a front or front-angled camera if supported by the existing character views and camera system.
+
+### 4–12 seconds — Extreme effort takes the lead
+
+Switch to the side-view composition.
+
+Character A repeatedly jumps forward, approximately 2–3 feet high relative to character scale.
+
+Character B runs at a steady pace.
+
+Character C walks slowly.
+
+Character A establishes a clear lead.
+
+Display:
+
+"Extreme effort starts fast."
+
+### 12–17 seconds — Energy decreases
+
+Character A continues jumping, but gradually reduce:
+
+- Jump height.
+- Forward jump distance.
+- Jump frequency.
+
+Character B maintains the same running speed.
+
+Character C maintains the same walking speed.
+
+Display:
+
+"Too much effort. Too soon."
+
+### 17–21 seconds — Exhaustion
+
+Character A completes the final jump and stops.
+
+Show:
+
+- Bent-forward torso.
+- Slightly bent knees.
+- Hands near the knees.
+- Exhausted facial expression.
+- Optional sweat effect if already supported.
+
+Character B overtakes Character A.
+
+Character C continues walking.
+
+Display:
+
+"Intensity without sustainability leads to exhaustion."
+
+### 21–27 seconds — Consistency wins
+
+Character B continues running at the same sustainable pace.
+
+Character B crosses the finish line at approximately 27 seconds.
+
+Show a simple victory gesture.
+
+Display:
+
+"Consistency wins!"
+
+Character A remains exhausted.
+
+Character C continues walking.
+
+### 27–35 seconds — Slow progress
+
+Character C overtakes Character A and continues toward the finish line.
+
+Character B remains near the finish line.
+
+Character C reaches the finish line at approximately 35 seconds.
+
+Display:
+
+"Slow progress is still progress."
+
+### 35–40 seconds — Final message
+
+Keep the same race environment.
+
+Show the final positions of all three characters.
+
+Character A remains behind the finish line.
+
+Character B is the first-place finisher.
+
+Character C is the second-place finisher.
+
+Display the final message prominently:
+
+"Don't be too lazy.
+Don't push yourself to exhaustion.
+Be consistent."
+
+Final highlighted message:
+
+"Consistency beats sudden bursts of hard work."
+
+## 7. Motion requirements
+
+Use existing joint-based stick figure motions.
+
+Running:
+
+- Alternating shoulder and elbow movements.
+- Alternating hip and knee movements.
+- Slight forward body lean.
+- Consistent running speed.
+
+Walking:
+
+- Gentle arm swings.
+- Shorter strides.
+- Upright posture.
+- Slower movement cycle.
+
+Jumping:
+
+- Knee bending before takeoff.
+- Upward arm movement.
+- Forward displacement.
+- Visible airborne phase.
+- Landing and recovery.
+- Gradually decreasing jump intensity.
+
+Exhaustion:
+
+- Stop forward movement.
+- Bend the torso forward.
+- Lower the head.
+- Move hands toward knees.
+- Maintain a simple resting pose.
+
+Celebration:
+
+- Raise both hands.
+- Happy expression.
+
+Simple cartoon movements are sufficient. Do not introduce advanced physics, complex inverse kinematics or realistic human biomechanics.
+
+## 8. Camera requirements
+
+Use one continuous scene with camera adjustments.
+
+- 0–4s: Front or front-angled introduction.
+- 4–17s: Side-view race.
+- 17–21s: Brief focus on exhausted jumper.
+- 21–35s: Side-view race and finish.
+- 35–40s: Wide framing showing final positions.
+
+Use existing Camera Engine actions for framing, zooming and panning.
+
+Use supported actor view changes for front and side orientations. Do not assume camera rotation alone changes character artwork perspective.
+
+Ensure all important characters remain visible during relevant actions.
+
+## 9. Rendering and performance
+
+- Generate choreography through story JSON.
+- Use the existing Timeline Engine for action scheduling.
+- Use existing Motion Engine presets.
+- Reuse registered scenery and assets.
+- Maintain consistent character proportions.
+- Target 30 FPS.
+- Keep motion understandable rather than photorealistic.
+- Support deterministic seeking and replay.
+- Avoid external libraries, APIs and CDN dependencies.
+- Do not generate duplicate engine implementations.
+
+## 10. Files to reference
+
+Read only the relevant documentation and reference stories:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md — relevant sections only
+- stories/stick-character-demo.json
+- stories/jump-motion-demo.json
+- stories/animation-engine-demo.json
+
+Read additional files only if a required capability cannot be understood from these references.
+
+Do not scan generated HTML exports, unrelated stories, Base64 artwork or the entire project unnecessarily.
+
+## 11. Deliverables
+
+Create:
+
+- stories/consistency-wins-stick.json
+- exports/consistency-wins-stick.html
+
+Generate the standalone HTML using the existing generator.
+
+Run:
+
+`node generate.mjs stories/consistency-wins-stick.json`
+
+Refresh the project showcase:
+
+`npm run showcase`
+
+Run validation:
+
+`npm test`
+
+## 12. Acceptance criteria
+
+- Total duration is exactly 40 seconds.
+- Only one continuous race scene is used.
+- All three characters use the production Stick renderer.
+- Hands and legs visibly move during walking and running.
+- The jumper initially leads.
+- Jump intensity gradually decreases.
+- The jumper stops before the finish line.
+- The runner overtakes the jumper and finishes first.
+- The walker finishes second.
+- Character positions remain consistent during camera changes.
+- No unexpected teleportation or overlapping characters.
+- Final message remains visible for five seconds.
+- Playback, pause, seek and replay work correctly.
+- Standalone HTML works offline for visual playback.
+- Existing engines and stories remain unaffected.
+
+## 13. Implementation constraints
+
+Prioritize existing engine capabilities.
+
+If a required motion or pose is unavailable, first attempt to compose it using supported actions and poses.
+
+Do not modify core engines unnecessarily.
+
+If an engine modification is unavoidable, identify the missing capability and report it before implementing unrelated changes.
+
+Report generated file paths, reused engines, assets, test results and any limitations.
+
+## 14. Token Usage and Performance Report
+
+After completing the animation, provide a token usage report containing:
+
+- Total input tokens.
+- Cached input tokens.
+- Uncached input tokens.
+- Cache write input tokens, if available.
+- Output tokens.
+- Reasoning output tokens, if available.
+- Total tokens consumed.
+- Estimated API cost, if applicable.
+- Number of project files read.
+- Number of files created.
+- Number of files modified.
+- Existing engines reused.
+- New engine code generated.
+- Total execution time.
+
+Use actual Codex session usage metrics wherever available.
+
+Save the report in:
+
+`reports/consistency-wins-stick-usage.json`
+
+Do not invent token counts. If actual usage metrics are unavailable during execution, report them as unavailable and provide instructions to retrieve them from the Codex session logs.
+
+Exclude unrelated previous tasks from the token usage calculation.

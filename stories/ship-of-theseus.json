@@ -1,0 +1,840 @@
+{
+  "template": "scene-engine",
+  "title": "Ship of Theseus",
+  "resolution": {"width": 1080, "height": 1920},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "playback": {"frameRate": 30, "volume": 0.96},
+  "narration": [
+    [0.34, 4.65, "Imagine a wooden ship called the Ship of Theseus."],
+    [5.2, 11.8, "One day, a damaged plank is replaced. Surely, it is still the same ship."],
+    [12.25, 21.45, "Over the years, every wooden plank is gradually replaced with a new one."],
+    [22.2, 27.75, "Not a single original plank remains. Is it still the same ship?"],
+    [28.2, 34.72, "Now imagine rebuilding another ship using all the original planks."],
+    [35.22, 39.18, "Which one is the original Ship of Theseus?"]
+  ],
+  "actors": [
+    {
+      "id": "owner",
+      "x": 258,
+      "y": 1088,
+      "scale": 2.12,
+      "view": "front-right",
+      "rig": {"renderer": "stick", "preset": "adult-man", "height": 104},
+      "appearance": {"bodyColor": "#245b8d", "headColor": "#a9d6e4", "lineWidth": 4.3, "face": "happy", "showJoints": true, "jointColor": "#4386ae"}
+    },
+    {
+      "id": "carpenter",
+      "x": 760,
+      "y": 1070,
+      "scale": 1.98,
+      "view": "right",
+      "rig": {"renderer": "stick", "preset": "adult-woman", "height": 100},
+      "appearance": {"bodyColor": "#775039", "headColor": "#efc39d", "lineWidth": 4.2, "face": "determined", "showJoints": true, "jointColor": "#99705a"},
+      "attachments": [{"id": "work-cap", "asset": "character-cap", "anchor": "head", "y": -11, "scale": 0.94, "config": {"color": "#efbb45"}}]
+    },
+    {"id": "ship-a-frame", "asset": "wooden-ship-frame", "x": 540, "y": 845},
+    {"id": "ship-b-frame", "asset": "wooden-ship-frame", "x": 540, "y": 1222},
+    {"id": "ship-a-mast", "asset": "ship-mast", "x": 502, "y": 629},
+    {"id": "ship-a-sail", "asset": "ship-sail", "x": 620, "y": 633},
+    {"id": "ship-b-mast", "asset": "ship-mast", "x": 502, "y": 1006, "visible": false},
+    {"id": "ship-b-sail", "asset": "ship-sail", "x": 620, "y": 1010, "visible": false},
+    {"id": "work-dock", "asset": "wooden-dock", "x": 540, "y": 1150},
+    {
+      "id": "repair-gangway",
+      "asset": "wooden-dock",
+      "x": 724,
+      "y": 979,
+      "scale": 0.31,
+      "appearance": {"color": "#bb8658", "trim": "#906240"}
+    },
+    {"id": "lookout", "asset": "wooden-dock", "x": 1040, "y": 913, "scale": 0.31},
+    {"id": "harbor-water", "asset": "ocean-surface", "x": 540, "y": 970, "scale": 1.13},
+    {"id": "lower-water", "asset": "ocean-surface", "x": 540, "y": 1460, "scale": 1.13},
+    {
+      "id": "evening-water",
+      "asset": "ocean-surface",
+      "x": 540,
+      "y": 800,
+      "scale": 1.13,
+      "opacity": 0,
+      "appearance": {"color": "#557f89", "trim": "#8cacaa"}
+    },
+    {
+      "id": "evening-lower-water",
+      "asset": "ocean-surface",
+      "x": 540,
+      "y": 1360,
+      "scale": 1.13,
+      "opacity": 0,
+      "appearance": {"color": "#557f89", "trim": "#8cacaa"}
+    },
+    {
+      "id": "discard-rack",
+      "asset": "wooden-plank-stack",
+      "x": 820,
+      "y": 1261,
+      "scale": 1.05,
+      "appearance": {"color": "#a16a49", "trim": "#75533c"}
+    },
+    {"id": "supply-rack", "asset": "wooden-plank-stack", "x": 275, "y": 1261, "scale": 1.05},
+    {"id": "joiners-hammer", "asset": "hammer", "x": 630, "y": 1034, "scale": 0.73, "visible": false},
+    {
+      "id": "original-01",
+      "asset": "wooden-plank",
+      "x": 289,
+      "y": 805,
+      "appearance": {"color": "#885a43", "trim": "#684632", "weathering": 0.7, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-01",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1117,
+      "appearance": {"color": "#e7ab67", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "original-02",
+      "asset": "wooden-plank",
+      "x": 457,
+      "y": 805,
+      "appearance": {"color": "#936649", "trim": "#684632", "weathering": 0.7, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-02",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1141,
+      "appearance": {"color": "#e7b775", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "original-03",
+      "asset": "wooden-plank",
+      "x": 625,
+      "y": 805,
+      "appearance": {"color": "#81543e", "trim": "#684632", "weathering": 0.7, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-03",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1165,
+      "appearance": {"color": "#d79a5a", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "original-04",
+      "asset": "wooden-plank",
+      "x": 793,
+      "y": 805,
+      "appearance": {"color": "#8d5c43", "trim": "#684632", "weathering": 0.7, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-04",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1189,
+      "appearance": {"color": "#f1bf78", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 160, "plankHeight": 40}
+    },
+    {
+      "id": "original-05",
+      "asset": "wooden-plank",
+      "x": 315,
+      "y": 850,
+      "appearance": {"color": "#936649", "trim": "#684632", "weathering": 0.7, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-05",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1213,
+      "appearance": {"color": "#e7b775", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "original-06",
+      "asset": "wooden-plank",
+      "x": 466,
+      "y": 850,
+      "appearance": {"color": "#81543e", "trim": "#684632", "weathering": 0.7, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-06",
+      "asset": "wooden-plank",
+      "x": 190,
+      "y": 1237,
+      "appearance": {"color": "#d79a5a", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "original-07",
+      "asset": "wooden-plank",
+      "x": 617,
+      "y": 850,
+      "appearance": {"color": "#8d5c43", "trim": "#684632", "weathering": 0.7, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-07",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1117,
+      "appearance": {"color": "#f1bf78", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "original-08",
+      "asset": "wooden-plank",
+      "x": 768,
+      "y": 850,
+      "appearance": {"color": "#885a43", "trim": "#684632", "weathering": 0.7, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-08",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1141,
+      "appearance": {"color": "#e7ab67", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 143, "plankHeight": 40}
+    },
+    {
+      "id": "original-09",
+      "asset": "wooden-plank",
+      "x": 348,
+      "y": 895,
+      "appearance": {"color": "#81543e", "trim": "#684632", "weathering": 0.7, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-09",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1165,
+      "appearance": {"color": "#d79a5a", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "original-10",
+      "asset": "wooden-plank",
+      "x": 478,
+      "y": 895,
+      "appearance": {"color": "#8d5c43", "trim": "#684632", "weathering": 0.7, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-10",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1189,
+      "appearance": {"color": "#f1bf78", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "original-11",
+      "asset": "wooden-plank",
+      "x": 608,
+      "y": 895,
+      "appearance": {"color": "#885a43", "trim": "#684632", "weathering": 0.7, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-11",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1213,
+      "appearance": {"color": "#e7ab67", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "original-12",
+      "asset": "wooden-plank",
+      "x": 738,
+      "y": 895,
+      "appearance": {"color": "#936649", "trim": "#684632", "weathering": 1, "plankWidth": 123, "plankHeight": 40}
+    },
+    {
+      "id": "replacement-12",
+      "asset": "wooden-plank",
+      "x": 369,
+      "y": 1237,
+      "appearance": {"color": "#e7b775", "trim": "#aa744a", "weathering": 0.14, "plankWidth": 123, "plankHeight": 40}
+    }
+  ],
+  "interaction": {
+    "anchors": {
+      "ship-a-frame": {"mast": [-38, -216], "sail": [80, -212], "board-01": [-251, -40], "board-02": [-83, -40], "board-03": [85, -40], "board-04": [253, -40], "board-05": [-225, 5], "board-06": [-74, 5], "board-07": [77, 5], "board-08": [228, 5], "board-09": [-192, 50], "board-10": [-62, 50], "board-11": [68, 50], "board-12": [198, 50]},
+      "ship-b-frame": {"board-01": [-251, -40], "board-02": [-83, -40], "board-03": [85, -40], "board-04": [253, -40], "board-05": [-225, 5], "board-06": [-74, 5], "board-07": [77, 5], "board-08": [228, 5], "board-09": [-192, 50], "board-10": [-62, 50], "board-11": [68, 50], "board-12": [198, 50]},
+      "discard-rack": {
+        "board-01": [-76.1905, -137.1429],
+        "board-02": [-76.1905, -114.2857],
+        "board-03": [-76.1905, -91.4286],
+        "board-04": [-76.1905, -68.5714],
+        "board-05": [-76.1905, -45.7143],
+        "board-06": [-76.1905, -22.8571],
+        "board-07": [95.2381, -137.1429],
+        "board-08": [95.2381, -114.2857],
+        "board-09": [95.2381, -91.4286],
+        "board-10": [95.2381, -68.5714],
+        "board-11": [95.2381, -45.7143],
+        "board-12": [95.2381, -22.8571]
+      }
+    }
+  },
+  "camera": {"minZoom": 1, "maxZoom": 1.2, "bounds": {"minX": 0, "minY": 0, "maxX": 1080, "maxY": 1920}},
+  "scenes": [
+    {
+      "id": "original-ship",
+      "start": 0,
+      "end": 5,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cae7de"], [0.54, "#f3eed9"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": 0}, {"actor": "harbor-water", "x": 0, "y": 0}]},
+        {"zIndex": -4, "elements": [{"actor": "work-dock", "x": 0, "y": 0}]},
+        {"zIndex": -3, "elements": []},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": 0}, {"actor": "ship-a-sail", "x": 0, "y": 0}, {"actor": "ship-a-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 0},
+            {"actor": "original-02", "x": 0, "y": 0},
+            {"actor": "original-03", "x": 0, "y": 0},
+            {"actor": "original-04", "x": 0, "y": 0},
+            {"actor": "original-05", "x": 0, "y": 0},
+            {"actor": "original-06", "x": 0, "y": 0},
+            {"actor": "original-07", "x": 0, "y": 0},
+            {"actor": "original-08", "x": 0, "y": 0},
+            {"actor": "original-09", "x": 0, "y": 0},
+            {"actor": "original-10", "x": 0, "y": 0},
+            {"actor": "original-11", "x": 0, "y": 0},
+            {"actor": "original-12", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "owner", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "first-replacement",
+      "start": 5,
+      "end": 12,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cae7de"], [0.54, "#f3eed9"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": 0}, {"actor": "harbor-water", "x": 0, "y": 0}]},
+        {"zIndex": -4, "elements": [{"actor": "work-dock", "x": 0, "y": 0}, {"actor": "repair-gangway", "x": 0, "y": 0}]},
+        {"zIndex": -3, "elements": [{"actor": "discard-rack", "x": 0, "y": 0}, {"actor": "supply-rack", "x": 0, "y": 0}]},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": 0}, {"actor": "ship-a-sail", "x": 0, "y": 0}, {"actor": "ship-a-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 0},
+            {"actor": "original-02", "x": 0, "y": 0},
+            {"actor": "original-03", "x": 0, "y": 0},
+            {"actor": "original-04", "x": 0, "y": 0},
+            {"actor": "original-05", "x": 0, "y": 0},
+            {"actor": "original-06", "x": 0, "y": 0},
+            {"actor": "original-07", "x": 0, "y": 0},
+            {"actor": "original-08", "x": 0, "y": 0},
+            {"actor": "original-09", "x": 0, "y": 0},
+            {"actor": "original-10", "x": 0, "y": 0},
+            {"actor": "original-11", "x": 0, "y": 0},
+            {"actor": "original-12", "x": 0, "y": 0},
+            {"actor": "replacement-01", "x": 0, "y": 0},
+            {"actor": "replacement-02", "x": 0, "y": 0},
+            {"actor": "replacement-03", "x": 0, "y": 0},
+            {"actor": "replacement-04", "x": 0, "y": 0},
+            {"actor": "replacement-05", "x": 0, "y": 0},
+            {"actor": "replacement-06", "x": 0, "y": 0},
+            {"actor": "replacement-07", "x": 0, "y": 0},
+            {"actor": "replacement-08", "x": 0, "y": 0},
+            {"actor": "replacement-09", "x": 0, "y": 0},
+            {"actor": "replacement-10", "x": 0, "y": 0},
+            {"actor": "replacement-11", "x": 0, "y": 0},
+            {"actor": "replacement-12", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "owner", "x": 0, "y": 0}, {"actor": "carpenter", "x": 0, "y": 0}, {"actor": "joiners-hammer", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "passage-of-time",
+      "start": 12,
+      "end": 22,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cae7de"], [0.54, "#f3eed9"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": 0}, {"actor": "harbor-water", "x": 0, "y": 0}]},
+        {"zIndex": -4, "elements": [{"actor": "work-dock", "x": 0, "y": 0}, {"actor": "repair-gangway", "x": 0, "y": 0}]},
+        {"zIndex": -3, "elements": [{"actor": "discard-rack", "x": 0, "y": 0}, {"actor": "supply-rack", "x": 0, "y": 0}]},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": 0}, {"actor": "ship-a-sail", "x": 0, "y": 0}, {"actor": "ship-a-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 0},
+            {"actor": "original-02", "x": 0, "y": 0},
+            {"actor": "original-03", "x": 0, "y": 0},
+            {"actor": "original-04", "x": 0, "y": 0},
+            {"actor": "original-05", "x": 0, "y": 0},
+            {"actor": "original-06", "x": 0, "y": 0},
+            {"actor": "original-07", "x": 0, "y": 0},
+            {"actor": "original-08", "x": 0, "y": 0},
+            {"actor": "original-09", "x": 0, "y": 0},
+            {"actor": "original-10", "x": 0, "y": 0},
+            {"actor": "original-11", "x": 0, "y": 0},
+            {"actor": "original-12", "x": 0, "y": 0},
+            {"actor": "replacement-01", "x": 0, "y": 0},
+            {"actor": "replacement-02", "x": 0, "y": 0},
+            {"actor": "replacement-03", "x": 0, "y": 0},
+            {"actor": "replacement-04", "x": 0, "y": 0},
+            {"actor": "replacement-05", "x": 0, "y": 0},
+            {"actor": "replacement-06", "x": 0, "y": 0},
+            {"actor": "replacement-07", "x": 0, "y": 0},
+            {"actor": "replacement-08", "x": 0, "y": 0},
+            {"actor": "replacement-09", "x": 0, "y": 0},
+            {"actor": "replacement-10", "x": 0, "y": 0},
+            {"actor": "replacement-11", "x": 0, "y": 0},
+            {"actor": "replacement-12", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "owner", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "all-new-planks",
+      "start": 22,
+      "end": 28,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cae7de"], [0.54, "#f3eed9"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": 0}, {"actor": "harbor-water", "x": 0, "y": 0}]},
+        {"zIndex": -4, "elements": [{"actor": "work-dock", "x": 0, "y": 0}, {"actor": "repair-gangway", "x": 0, "y": 0}]},
+        {"zIndex": -3, "elements": [{"actor": "discard-rack", "x": 0, "y": 0}, {"actor": "supply-rack", "x": 0, "y": 0}]},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": 0}, {"actor": "ship-a-sail", "x": 0, "y": 0}, {"actor": "ship-a-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 0},
+            {"actor": "original-02", "x": 0, "y": 0},
+            {"actor": "original-03", "x": 0, "y": 0},
+            {"actor": "original-04", "x": 0, "y": 0},
+            {"actor": "original-05", "x": 0, "y": 0},
+            {"actor": "original-06", "x": 0, "y": 0},
+            {"actor": "original-07", "x": 0, "y": 0},
+            {"actor": "original-08", "x": 0, "y": 0},
+            {"actor": "original-09", "x": 0, "y": 0},
+            {"actor": "original-10", "x": 0, "y": 0},
+            {"actor": "original-11", "x": 0, "y": 0},
+            {"actor": "original-12", "x": 0, "y": 0},
+            {"actor": "replacement-01", "x": 0, "y": 0},
+            {"actor": "replacement-02", "x": 0, "y": 0},
+            {"actor": "replacement-03", "x": 0, "y": 0},
+            {"actor": "replacement-04", "x": 0, "y": 0},
+            {"actor": "replacement-05", "x": 0, "y": 0},
+            {"actor": "replacement-06", "x": 0, "y": 0},
+            {"actor": "replacement-07", "x": 0, "y": 0},
+            {"actor": "replacement-08", "x": 0, "y": 0},
+            {"actor": "replacement-09", "x": 0, "y": 0},
+            {"actor": "replacement-10", "x": 0, "y": 0},
+            {"actor": "replacement-11", "x": 0, "y": 0},
+            {"actor": "replacement-12", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "owner", "x": 0, "y": 0}]}
+      ],
+      "camera": {"x": 540, "y": 980, "zoom": 1.06}
+    },
+    {
+      "id": "reconstruction",
+      "start": 28,
+      "end": 35,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cae7de"], [0.54, "#f3eed9"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": -100}, {"actor": "harbor-water", "x": 0, "y": -170}]},
+        {"zIndex": -4, "elements": [{"actor": "work-dock", "x": 0, "y": 417}, {"actor": "discard-rack", "x": 0, "y": 285}]},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": -180}, {"actor": "ship-a-sail", "x": 0, "y": -180}, {"actor": "ship-a-mast", "x": 0, "y": -180}, {"actor": "ship-b-frame", "x": 0, "y": 0}, {"actor": "ship-b-sail", "x": 0, "y": 0}, {"actor": "ship-b-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 285},
+            {"actor": "original-02", "x": 0, "y": 285},
+            {"actor": "original-03", "x": 0, "y": 285},
+            {"actor": "original-04", "x": 0, "y": 285},
+            {"actor": "original-05", "x": 0, "y": 285},
+            {"actor": "original-06", "x": 0, "y": 285},
+            {"actor": "original-07", "x": 0, "y": 285},
+            {"actor": "original-08", "x": 0, "y": 285},
+            {"actor": "original-09", "x": 0, "y": 285},
+            {"actor": "original-10", "x": 0, "y": 285},
+            {"actor": "original-11", "x": 0, "y": 285},
+            {"actor": "original-12", "x": 0, "y": 285},
+            {"actor": "replacement-01", "x": 0, "y": -180},
+            {"actor": "replacement-02", "x": 0, "y": -180},
+            {"actor": "replacement-03", "x": 0, "y": -180},
+            {"actor": "replacement-04", "x": 0, "y": -180},
+            {"actor": "replacement-05", "x": 0, "y": -180},
+            {"actor": "replacement-06", "x": 0, "y": -180},
+            {"actor": "replacement-07", "x": 0, "y": -180},
+            {"actor": "replacement-08", "x": 0, "y": -180},
+            {"actor": "replacement-09", "x": 0, "y": -180},
+            {"actor": "replacement-10", "x": 0, "y": -180},
+            {"actor": "replacement-11", "x": 0, "y": -180},
+            {"actor": "replacement-12", "x": 0, "y": -180}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "carpenter", "x": 234, "y": 462}, {"actor": "joiners-hammer", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "final-question",
+      "start": 35,
+      "end": 40,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#b1d2cd"], [0.54, "#e4e6d3"], [0.88, "#8bc3c0"], [1, "#8bc3c0"]]},
+      "layers": [
+        {"zIndex": -8, "elements": [{"actor": "lower-water", "x": 0, "y": -100}, {"actor": "harbor-water", "x": 0, "y": -170}, {"actor": "evening-lower-water", "x": 0, "y": 0}, {"actor": "evening-water", "x": 0, "y": 0}]},
+        {"zIndex": -4, "elements": [{"actor": "lookout", "x": 0, "y": 0}]},
+        {"zIndex": 0, "elements": [{"actor": "ship-a-frame", "x": 0, "y": -180}, {"actor": "ship-a-sail", "x": 0, "y": -180}, {"actor": "ship-a-mast", "x": 0, "y": -180}, {"actor": "ship-b-frame", "x": 0, "y": 0}, {"actor": "ship-b-sail", "x": 0, "y": 0}, {"actor": "ship-b-mast", "x": 0, "y": 0}]},
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "original-01", "x": 0, "y": 285},
+            {"actor": "original-02", "x": 0, "y": 285},
+            {"actor": "original-03", "x": 0, "y": 285},
+            {"actor": "original-04", "x": 0, "y": 285},
+            {"actor": "original-05", "x": 0, "y": 285},
+            {"actor": "original-06", "x": 0, "y": 285},
+            {"actor": "original-07", "x": 0, "y": 285},
+            {"actor": "original-08", "x": 0, "y": 285},
+            {"actor": "original-09", "x": 0, "y": 285},
+            {"actor": "original-10", "x": 0, "y": 285},
+            {"actor": "original-11", "x": 0, "y": 285},
+            {"actor": "original-12", "x": 0, "y": 285},
+            {"actor": "replacement-01", "x": 0, "y": -180},
+            {"actor": "replacement-02", "x": 0, "y": -180},
+            {"actor": "replacement-03", "x": 0, "y": -180},
+            {"actor": "replacement-04", "x": 0, "y": -180},
+            {"actor": "replacement-05", "x": 0, "y": -180},
+            {"actor": "replacement-06", "x": 0, "y": -180},
+            {"actor": "replacement-07", "x": 0, "y": -180},
+            {"actor": "replacement-08", "x": 0, "y": -180},
+            {"actor": "replacement-09", "x": 0, "y": -180},
+            {"actor": "replacement-10", "x": 0, "y": -180},
+            {"actor": "replacement-11", "x": 0, "y": -180},
+            {"actor": "replacement-12", "x": 0, "y": -180}
+          ]
+        },
+        {"zIndex": 2, "elements": [{"actor": "owner", "x": 634, "y": -180}]}
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {"id": "rig-mast", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "ship-a-mast", "sourceAnchor": "mast", "attachment": {"depth": 0.01}}},
+      {"id": "rig-sail", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "ship-a-sail", "sourceAnchor": "sail", "attachment": {"depth": 0.01}}},
+      {"id": "harbor-rock", "type": "rotate", "actor": "ship-a-frame", "start": 0, "duration": 5, "params": {"keyframes": [{"at": 0, "state": {"rotation": 0}}, {"at": 0.23, "state": {"rotation": 0.016}}, {"at": 0.5, "state": {"rotation": 0}}, {"at": 0.72, "state": {"rotation": -0.015}}, {"at": 1, "state": {"rotation": 0}}], "easing": "ease-in-out"}},
+      {
+        "id": "water-drift",
+        "type": "move",
+        "actor": "harbor-water",
+        "start": 0,
+        "duration": 5,
+        "repeat": 7,
+        "params": {"keyframes": [{"at": 0, "state": {"x": 540, "y": 970}}, {"at": 0.25, "state": {"x": 559, "y": 966}}, {"at": 0.5, "state": {"x": 540, "y": 970}}, {"at": 0.75, "state": {"x": 522, "y": 974}}, {"at": 1, "state": {"x": 540, "y": 970}}], "easing": "ease-in-out"}
+      },
+      {"id": "opening-zoom", "type": "camera", "start": 0, "duration": 5, "params": {"mode": "zoom", "to": 1.06, "easing": "ease-in-out"}},
+      {"id": "step-to-the-water", "type": "walk", "actor": "owner", "start": 0.18, "duration": 1.14, "params": {"to": [308, 1088], "autoFace": false, "easing": "ease-in-out"}},
+      {"id": "proud-point", "type": "pose", "actor": "owner", "start": 0.8, "duration": 2.8, "params": {"to": "pointing"}},
+      {"id": "opening-title", "type": "text", "start": 0, "duration": 5, "params": {"text": "SHIP OF THESEUS", "x": 540, "y": 215, "size": 76, "color": "#153e43", "maxWidth": 872}},
+      {"id": "opening-premise", "type": "text", "start": 0, "duration": 5, "params": {"text": "A ship made of 12 wooden planks", "x": 540, "y": 320, "size": 44, "color": "#315d60", "maxWidth": 872}},
+      {"id": "original-mount-board-01", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-01", "sourceAnchor": "board-01", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-02", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-02", "sourceAnchor": "board-02", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-03", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-03", "sourceAnchor": "board-03", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-04", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-04", "sourceAnchor": "board-04", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-05", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-05", "sourceAnchor": "board-05", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-06", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-06", "sourceAnchor": "board-06", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-07", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-07", "sourceAnchor": "board-07", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-08", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-08", "sourceAnchor": "board-08", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-09", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-09", "sourceAnchor": "board-09", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-10", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-10", "sourceAnchor": "board-10", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-11", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-11", "sourceAnchor": "board-11", "attachment": {"depth": 0.1}}},
+      {"id": "original-mount-board-12", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "attach", "target": "original-12", "sourceAnchor": "board-12", "attachment": {"depth": 0.1}}},
+      {"id": "repair-title", "type": "text", "start": 5, "duration": 7, "params": {"text": "ONE DAMAGED PLANK", "x": 540, "y": 215, "size": 63, "color": "#153e43", "maxWidth": 872}},
+      {"id": "repair-copy", "type": "text", "start": 5, "duration": 5.86, "params": {"text": "Remove it. Fit a new one.", "x": 540, "y": 315, "size": 43, "color": "#315d60", "maxWidth": 872}},
+      {"id": "first-count", "type": "text", "start": 10.86, "duration": 1.14, "params": {"text": "REPLACED   1 / 12", "x": 540, "y": 325, "size": 56, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {"id": "damage-highlight", "type": "effect", "start": 5, "duration": 0.47, "params": {"color": "#f4be61", "opacity": 0.62, "rect": [671, 871, 135, 49], "space": "world"}},
+      {"id": "release-damaged-board", "type": "interaction", "actor": "ship-a-frame", "start": 5.27, "duration": 0, "params": {"kind": "detach", "target": "original-12"}},
+      {"id": "lift-damaged-board", "type": "interaction", "actor": "carpenter", "start": 5.27, "duration": 1.07, "params": {"kind": "pick-up", "target": "original-12", "hand": "right", "targetAnchor": "grip", "childAnchor": "grip", "attachment": {"inheritRotation": false, "depth": 0.18}}},
+      {"id": "walk-to-storage", "type": "walk", "actor": "carpenter", "start": 6.34, "duration": 0.74, "params": {"to": [936, 1214], "autoFace": false, "easing": "ease-in-out"}},
+      {"id": "carry-to-storage", "type": "interaction", "actor": "carpenter", "start": 6.34, "duration": 0.74, "params": {"kind": "carry", "target": "original-12", "hand": "right"}},
+      {"id": "store-damaged-board", "type": "interaction", "actor": "carpenter", "start": 7.08, "duration": 0.72, "params": {"kind": "place-on-surface", "target": "discard-rack", "item": "original-12", "hand": "right", "targetAnchor": "board-12", "childAnchor": "grip", "attachment": {"inheritRotation": false, "depth": 0.1}}},
+      {"id": "cross-the-dock", "type": "walk", "actor": "carpenter", "start": 7.8, "duration": 0.71, "params": {"to": [416, 1215], "autoFace": false, "easing": "ease-in-out", "initial": {"view": "left"}, "final": {"view": "left"}}},
+      {"id": "turn-to-the-hull", "type": "pose", "actor": "carpenter", "start": 8.51, "duration": 0.13, "params": {"to": "turning", "final": {"view": "right"}}},
+      {"id": "lift-replacement-board", "type": "interaction", "actor": "carpenter", "start": 8.64, "duration": 0.84, "params": {"kind": "pick-up", "target": "replacement-12", "hand": "right", "targetAnchor": "grip", "childAnchor": "grip", "attachment": {"inheritRotation": false, "depth": 0.18}}},
+      {"id": "walk-to-hull", "type": "walk", "actor": "carpenter", "start": 9.48, "duration": 0.77, "params": {"to": [701, 1000], "autoFace": false, "easing": "ease-in-out"}},
+      {"id": "carry-to-hull", "type": "interaction", "actor": "carpenter", "start": 9.48, "duration": 0.77, "params": {"kind": "carry", "target": "replacement-12", "hand": "right"}},
+      {"id": "install-first-board", "type": "interaction", "actor": "carpenter", "start": 10.25, "duration": 0.89, "params": {"kind": "place-on-surface", "target": "ship-a-frame", "item": "replacement-12", "hand": "right", "targetAnchor": "board-12", "childAnchor": "grip", "attachment": {"inheritRotation": false, "depth": 0.1}}},
+      {"id": "grip-hammer", "type": "interaction", "actor": "carpenter", "start": 11.14, "duration": 0, "params": {"kind": "attach", "target": "joiners-hammer", "sourceAnchor": "right-hand", "childAnchor": "grip", "attachment": {"rotation": 0.45, "depth": 0.28}}},
+      {"id": "show-hammer", "type": "appear", "actor": "joiners-hammer", "start": 11.14, "duration": 0.08},
+      {"id": "tap-the-plank", "type": "pose", "actor": "carpenter", "start": 11.14, "duration": 0.82, "params": {"to": "hammering", "rig": {"cycleDuration": 0.4}}},
+      {"id": "storage-label", "type": "text", "start": 5, "duration": 17, "params": {"text": "REMOVED PLANKS", "x": 820, "y": 1397, "size": 43, "color": "#153e43", "maxWidth": 393, "background": "#e7e7d1"}},
+      {"id": "supply-label", "type": "text", "start": 5, "duration": 17, "params": {"text": "NEW PLANKS", "x": 275, "y": 1397, "size": 43, "color": "#153e43", "maxWidth": 380, "background": "#e7e7d1"}},
+      {"id": "years-title", "type": "text", "start": 12, "duration": 10, "params": {"text": "YEARS PASS", "x": 540, "y": 215, "size": 76, "color": "#153e43", "maxWidth": 872}},
+      {"id": "years-caption", "type": "text", "start": 12, "duration": 10, "params": {"text": "One plank at a time", "x": 540, "y": 310, "size": 48, "color": "#315d60", "maxWidth": 872}},
+      {
+        "id": "replace-01",
+        "type": "parallel",
+        "start": 12.11,
+        "actions": [
+          {"id": "unpin-01", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-01"}},
+          {"id": "archive-01", "type": "move", "actor": "original-01", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [289, 805], "control": [514, 730], "to": [740, 1117]}, "easing": "ease-in-out"}},
+          {"id": "fit-01", "type": "move", "actor": "replacement-01", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1117], "control": [240, 719], "to": [289, 805]}, "easing": "ease-in-out"}},
+          {"id": "fasten-01", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-01", "sourceAnchor": "board-01", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-01", "type": "text", "start": 12, "duration": 0.86, "params": {"text": "REPLACED   1 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-02",
+        "type": "parallel",
+        "start": 12.94,
+        "actions": [
+          {"id": "unpin-02", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-02"}},
+          {"id": "archive-02", "type": "move", "actor": "original-02", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [457, 805], "control": [598, 730], "to": [740, 1141]}, "easing": "ease-in-out"}},
+          {"id": "fit-02", "type": "move", "actor": "replacement-02", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1141], "control": [324, 719], "to": [457, 805]}, "easing": "ease-in-out"}},
+          {"id": "fasten-02", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-02", "sourceAnchor": "board-02", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-02", "type": "text", "start": 12.86, "duration": 0.83, "params": {"text": "REPLACED   2 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-03",
+        "type": "parallel",
+        "start": 13.77,
+        "actions": [
+          {"id": "unpin-03", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-03"}},
+          {"id": "archive-03", "type": "move", "actor": "original-03", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [625, 805], "control": [682, 730], "to": [740, 1165]}, "easing": "ease-in-out"}},
+          {"id": "fit-03", "type": "move", "actor": "replacement-03", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1165], "control": [408, 719], "to": [625, 805]}, "easing": "ease-in-out"}},
+          {"id": "fasten-03", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-03", "sourceAnchor": "board-03", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-03", "type": "text", "start": 13.69, "duration": 0.83, "params": {"text": "REPLACED   3 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-04",
+        "type": "parallel",
+        "start": 14.6,
+        "actions": [
+          {"id": "unpin-04", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-04"}},
+          {"id": "archive-04", "type": "move", "actor": "original-04", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [793, 805], "control": [766, 730], "to": [740, 1189]}, "easing": "ease-in-out"}},
+          {"id": "fit-04", "type": "move", "actor": "replacement-04", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1189], "control": [492, 719], "to": [793, 805]}, "easing": "ease-in-out"}},
+          {"id": "fasten-04", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-04", "sourceAnchor": "board-04", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-04", "type": "text", "start": 14.52, "duration": 0.83, "params": {"text": "REPLACED   4 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-05",
+        "type": "parallel",
+        "start": 15.43,
+        "actions": [
+          {"id": "unpin-05", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-05"}},
+          {"id": "archive-05", "type": "move", "actor": "original-05", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [315, 850], "control": [528, 775], "to": [740, 1213]}, "easing": "ease-in-out"}},
+          {"id": "fit-05", "type": "move", "actor": "replacement-05", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1213], "control": [252, 764], "to": [315, 850]}, "easing": "ease-in-out"}},
+          {"id": "fasten-05", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-05", "sourceAnchor": "board-05", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-05", "type": "text", "start": 15.35, "duration": 0.83, "params": {"text": "REPLACED   5 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-06",
+        "type": "parallel",
+        "start": 16.26,
+        "actions": [
+          {"id": "unpin-06", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-06"}},
+          {"id": "archive-06", "type": "move", "actor": "original-06", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [466, 850], "control": [603, 775], "to": [740, 1237]}, "easing": "ease-in-out"}},
+          {"id": "fit-06", "type": "move", "actor": "replacement-06", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [190, 1237], "control": [328, 764], "to": [466, 850]}, "easing": "ease-in-out"}},
+          {"id": "fasten-06", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-06", "sourceAnchor": "board-06", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-06", "type": "text", "start": 16.18, "duration": 0.83, "params": {"text": "REPLACED   6 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-07",
+        "type": "parallel",
+        "start": 17.09,
+        "actions": [
+          {"id": "unpin-07", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-07"}},
+          {"id": "archive-07", "type": "move", "actor": "original-07", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [617, 850], "control": [768, 775], "to": [920, 1117]}, "easing": "ease-in-out"}},
+          {"id": "fit-07", "type": "move", "actor": "replacement-07", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [369, 1117], "control": [493, 764], "to": [617, 850]}, "easing": "ease-in-out"}},
+          {"id": "fasten-07", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-07", "sourceAnchor": "board-07", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-07", "type": "text", "start": 17.01, "duration": 0.83, "params": {"text": "REPLACED   7 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-08",
+        "type": "parallel",
+        "start": 17.92,
+        "actions": [
+          {"id": "unpin-08", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-08"}},
+          {"id": "archive-08", "type": "move", "actor": "original-08", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [768, 850], "control": [844, 775], "to": [920, 1141]}, "easing": "ease-in-out"}},
+          {"id": "fit-08", "type": "move", "actor": "replacement-08", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [369, 1141], "control": [568, 764], "to": [768, 850]}, "easing": "ease-in-out"}},
+          {"id": "fasten-08", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-08", "sourceAnchor": "board-08", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-08", "type": "text", "start": 17.84, "duration": 0.83, "params": {"text": "REPLACED   8 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-09",
+        "type": "parallel",
+        "start": 18.75,
+        "actions": [
+          {"id": "unpin-09", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-09"}},
+          {"id": "archive-09", "type": "move", "actor": "original-09", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [348, 895], "control": [634, 820], "to": [920, 1165]}, "easing": "ease-in-out"}},
+          {"id": "fit-09", "type": "move", "actor": "replacement-09", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [369, 1165], "control": [358, 809], "to": [348, 895]}, "easing": "ease-in-out"}},
+          {"id": "fasten-09", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-09", "sourceAnchor": "board-09", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-09", "type": "text", "start": 18.67, "duration": 0.83, "params": {"text": "REPLACED   9 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-10",
+        "type": "parallel",
+        "start": 19.58,
+        "actions": [
+          {"id": "unpin-10", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-10"}},
+          {"id": "archive-10", "type": "move", "actor": "original-10", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [478, 895], "control": [699, 820], "to": [920, 1189]}, "easing": "ease-in-out"}},
+          {"id": "fit-10", "type": "move", "actor": "replacement-10", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [369, 1189], "control": [424, 809], "to": [478, 895]}, "easing": "ease-in-out"}},
+          {"id": "fasten-10", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-10", "sourceAnchor": "board-10", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-10", "type": "text", "start": 19.5, "duration": 0.83, "params": {"text": "REPLACED   10 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "replace-11",
+        "type": "parallel",
+        "start": 20.41,
+        "actions": [
+          {"id": "unpin-11", "type": "interaction", "actor": "ship-a-frame", "start": 0, "duration": 0, "params": {"kind": "detach", "target": "original-11"}},
+          {"id": "archive-11", "type": "move", "actor": "original-11", "start": 0, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [608, 895], "control": [764, 820], "to": [920, 1213]}, "easing": "ease-in-out"}},
+          {"id": "fit-11", "type": "move", "actor": "replacement-11", "start": 0.19, "duration": 0.56, "params": {"path": {"type": "quadratic", "from": [369, 1213], "control": [488, 809], "to": [608, 895]}, "easing": "ease-in-out"}},
+          {"id": "fasten-11", "type": "interaction", "actor": "ship-a-frame", "start": 0.75, "duration": 0, "params": {"kind": "attach", "target": "replacement-11", "sourceAnchor": "board-11", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "count-11", "type": "text", "start": 20.33, "duration": 0.83, "params": {"text": "REPLACED   11 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {"id": "count-12", "type": "text", "start": 21.16, "duration": 0.84, "params": {"text": "REPLACED   12 / 12", "x": 540, "y": 410, "size": 53, "color": "#ffffff", "maxWidth": 872, "background": "#215259"}},
+      {
+        "id": "daylight-cycle-1",
+        "type": "parallel",
+        "start": 13.3,
+        "actions": [{"id": "dusk-1", "type": "effect", "start": 0, "duration": 1.35, "direction": "reverse", "params": {"color": "#183450", "opacity": 0.66, "space": "world"}}, {"id": "dawn-1", "type": "effect", "start": 1.35, "duration": 1.65, "params": {"color": "#183450", "opacity": 0.66, "space": "world"}}]
+      },
+      {
+        "id": "daylight-cycle-2",
+        "type": "parallel",
+        "start": 17.4,
+        "actions": [{"id": "dusk-2", "type": "effect", "start": 0, "duration": 1.35, "direction": "reverse", "params": {"color": "#183450", "opacity": 0.66, "space": "world"}}, {"id": "dawn-2", "type": "effect", "start": 1.35, "duration": 1.65, "params": {"color": "#183450", "opacity": 0.66, "space": "world"}}]
+      },
+      {"id": "reveal-title", "type": "text", "start": 22, "duration": 6, "params": {"text": "THE SAME SHIP?", "x": 540, "y": 175, "size": 73, "color": "#153e43", "maxWidth": 872}},
+      {"id": "original-total", "type": "text", "start": 22, "duration": 6, "params": {"text": "Original planks: 0/12", "x": 540, "y": 273, "size": 52, "color": "#153e43", "maxWidth": 872}},
+      {"id": "replacement-total", "type": "text", "start": 22, "duration": 6, "params": {"text": "Replacement planks: 12/12", "x": 540, "y": 350, "size": 52, "color": "#153e43", "maxWidth": 872}},
+      {"id": "owner-thinks", "type": "pose", "actor": "owner", "start": 22.12, "duration": 5.6, "params": {"to": "thinking", "initial": {"view": "front", "expression": "confused"}, "final": {"view": "front"}}},
+      {"id": "reaction-shot", "type": "camera", "start": 24.35, "duration": 2.7, "params": {"mode": "zoom", "to": 1.16, "easing": "ease-in-out"}},
+      {"id": "rebuild-title", "type": "text", "start": 28, "duration": 7, "params": {"text": "REBUILD THE ORIGINALS", "x": 540, "y": 175, "size": 64, "color": "#153e43", "maxWidth": 872}},
+      {"id": "rebuild-copy", "type": "text", "start": 28, "duration": 6.46, "params": {"text": "Every discarded plank goes into Ship B.", "x": 540, "y": 249, "size": 41, "color": "#315d60", "maxWidth": 872}},
+      {"id": "recover-first-board", "type": "interaction", "actor": "discard-rack", "start": 28.16, "duration": 0, "params": {"kind": "detach", "target": "original-12"}},
+      {"id": "assembly-work", "type": "pose", "actor": "carpenter", "start": 28.12, "duration": 5.8, "params": {"to": "hammering", "rig": {"cycleDuration": 0.72}}},
+      {
+        "id": "rebuild-01",
+        "type": "parallel",
+        "start": 28.28,
+        "actions": [
+          {"id": "recover-01", "type": "move", "actor": "original-01", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1117], "control": [514, 811], "to": [289, 897]}, "easing": "ease-in-out"}},
+          {"id": "repin-01", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-01", "sourceAnchor": "board-01", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-02",
+        "type": "parallel",
+        "start": 28.75,
+        "actions": [
+          {"id": "recover-02", "type": "move", "actor": "original-02", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1141], "control": [598, 811], "to": [457, 897]}, "easing": "ease-in-out"}},
+          {"id": "repin-02", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-02", "sourceAnchor": "board-02", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-03",
+        "type": "parallel",
+        "start": 29.22,
+        "actions": [
+          {"id": "recover-03", "type": "move", "actor": "original-03", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1165], "control": [682, 811], "to": [625, 897]}, "easing": "ease-in-out"}},
+          {"id": "repin-03", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-03", "sourceAnchor": "board-03", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-04",
+        "type": "parallel",
+        "start": 29.69,
+        "actions": [
+          {"id": "recover-04", "type": "move", "actor": "original-04", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1189], "control": [766, 811], "to": [793, 897]}, "easing": "ease-in-out"}},
+          {"id": "repin-04", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-04", "sourceAnchor": "board-04", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-05",
+        "type": "parallel",
+        "start": 30.16,
+        "actions": [
+          {"id": "recover-05", "type": "move", "actor": "original-05", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1213], "control": [528, 856], "to": [315, 942]}, "easing": "ease-in-out"}},
+          {"id": "repin-05", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-05", "sourceAnchor": "board-05", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-06",
+        "type": "parallel",
+        "start": 30.63,
+        "actions": [
+          {"id": "recover-06", "type": "move", "actor": "original-06", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [740, 1237], "control": [603, 856], "to": [466, 942]}, "easing": "ease-in-out"}},
+          {"id": "repin-06", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-06", "sourceAnchor": "board-06", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-07",
+        "type": "parallel",
+        "start": 31.1,
+        "actions": [
+          {"id": "recover-07", "type": "move", "actor": "original-07", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [920, 1117], "control": [768, 856], "to": [617, 942]}, "easing": "ease-in-out"}},
+          {"id": "repin-07", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-07", "sourceAnchor": "board-07", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-08",
+        "type": "parallel",
+        "start": 31.57,
+        "actions": [
+          {"id": "recover-08", "type": "move", "actor": "original-08", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [920, 1141], "control": [844, 856], "to": [768, 942]}, "easing": "ease-in-out"}},
+          {"id": "repin-08", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-08", "sourceAnchor": "board-08", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-09",
+        "type": "parallel",
+        "start": 32.04,
+        "actions": [
+          {"id": "recover-09", "type": "move", "actor": "original-09", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [920, 1165], "control": [634, 901], "to": [348, 987]}, "easing": "ease-in-out"}},
+          {"id": "repin-09", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-09", "sourceAnchor": "board-09", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-10",
+        "type": "parallel",
+        "start": 32.51,
+        "actions": [
+          {"id": "recover-10", "type": "move", "actor": "original-10", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [920, 1189], "control": [699, 901], "to": [478, 987]}, "easing": "ease-in-out"}},
+          {"id": "repin-10", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-10", "sourceAnchor": "board-10", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-11",
+        "type": "parallel",
+        "start": 32.98,
+        "actions": [
+          {"id": "recover-11", "type": "move", "actor": "original-11", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [920, 1213], "control": [764, 901], "to": [608, 987]}, "easing": "ease-in-out"}},
+          {"id": "repin-11", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-11", "sourceAnchor": "board-11", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {
+        "id": "rebuild-12",
+        "type": "parallel",
+        "start": 33.45,
+        "actions": [
+          {"id": "recover-12", "type": "move", "actor": "original-12", "start": 0, "duration": 0.44, "params": {"path": {"type": "quadratic", "from": [738, 895], "control": [647, 559], "to": [556, 645]}, "easing": "ease-in-out"}},
+          {"id": "repin-12", "type": "interaction", "actor": "ship-b-frame", "start": 0.44, "duration": 0, "params": {"kind": "attach", "target": "original-12", "sourceAnchor": "board-12", "attachment": {"depth": 0.1}}}
+        ]
+      },
+      {"id": "rig-second-mast", "type": "appear", "actor": "ship-b-mast", "start": 33.87, "duration": 0.4},
+      {"id": "rig-second-sail", "type": "appear", "actor": "ship-b-sail", "start": 33.94, "duration": 0.42},
+      {"id": "upper-label", "type": "text", "start": 28, "duration": 12, "params": {"text": "Ship A — Continuous history, new planks.", "x": 540, "y": 805, "size": 39, "color": "#f7f1df", "maxWidth": 872, "background": "#24545c"}},
+      {"id": "lower-label", "type": "text", "start": 34.46, "duration": 5.54, "params": {"text": "Ship B — Reconstructed, original planks.", "x": 540, "y": 1375, "size": 39, "color": "#f7f1df", "maxWidth": 872, "background": "#24545c"}},
+      {"id": "final-question-line-1", "type": "text", "start": 35, "duration": 5, "params": {"text": "WHICH IS THE REAL", "x": 540, "y": 170, "size": 69, "color": "#153e43", "maxWidth": 872}},
+      {"id": "final-question-line-2", "type": "text", "start": 35, "duration": 5, "params": {"text": "SHIP OF THESEUS?", "x": 540, "y": 254, "size": 78, "color": "#153e43", "maxWidth": 872}},
+      {"id": "evening-water-fade", "type": "fade", "actor": "evening-water", "start": 35, "duration": 4.9, "params": {"to": 0.72, "easing": "ease-in-out"}},
+      {"id": "evening-lower-water-fade", "type": "fade", "actor": "evening-lower-water", "start": 35, "duration": 4.9, "params": {"to": 0.72, "easing": "ease-in-out"}},
+      {"id": "look-between-ships", "type": "pose", "actor": "owner", "start": 35, "duration": 4.7, "params": {"to": "thinking", "keyframes": [{"at": 0, "state": {"view": "front-left"}}, {"at": 0.4, "state": {"view": "front"}}, {"at": 0.67, "state": {"view": "front-left"}}, {"at": 0.92, "state": {"view": "front"}}]}},
+      {"id": "release-hammer", "type": "interaction", "actor": "carpenter", "start": 34.9, "duration": 0, "params": {"kind": "detach", "target": "joiners-hammer"}}
+    ]
+  }
+}

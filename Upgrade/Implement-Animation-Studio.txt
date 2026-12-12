@@ -1,0 +1,399 @@
+# Phase 12 — Implement Interactive Animation Studio
+
+## Objective
+
+Build a fully functional, local, no-code Animation Studio inside the existing Animation Project.
+
+Users must be able to configure characters, motions, camera movements, scenes, interactions, audio and timelines through a visual dashboard, preview the animation immediately and export valid story JSON and standalone HTML.
+
+## 1. Analyze existing implementation
+
+Read the following relevant files before implementing:
+
+- AGENTS.md
+- README.md
+- ENGINE-CONTEXT.md
+- package.json
+- engine/core/motion-engine.js
+- engine/core/actor-engine.js
+- engine/core/animation-engine.js
+- engine/core/camera-engine.js
+- engine/core/timeline-engine.js
+- engine/core/scene-engine.js
+- engine/extensions/interaction-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+- engine/characters/character-renderer.js
+- Existing Stick and Rounded renderers
+- scripts/generate-project-showcase.mjs
+- scripts/showcase/dashboard.js
+- scripts/generate-character-preview.mjs
+- generate.mjs
+- Existing character and engine demo stories
+
+Identify reusable APIs, registries, validators, compiler functions and rendering mechanisms.
+
+Do not duplicate existing engines.
+
+## 2. Extend Motion Engine for Stick Characters
+
+Use the existing shared Character Rig and Motion Engine.
+
+Verify and expose all currently supported skeletal motions:
+
+- Idle
+- Walk
+- Run
+- Sprint
+- Jump
+- Sit
+- Stand
+- Wave
+
+Extend the shared motion and pose system where necessary to support:
+
+- Walking backward
+- Crouching
+- Bending
+- Turning
+- Waving both hands
+- Clapping
+- Dancing
+- Falling
+- Getting up
+- Pushing
+- Pulling
+- Picking up objects
+- Carrying objects
+
+Use the Interaction Engine for actions involving other actors or objects.
+
+Expose configurable motion properties:
+
+- Speed
+- Duration
+- Direction
+- Distance
+- Stride length
+- Arm swing
+- Jump height
+- Jump distance
+- Repetitions
+- Easing
+- Start and end positions
+
+Preserve the recent walking-direction correction.
+
+Ensure planted feet move backward relative to the hips during forward travel and lifted feet swing forward.
+
+Avoid reversed gait, excessive foot sliding and discontinuous joint movements.
+
+Support deterministic evaluation during playback, seeking and replay.
+
+Do not implement separate animation mathematics for dashboard previews.
+
+## 3. Animation Studio dashboard
+
+Add an Animation Studio navigation tab to the existing root-level project showcase.
+
+Use a professional, responsive desktop-first layout.
+
+Layout:
+
+- Left panel: character, appearance, motion and scene controls.
+- Center panel: live Canvas preview.
+- Right panel: selected actor, camera and action properties.
+- Bottom panel: multi-track timeline.
+- Top toolbar: project management, playback and export.
+
+Keep the existing showcase sections operational.
+
+Use dependency-free JavaScript, HTML and CSS consistent with the existing project.
+
+## 4. Character configuration
+
+Allow users to add, select, duplicate and remove multiple characters.
+
+Support:
+
+- Stick characters
+- Rounded characters
+- Classic SVG characters
+- Existing character presets
+- Appearance presets
+- Body color
+- Head color
+- Clothing color
+- Height
+- Body proportions
+- Line thickness
+- Hair
+- Expression
+- Character orientation
+- X and Y coordinates
+- Scale
+- Rotation
+- Layer order
+
+Expose only properties supported by the selected character renderer.
+
+Populate character options from existing registries.
+
+## 5. Motion configuration
+
+Allow users to select a character and assign one or more motion actions.
+
+Each action should support relevant parameters such as duration, speed, distance, direction, repetitions and easing.
+
+Provide separate controls for:
+
+- In-place motion
+- Forward movement
+- Backward movement
+- Path-based movement
+- Vertical jumps
+- Forward jumps
+- Repeated jumps
+- Gesture actions
+
+Display motion-specific controls dynamically.
+
+Allow compatible actions to execute simultaneously, such as walking and waving.
+
+Validate incompatible motion combinations.
+
+## 6. Camera configuration
+
+Expose supported Camera Engine operations:
+
+- Static camera
+- Pan
+- Zoom in
+- Zoom out
+- Follow character
+- Focus on character
+- Frame multiple characters
+- Rotation
+- Shake
+- Cut
+- Reset
+
+Provide controls for target actor, duration, easing, zoom level, coordinates, look-ahead and framing padding.
+
+Keep captions and screen-space overlays independent of camera movement.
+
+## 7. Scene and asset configuration
+
+Allow users to create multiple scenes.
+
+Support:
+
+- Background colors
+- Registered environments
+- PNG assets
+- SVG assets
+- Vehicles
+- Objects
+- Scene transitions
+- World-space and screen-space layers
+- Landscape and portrait canvas sizes
+
+Reuse existing asset manifests and asset-loading mechanisms.
+
+Allow assets to be selected, positioned, resized, rotated and removed.
+
+## 8. Interaction configuration
+
+Expose registered Interaction Engine actions through the dashboard.
+
+Support existing capabilities for:
+
+- Holding objects
+- Giving and receiving objects
+- Attaching and detaching objects
+- Carrying objects
+- Shared carrying
+- Sitting on supported objects
+- Vehicle seat interactions
+- Scripted throws
+
+Provide actor, target, object and anchor selectors.
+
+Validate that selected actors and assets support the requested interaction.
+
+## 9. Visual timeline
+
+Implement separate timeline tracks for:
+
+- Scenes
+- Characters
+- Character motions
+- Camera
+- Interactions
+- Narration
+- Subtitles
+- Music
+- Sound effects
+
+Allow users to add, edit, duplicate, move, resize and delete timeline actions.
+
+Support sequential actions, parallel actions, dependencies and repetitions using the existing Timeline Engine.
+
+Include a draggable playhead and accurate time labels.
+
+Allow timeline zooming and horizontal scrolling.
+
+Provide clear validation errors for invalid durations, overlapping incompatible actions and missing dependencies.
+
+## 10. Live preview
+
+Use the production Animation Engine and existing story compiler.
+
+Support:
+
+- Play
+- Pause
+- Stop
+- Replay
+- Seek
+- Frame stepping
+- Playback speed
+- Loop
+- Mute
+- Fullscreen
+
+Refresh the preview when configuration changes.
+
+Preserve playback position where practical.
+
+Debounce expensive updates.
+
+Prevent duplicate animation loops, unnecessary asset decoding and memory leaks.
+
+Ensure the same story produces equivalent results in the studio and standalone HTML export.
+
+## 11. Story JSON Builder
+
+Maintain a centralized serializable studio state.
+
+Convert studio state into the existing scene-engine story schema.
+
+Use stable IDs for actors, scenes and timeline actions.
+
+Do not introduce a second incompatible story format.
+
+Provide:
+
+- Live JSON viewer
+- Copy JSON
+- Download JSON
+- Import existing compatible story JSON
+- Schema validation
+- Undo and redo
+- Local draft persistence
+- Reset project
+
+Preserve unsupported imported properties where practical. Report unsupported editing capabilities instead of silently removing data.
+
+## 12. Audio configuration
+
+Allow users to configure:
+
+- Narration text
+- Language
+- Available browser voice
+- Voice preference
+- Narration speed
+- Subtitles
+- Background music
+- Sound effects
+- Volume
+
+Reuse existing audio modules.
+
+Handle unavailable voices gracefully.
+
+Keep narration synchronized with timeline actions.
+
+## 13. Export functionality
+
+Support exporting:
+
+1. Valid story JSON.
+2. Self-contained standalone HTML using the existing production exporter.
+
+Ensure standalone HTML embeds required engine modules and referenced assets.
+
+Do not introduce CDN dependencies.
+
+If direct browser-based HTML compilation is not supported by the current architecture, implement a shared browser-compatible exporter where practical, or provide a minimal local Node.js export workflow.
+
+Do not claim browser export is functional unless verified.
+
+Keep existing CLI generation operational.
+
+## 14. Offline and token optimization
+
+The dashboard must not require OpenAI, Gemini, Codex or any other AI API for normal animation creation.
+
+All character selection, motion configuration, scene editing, camera movement, timeline scheduling and preview rendering must execute locally.
+
+Reuse existing engine modules and registries.
+
+Avoid copying entire engine implementations into story files.
+
+Embed only required artwork and runtime components during export.
+
+## 15. Testing
+
+Add automated tests covering:
+
+- Stick character motion in both directions
+- Front, side and back views
+- Walking and running gait
+- Jumping and landing
+- Multiple characters
+- Simultaneous compatible motions
+- Camera tracking
+- Timeline seeking
+- Interaction synchronization
+- Story JSON generation
+- JSON import and export
+- Undo and redo
+- Standalone HTML generation
+- Existing story compatibility
+
+Create a demonstration story containing three stick characters performing walking, running and jumping actions with camera tracking.
+
+Run the existing test suite and all new tests.
+
+Verify the dashboard in a real browser where available.
+
+## 16. Documentation
+
+Update existing project documentation, including:
+
+- README.md
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- Existing architecture or progress documentation
+
+Document the studio workflow, supported actions, limitations, configuration schema and export process.
+
+Regenerate the root-level showcase.
+
+## Acceptance criteria
+
+- Animation Studio is accessible from index.html.
+- Users can create animations without writing JSON manually.
+- Stick and Rounded characters use the shared production Motion Engine.
+- Users can customize character colors and appearance.
+- Multiple characters can perform independent actions.
+- Camera movement is configurable.
+- Timeline editing and seeking work correctly.
+- Story JSON can be imported and exported.
+- Standalone HTML generation works through a verified export workflow.
+- Normal animation creation requires no AI API.
+- Existing engines, stories and exports remain compatible.
+
+After implementation, report changed files, new features, test results, limitations and any remaining work.

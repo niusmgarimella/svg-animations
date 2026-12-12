@@ -1,0 +1,119 @@
+{
+  "template": "scene-engine",
+  "title": "From First Step to Landing",
+  "resolution": {"width": 1440, "height": 810},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "assets": {"tree": "tree-large", "cone": "traffic-cone"},
+  "actors": [
+    {
+      "id": "maya", "asset": "woman", "view": "front", "x": 280, "y": 375, "scale": 4.6,
+      "visible": false, "appearance": {"clothing": "#f38967", "skin": "#b97953"}
+    },
+    {
+      "id": "arun", "asset": "man", "view": "right", "x": 160, "y": 485, "scale": 4,
+      "visible": false, "appearance": {"clothing": "#54b8c4", "skin": "#bc8057"}
+    },
+    {"id": "car", "asset": "car-blue", "view": "top", "x": 1300, "y": 600, "scale": 1.7}
+  ],
+  "scenes": [
+    {
+      "id": "practice",
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#193b4d"], [0.675, "#244958"], [0.675, "#344354"], [1, "#1a2633"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 99, "y": 241, "scale": 3.5, "opacity": 0.78},
+          {"asset": "tree", "x": 1340, "y": 246, "scale": 3.5, "opacity": 0.78},
+          {"asset": "cone", "x": 104, "y": 465, "scale": 1.2},
+          {"asset": "cone", "x": 1336, "y": 465, "scale": 1.2}
+        ]},
+        {"zIndex": 1, "elements": [
+          {"actor": "maya", "x": 0, "y": 0},
+          {"actor": "arun", "x": 0, "y": 0},
+          {"actor": "car", "x": 0, "y": 0}
+        ]}
+      ]
+    },
+    {
+      "id": "end-card",
+      "background": {"type": "solid", "color": "#111923"},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "cone", "x": 720, "y": 265, "scale": 4.5}
+        ]}
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 21,
+    "actions": [
+      {"id": "open", "type": "scene", "duration": 0, "params": {"scene": "practice"}},
+      {"id": "opening-label", "type": "text", "duration": 3.65, "params": {"text": "From first step to landing", "x": 720, "y": 100, "size": 66}},
+      {"id": "score", "type": "music", "duration": 21, "params": {"notes": [48, null, 55, 60, 52, null, 55, null], "beat": 0.5, "volume": 0.045}},
+      {"id": "vehicle-pass", "actor": "car", "type": "drive", "start": 0.85, "duration": 12.2, "params": {"to": [96, 600]}},
+      {
+        "id": "practice-sequence", "type": "sequence", "start": 0.6,
+        "actions": [
+          {"id": "arrive", "type": "parallel", "actions": [
+            {"id": "maya-arrives", "actor": "maya", "type": "appear", "duration": 0.25},
+            {"id": "arun-arrives", "actor": "arun", "type": "appear", "duration": 0.25}
+          ]},
+          {"id": "walk-together", "type": "parallel", "actions": [
+            {"id": "maya-walks", "actor": "maya", "type": "walk", "duration": 2.8, "params": {"to": [475, 375]}},
+            {"id": "arun-walks", "actor": "arun", "type": "walk", "duration": 2.8, "params": {"to": [365, 485]}},
+            {"id": "walk-voice", "type": "narration", "duration": 2.8, "params": {"text": "Two walkers set off together."}}
+          ]},
+          {"id": "run-and-wave", "type": "parallel", "actions": [
+            {"id": "maya-runs", "actor": "maya", "type": "run", "duration": 2.6, "params": {"to": [755, 375], "autoFace": false, "initial": {"view": "front"}}},
+            {"id": "maya-waves", "actor": "maya", "type": "wave", "duration": 1.4, "delay": 0.25},
+            {"id": "run-voice", "type": "narration", "duration": 2.6, "params": {"text": "Maya runs and waves."}},
+            {"id": "run-label", "type": "text", "duration": 2.6, "params": {"text": "Run and wave", "x": 720, "y": 100, "size": 66}}
+          ]},
+          {"id": "run-in-place", "type": "parallel", "actions": [
+            {"id": "stationary-run", "actor": "maya", "type": "run", "duration": 2, "params": {"to": [755, 375]}},
+            {"id": "stationary-voice", "type": "narration", "duration": 2, "params": {"text": "Now run in place."}},
+            {"id": "stationary-label", "type": "text", "duration": 2, "params": {"text": "Run in place", "x": 720, "y": 100, "size": 66}}
+          ]},
+          {"id": "vertical-hop", "type": "parallel", "actions": [
+            {"id": "jump-in-place", "actor": "maya", "type": "jump", "duration": 1.8, "params": {"height": 130, "projection": "side", "landing": {"duration": 0.35}}},
+            {"id": "vertical-voice", "type": "narration", "duration": 1.8, "params": {"text": "Jump straight up."}},
+            {"id": "vertical-label", "type": "text", "duration": 1.8, "params": {"text": "Vertical jump", "x": 720, "y": 100, "size": 66}}
+          ]},
+          {"id": "forward-hop", "type": "parallel", "actions": [
+            {"id": "jump-forward", "actor": "maya", "type": "jump", "duration": 2.4,
+              "params": {"displacement": [270, 0], "height": 146, "projection": "side",
+                "initial": {"view": "right"}, "takeoffPose": "stride-right", "landingPose": "stride-left",
+                "landing": {"duration": 0.45, "squash": 0.28, "stretch": 0.11}, "final": {"pose": "standing"}}},
+            {"id": "forward-voice", "type": "narration", "duration": 2.4, "params": {"text": "Jump forward and land."}},
+            {"id": "forward-label", "type": "text", "duration": 2.4, "params": {"text": "Forward jump", "x": 720, "y": 100, "size": 66}},
+            {"id": "landing-sound", "type": "sound", "start": 1.95, "duration": 0.4, "params": {"effect": "ding"}},
+            {"id": "landing-flash", "type": "effect", "start": 1.95, "duration": 0.25, "params": {"color": "#fde68a", "opacity": 0.14}}
+          ]},
+          {"id": "repeat-practice", "type": "parallel", "actions": [
+            {"id": "arun-shuttle", "actor": "arun", "type": "walk", "duration": 1.6, "repeat": 1, "direction": "ping-pong", "params": {"to": [540, 485]}},
+            {"id": "maya-poses", "actor": "maya", "type": "wave", "duration": 1.2, "repeat": 1, "params": {"initial": {"view": "front"}}},
+            {"id": "repeat-label", "type": "text", "duration": 3.2, "params": {"text": "Repeat the movement", "x": 720, "y": 100, "size": 66}},
+            {"id": "repeat-voice", "type": "narration", "duration": 3.2, "params": {"text": "Arun walks out and back."}}
+          ]},
+          {"id": "finish", "type": "parallel", "actions": [
+            {"id": "maya-leaves", "actor": "maya", "type": "disappear", "duration": 0.55},
+            {"id": "arun-leaves", "actor": "arun", "type": "disappear", "duration": 0.55}
+          ]}
+        ]
+      },
+      {"id": "change-scene", "type": "scene", "dependsOn": ["finish"], "delay": 0.3, "duration": 0.65,
+        "params": {"scene": "end-card", "transition": "crossfade"}},
+      {"id": "closing", "type": "parallel", "dependsOn": ["change-scene"], "actions": [
+        {"id": "closing-title", "type": "text", "duration": 3.85,
+          "params": {"text": "Practice in a safe space", "x": 720, "y": 425, "size": 76, "maxWidth": 1220}},
+        {"id": "closing-warning", "type": "text", "duration": 3.85,
+          "params": {"text": "Keep active play away from traffic.", "x": 720, "y": 505, "size": 35, "color": "#ff7e79"}},
+        {"id": "closing-banner", "type": "text", "duration": 3.85,
+          "params": {"text": "Choose a park or track", "x": 720, "y": 574, "size": 33, "color": "#141923", "background": "#fde68a"}},
+        {"id": "closing-tag", "type": "text", "duration": 3.85,
+          "params": {"text": "#SafeSpaces", "x": 720, "y": 632, "size": 24, "color": "#c7d1dd"}},
+        {"id": "closing-voice", "type": "narration", "duration": 3.2,
+          "params": {"text": "Keep active play away from traffic."}}
+      ]}
+    ]
+  }
+}

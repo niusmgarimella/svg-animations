@@ -1,3 +1,10 @@
+export function goldCoin(_config, {ellipse, line}) {
+  return ellipse(21, 22, 16, 16, '#a56524') +
+    ellipse(19, 18, 16, 16, '#f5be47', '#a56524', 2) +
+    ellipse(19, 18, 11.5, 11.5, 'none', '#ffe399', 1.5) +
+    line('M 19 12 V 24 M 15 16 L 19 12', '#805522', 2);
+}
+
 export function object(p,{rect,ellipse,path,line,ink,glass}) {
   const {kind,color}=p;
   switch(kind){
@@ -23,5 +30,151 @@ export function object(p,{rect,ellipse,path,line,ink,glass}) {
     default: return rect(47,11,26,98,6,color,ink,2)+ellipse(60,60,25,25,ink)+
       ellipse(60,60,19,19,'#f3f4e7')+line('M 60 47 V 60 L 69 66',ink,3)+
       ellipse(60,60,2.5,2.5,ink)+rect(84,56,5,8,2,ink);
+  }
+}
+
+export function characterAccessory({kind,color},{rect,path,line,ellipse,ink}) {
+  switch (kind) {
+    case 'glasses':
+      return rect(11,43,42,32,12,'none',color,5)+rect(67,43,42,32,12,'none',color,5)+
+        line('M 53 53 Q 60 47 67 53 M 9 49 L 3 45 M 111 49 L 117 45',color,4);
+    case 'cap':
+      return path('M 19 69 Q 19 29 58 28 Q 93 28 97 68 Z',color,ink,3)+
+        path('M 46 70 H 98 Q 119 71 114 80 Q 85 87 50 76 Z',color,ink,3)+
+        line('M 58 31 Q 77 41 79 68','#ffffff80',2);
+    case 'backpack':
+      return line('M 43 29 V 23 Q 60 6 77 23 V 29',ink,6)+
+        rect(23,26,74,78,18,color,ink,4)+rect(33,61,54,32,9,color,ink,3)+
+        line('M 39 68 H 78 M 72 68 V 76','#f7e5b2',3);
+    case 'walking-stick':
+      return line('M 85 30 C 84 10 53 9 51 30 L 50 111',ink,9)+
+        line('M 85 30 C 84 10 53 9 51 30 L 50 107',color,5);
+    case 'sunglasses':
+      return rect(8,42,46,34,11,color,ink,3)+rect(66,42,46,34,11,color,ink,3)+
+        line('M 54 52 Q 60 47 66 52 M 19 51 L 31 48 M 77 51 L 89 48','#d8eaf0',3);
+    case 'police-cap':
+      return path('M 12 61 Q 12 40 36 32 Q 65 22 106 45 L 108 65 Z',color,ink,4)+
+        path('M 17 64 H 107 Q 103 81 67 84 Q 32 85 17 64 Z',ink,ink,2)+
+        ellipse(60,53,7,8,'#f3cb66',ink,2);
+    case 'handbag':
+      return path('M 37 52 V 42 Q 38 23 60 23 Q 84 23 85 52','none',ink,5)+
+        rect(19,47,84,51,14,color,ink,3)+line('M 23 66 H 99',ink,2)+
+        rect(55,63,13,12,3,'#edcc75',ink,2);
+    case 'book':
+      return rect(28,21,67,82,6,color,ink,4)+rect(29,22,11,79,3,ink)+
+        rect(51,42,33,19,3,'#f5e9cd')+line('M 49 92 H 88','#fff5e3',4);
+    case 'umbrella':
+      return line('M 60 45 V 93 Q 60 107 72 104 Q 80 103 80 95',ink,5)+
+        path('M 10 52 Q 60 -13 110 52 Q 96 42 84 53 Q 71 43 60 53 Q 47 43 35 53 Q 22 43 10 52 Z',color,ink,3);
+    case 'briefcase':
+      return line('M 43 44 V 30 H 77 V 44',ink,5)+
+        rect(11,40,98,57,9,color,ink,4)+line('M 12 65 H 108',ink,3)+
+        rect(48,60,24,14,3,'#f3d792',ink,2);
+    case 'wheelchair':
+      return ellipse(42,75,27,27,'none',ink,7)+ellipse(42,75,19,19,'none',color,4)+
+        ellipse(94,93,9,9,ink)+line('M 36 30 L 48 61 H 79 L 92 84 H 103 M 42 53 H 75 V 67',color,8);
+  }
+}
+
+export function woodenPlank({color, trim, plankWidth: w, plankHeight: h, plankRotation, weathering}, {rect, line, ellipse}) {
+  const x = 112 - w / 2, y = 112 - h / 2;
+  const grain = line(`M ${x + 18} ${y + h * .33} q ${w * .21} -4 ${w * .42} 0 t ${w * .36} 0
+    M ${x + 18} ${y + h * .71} q ${w * .16} 3 ${w * .35} 0 t ${w * .43} 1`, trim, 2);
+  const marks = line(`M ${x + w * .26} ${y + 5} l 9 ${h * .26} -4 ${h * .15} 13 ${h * .24}
+    M ${x + w * .74} ${y + h - 4} l -8 ${-h * .28} 6 ${-h * .21}`, '#322a27', 3);
+  return `<g transform="rotate(${plankRotation} 112 112)">${rect(x, y, w, h, Math.min(h / 4, 9), color, '#422e26', 2.5)}
+    ${grain}<g opacity="${weathering}">${marks}</g>
+    ${ellipse(x + 9, 112, 2.5, 2.5, '#49362e')}${ellipse(x + w - 9, 112, 2.5, 2.5, '#49362e')}</g>`;
+}
+
+export function hammer({color, trim}, {rect, path}) {
+  return rect(33, 23, 10, 48, 4, color, '#4c3e34', 3) +
+    path('M 12 12 H 33 L 39 16 L 66 13 V 29 L 39 27 L 33 31 H 12 Z', trim, '#2b3b47', 3) +
+    rect(14, 13, 16, 4, 1, '#bfd3cc');
+}
+
+export function woodenPlankStack({color, trim}, {rect, line}) {
+  return rect(8, 99, 226, 24, 4, '#665244') +
+    rect(13, 9, 216, 98, 7, trim, '#4b3c31', 4) +
+    rect(22, 17, 198, 73, 3, color) +
+    line('M 24 30 H 215 M 24 46 H 215 M 24 61 H 215 M 24 76 H 215', trim, 3) +
+    rect(44, 15, 9, 79, 2, '#5e4737') + rect(185, 15, 9, 79, 2, '#5e4737');
+}
+
+export function iceCreamCone({color, trim}, {ellipse, line, path}) {
+  return path('M 22 63 H 78 L 55 124 Q 50 132 45 124 Z', trim, '#795745', 3) +
+    line('M 31 69 L 59 94 M 36 88 L 55 105 M 64 72 L 39 94 M 58 96 L 44 109', '#976b4e', 2.3) +
+    path('M 21 61 Q 16 54 19 48 Q 15 34 29 25 Q 31 11 48 11 Q 64 11 72 24 Q 86 32 83 47 Q 88 53 82 61 Q 78 67 70 65 Q 61 76 50 68 Q 40 77 31 67 Q 23 68 21 61 Z',
+      color, '#685263', 3.4) +
+    ellipse(39, 27, 10, 4, '#ffffff70') +
+    line('M 34 53 Q 42 48 50 54', '#ffffff75', 2.4);
+}
+
+export function paintingStudioProp({kind, color, trim, weathering}, {rect, path, line, ellipse, text}) {
+  const ink = '#303344';
+  const paper = '#fff4da';
+  switch (kind) {
+    case 'canvas': {
+      const landscape = rect(20, 14, 80, 63, 3, '#f4d199') +
+        ellipse(73, 35, 12, 12, '#ed9668') +
+        path('M 20 55 L 39 31 L 63 58 L 78 43 L 100 64 V 77 H 20 Z', '#8e9383', 'none') +
+        path('M 20 67 Q 41 45 61 58 Q 81 67 100 60 V 77 H 20 Z', '#4d817a', 'none') +
+        path('M 65 77 Q 75 70 100 67 V 77 Z', paper, 'none') +
+        line('M 24 70 Q 35 62 49 65 M 32 74 Q 44 69 56 70', '#abd0a5', 1.6);
+      const dust = ellipse(29, 24, 2, 1, '#a99e8b') + ellipse(47, 31, 1.6, 1, '#a99e8b') +
+        ellipse(78, 25, 2.6, 1.5, '#a99e8b') + ellipse(87, 67, 3, 1.5, '#a99e8b') +
+        ellipse(54, 68, 1.7, 1, '#a99e8b');
+      return line('M 38 66 L 24 116 M 82 66 L 98 116 M 63 74 L 65 113', '#8b5b48', 5) +
+        rect(15, 9, 90, 73, 4, '#996c54', ink, 1.8) + landscape +
+        `<g opacity="${weathering}">${rect(20, 14, 80, 63, 3, '#b8b2a280')}${dust}</g>` +
+        line('M 16 83 H 104', '#855741', 5);
+    }
+    case 'brush':
+      return line('M 43 76 L 70 54', '#8b573f', 5) + line('M 69 55 L 75 50', '#d7b995', 6) +
+        path('M 73 48 Q 80 38 88 40 Q 86 47 79 54 Z', color, ink, 1);
+    case 'palette':
+      return path('M 21 53 C 27 24 70 22 95 45 Q 116 71 80 89 Q 55 99 45 79 Q 43 72 32 77 Q 14 79 21 53 Z',
+        '#eed3a3', '#835c49', 2) + ellipse(39, 56, 7, 5, '#865c49') +
+        ellipse(57, 42, 8, 5, '#ec9668') + ellipse(78, 48, 8, 5, '#c65f61') +
+        ellipse(89, 61, 8, 5, '#4d817a') + ellipse(75, 75, 8, 5, '#e6ad50');
+    case 'desk':
+      return rect(11, 57, 8, 34, 2, trim) + rect(100, 57, 8, 34, 2, trim) +
+        rect(75, 61, 29, 28, 2, color) + line('M 76 75 H 102 M 85 68 H 94 M 85 82 H 94', trim, 1.5) +
+        rect(5, 51, 110, 12, 3, color, trim, 2);
+    case 'chair':
+      return rect(27, 28, 31, 44, 9, color, trim, 2) + line('M 34 69 L 46 80 H 82 M 57 80 V 105 M 43 106 H 74', trim, 4) +
+        rect(40, 72, 45, 9, 4, color, trim, 2);
+    case 'computer':
+      return rect(27, 26, 66, 46, 4, ink) + rect(32, 31, 56, 33, 2, color) +
+        line('M 39 39 H 75 M 39 45 H 81 M 39 51 H 67', '#dce8ed', 1.6) +
+        line('M 60 72 V 83 M 45 84 H 75 M 35 94 H 84', trim, 4);
+    case 'envelope':
+      return rect(15, 31, 90, 57, 6, color, ink, 2) + line('M 17 36 L 60 64 L 103 36 M 17 86 L 47 61 M 103 86 L 73 61', trim, 2);
+    case 'jar':
+      return path('M 39 24 H 81 V 35 Q 94 42 94 57 V 94 Q 94 103 84 103 H 36 Q 26 103 26 94 V 57 Q 26 43 39 35 Z',
+        '#d6e8df', '#557b77', 2.5) + rect(32, 97 - weathering * 55, 56, 55 * weathering, 3, '#d7a855') +
+        line('M 33 53 V 70 M 80 44 Q 88 48 88 57', '#faf8e8', 3) +
+        rect(36, 19, 48, 12, 3, '#6f9389', '#557b77', 2) + rect(39, 56, 42, 20, 3, paper) +
+        text('SAVINGS', 60, 69, 8);
+    case 'calendar-page':
+      return rect(19, 22, 82, 80, 5, '#fbecd6', trim, 2) +
+        line('M 32 48 H 88 M 32 63 H 88 M 32 78 H 88', '#c5a99b', 1.4);
+    case 'calendar':
+      return rect(19, 22, 82, 80, 7, '#fbecd6', trim, 2) + rect(19, 22, 82, 22, 5, color) +
+        line('M 40 17 V 29 M 80 17 V 29', trim, 4) +
+        line('M 31 57 H 88 M 31 70 H 88 M 31 83 H 88 M 44 51 V 88 M 60 51 V 88 M 76 51 V 88', '#c5a99b', 1.4) +
+        ellipse(68, 76, 5.5, 5.5, color);
+    case 'clock':
+      return ellipse(60, 60, 43, 43, paper, trim, 4) +
+        line('M 60 26 V 31 M 60 89 V 94 M 26 60 H 31 M 89 60 H 94 M 60 40 V 60 L 75 71', trim, 3);
+    case 'document':
+      return rect(19, 15, 82, 90, 5, paper, trim, 2) +
+        rect(26, 22, 68, 76, 2, 'none', color, 2) +
+        line('M 35 37 H 85 M 35 47 H 85 M 35 57 H 75', trim, 2) +
+        path('M 76 78 L 71 93 L 80 89 L 86 92 L 86 78 Z', '#b36558', 'none') +
+        ellipse(81, 77, 9, 9, color, trim, 1);
+    case 'cover':
+      return path('M 14 31 Q 18 10 33 10 H 87 Q 104 11 107 28 L 111 87 Q 97 98 85 88 Q 68 98 55 89 Q 38 98 23 88 L 12 91 Z',
+        '#a49490', '#756d76', 2) + line('M 31 19 Q 26 62 30 88 M 54 18 L 54 87 M 79 17 Q 91 55 86 87', '#bcafa4', 2);
   }
 }

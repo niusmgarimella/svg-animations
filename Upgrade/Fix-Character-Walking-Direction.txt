@@ -1,0 +1,80 @@
+# Fix Character Walking and Running Gait Direction
+
+## Problem
+
+Characters move forward across the scene, but their leg movements visually appear to walk backward.
+
+This produces an unnatural moonwalking effect.
+
+## Relevant files
+
+- engine/characters/character-poses.js
+- engine/characters/character-rig.js
+- engine/core/motion-engine.js
+- engine/characters/renderers/stick.js
+- engine/characters/renderers/rounded.js
+
+Inspect the characterGait() function first.
+
+## Requirements
+
+1. Verify the relationship between hip rotation, knee bending, ankle rotation and character-facing direction.
+
+2. Correct the walking gait so that:
+
+   - The raised foot swings forward.
+   - The grounded foot moves backward relative to the body.
+   - The grounded foot remains approximately stationary relative to the ground.
+   - The knee bends naturally during the swing phase.
+   - The leg extends naturally before ground contact.
+   - Arms swing opposite to the corresponding legs.
+
+3. Verify the gait for:
+
+   - Walking left to right.
+   - Walking right to left.
+   - Walking toward the camera.
+   - Walking away from the camera.
+   - Diagonal walking.
+   - Walking in place.
+
+4. Check whether directional projection or mirroring causes the incorrect movement.
+
+5. Inspect the phase relationship between Math.cos(step) used for hip rotation and Math.sin(step) used for knee bending.
+
+6. Correct the underlying gait calculation instead of blindly reversing the entire animation.
+
+7. Synchronize stride length and walking cycle duration with actor movement speed where practical.
+
+8. Minimize foot sliding.
+
+9. Verify running, running in place and sprinting because they reuse the same characterGait() function.
+
+10. Ensure both Stick and Rounded characters use the corrected shared gait implementation.
+
+11. Preserve existing JSON compatibility and deterministic timeline evaluation.
+
+12. Do not modify unrelated engines or existing story choreography.
+
+## Testing
+
+Add regression tests that verify:
+
+- Forward foot movement during the swing phase.
+- Backward relative foot movement during the stance phase.
+- Correct knee bending.
+- Correct left-facing and right-facing movement.
+- Walking in place.
+- Running direction.
+- Consistent movement across character styles.
+- Deterministic seeking.
+
+Update the character preview and relevant demonstration animations.
+
+Perform visual browser verification at normal and slow playback speeds.
+
+Regenerate the project showcase.
+
+Run all regression tests and update the four maintained documentation files.
+
+Report the root cause, files modified, correction applied, test results and remaining limitations.

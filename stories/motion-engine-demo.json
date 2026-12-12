@@ -1,0 +1,113 @@
+{
+  "template": "scene-engine",
+  "title": "Walking and Turning",
+  "resolution": {"width": 1080, "height": 1920},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "assets": {"tree": "tree-large", "cone": "traffic-cone", "signal": "signal-green"},
+  "actors": [
+    {
+      "id": "walker", "asset": "woman", "x": 790, "y": 1060, "scale": 10,
+      "view": "right", "appearance": {"clothing": "#ed8e49", "skin": "#ba805e", "hair": "#352641"}
+    },
+    {"id": "car", "asset": "car-blue", "x": 270, "y": 1095, "scale": 2.4, "view": "top"}
+  ],
+  "motions": [
+    {
+      "id": "walking", "actor": "walker", "type": "walk", "start": 0, "duration": 3,
+      "from": [790, 1060], "to": [310, 1060], "autoFace": "directional", "repeat": 1, "pingPong": true
+    },
+    {
+      "id": "wave", "actor": "walker", "type": "wave", "start": 6, "duration": 1,
+      "initial": {"view": "front", "expression": "happy"}, "final": {"expression": null}
+    },
+    {
+      "id": "running", "actor": "walker", "type": "run", "start": 7, "duration": 2.5,
+      "to": [320, 1060], "autoFace": "directional"
+    },
+    {
+      "id": "jumping", "actor": "walker", "type": "jump", "start": 9.5, "duration": 2.5,
+      "to": [745, 1060], "height": 235, "autoFace": "directional"
+    },
+    {
+      "id": "jump-fade", "actor": "walker", "type": "fade", "start": 10, "duration": 2.5,
+      "from": 1, "to": 0.3, "easing": "ease-in-out"
+    },
+    {
+      "id": "finish-fade", "actor": "walker", "type": "fade", "start": 12.5, "duration": 1.5,
+      "to": 0
+    },
+    {
+      "id": "accelerate", "actor": "car", "type": "accelerate", "start": 14, "duration": 3,
+      "to": [270, 780]
+    },
+    {
+      "id": "bend", "actor": "car", "type": "turn", "start": 17, "duration": 3,
+      "path": {"type": "quadratic", "from": [270, 780], "control": [270, 465], "to": [570, 465]}
+    },
+    {
+      "id": "brake", "actor": "car", "type": "brake", "start": 20, "duration": 3,
+      "to": [870, 465]
+    },
+    {"id": "stop", "actor": "car", "type": "stop", "start": 23, "duration": 1}
+  ],
+  "narration": [
+    [0.35, 3, "Walk left along the path."],
+    [3.3, 6.6, "Turn and walk back to the right."],
+    [7.15, 9.4, "Pick up the pace to run."],
+    [9.8, 13.4, "Jump in an arc while fading out."],
+    [14.2, 16.7, "The car picks up speed."],
+    [17.2, 19.7, "It follows the curve."],
+    [20.2, 23.7, "It brakes smoothly to a stop."]
+  ],
+  "subtitles": [
+    [0, 3, "Walk left along the path."],
+    [3, 7, "Turn and walk back to the right."],
+    [7, 9.5, "Pick up the pace to run."],
+    [9.5, 14, "Jump in an arc while fading out."],
+    [14, 17, "The car picks up speed."],
+    [17, 20, "It follows the curve."],
+    [20, 24, "It brakes smoothly to a stop."]
+  ],
+  "scenes": [
+    {
+      "id": "walk", "start": 0, "end": 7,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#284659"], [1, "#132d37"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 150, "y": 715, "scale": 5.8, "opacity": 0.7},
+          {"asset": "tree", "x": 933, "y": 759, "scale": 4.5, "opacity": 0.58},
+          {"asset": "cone", "x": 190, "y": 1218, "scale": 2.4},
+          {"asset": "cone", "x": 905, "y": 1218, "scale": 2.4}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "walker", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "run-and-jump", "start": 7, "end": 14,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#284659"], [1, "#132d37"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 150, "y": 715, "scale": 5.8, "opacity": 0.7},
+          {"asset": "tree", "x": 933, "y": 759, "scale": 4.5, "opacity": 0.58},
+          {"asset": "cone", "x": 190, "y": 1218, "scale": 2.4},
+          {"asset": "cone", "x": 905, "y": 1218, "scale": 2.4}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "walker", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "drive", "start": 14, "end": 24,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [1, 1], "stops": [[0, "#3b4753"], [1, "#202b35"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 866, "y": 1197, "scale": 6, "opacity": 0.64},
+          {"asset": "tree", "x": 696, "y": 1412, "scale": 4.5, "opacity": 0.5},
+          {"asset": "signal", "x": 790, "y": 838, "scale": 5},
+          {"asset": "cone", "x": 468, "y": 1035, "scale": 2.6},
+          {"asset": "cone", "x": 468, "y": 1280, "scale": 2.6}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "car", "x": 0, "y": 0}]}
+      ]
+    }
+  ]
+}

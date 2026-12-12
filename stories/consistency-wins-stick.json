@@ -1,0 +1,143 @@
+{
+  "template": "scene-engine",
+  "title": "Consistency Wins",
+  "resolution": {"width": 1080, "height": 1920},
+  "playback": {"frameRate": 30, "volume": 0.8},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "camera": {
+    "x": 388, "y": 1020, "zoom": 1.36, "minZoom": 1, "maxZoom": 1.4,
+    "bounds": {"minX": 0, "minY": 0, "maxX": 1080, "maxY": 1920}
+  },
+  "assets": {"oak": "tree-large", "sapling": "tree-small", "bench": "bench", "flag": "destination-flag"},
+  "actors": [
+    {"id": "jumper", "x": 145, "y": 860, "view": "front-right", "scale": 1.75,
+      "rig": {"renderer": "stick", "height": 104},
+      "appearance": {"bodyColor": "#AB261D", "headColor": "#FFD0BE", "lineWidth": 5, "face": "happy"}},
+    {"id": "runner", "x": 145, "y": 1150, "view": "front-right", "scale": 1.75,
+      "rig": {"renderer": "stick", "height": 104},
+      "appearance": {"bodyColor": "#155D40", "headColor": "#BCEBC6", "lineWidth": 5, "face": "determined"}},
+    {"id": "walker", "x": 145, "y": 1440, "view": "front-right", "scale": 1.75,
+      "rig": {"renderer": "stick", "height": 104},
+      "appearance": {"bodyColor": "#214D92", "headColor": "#C2DCFF", "lineWidth": 5, "face": "neutral"}}
+  ],
+  "scenes": [
+    {"id": "race", "start": 0, "end": 40,
+      "background": {"type": "linear-gradient", "space": "world", "matte": "#BED8AA", "from": [0, 0], "to": [0, 1],
+        "stops": [[0, "#F4F0D7"], [0.20, "#E3EBCB"], [0.20, "#D4E1BE"], [0.323, "#B9CFA1"],
+          [0.323, "#FFF1D5"], [0.328, "#FFF1D5"], [0.328, "#EABB9F"], [0.474, "#E9B497"],
+          [0.474, "#FFF1D5"], [0.479, "#FFF1D5"], [0.479, "#E2AB90"], [0.625, "#E6AF91"],
+          [0.625, "#FFF1D5"], [0.630, "#FFF1D5"], [0.630, "#EABB9F"], [0.776, "#E9B497"],
+          [0.776, "#FFF1D5"], [0.781, "#FFF1D5"], [0.781, "#C7DBB1"], [1, "#E0E8C9"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "oak", "x": 100, "y": 474, "scale": 3.2},
+          {"asset": "sapling", "x": 298, "y": 507, "scale": 2.8},
+          {"asset": "oak", "x": 665, "y": 476, "scale": 3.5},
+          {"asset": "sapling", "x": 1040, "y": 474, "scale": 3.6},
+          {"asset": "bench", "x": 462, "y": 545, "scale": 2.3},
+          {"asset": "flag", "x": 925, "y": 620, "scale": 0.84}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "jumper", "x": 0, "y": 0}, {"actor": "runner", "x": 0, "y": 0}, {"actor": "walker", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {"id": "title", "type": "text", "duration": 4, "params": {"text": "Three People. Three Approaches.", "x": 540, "y": 85, "size": 56, "color": "#20362C"}},
+      {"id": "three", "type": "text", "duration": 1, "params": {"text": "3", "x": 540, "y": 370, "size": 78, "background": "#20362C"}},
+      {"id": "two", "type": "text", "start": 1, "duration": 1, "params": {"text": "2", "x": 540, "y": 370, "size": 78, "background": "#20362C"}},
+      {"id": "one", "type": "text", "start": 2, "duration": 1, "params": {"text": "1", "x": 540, "y": 370, "size": 78, "background": "#20362C"}},
+      {"id": "go", "type": "text", "start": 3, "duration": 1, "params": {"text": "GO!", "x": 540, "y": 370, "size": 78, "color": "#20362C", "background": "#F8D76D"}},
+      {"id": "start-label", "type": "text", "duration": 40, "params": {"text": "START", "space": "world", "x": 121, "y": 589, "size": 25, "color": "#20362C"}},
+      {"id": "finish-label", "type": "text", "duration": 40, "params": {"text": "FINISH", "space": "world", "x": 925, "y": 425, "size": 26, "color": "#20362C"}},
+      {"id": "start-line", "type": "text", "duration": 40, "params": {"text": "│", "space": "world", "x": 121, "y": 1060, "size": 870, "maxWidth": 8, "color": "#FFF1D5"}},
+      {"id": "finish-line", "type": "text", "duration": 40, "params": {"text": "│", "space": "world", "x": 925, "y": 1060, "size": 870, "maxWidth": 13, "color": "#8B4D38"}},
+
+      {"id": "race-camera", "type": "camera", "start": 4, "duration": 0, "params": {"mode": "cut", "x": 540, "y": 990, "zoom": 1}},
+      {"id": "exhaustion-camera", "type": "camera", "start": 17, "duration": 1.6,
+        "params": {"mode": "focus", "target": "jumper", "offset": [-80, 120], "easing": "ease-in-out"}},
+      {"id": "exhaustion-zoom", "type": "camera", "start": 17, "duration": 1.6,
+        "params": {"mode": "zoom", "to": 1.18, "easing": "ease-in-out"}},
+      {"id": "finish-camera", "type": "camera", "start": 21, "duration": 2,
+        "params": {"mode": "pan", "to": [567, 990], "easing": "ease-in-out"}},
+      {"id": "finish-zoom", "type": "camera", "start": 21, "duration": 2,
+        "params": {"mode": "zoom", "to": 1.05, "easing": "ease-in-out"}},
+      {"id": "final-camera", "type": "camera", "start": 35, "duration": 0,
+        "params": {"mode": "cut", "x": 540, "y": 1020, "zoom": 1}},
+
+      {"id": "first-jump", "type": "jump", "actor": "jumper", "start": 4, "duration": 1.35,
+        "params": {"height": 86, "displacement": [115, 0], "projection": "side", "initial": {"view": "right"}, "landing": {"duration": 0.20}}},
+      {"id": "second-jump", "type": "jump", "actor": "jumper", "dependsOn": ["first-jump"], "delay": 0.12, "duration": 1.33,
+        "params": {"height": 83, "displacement": [107, 0], "projection": "side", "landing": {"duration": 0.20}}},
+      {"id": "third-jump", "type": "jump", "actor": "jumper", "dependsOn": ["second-jump"], "delay": 0.18, "duration": 1.33,
+        "params": {"height": 80, "displacement": [94, 0], "projection": "side", "landing": {"duration": 0.22}}},
+      {"id": "fourth-jump", "type": "jump", "actor": "jumper", "dependsOn": ["third-jump"], "delay": 0.24, "duration": 1.33,
+        "params": {"height": 74, "displacement": [78, 0], "projection": "side", "landing": {"duration": 0.25}}},
+      {"id": "fifth-jump", "type": "jump", "actor": "jumper", "dependsOn": ["fourth-jump"], "delay": 0.32, "duration": 1.35,
+        "params": {"height": 67, "displacement": [62, 0], "projection": "side", "landing": {"duration": 0.28}}},
+      {"id": "sixth-jump", "type": "jump", "actor": "jumper", "start": 12, "duration": 1.25,
+        "params": {"height": 49, "displacement": [53, 0], "projection": "side", "landing": {"duration": 0.3}}},
+      {"id": "seventh-jump", "type": "jump", "actor": "jumper", "start": 14, "duration": 1.2,
+        "params": {"height": 32, "displacement": [42, 0], "projection": "side", "landing": {"duration": 0.32}}},
+      {"id": "last-jump", "type": "jump", "actor": "jumper", "start": 16.05, "duration": 1.2,
+        "params": {"height": 18, "displacement": [26.5, 0], "projection": "side", "landing": {"duration": 0.34}}},
+      {"id": "catch-breath", "type": "pose", "actor": "jumper", "dependsOn": ["last-jump"], "duration": 0.65,
+        "params": {"initial": {"view": "front-right", "expression": "sad"}, "to": {"joints": {
+          "spine": {"pitch": -1.04}, "head": {"pitch": 0.25},
+          "leftHip": {"pitch": 0.23}, "rightHip": {"pitch": 0.23}, "leftKnee": {"pitch": -0.22}, "rightKnee": {"pitch": -0.22},
+          "leftShoulder": {"pitch": 0.8, "roll": 0.16}, "rightShoulder": {"pitch": 0.4, "roll": -0.16},
+          "leftElbow": {"pitch": 0.45}, "rightElbow": {"pitch": 0.45}
+        }}}},
+
+      {"id": "steady-run", "type": "run", "actor": "runner", "start": 4, "duration": 23,
+        "params": {"to": [925, 1150], "easing": "linear", "rig": {"strideLength": 32, "cycleDuration": 0.79}}},
+      {"id": "runner-runout", "type": "run", "actor": "runner", "dependsOn": ["steady-run"], "duration": 0.74,
+        "params": {"to": [950, 1150], "easing": "linear", "rig": {"strideLength": 20, "cycleDuration": 0.79}}},
+      {"id": "celebrate", "type": "pose", "actor": "runner", "dependsOn": ["runner-runout"], "duration": 0.55,
+        "params": {"initial": {"view": "front", "expression": "happy"}, "to": {"joints": {
+          "leftShoulder": {"roll": 2.62}, "rightShoulder": {"roll": -2.62},
+          "leftElbow": {"pitch": 0.12}, "rightElbow": {"pitch": 0.12}
+        }}}},
+      {"id": "steady-walk", "type": "walk", "actor": "walker", "start": 4, "duration": 31,
+        "params": {"to": [925, 1440], "easing": "linear", "rig": {"strideLength": 24, "cycleDuration": 1.15}}},
+      {"id": "walker-runout", "type": "walk", "actor": "walker", "dependsOn": ["steady-walk"], "duration": 1.0,
+        "params": {"to": [950, 1440], "easing": "linear", "rig": {"strideLength": 16, "cycleDuration": 1.15}}},
+      {"id": "walker-finishes", "type": "pose", "actor": "walker", "dependsOn": ["walker-runout"], "duration": 0.35,
+        "params": {"initial": {"view": "front-right", "expression": "happy"}, "to": "standing"}},
+
+      {"id": "fast-caption", "type": "text", "start": 4, "duration": 8,
+        "params": {"text": "Extreme effort starts fast.", "x": 540, "y": 260, "size": 58, "color": "#20362C"}},
+      {"id": "fatigue-caption", "type": "text", "start": 12, "duration": 5,
+        "params": {"text": "Too much effort. Too soon.", "x": 540, "y": 260, "size": 58, "color": "#20362C"}},
+      {"id": "exhaustion-caption", "type": "text", "start": 17, "duration": 4,
+        "params": {"text": "Intensity without sustainability leads to exhaustion.", "x": 540, "y": 260, "size": 44, "maxWidth": 960, "color": "#792C22"}},
+      {"id": "win-caption", "type": "text", "start": 21, "duration": 6,
+        "params": {"text": "Consistency wins!", "x": 540, "y": 260, "size": 68, "color": "#155D40"}},
+      {"id": "walk-caption", "type": "text", "start": 27, "duration": 8,
+        "params": {"text": "Slow progress is still progress.", "x": 540, "y": 260, "size": 55, "color": "#20362C"}},
+      {"id": "first-place", "type": "text", "start": 27, "duration": 13,
+        "params": {"text": "1st", "space": "world", "x": 1020, "y": 1112, "size": 31, "background": "#155D40"}},
+      {"id": "second-place", "type": "text", "start": 35, "duration": 5,
+        "params": {"text": "2nd", "space": "world", "x": 1020, "y": 1402, "size": 31, "background": "#214D92"}},
+      {"id": "first-line", "type": "text", "start": 35, "duration": 5,
+        "params": {"text": "Don't be too lazy.", "x": 540, "y": 1535, "size": 38, "background": "#19372B"}},
+      {"id": "second-line", "type": "text", "start": 35, "duration": 5,
+        "params": {"text": "Don't push yourself to exhaustion.", "x": 540, "y": 1605, "size": 38, "color": "#FFD0BE", "background": "#19372B"}},
+      {"id": "third-line", "type": "text", "start": 35, "duration": 5,
+        "params": {"text": "Be consistent.", "x": 540, "y": 1690, "size": 55, "background": "#19372B"}},
+      {"id": "takeaway", "type": "text", "start": 35, "duration": 5,
+        "params": {"text": "Consistency beats sudden bursts of hard work.", "x": 540, "y": 1780, "size": 37, "color": "#1E3026", "background": "#F8D76D"}}
+    ]
+  },
+  "narration": [
+    [0, 2.85, "Three people. Three approaches."],
+    [4.3, 7.5, "Extreme effort starts fast."],
+    [12.1, 15.2, "Too much effort. Too soon."],
+    [17.15, 20.85, "Intensity without sustainability leads to exhaustion."],
+    [24.4, 26.45, "Consistency wins!"],
+    [28.1, 31.8, "Slow progress is still progress."],
+    [35.1, 39.9, "Don't be too lazy. Don't push yourself to exhaustion. Be consistent."]
+  ],
+  "subtitles": []
+}

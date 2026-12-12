@@ -1,0 +1,681 @@
+{
+  "template": "scene-engine",
+  "title": "The Dream That Never Started",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.85
+  },
+  "voice": {
+    "lang": "en-US",
+    "gender": "female"
+  },
+  "narrationAudio": "just-one-more-paradox-passion.wav",
+  "camera": {
+    "minZoom": 1,
+    "maxZoom": 1.2
+  },
+  "assets": {
+    "painting-easel": "painting-easel",
+    "paintbrush": "paintbrush",
+    "paint-palette": "paint-palette",
+    "office-desk": "office-desk",
+    "office-chair": "office-chair",
+    "desktop-computer": "desktop-computer",
+    "salary-envelope": "salary-envelope",
+    "wall-calendar": "wall-calendar",
+    "wall-clock": "wall-clock",
+    "office-document": "office-document",
+    "house": "house-front",
+    "car-blue": "car-blue",
+    "old-painting": {
+      "id": "painting-easel",
+      "config": {
+        "weathering": 0.78
+      }
+    },
+    "stored-painting": {
+      "id": "painting-easel",
+      "config": {
+        "weathering": 0.42
+      }
+    },
+    "gallery": {
+      "id": "display-panel",
+      "config": {
+        "color": "#eac48b",
+        "trim": "#b07963",
+        "panelWidth": 670,
+        "panelHeight": 465
+      }
+    },
+    "left-panel": {
+      "id": "display-panel",
+      "config": {
+        "color": "#c9c9d0",
+        "trim": "#afacb7",
+        "panelWidth": 440,
+        "panelHeight": 750
+      }
+    },
+    "right-panel": {
+      "id": "display-panel",
+      "config": {
+        "color": "#f8deb0",
+        "trim": "#d1a882",
+        "panelWidth": 440,
+        "panelHeight": 750
+      }
+    },
+    "large-desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#8f797b",
+        "trim": "#5e4d5c"
+      }
+    }
+  },
+  "actors": [
+    {"id": "young-painter", "x": 378, "y": 1260, "scale": 3.65, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "happy", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}, "attachments": [{"id": "brush", "asset": "paintbrush", "anchor": "right-hand", "scale": 0.39, "rotation": -0.8, "x": 2}, {"id": "palette", "asset": "paint-palette", "anchor": "left-hand", "scale": 0.31, "y": 1}]},
+    {"id": "artist-dream", "asset": "office-document", "x": 720, "y": 660, "scale": 0.87, "opacity": 0},
+    {"id": "artist-bubble", "asset": "display-panel", "x": 720, "y": 659, "scale": 1, "opacity": 0, "appearance": {"color": "#fff1d9", "trim": "#bd9076", "panelWidth": 380, "panelHeight": 208, "panelStyle": "thought"}},
+    {"id": "job-document", "asset": "office-document", "x": 376, "y": 991, "scale": 1.28},
+    {"id": "young-offer", "x": 493, "y": 1260, "scale": 3.65, "view": "front-left", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "happy", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "young-worker", "x": 450, "y": 1262, "scale": 3.45, "view": "front-right", "pose": "sitting", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "determined", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "first-envelope", "asset": "salary-envelope", "x": 825, "y": 821, "scale": 1.48, "opacity": 0},
+    {"id": "save-start", "asset": "savings-jar", "x": 535, "y": 1004, "scale": 1.65, "appearance": {"weathering": 0.2}},
+    {"id": "save-more", "asset": "savings-jar", "x": 535, "y": 1004, "scale": 1.65, "appearance": {"weathering": 0.51}, "opacity": 0},
+    {"id": "save-most", "asset": "savings-jar", "x": 535, "y": 1004, "scale": 1.65, "appearance": {"weathering": 0.87}, "opacity": 0},
+    {"id": "first-house", "asset": "house-front", "x": 800, "y": 971, "scale": 2.25, "opacity": 0},
+    {"id": "thirty", "x": 248, "y": 1262, "scale": 3.4, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#483840", "face": "determined", "clothingStyle": "jacket", "clothing": "#67887e", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "pay-raise-0", "asset": "salary-envelope", "x": 518, "y": 746, "scale": 0.91, "opacity": 0},
+    {"id": "pay-raise-1", "asset": "salary-envelope", "x": 618, "y": 746, "scale": 0.91, "opacity": 0},
+    {"id": "pay-raise-2", "asset": "salary-envelope", "x": 718, "y": 746, "scale": 0.91, "opacity": 0},
+    {"id": "coin-0", "asset": "gold-coin", "x": 526, "y": 830, "scale": 0.85, "opacity": 0},
+    {"id": "coin-1", "asset": "gold-coin", "x": 539, "y": 815, "scale": 0.85, "opacity": 0},
+    {"id": "coin-2", "asset": "gold-coin", "x": 552, "y": 800, "scale": 0.85, "opacity": 0},
+    {"id": "partner", "x": 270, "y": 838, "scale": 1.6, "view": "front", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-woman", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#665960", "face": "happy", "clothingStyle": "jacket", "clothing": "#ac786e", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "child", "x": 327, "y": 843, "scale": 1, "view": "front", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "boy", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "happy", "clothingStyle": "shirt", "clothing": "#d39154", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "forty", "x": 450, "y": 1263, "scale": 3.47, "view": "front-right", "pose": "sitting", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#665960", "face": "determined", "clothingStyle": "jacket", "clothing": "#687f9b", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "fifty", "x": 407, "y": 1262, "scale": 3.57, "view": "front-right", "pose": "sitting", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "short", "hair": "#96919a", "face": "sad", "clothingStyle": "jacket", "clothing": "#786d88", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "promotion-paper", "asset": "office-document", "x": 700, "y": 706, "scale": 1.22, "opacity": 0},
+    {"id": "retiree", "x": 555, "y": 1263, "scale": 3.65, "view": "front", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "elderly-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "short", "hair": "#e4d9d0", "face": "happy", "clothingStyle": "shirt", "clothing": "#a96151", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "colleague-a", "x": 260, "y": 1260, "scale": 2.73, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#665960", "face": "happy", "clothingStyle": "jacket", "clothing": "#668c82", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "colleague-b", "x": 818, "y": 1260, "scale": 2.8, "view": "front-left", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-woman", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#483840", "face": "happy", "clothingStyle": "jacket", "clothing": "#927e9c", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "retirement-paper", "asset": "office-document", "x": 738, "y": 1106, "scale": 1.15},
+    {"id": "dust-cover", "asset": "canvas-cover", "x": 741, "y": 984, "scale": 3.55},
+    {"id": "home-retiree", "x": 213, "y": 1268, "scale": 3.65, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "elderly-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "short", "hair": "#e4d9d0", "face": "sad", "clothingStyle": "shirt", "clothing": "#a96151", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "younger-memory", "x": 323, "y": 1092, "scale": 2.5, "view": "front-right", "pose": "standing", "opacity": 0, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "happy", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}, "attachments": [{"id": "brush", "asset": "paintbrush", "anchor": "right-hand", "scale": 0.39, "rotation": -0.8, "x": 2}, {"id": "palette", "asset": "paint-palette", "anchor": "left-hand", "scale": 0.31, "y": 1}]},
+    {"id": "reflective-painter", "x": 463, "y": 1269, "scale": 3.65, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "elderly-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "short", "hair": "#e4d9d0", "face": "neutral", "clothingStyle": "shirt", "clothing": "#a96151", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "old-brush", "asset": "paintbrush", "x": 656.24, "y": 1025.3, "scale": 0.95, "rotation": -0.25},
+    {"id": "painting-colors", "asset": "painting-easel", "x": 741, "y": 1029, "scale": 4.15, "opacity": 0},
+    {"id": "postpone-worker", "x": 218, "y": 1195, "scale": 2.17, "view": "front-right", "pose": "sitting", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#665960", "face": "sad", "clothingStyle": "jacket", "clothing": "#687f9b", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "day-worker", "x": 706, "y": 980, "scale": 1.63, "view": "front-right", "pose": "sitting", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "determined", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}},
+    {"id": "night-painter", "x": 681, "y": 1328, "scale": 1.97, "view": "front-right", "pose": "standing", "opacity": 1, "rig": {"renderer": "stick", "preset": "adult-man", "height": 100}, "appearance": {"bodyColor": "#302b37", "headColor": "#dda883", "hairStyle": "sweep", "hair": "#3b2a35", "face": "happy", "clothingStyle": "shirt", "clothing": "#c56855", "trousers": "#393747", "lineWidth": 2.8}, "attachments": [{"id": "brush", "asset": "paintbrush", "anchor": "right-hand", "scale": 0.39, "rotation": -0.8, "x": 2}, {"id": "palette", "asset": "paint-palette", "anchor": "left-hand", "scale": 0.31, "y": 1}]},
+    {"id": "next-goal-page-1", "asset": "calendar-page", "x": 299, "y": 692, "scale": 1.29, "opacity": 0},
+    {"id": "next-goal-page-2", "asset": "calendar-page", "x": 299, "y": 692, "scale": 1.29, "opacity": 0},
+    {"id": "next-goal-page-3", "asset": "calendar-page", "x": 299, "y": 692, "scale": 1.29, "opacity": 0},
+    {"id": "promotion-page-1", "asset": "calendar-page", "x": 288, "y": 670, "scale": 1.29, "opacity": 0},
+    {"id": "promotion-page-2", "asset": "calendar-page", "x": 288, "y": 670, "scale": 1.29, "opacity": 0},
+    {"id": "promotion-page-3", "asset": "calendar-page", "x": 288, "y": 670, "scale": 1.29, "opacity": 0},
+    {"id": "promotion-page-4", "asset": "calendar-page", "x": 288, "y": 670, "scale": 1.29, "opacity": 0},
+    {"id": "setting-brush-down", "asset": "paintbrush", "x": 539.1, "y": 1012.77, "scale": 1.02, "rotation": 0.055}
+  ],
+  "scenes": [
+    {
+      "id": "dream",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#dab493"
+          ],
+          [
+            1,
+            "#dab493"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "painting-easel", "x": 695, "y": 1029, "scale": 4.15}, {"actor": "artist-bubble", "x": 0, "y": 0}]},
+        {"zIndex": 1, "elements": [{"actor": "young-painter", "x": 0, "y": 0}, {"actor": "artist-dream", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "job-offer",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#dab493"
+          ],
+          [
+            1,
+            "#dab493"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "painting-easel", "x": 735, "y": 1031, "scale": 4.15}, {"asset": "paint-palette", "x": 714, "y": 1142, "scale": 0.71}]},
+        {"zIndex": 1, "elements": [{"actor": "young-offer", "x": 0, "y": 0}, {"actor": "job-document", "x": 0, "y": 0}, {"actor": "setting-brush-down", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "first-salary",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#dde0e3"
+          ],
+          [
+            0.645,
+            "#dde0e3"
+          ],
+          [
+            0.645,
+            "#c1c6cc"
+          ],
+          [
+            1,
+            "#c1c6cc"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "wall-clock", "x": 804, "y": 673, "scale": 1.24}, {"asset": "office-chair", "x": 394, "y": 1123, "scale": 2.25}]},
+        {"zIndex": 1, "elements": [{"actor": "young-worker", "x": 0, "y": 0}]},
+        {"zIndex": 2, "elements": [{"asset": "office-desk", "x": 552, "y": 1158, "scale": 3.95}, {"asset": "desktop-computer", "x": 658, "y": 1061, "scale": 1.8}]},
+        {"zIndex": 3, "elements": [{"actor": "first-envelope", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "next-goal",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ceb59d"
+          ],
+          [
+            1,
+            "#ceb59d"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "wall-calendar", "x": 299, "y": 692, "scale": 1.42}, {"asset": "stored-painting", "x": 836, "y": 1220, "scale": 1.58}]},
+        {"zIndex": 1, "elements": [{"actor": "thirty", "x": 0, "y": 0}]},
+        {"zIndex": 2, "elements": [{"actor": "save-start", "x": 0, "y": 0}, {"actor": "save-more", "x": 0, "y": 0}, {"actor": "save-most", "x": 0, "y": 0}, {"actor": "first-house", "x": 0, "y": 0}, {"actor": "pay-raise-0", "x": 0, "y": 0}, {"actor": "pay-raise-1", "x": 0, "y": 0}, {"actor": "pay-raise-2", "x": 0, "y": 0}, {"actor": "coin-0", "x": 0, "y": 0}, {"actor": "coin-1", "x": 0, "y": 0}, {"actor": "coin-2", "x": 0, "y": 0}, {"actor": "next-goal-page-1", "x": 0, "y": 0}, {"actor": "next-goal-page-2", "x": 0, "y": 0}, {"actor": "next-goal-page-3", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#d2d6de"
+          ],
+          [
+            0.645,
+            "#d2d6de"
+          ],
+          [
+            0.645,
+            "#b7bdc9"
+          ],
+          [
+            1,
+            "#b7bdc9"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "house", "x": 174, "y": 701, "scale": 1.76}, {"asset": "car-blue", "x": 790, "y": 801, "scale": 1.45, "rotation": 1.5708}, {"asset": "wall-clock", "x": 794, "y": 602, "scale": 1.1}, {"asset": "stored-painting", "x": 835, "y": 1162, "scale": 1.82}, {"asset": "office-chair", "x": 394, "y": 1123, "scale": 2.25}]},
+        {"zIndex": 1, "elements": [{"actor": "partner", "x": 0, "y": 0}, {"actor": "child", "x": 0, "y": 0}, {"actor": "forty", "x": 0, "y": 0}]},
+        {"zIndex": 2, "elements": [{"asset": "office-desk", "x": 552, "y": 1158, "scale": 3.95}, {"asset": "desktop-computer", "x": 658, "y": 1061, "scale": 1.8}, {"asset": "office-document", "x": 328, "y": 960, "scale": 1.03}, {"asset": "office-document", "x": 288, "y": 979, "scale": 0.98, "rotation": -0.21}, {"asset": "salary-envelope", "x": 755, "y": 1109, "scale": 0.85}]}
+      ]
+    },
+    {
+      "id": "promotion",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#c6c6d0"
+          ],
+          [
+            0.645,
+            "#c6c6d0"
+          ],
+          [
+            0.645,
+            "#aaabb8"
+          ],
+          [
+            1,
+            "#aaabb8"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "wall-clock", "x": 812, "y": 650, "scale": 1.42}, {"asset": "wall-calendar", "x": 288, "y": 670, "scale": 1.48}, {"asset": "old-painting", "x": 824, "y": 1177, "scale": 1.82}, {"asset": "office-chair", "x": 347, "y": 1108, "scale": 2.7}]},
+        {"zIndex": 1, "elements": [{"actor": "fifty", "x": 0, "y": 0}]},
+        {"zIndex": 2, "elements": [{"asset": "large-desk", "x": 512, "y": 1142, "scale": 4.5}, {"asset": "desktop-computer", "x": 585, "y": 1037, "scale": 1.95}, {"asset": "paintbrush", "x": 713, "y": 1095, "scale": 1.2}, {"actor": "promotion-paper", "x": 0, "y": 0}, {"actor": "promotion-page-1", "x": 0, "y": 0}, {"actor": "promotion-page-2", "x": 0, "y": 0}, {"actor": "promotion-page-3", "x": 0, "y": 0}, {"actor": "promotion-page-4", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "retirement",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#dde0e3"
+          ],
+          [
+            0.645,
+            "#dde0e3"
+          ],
+          [
+            0.645,
+            "#c1c6cc"
+          ],
+          [
+            1,
+            "#c1c6cc"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "gallery", "x": 540, "y": 807, "scale": 0.95}]},
+        {"zIndex": 1, "elements": [{"actor": "colleague-a", "x": 0, "y": 0}, {"actor": "colleague-b", "x": 0, "y": 0}, {"actor": "retiree", "x": 0, "y": 0}, {"actor": "retirement-paper", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "home-again",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ceb59d"
+          ],
+          [
+            1,
+            "#ceb59d"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "old-painting", "x": 740, "y": 1029, "scale": 4.15}, {"asset": "paint-palette", "x": 749, "y": 1143, "scale": 0.71}, {"asset": "paintbrush", "x": 669, "y": 1120, "scale": 1.1}, {"asset": "wall-clock", "x": 240, "y": 726, "scale": 1.22}]},
+        {"zIndex": 1, "elements": [{"actor": "dust-cover", "x": 0, "y": 0}, {"actor": "home-retiree", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "realization",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ebd7bf"
+          ],
+          [
+            0.645,
+            "#ceb59d"
+          ],
+          [
+            1,
+            "#ceb59d"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "old-painting", "x": 741, "y": 1029, "scale": 4.15}, {"actor": "painting-colors", "x": 0, "y": 0}, {"asset": "paint-palette", "x": 757, "y": 1144, "scale": 0.72}]},
+        {"zIndex": 1, "elements": [{"actor": "younger-memory", "x": 0, "y": 0}, {"actor": "reflective-painter", "x": 0, "y": 0}, {"actor": "old-brush", "x": 0, "y": 0}]}
+      ],
+      "camera": {
+        "x": 540,
+        "y": 960,
+        "zoom": 1
+      }
+    },
+    {
+      "id": "two-choices",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#f7dbb9"
+          ],
+          [
+            0.645,
+            "#dab493"
+          ],
+          [
+            1,
+            "#dab493"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "left-panel", "x": 296, "y": 1003, "scale": 1}, {"asset": "right-panel", "x": 784, "y": 1003, "scale": 1}, {"asset": "stored-painting", "x": 375, "y": 1267, "scale": 1.38}, {"asset": "office-chair", "x": 177, "y": 1133, "scale": 1.42}, {"asset": "office-chair", "x": 680, "y": 936, "scale": 1.08}]},
+        {"zIndex": 1, "elements": [{"actor": "postpone-worker", "x": 0, "y": 0}, {"actor": "day-worker", "x": 0, "y": 0}, {"actor": "night-painter", "x": 0, "y": 0}]},
+        {"zIndex": 2, "elements": [{"asset": "office-desk", "x": 259, "y": 1139, "scale": 2.5}, {"asset": "desktop-computer", "x": 315, "y": 1074, "scale": 1.43}, {"asset": "office-desk", "x": 796, "y": 947, "scale": 2.08}, {"asset": "desktop-computer", "x": 837, "y": 895, "scale": 1.08}, {"asset": "painting-easel", "x": 872, "y": 1207, "scale": 2.2}]}
+      ]
+    },
+    {
+      "id": "end-card",
+      "background": {
+        "type": "linear-gradient",
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#2f2735"
+          ],
+          [
+            0.645,
+            "#2f2735"
+          ],
+          [
+            0.645,
+            "#382c3a"
+          ],
+          [
+            1,
+            "#382c3a"
+          ]
+        ],
+        "from": [
+          0,
+          0
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "painting-easel", "x": 540, "y": 1015, "scale": 3.2}]}
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {"id": "enter-dream", "type": "scene", "start": 0, "duration": 0, "params": {"scene": "dream", "transition": "cut"}},
+      {"id": "dream-age", "type": "text", "start": 0, "duration": 7, "params": {"text": "AGE 22", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "dream-heading", "type": "text", "start": 0, "duration": 7, "params": {"text": "The Dream", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "young-brushwork", "type": "pose", "start": 0.1, "duration": 6.65, "params": {"to": "hammering", "rig": {"cycleDuration": 1.45}}, "actor": "young-painter"},
+      {"id": "voice-01", "type": "narration", "start": 0.16, "duration": 0.899, "params": {"text": "He had a dream."}},
+      {"id": "voice-02", "type": "narration", "start": 1.209, "duration": 1.481, "params": {"text": "Painting was his passion."}},
+      {"id": "dream-bubble-in", "type": "fade", "start": 2.25, "duration": 0.6, "params": {"from": 0, "to": 1}, "actor": "artist-bubble"},
+      {"id": "dream-award-in", "type": "fade", "start": 2.32, "duration": 0.6, "params": {"from": 0, "to": 1}, "actor": "artist-dream"},
+      {"id": "dream-caption", "type": "text", "start": 2.65, "duration": 4.35, "params": {"text": "ART EXHIBITION", "x": 720, "y": 738, "size": 26, "color": "#392c38", "space": "world"}},
+      {"id": "voice-03", "type": "narration", "start": 2.84, "duration": 3.368, "params": {"text": "But first, he wanted to become financially stable."}},
+      {"id": "enter-job-offer", "type": "scene", "start": 7, "duration": 0.32, "params": {"scene": "job-offer", "transition": "crossfade"}},
+      {"id": "job-age", "type": "text", "start": 7, "duration": 7, "params": {"text": "AGE 22", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "job-heading", "type": "text", "start": 7, "duration": 7, "params": {"text": "Just a few more years…", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "hold-brush-at-offer", "type": "interaction", "actor": "young-offer", "start": 7, "duration": 0, "params": {"kind": "attach", "target": "setting-brush-down", "sourceAnchor": "right-hand", "childAnchor": "grip", "attachment": {"scaleMode": "world"}}},
+      {"id": "voice-04", "type": "narration", "start": 7.16, "duration": 2.048, "params": {"text": "He took a job and told himself,"}},
+      {"id": "accept-offer", "type": "pose", "start": 7.31, "duration": 2.0, "params": {"to": "nodding", "rig": {"cycleDuration": 0.9}}, "actor": "young-offer"},
+      {"id": "offer-label", "type": "text", "start": 7.35, "duration": 2.35, "params": {"text": "JOB OFFER", "x": 370, "y": 1094, "size": 27, "color": "#392c38", "space": "world"}},
+      {"id": "lower-brush-to-easel", "type": "pose", "actor": "young-offer", "start": 8.2, "duration": 0.74, "params": {"to": "pointing"}},
+      {"id": "leave-brush-at-easel", "type": "interaction", "actor": "young-offer", "start": 8.95, "duration": 0, "params": {"kind": "detach", "target": "setting-brush-down", "attachment": {"keepWorld": false}}},
+      {"id": "brush-settles", "type": "move", "actor": "setting-brush-down", "start": 8.95, "duration": 0.47, "params": {"to": [642, 1117], "easing": "ease-in-out"}},
+      {"id": "voice-05", "type": "narration", "start": 9.358, "duration": 1.428, "params": {"text": "just a few more years."}},
+      {"id": "enter-first-salary", "type": "scene", "start": 9.7, "duration": 0.32, "params": {"scene": "first-salary", "transition": "crossfade"}},
+      {"id": "first-work", "type": "pose", "start": 9.9, "duration": 3.9, "params": {"to": "hammering", "rig": {"cycleDuration": 0.9}}, "actor": "young-worker"},
+      {"id": "voice-06", "type": "narration", "start": 10.936, "duration": 2.133, "params": {"text": "Then, I'll follow my passion."}},
+      {"id": "salary-in", "type": "fade", "start": 11.01, "duration": 0.5, "params": {"from": 0, "to": 1}, "actor": "first-envelope"},
+      {"id": "first-pay", "type": "text", "start": 11.3, "duration": 2.7, "params": {"text": "FIRST SALARY", "x": 825, "y": 911, "size": 27, "color": "#392c38", "space": "world"}},
+      {"id": "enter-next-goal", "type": "scene", "start": 14, "duration": 0.32, "params": {"scene": "next-goal", "transition": "crossfade"}},
+      {"id": "goal-age", "type": "text", "start": 14, "duration": 8, "params": {"text": "AGE 30", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "goal-heading", "type": "text", "start": 14, "duration": 8, "params": {"text": "Just one more goal.", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "voice-07", "type": "narration", "start": 14.16, "duration": 1.353, "params": {"text": "A few years passed."}},
+      {"id": "next-goal-page-1-show", "type": "fade", "actor": "next-goal-page-1", "start": 14.25, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "next-goal-page-1-fall", "type": "move", "actor": "next-goal-page-1", "start": 14.25, "duration": 0.44, "params": {"to": [376, 807], "easing": "ease-in"}},
+      {"id": "next-goal-page-1-turn", "type": "rotate", "actor": "next-goal-page-1", "start": 14.25, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "next-goal-page-1-hide", "type": "fade", "actor": "next-goal-page-1", "start": 14.35, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "next-goal-page-2-show", "type": "fade", "actor": "next-goal-page-2", "start": 14.73, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "next-goal-page-2-fall", "type": "move", "actor": "next-goal-page-2", "start": 14.73, "duration": 0.44, "params": {"to": [376, 807], "easing": "ease-in"}},
+      {"id": "next-goal-page-2-turn", "type": "rotate", "actor": "next-goal-page-2", "start": 14.73, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "next-goal-page-2-hide", "type": "fade", "actor": "next-goal-page-2", "start": 14.83, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "next-goal-page-3-show", "type": "fade", "actor": "next-goal-page-3", "start": 15.21, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "next-goal-page-3-fall", "type": "move", "actor": "next-goal-page-3", "start": 15.21, "duration": 0.44, "params": {"to": [376, 807], "easing": "ease-in"}},
+      {"id": "next-goal-page-3-turn", "type": "rotate", "actor": "next-goal-page-3", "start": 15.21, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "next-goal-page-3-hide", "type": "fade", "actor": "next-goal-page-3", "start": 15.31, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "raise-in-0", "type": "fade", "start": 15.35, "duration": 0.34, "params": {"from": 0, "to": 1}, "actor": "pay-raise-0"},
+      {"id": "coin-in-0", "type": "fade", "start": 15.48, "duration": 0.14, "params": {"from": 0, "to": 1}, "actor": "coin-0"},
+      {"id": "coin-drop-0", "type": "move", "start": 15.53, "duration": 0.65, "params": {"to": [535, 1005], "easing": "ease-in"}, "actor": "coin-0"},
+      {"id": "raise-label", "type": "text", "start": 15.65, "duration": 6.35, "params": {"text": "PAY RAISES", "x": 620, "y": 820, "size": 27, "color": "#392c38", "space": "world"}},
+      {"id": "voice-08", "type": "narration", "start": 15.663, "duration": 4.126, "params": {"text": "He wanted a house, some savings, and a little more security."}},
+      {"id": "coin-out-0", "type": "fade", "start": 16.05, "duration": 0.14, "params": {"from": 1, "to": 0}, "actor": "coin-0"},
+      {"id": "show-growing-savings", "type": "fade", "start": 16.15, "duration": 0.4, "params": {"from": 0, "to": 1}, "actor": "save-more"},
+      {"id": "raise-in-1", "type": "fade", "start": 16.2, "duration": 0.34, "params": {"from": 0, "to": 1}, "actor": "pay-raise-1"},
+      {"id": "coin-in-1", "type": "fade", "start": 16.33, "duration": 0.14, "params": {"from": 0, "to": 1}, "actor": "coin-1"},
+      {"id": "coin-drop-1", "type": "move", "start": 16.38, "duration": 0.65, "params": {"to": [535, 1005], "easing": "ease-in"}, "actor": "coin-1"},
+      {"id": "coin-out-1", "type": "fade", "start": 16.9, "duration": 0.14, "params": {"from": 1, "to": 0}, "actor": "coin-1"},
+      {"id": "raise-in-2", "type": "fade", "start": 17, "duration": 0.34, "params": {"from": 0, "to": 1}, "actor": "pay-raise-2"},
+      {"id": "coin-in-2", "type": "fade", "start": 17.13, "duration": 0.14, "params": {"from": 0, "to": 1}, "actor": "coin-2"},
+      {"id": "coin-drop-2", "type": "move", "start": 17.18, "duration": 0.65, "params": {"to": [535, 1005], "easing": "ease-in"}, "actor": "coin-2"},
+      {"id": "show-full-savings", "type": "fade", "start": 17.25, "duration": 0.4, "params": {"from": 0, "to": 1}, "actor": "save-most"},
+      {"id": "house-in", "type": "fade", "start": 17.55, "duration": 0.6, "params": {"from": 0, "to": 1}, "actor": "first-house"},
+      {"id": "coin-out-2", "type": "fade", "start": 17.7, "duration": 0.14, "params": {"from": 1, "to": 0}, "actor": "coin-2"},
+      {"id": "home-label", "type": "text", "start": 18.05, "duration": 3.95, "params": {"text": "FIRST HOME", "x": 800, "y": 1099, "size": 27, "color": "#392c38", "space": "world"}},
+      {"id": "voice-09", "type": "narration", "start": 19.939, "duration": 1.212, "params": {"text": "His dream could wait."}},
+      {"id": "enter-responsibilities", "type": "scene", "start": 22, "duration": 0.32, "params": {"scene": "responsibilities", "transition": "crossfade"}},
+      {"id": "responsibility-age", "type": "text", "start": 22, "duration": 8, "params": {"text": "AGE 40", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "responsibility-heading", "type": "text", "start": 22, "duration": 8, "params": {"text": "Just one more responsibility.", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "office-routine", "type": "pose", "start": 22.15, "duration": 4.05, "params": {"to": "hammering", "rig": {"cycleDuration": 0.85}}, "actor": "forty"},
+      {"id": "voice-10", "type": "narration", "start": 22.16, "duration": 3.758, "params": {"text": "Then came responsibilities, bills, and new commitments."}},
+      {"id": "payments", "type": "text", "start": 22.6, "duration": 7.4, "params": {"text": "MONTHLY PAYMENTS", "x": 309, "y": 917, "size": 24, "color": "#392c38", "space": "world"}},
+      {"id": "car-note", "type": "text", "start": 24.2, "duration": 5.8, "params": {"text": "FIRST CAR", "x": 790, "y": 861, "size": 25, "color": "#392c38", "space": "world"}},
+      {"id": "voice-11", "type": "narration", "start": 26.068, "duration": 3.744, "params": {"text": "Every reason to postpone his dream seemed perfectly reasonable."}},
+      {"id": "look-back", "type": "pose", "start": 26.45, "duration": 1.53, "params": {"to": "turning"}, "actor": "forty"},
+      {"id": "work-again", "type": "pose", "start": 28.07, "duration": 1.81, "params": {"to": "hammering", "rig": {"cycleDuration": 0.85}}, "actor": "forty"},
+      {"id": "enter-promotion", "type": "scene", "start": 30, "duration": 0.32, "params": {"scene": "promotion", "transition": "crossfade"}},
+      {"id": "almost-age", "type": "text", "start": 30, "duration": 8, "params": {"text": "AGE 50", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "almost-heading", "type": "text", "start": 30, "duration": 8, "params": {"text": "Almost settled…", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "voice-12", "type": "narration", "start": 30.16, "duration": 1.92, "params": {"text": "He earned more, achieved more,"}},
+      {"id": "promotion-award", "type": "fade", "start": 30.42, "duration": 0.55, "params": {"from": 0, "to": 1}, "actor": "promotion-paper"},
+      {"id": "promoted", "type": "text", "start": 30.8, "duration": 3.6, "params": {"text": "PROMOTION", "x": 697, "y": 801, "size": 27, "color": "#392c38", "space": "world"}},
+      {"id": "tired-posture", "type": "pose", "start": 31.0, "duration": 2.1, "params": {"to": {"joints": {"spine": {"pitch": 0.34}, "head": {"pitch": 0.3}, "leftHip": {"pitch": -1.1}, "rightHip": {"pitch": -1.1}, "leftKnee": {"pitch": 1.6}, "rightKnee": {"pitch": 1.6}}}}, "actor": "fifty"},
+      {"id": "voice-13", "type": "narration", "start": 32.23, "duration": 2.177, "params": {"text": "and kept waiting for the perfect moment."}},
+      {"id": "promotion-page-1-show", "type": "fade", "actor": "promotion-page-1", "start": 34.1, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "promotion-page-1-fall", "type": "move", "actor": "promotion-page-1", "start": 34.1, "duration": 0.44, "params": {"to": [365, 785], "easing": "ease-in"}},
+      {"id": "promotion-page-1-turn", "type": "rotate", "actor": "promotion-page-1", "start": 34.1, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "promotion-page-1-hide", "type": "fade", "actor": "promotion-page-1", "start": 34.2, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "voice-14", "type": "narration", "start": 34.557, "duration": 3.031, "params": {"text": "Just one more promotion. Just one more year."}},
+      {"id": "regard-unused-brush", "type": "pose", "start": 34.68, "duration": 2.7, "params": {"to": "nodding", "rig": {"cycleDuration": 2.4}}, "actor": "fifty"},
+      {"id": "promotion-page-2-show", "type": "fade", "actor": "promotion-page-2", "start": 34.77, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "promotion-page-2-fall", "type": "move", "actor": "promotion-page-2", "start": 34.77, "duration": 0.44, "params": {"to": [365, 785], "easing": "ease-in"}},
+      {"id": "promotion-page-2-turn", "type": "rotate", "actor": "promotion-page-2", "start": 34.77, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "promotion-page-2-hide", "type": "fade", "actor": "promotion-page-2", "start": 34.87, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "promotion-page-3-show", "type": "fade", "actor": "promotion-page-3", "start": 35.44, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "promotion-page-3-fall", "type": "move", "actor": "promotion-page-3", "start": 35.44, "duration": 0.44, "params": {"to": [365, 785], "easing": "ease-in"}},
+      {"id": "promotion-page-3-turn", "type": "rotate", "actor": "promotion-page-3", "start": 35.44, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "promotion-page-3-hide", "type": "fade", "actor": "promotion-page-3", "start": 35.54, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "promotion-page-4-show", "type": "fade", "actor": "promotion-page-4", "start": 36.11, "duration": 0.1, "params": {"from": 0, "to": 1}},
+      {"id": "promotion-page-4-fall", "type": "move", "actor": "promotion-page-4", "start": 36.11, "duration": 0.44, "params": {"to": [365, 785], "easing": "ease-in"}},
+      {"id": "promotion-page-4-turn", "type": "rotate", "actor": "promotion-page-4", "start": 36.11, "duration": 0.44, "params": {"from": 0, "to": 0.58}},
+      {"id": "promotion-page-4-hide", "type": "fade", "actor": "promotion-page-4", "start": 36.21, "duration": 0.34, "params": {"from": 1, "to": 0}},
+      {"id": "enter-retirement", "type": "scene", "start": 38, "duration": 0.32, "params": {"scene": "retirement", "transition": "crossfade"}},
+      {"id": "retired-age", "type": "text", "start": 38, "duration": 8, "params": {"text": "AGE 65", "x": 540, "y": 310, "size": 38, "color": "#784e4e"}},
+      {"id": "retired-heading", "type": "text", "start": 38, "duration": 8, "params": {"text": "Finally, I have time.", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "voice-15", "type": "narration", "start": 38.16, "duration": 1.891, "params": {"text": "Finally, he retired."}},
+      {"id": "retired-paper-label", "type": "text", "start": 38.35, "duration": 3.2, "params": {"text": "RETIREMENT CERTIFICATE", "x": 540, "y": 811, "size": 35, "color": "#392c38", "space": "world"}},
+      {"id": "goodbye-wave-0", "type": "wave", "start": 38.6, "duration": 2.4, "params": {"rig": {"cycleDuration": 1.05}}, "actor": "colleague-a"},
+      {"id": "present-certificate", "type": "move", "actor": "retirement-paper", "start": 38.6, "duration": 1.07, "params": {"to": [638.26, 1150.9], "easing": "ease-in-out"}},
+      {"id": "goodbye-wave-1", "type": "wave", "start": 38.870000000000005, "duration": 2.4, "params": {"rig": {"cycleDuration": 1.05}}, "actor": "colleague-b"},
+      {"id": "receive-certificate", "type": "interaction", "start": 39.67, "duration": 0, "params": {"kind": "attach", "target": "retirement-paper", "sourceAnchor": "right-hand", "attachment": {"scaleMode": "world", "rotation": 0.15}}, "actor": "retiree"},
+      {"id": "voice-16", "type": "narration", "start": 40.201, "duration": 3.558, "params": {"text": "He had the time and the financial security he had always wanted."}},
+      {"id": "enter-home-again", "type": "scene", "start": 41.55, "duration": 0.32, "params": {"scene": "home-again", "transition": "crossfade"}},
+      {"id": "slow-walk-to-easel", "type": "walk", "start": 41.9, "duration": 2.55, "params": {"to": [472, 1268], "rate": 1.15, "autoFace": false, "rig": {"strideLength": 0.64, "bodyLean": 0.1}}, "actor": "home-retiree"},
+      {"id": "lift-old-cover", "type": "move", "start": 44.4, "duration": 1.17, "params": {"to": [898, 1190], "easing": "ease-in-out"}, "actor": "dust-cover"},
+      {"id": "uncover-reaching", "type": "pose", "start": 44.46, "duration": 1.08, "params": {"to": "pointing"}, "actor": "home-retiree"},
+      {"id": "dust-cover-falls", "type": "fade", "start": 44.63, "duration": 1.0, "params": {"from": 1, "to": 0}, "actor": "dust-cover"},
+      {"id": "enter-realization", "type": "scene", "start": 46, "duration": 0.32, "params": {"scene": "realization", "transition": "crossfade"}},
+      {"id": "realize-heading", "type": "text", "start": 46, "duration": 7, "params": {"text": "Money saved. Time lost.", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "voice-17", "type": "narration", "start": 46.16, "duration": 1.955, "params": {"text": "He could still follow his passion."}},
+      {"id": "realization-camera", "type": "camera", "start": 46.2, "duration": 6.6, "params": {"mode": "zoom", "to": 1.15, "easing": "ease-in-out"}},
+      {"id": "reach-for-old-brush", "type": "pose", "actor": "reflective-painter", "start": 46.22, "duration": 0.81, "params": {"to": "pointing"}},
+      {"id": "retrieve-brush", "type": "interaction", "start": 47.05, "duration": 0, "params": {"kind": "attach", "target": "old-brush", "sourceAnchor": "right-hand", "childAnchor": "grip", "attachment": {"scaleMode": "world", "rotation": -0.25}}, "actor": "reflective-painter"},
+      {"id": "younger-memory-in", "type": "fade", "start": 47.05, "duration": 0.9, "params": {"from": 0, "to": 0.32}, "actor": "younger-memory"},
+      {"id": "remember-painting", "type": "pose", "start": 47.2, "duration": 4.6, "params": {"to": "hammering", "rig": {"cycleDuration": 1.38}}, "actor": "younger-memory"},
+      {"id": "voice-18", "type": "narration", "start": 48.265, "duration": 2.973, "params": {"text": "But he could never recover the years he had spent waiting."}},
+      {"id": "paint-again", "type": "pose", "start": 49.22, "duration": 3.58, "params": {"to": "hammering", "rig": {"cycleDuration": 1.8}}, "actor": "reflective-painter"},
+      {"id": "painting-warms", "type": "fade", "start": 50.2, "duration": 2.3, "params": {"from": 0, "to": 1}, "actor": "painting-colors"},
+      {"id": "younger-memory-out", "type": "fade", "start": 50.7, "duration": 1.5, "params": {"from": 0.32, "to": 0}, "actor": "younger-memory"},
+      {"id": "enter-two-choices", "type": "scene", "start": 53, "duration": 0.32, "params": {"scene": "two-choices", "transition": "crossfade"}},
+      {"id": "choices-heading", "type": "text", "start": 53, "duration": 4, "params": {"text": "Make time for both.", "x": 540, "y": 405, "size": 72, "color": "#392c38"}},
+      {"id": "voice-19", "type": "narration", "start": 53.16, "duration": 1.787, "params": {"text": "That's the Just One More Paradox."}},
+      {"id": "animate-postpone-worker", "type": "pose", "start": 53.17, "duration": 3.7, "params": {"to": "hammering", "rig": {"cycleDuration": 1.3}}, "actor": "postpone-worker"},
+      {"id": "animate-day-worker", "type": "pose", "start": 53.17, "duration": 3.7, "params": {"to": "hammering", "rig": {"cycleDuration": 1.3}}, "actor": "day-worker"},
+      {"id": "animate-night-painter", "type": "pose", "start": 53.17, "duration": 3.7, "params": {"to": "hammering", "rig": {"cycleDuration": 1.3}}, "actor": "night-painter"},
+      {"id": "split-later", "type": "text", "start": 53.27, "duration": 3.73, "params": {"text": "MAYBE LATER", "x": 296, "y": 682, "size": 26, "color": "#392c38", "space": "world"}},
+      {"id": "split-today", "type": "text", "start": 53.27, "duration": 3.73, "params": {"text": "A LITTLE TODAY", "x": 784, "y": 682, "size": 26, "color": "#392c38", "space": "world"}},
+      {"id": "split-day", "type": "text", "start": 53.27, "duration": 3.73, "params": {"text": "WORK DURING THE DAY", "x": 784, "y": 757, "size": 26, "color": "#392c38", "space": "world"}},
+      {"id": "split-evening", "type": "text", "start": 53.27, "duration": 3.73, "params": {"text": "PAINT IN THE EVENING", "x": 784, "y": 1071, "size": 26, "color": "#392c38", "space": "world"}},
+      {"id": "voice-20", "type": "narration", "start": 55.097, "duration": 2.572, "params": {"text": "Build your future, but don't postpone your life."}},
+      {"id": "enter-end-card", "type": "scene", "start": 57, "duration": 0.55, "params": {"scene": "end-card", "transition": "crossfade"}},
+      {"id": "final-title-first", "type": "text", "start": 57.3, "duration": 2.7, "params": {"text": "THE JUST ONE MORE", "x": 540, "y": 464, "size": 79, "color": "#fff3dd"}},
+      {"id": "final-title-second", "type": "text", "start": 57.3, "duration": 2.7, "params": {"text": "PARADOX", "x": 540, "y": 552, "size": 100, "color": "#fff3dd"}},
+      {"id": "final-message", "type": "text", "start": 57.45, "duration": 2.55, "params": {"text": "Don't wait to live the life", "x": 540, "y": 1348, "size": 51, "color": "#443039", "background": "#f6cd86"}},
+      {"id": "final-message-line-two", "type": "text", "start": 57.45, "duration": 2.55, "params": {"text": "you're working for.", "x": 540, "y": 1428, "size": 51, "color": "#443039", "background": "#f6cd86"}},
+      {"id": "voice-21", "type": "narration", "start": 57.819, "duration": 1.999, "params": {"text": "Start today, even if it's small."}}
+    ]
+  }
+}

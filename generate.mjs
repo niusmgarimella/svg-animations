@@ -2,10 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {embeddedSvgSources, loadAssetRegistry, svgProperties} from './engine/asset-registry.mjs';
+import {compileAnimationStory} from './engine/core/animation-engine.js';
+
+export const interactionSources = [
+ 'interactions/interaction-registry.js','interactions/interaction-anchors.js','interactions/interaction-constraints.js',
+ 'interactions/interaction-handlers.js','extensions/interaction-engine.js'
+];
+import {createRunningTrackProfile} from './engine/running-track.js';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const shortScenes=[0,5,10,15,20,25,30];
 const portrait=[1080,1920];
 const templates={
+ 'scene-engine':{script:'scene-player.js'},
  'wrong-way':{canvasLabel:'One Wrong Turn animation',
   description:'A 30-second vertical 2D animated road-safety short about wrong-side driving. A top-down Indian street shows one motorcycle going the wrong way on a one-way road, causing a traffic jam that traps an ambulance, then a rewind shows the right choice. Has voiceover, subtitles, sound effects, and play, pause, replay and scrub controls for screen recording.'},
  'free-left':{canvasLabel:'Free Left animation',
@@ -67,10 +75,21 @@ const vehicleTypes={leadCar:['car'],trafficCar:['car','suv','police-car'],
  bus:['city-bus'],bicycle:['bicycle']};
 const headings=['up','right','down','left'];
 const pngSignature=Buffer.from([137,80,78,71,13,10,26,10]);
-export function validate(s){
- const str=x=>typeof x==='string'&&x.trim().length>0&&x.length<=250;
+const str=x=>typeof x==='string'&&x.trim().length>0&&x.length<=250;
+const validVoice=voice=>['en-IN','en-US','en-GB','te-IN'].includes(voice?.lang)&&['male','female'].includes(voice?.gender);
+const sceneProfiles={'running-track':'running-track.js'};
+const sceneProfileFactories={'running-track':createRunningTrackProfile};
+const sceneRegistry=(story,registry)=>registry??(
+ Object.keys(story.assets??{}).length||story.actors?.length?loadAssetRegistry():undefined
+);
+
+export function validate(s,registry){
+ if(s?.template==='scene-engine'){
+  compileAnimationStory(s,{registry:sceneRegistry(s,registry),profiles:sceneProfileFactories});
+  return s;
+ }
  if(!s||typeof s.template!=='string'||!Object.hasOwn(templates,s.template)||!str(s.title))throw Error('Invalid template or title');
- if(!['en-IN','en-US','en-GB','te-IN'].includes(s.voice?.lang)||!['male','female'].includes(s.voice?.gender))throw Error('Invalid voice');
+ if(!validVoice(s.voice))throw Error('Invalid voice');
  const {boundaries=shortScenes,slots={},assetLabel,takeaways,labelFinal,extraText=[]}=templates[s.template];
  const sceneCount=boundaries.length-1;
  const labelCount=labelFinal?sceneCount:sceneCount-1;
@@ -99,33 +118,45 @@ export function validate(s){
   throw Error('Five savings takeaways required');
  return s;
 }
-function embedAssets(story){
- const assignments=Object.entries(story.assets??{});
+function embedAssets(story,registry,requirements){
+ const embeddedSlots=requirements?.slots??{...story.assets};
+ const assignments=[...Object.entries(embeddedSlots),...(requirements?.ids??[]).map(id=>['',id])];
+ const decodeIds=new Set(Object.values(embeddedSlots).map(selection=>typeof selection==='string'?selection:selection.id));
  if(!assignments.length)return '';
  const directory=fs.realpathSync(path.join(root,'assets'));
- const registry=loadAssetRegistry();
+ registry??=loadAssetRegistry();
+ const slots=templates[story.template]?.slots;
  const loaded=new Map(), svgAssets=[];
  for(const [slot,selection] of assignments){
   const {id,config}=typeof selection==='string'?{id:selection}:selection;
   const asset=registry.get(id);
   if(!asset)throw Error('Unknown asset: '+id);
-  const requirement=templates[story.template].slots[slot];
+  const requirement=slots?.[slot];
   if(asset.format==='svg'){
-   if(requirement!==asset.category)throw Error('Invalid SVG category for '+slot+': '+id);
-   svgProperties(asset,config);
+   if(slots){
+    if(requirement!==asset.category)throw Error('Invalid SVG category for '+slot+': '+id);
+    svgProperties(asset,config);
+   }
    if(!loaded.has(id)){
-    svgAssets.push(asset);
+    if(decodeIds.has(id))svgAssets.push(asset);
     const {implementation,...data}=asset;
     loaded.set(id,data);
    }
    continue;
   }
-  if(config!==undefined)throw Error('PNG configuration is unsupported: '+id);
-  const allowed=requirement==='fixed'?['fixed']:requirement==='directional'?headings:[];
-  if(!allowed.includes(asset.orientation))throw Error('Invalid orientation for '+slot+': '+id);
-  if(asset.category==='vehicles'&&!vehicleTypes[slot]?.includes(asset.type))throw Error('Invalid vehicle type for '+slot+': '+id);
-  if(asset.category==='legacy'&&['trafficCar','motorcycle','rickshaw','bus','bicycle'].includes(slot))throw Error('Vehicle asset required for '+slot);
+  if(slots){
+   if(config!==undefined)throw Error('PNG configuration is unsupported: '+id);
+   const allowed=requirement==='fixed'?['fixed']:requirement==='directional'?headings:[];
+   if(!allowed.includes(asset.orientation))throw Error('Invalid orientation for '+slot+': '+id);
+   if(asset.category==='vehicles'&&!vehicleTypes[slot]?.includes(asset.type))throw Error('Invalid vehicle type for '+slot+': '+id);
+   if(asset.category==='legacy'&&['trafficCar','motorcycle','rickshaw','bus','bicycle'].includes(slot))throw Error('Vehicle asset required for '+slot);
+  }
   if(!loaded.has(id)){
+   if(!decodeIds.has(id)){
+    const {id,format,category,properties,actorViews,orientation,width,height,renderWidth,renderHeight,anchor,interactionAnchors}=asset;
+    loaded.set(id,{id,format,category,properties,actorViews,orientation,width,height,renderWidth,renderHeight,anchor,interactionAnchors});
+    continue;
+   }
    const {file:relativeFile,width,height,orientation,renderWidth,renderHeight,anchor,lights}=asset;
    if(typeof relativeFile!=='string'||!relativeFile.toLowerCase().endsWith('.png')||
     path.isAbsolute(relativeFile)||relativeFile.includes('\\')||relativeFile.split('/').includes('..')){
@@ -141,45 +172,91 @@ function embedAssets(story){
     bytes.readUInt32BE(16)!==width||bytes.readUInt32BE(20)!==height)
      throw Error('PNG dimensions do not match manifest: '+id);
    const model=asset.category==='vehicles'?{width,height,renderWidth,renderHeight,anchor,lights}:undefined;
-   loaded.set(id,{format:'png',width,height,orientation,renderWidth,renderHeight,anchor,
+   const actorMetadata=requirements?{id,category:asset.category,properties:asset.properties,actorViews:asset.actorViews,
+    interactionAnchors:asset.interactionAnchors}:{};
+   loaded.set(id,{...actorMetadata,format:'png',width,height,orientation,renderWidth,renderHeight,anchor,
     src:'data:image/png;base64,'+bytes.toString('base64'),model});
   }
  }
- return {data:{slots:story.assets,images:Object.fromEntries(loaded)},svgAssets};
+ return {data:{slots:embeddedSlots,images:Object.fromEntries(loaded)},svgAssets};
 }
 const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+export function storyOutputInfo(story, compiled){
+ const {size=portrait,boundaries=shortScenes}=templates[story.template];
+ if(story.template==='scene-engine'){
+  const {width,height}=story.resolution;
+  return {width,height,duration:compiled?.scene.duration??story.timeline?.duration??story.scenes.at(-1).end};
+ }
+ return {width:size[0],height:size[1],duration:boundaries.at(-1)};
+}
 export function generate(file,out){
- const s=validate(JSON.parse(fs.readFileSync(file,'utf8')));
+ const s=JSON.parse(fs.readFileSync(file,'utf8'));
+ const generic=s?.template==='scene-engine';
+ const registry=generic?sceneRegistry(s):undefined;
+ const compiled=generic?compileAnimationStory(s,{registry,profiles:sceneProfileFactories}):undefined;
+ const {actors,motion,timeline,camera,interaction,requirements}=compiled??{};
+ if(!generic)validate(s);
  const engine=path.join(root,'engine');
- const {shell='friendship',size=portrait,boundaries=shortScenes,canvasLabel=s.title,description}=templates[s.template];
- const [width,height]=size;
- const duration=boundaries.at(-1);
- const totalTime=Math.floor(duration/60)+':'+String(duration%60).padStart(2,'0');
+ const {shell='friendship',script=s.template+'.js',boundaries=shortScenes,canvasLabel=s.title,description}=templates[s.template];
+ const {width,height,duration}=storyOutputInfo(s,compiled);
+ const totalTime=Math.floor(duration/60)+':'+String(Math.floor(duration%60)).padStart(2,'0');
  const escapeAttribute=value=>escapeHTML(value).replaceAll('"','&quot;');
  const shellValues={
-  title:escapeHTML(s.title),width,height,totalTime,seekMax:duration*100,
+  title:escapeHTML(s.title),width,height,totalTime,seekMax:Math.ceil(duration*100),
+  frameRatio:generic?height+'/'+width:'16/9',canvasRatio:generic?width+'/'+height:'9/16',
+  frameHint:generic?'Click Play to start.':'Click Play to start animation and audio. 9:16 frame, ready for screen recording.',
   canvasLabel:escapeAttribute(canvasLabel),
+  speedControl:timeline||generic&&s.playback?'<label>Speed <select id="speed" aria-label="Playback speed"></select></label>':'',
+  advancedControls:generic&&s.playback?'<div class="row"><button class="s" id="stop">Stop</button>'+
+   '<button class="s" id="previous-frame">Previous frame</button><button class="s" id="next-frame">Next frame</button>'+
+   '<label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="1"></label>'+
+   '<label><input id="repeat-playback" type="checkbox"> Loop</label></div>':'',
   description:description?'<meta name="claude:search" content="'+escapeAttribute(description)+'">':''
  };
  const head=fs.readFileSync(path.join(engine,shell+'.html'),'utf8')
   .replace(/{{(\w+)}}/g,(_,key)=>shellValues[key]);
- const js=fs.readFileSync(path.join(engine,s.template+'.js'),'utf8')
-  .replace(/^\/\/ @include ([a-z-]+)\n/gm,(_,name)=>fs.readFileSync(path.join(engine,'shared',name+'.js'),'utf8'));
- const assets=embedAssets(s);
- const vehicleRenderer=assets&&Object.values(assets.data.images).some(asset=>asset.model)
-  ? fs.readFileSync(path.join(engine,'shared','vehicle-sprites.js'),'utf8') : '';
- const animation=assets
-  ? embeddedSvgSources(assets.svgAssets)+vehicleRenderer+
-    fs.readFileSync(path.join(engine,'asset-renderer.js'),'utf8')+
-    fs.readFileSync(path.join(engine,'asset-loader.js'),'utf8')+
-    'startWithEmbeddedAssets('+JSON.stringify(assets.data).replaceAll('<','\\u003c')+
-    ', function (drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset) {\n'+js+'\n});'
-  : js;
+ const sharedSource=name=>fs.readFileSync(path.join(engine,'shared',name+'.js'),'utf8').replace(/^export /gm,'');
+ const inline=file=>fs.readFileSync(path.join(engine,file),'utf8')
+  .replace(/^import .*\n/gm,'').replace(/^export /gm,'');
+ const profile=generic&&s.profile?inline(sceneProfiles[s.profile]):'';
+ const source=fs.readFileSync(path.join(engine,script),'utf8');
+ const hasSound=timeline?.hasActions('sound');
+ const audio=hasSound||timeline?.hasActions('music')?sharedSource('timeline-audio').split('// Road templates supply')[0]+
+  (hasSound?sharedSource('sound-effects'):''):'';
+ const js=audio+'\n'+profile+'\n'+source
+  .replace(/^\/\/ @include ([a-z-]+)\n/gm,(_,name)=>sharedSource(name));
+ const assets=embedAssets(s,registry,requirements);
+ const vehicleRenderer=!generic&&assets&&Object.values(assets.data.images).some(asset=>asset.model)
+  ? inline('shared/vehicle-sprites.js') : '';
+ const artwork=assets?embeddedSvgSources(assets.svgAssets,Object.values(assets.data.images).some(asset=>asset.format==='svg'))+
+  vehicleRenderer+inline('asset-renderer.js')+inline('asset-loader.js'):'';
+ const artworkData=JSON.stringify(assets?.data??{images:{},slots:{}}).replaceAll('<','\\u003c');
+ const animation=generic?artwork+'const ANIMATION_ARTWORK='+artworkData+';\n'+js:
+  assets?artwork+'startWithEmbeddedAssets('+artworkData+
+   ', function (drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset, embeddedImages) {\n'+js+'\n});':js;
  const data=JSON.stringify(s).replaceAll('<','\\u003c');
+ const narrationAudio=generic&&s.narrationAudio?
+  'const EMBEDDED_NARRATION = "data:audio/wav;base64,'+
+    fs.readFileSync(path.join(root,'assets','audio',s.narrationAudio)).toString('base64')+'";\n':'';
+ const animationCore=generic?sharedSource('typography')+inline('core/animation-engine.js'):'';
+ const sceneCore=generic?inline('core/scene-engine.js'):'';
+ const actorCore=actors?inline('core/actor-engine.js'):'';
+ const rigCore=generic&&s.actors?.some(actor=>actor.rig!==undefined)?
+  ['character-presets','character-appearance-presets','character-rig','character-poses','character-renderer']
+   .map(name=>inline('characters/'+name+'.js')).join('\n')+
+   (s.actors.some(actor=>actor.rig?.renderer==='stick')?inline('characters/renderers/stick.js'):'')+
+   (s.actors.some(actor=>actor.rig&&[undefined,'rounded'].includes(actor.rig.renderer))?
+    inline('characters/renderers/rounded.js'):''):'';
+ const motionCore=camera||timeline||motion?sharedSource('braking')+inline('core/motion-engine.js'):'';
+ const cameraCore=camera?inline('core/camera-engine.js'):'';
+ const interactionCore=interaction?interactionSources.map(inline).join('\n'):'';
  fs.mkdirSync(path.dirname(out),{recursive:true});
+ const timelineSource=source.includes('// @include player-controls')
+  ?fs.readFileSync(path.join(engine,'core','timeline-engine.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''):'';
+ const timelineCore=timeline?timelineSource:timelineSource.split('// The exporter shares the clock')[0];
  const timing='const DURATION = '+duration+';\n'+
   (boundaries===shortScenes?'':'const FINAL_START = '+boundaries.at(-2)+';\n');
- fs.writeFileSync(out,head+'<script>\nconst STORY='+data+';\n'+timing+animation+'\n</script></body></html>');
+ fs.writeFileSync(out,head+'<script>\nconst STORY='+data+';\n'+timing+narrationAudio+rigCore+sceneCore+actorCore+motionCore+timelineCore+cameraCore+interactionCore+animationCore+animation+'\n</script></body></html>');
  return out;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const arg=process.argv[2];if(!arg)throw Error('Usage: node generate.mjs stories/friendship.json [output.html]');const file=path.resolve(arg);const name=path.basename(file,'.json');const out=path.resolve(process.argv[3]||path.join(root,'exports',(name==='reduce-pollution'?'Reduce-Pollution':name)+'.html'));console.log(generate(file,out));}catch(e){console.error(e.message);process.exitCode=1;}}

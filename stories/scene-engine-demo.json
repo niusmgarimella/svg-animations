@@ -1,0 +1,116 @@
+{
+  "template": "scene-engine",
+  "title": "Signals and Crossings",
+  "resolution": {"width": 1080, "height": 1920},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "assets": {
+    "car": "blue-car",
+    "tree": "tree-large",
+    "red": "signal-red",
+    "green": {"id": "signal-red", "config": {"state": "green"}},
+    "crossing": "pedestrian-crossing"
+  },
+  "narration": [
+    [0.3, 3.8, "Read the signal as you approach."],
+    [4.3, 7.8, "On red, stop before the crossing."],
+    [8.3, 11.8, "Give people time to cross."],
+    [12.3, 15.8, "On green, check the crossing is clear before moving."],
+    [16.3, 19.8, "Stop, look, and keep crossings clear."]
+  ],
+  "subtitles": [
+    [0, 4, "Read the signal as you approach."],
+    [4, 8, "On red, stop before the crossing."],
+    [8, 12, "Give people time to cross."],
+    [12, 16, "On green, check the crossing is clear before moving."],
+    [16, 20, "Stop, look, and keep crossings clear."]
+  ],
+  "scenes": [
+    {
+      "id": "approach",
+      "start": 0,
+      "end": 4,
+      "background": {
+        "type": "linear-gradient",
+        "from": [0, 0],
+        "to": [1, 1],
+        "stops": [[0, "#183447"], [0.65, "#204850"], [1, "#0c1b25"]]
+      },
+      "layers": [
+        {"zIndex": 10, "elements": [
+          {"asset": "car", "x": 540, "y": 1130, "scale": 4},
+          {"asset": "red", "x": 755, "y": 610, "scale": 4}
+        ]},
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 120, "y": 540, "scale": 6, "opacity": 0.65},
+          {"asset": "tree", "x": 1010, "y": 1280, "scale": 6, "opacity": 0.55}
+        ]}
+      ]
+    },
+    {
+      "id": "red",
+      "start": 4,
+      "end": 8,
+      "transition": {"type": "cut"},
+      "background": {"type": "solid", "color": "#4a2030"},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "red", "x": 540, "y": 690, "scale": 14},
+          {"asset": "car", "x": 540, "y": 1280, "scale": 3.2}
+        ]}
+      ]
+    },
+    {
+      "id": "crossing",
+      "start": 8,
+      "end": 12,
+      "transition": {"type": "fade", "duration": 1},
+      "background": {
+        "type": "linear-gradient",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [[0, "#284766"], [1, "#101b30"]]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "crossing", "x": 540, "y": 760, "scale": 17},
+          {"asset": "car", "x": 540, "y": 1260, "scale": 2.5, "rotation": 1.5707963267948966},
+          {"asset": "tree", "x": 150, "y": 900, "scale": 5, "visible": false}
+        ]}
+      ]
+    },
+    {
+      "id": "green",
+      "start": 12,
+      "end": 16,
+      "transition": {"type": "slide", "duration": 0.8, "direction": "left"},
+      "background": {"type": "solid", "color": "#133c34"},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "green", "x": 540, "y": 700, "scale": 14},
+          {"asset": "car", "x": 540, "y": 1260, "scale": 3.2}
+        ]}
+      ]
+    },
+    {
+      "id": "keep-clear",
+      "start": 16,
+      "end": 20,
+      "transition": {"type": "crossfade", "duration": 1.1},
+      "background": {
+        "type": "linear-gradient",
+        "from": [0, 1],
+        "to": [1, 0],
+        "stops": [[0, "#10253b"], [1, "#2a5459"]]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 205, "y": 1150, "scale": 5, "opacity": 0.55},
+          {"asset": "tree", "x": 875, "y": 1110, "scale": 5, "opacity": 0.55}
+        ]},
+        {"zIndex": 1, "elements": [
+          {"asset": "crossing", "x": 540, "y": 820, "scale": 19}
+        ]}
+      ]
+    }
+  ]
+}

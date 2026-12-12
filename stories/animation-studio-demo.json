@@ -1,0 +1,35 @@
+{
+  "template": "scene-engine",
+  "title": "Animation Studio Practice",
+  "resolution": {"width": 960, "height": 540},
+  "playback": {"frameRate": 30, "volume": 0.7},
+  "camera": {"minZoom": 1, "maxZoom": 1.25, "bounds": {"minX": 0, "minY": 0, "maxX": 960, "maxY": 540}},
+  "assets": {"tree": "tree-small", "cone": "traffic-cone"},
+  "actors": [
+    {"id": "walker", "x": 145, "y": 305, "view": "right", "scale": 1.22, "rig": {"renderer": "stick"},
+      "appearance": {"bodyColor": "#26634F", "headColor": "#DDAC85", "lineWidth": 4}},
+    {"id": "runner", "x": 118, "y": 403, "view": "right", "scale": 1.22, "rig": {"renderer": "stick"},
+      "appearance": {"bodyColor": "#40569A", "headColor": "#B78466", "lineWidth": 4}},
+    {"id": "jumper", "x": 326, "y": 489, "view": "right", "scale": 1.22, "rig": {"renderer": "stick"},
+      "appearance": {"bodyColor": "#A24D2E", "headColor": "#D49773", "lineWidth": 4}}
+  ],
+  "scenes": [{"id": "practice", "start": 0, "end": 10,
+    "background": {"type": "linear-gradient", "space": "world", "matte": "#DDE9DA", "from": [0, 0], "to": [0, 1],
+      "stops": [[0, "#ECF3D9"], [0.43, "#D9E7C6"], [0.43, "#D6E2B9"], [0.57, "#D6E2B9"], [0.57, "#E5C8A5"], [1, "#EEE0BC"]]},
+    "layers": [
+      {"zIndex": 0, "elements": [{"asset": "tree", "x": 72, "y": 210, "scale": 2.1}, {"asset": "tree", "x": 884, "y": 206, "scale": 2}]},
+      {"zIndex": 3, "elements": [{"asset": "cone", "x": 474, "y": 476, "scale": 0.9}]},
+      {"zIndex": 5, "elements": [{"actor": "walker", "x": 0, "y": 0}, {"actor": "runner", "x": 0, "y": 0}, {"actor": "jumper", "x": 0, "y": 0}]}
+    ]}],
+  "timeline": {"duration": 10, "actions": [
+    {"id": "welcome", "type": "text", "duration": 2.6, "params": {"text": "Animation Studio Practice", "x": 480, "y": 58, "size": 40, "color": "#24483B"}},
+    {"id": "walk", "type": "walk", "actor": "walker", "start": 0.5, "duration": 7, "params": {"to": [685, 305]}},
+    {"id": "wave", "type": "pose", "actor": "walker", "start": 3.1, "duration": 1.6, "params": {"to": "waving-both"}},
+    {"id": "run", "type": "run", "actor": "runner", "start": 1.2, "duration": 4.9, "params": {"to": [756, 403]}},
+    {"id": "jump", "type": "jump", "actor": "jumper", "start": 3.6, "duration": 1.7,
+      "params": {"displacement": [280, 0], "height": 100, "projection": "side", "landing": {"duration": 0.25}}},
+    {"id": "frame", "type": "camera", "start": 1.5, "duration": 5.3,
+      "params": {"mode": "frame", "targets": ["walker", "runner", "jumper"], "padding": 100, "blend": 1.1, "offset": [0, -50]}},
+    {"id": "land", "type": "sound", "start": 5.05, "duration": 0.35, "params": {"effect": "thud"}}
+  ]}
+}

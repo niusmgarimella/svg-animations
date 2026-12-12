@@ -1,0 +1,254 @@
+{
+  "template": "scene-engine",
+  "title": "The Just One More Paradox",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.5
+  },
+  "camera": {
+    "x": 554,
+    "y": 1018,
+    "zoom": 0.87,
+    "minZoom": 0.63,
+    "maxZoom": 1.1
+  },
+  "assets": {
+    "road": "walking-road",
+    "finish": "destination-flag"
+  },
+  "interaction": {
+    "anchors": {
+      "pack": {
+        "mount": [
+          9,
+          -1
+        ],
+        "opening": [
+          -1,
+          -9
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "road-to-the-flag",
+      "start": 0,
+      "end": 37.8,
+      "background": {
+        "type": "solid",
+        "color": "#faf8f1"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "road",
+              "x": 680,
+              "y": 1134
+            },
+            {
+              "asset": "finish",
+              "x": 1090,
+              "y": 1134,
+              "scale": 0.88
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "coin-1",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "coin-2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "coin-3",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "coin-4",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "coin-5",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "pack",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "traveler",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "realization",
+      "start": 37.8,
+      "end": 40,
+      "background": {
+        "type": "solid",
+        "color": "#faf8f1"
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 2.2
+      },
+      "layers": []
+    }
+  ],
+  "actors": [
+    {"id":"traveler","x":174,"y":1130,"scale":3.05,"view":"right","rig":{"renderer":"stick","preset":"adult-man","build":"slim","height":110},"appearance":{"bodyColor":"#26332e","headColor":"#faf8f1","jointColor":"#55645a","lineWidth":3.12,"showJoints":true,"headSize":0.94}},
+    {"id":"pack","asset":"character-backpack","appearance":{"color":"#a16b47"},"scale":4.1},
+    {"id":"coin-1","asset":"gold-coin","x":440.62041,"y":1113.72021,"rotation":-0.18},
+    {"id":"coin-2","asset":"gold-coin","x":518.38041,"y":1113.72021,"rotation":-0.09},
+    {"id":"coin-3","asset":"gold-coin","x":555.82041,"y":1113.72021,"rotation":0},
+    {"id":"coin-4","asset":"gold-coin","x":595.55041,"y":1113.72021,"rotation":0.09},
+    {"id":"coin-5","asset":"gold-coin","x":666.59041,"y":1113.72021,"rotation":0.18}
+  ],
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {"id":"wear-pack","type":"interaction","start":0,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"pack","sourceAnchor":"back","childAnchor":"mount","attachment":{"scaleMode":"animated","depth":-0.2}}},
+      {"id":"caption-1","type":"text","start":0,"duration":5,"params":{"text":"Every decision seems reasonable.","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"counter-0","type":"text","start":0,"duration":7.89,"params":{"text":"Coins collected  ·  0","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"side-follow","type":"camera","start":0.65,"duration":34.35,"params":{"mode":"follow","target":"traveler","offset":[105,-112],"blend":1.7,"smoothing":0.14}},
+      {"id":"walk-unloaded","type":"walk","start":0.73,"duration":4.62,"actor":"traveler","params":{"from":[174,1130],"to":[395.76,1130],"autoFace":false,"rig":{"bodyLean":0,"strideLength":15,"armSwing":0.43,"kneeBend":0.5535,"elbowBend":0.22,"cycleDuration":1.26}}},
+      {"id":"caption-out-1","type":"effect","start":4.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"caption-2","type":"text","start":5,"duration":5,"params":{"text":"Just one more.","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-2","type":"effect","start":5,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"spot-1","type":"pose","start":5.29,"duration":0.47,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.217},"head":{"pitch":-0.38},"rightElbow":{"pitch":0.22},"leftElbow":{"pitch":0.17}}}}},
+      {"id":"bend-1","type":"pose","start":5.76,"duration":0.7,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-1.35},"head":{"pitch":0.57},"leftHip":{"pitch":0.99},"rightHip":{"pitch":0.75},"leftKnee":{"pitch":-2.05},"rightKnee":{"pitch":-1.92},"leftAnkle":{"pitch":0.88},"rightAnkle":{"pitch":0.94},"leftShoulder":{"pitch":-0.08},"leftElbow":{"pitch":0.65},"rightShoulder":{"pitch":1.3},"rightElbow":{"pitch":0.14}}}}},
+      {"id":"pick-up-1","type":"interaction","start":6.46,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"coin-1","sourceAnchor":"right-hand","attachment":{"depth":0.2}}},
+      {"id":"reward-1","type":"sound","start":6.46,"duration":0.12,"params":{"effect":"ding"}},
+      {"id":"lift-1","type":"pose","start":6.57,"duration":0.59,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.087},"head":{"pitch":0.05742},"rightShoulder":{"pitch":1.03},"rightElbow":{"pitch":0.94},"leftElbow":{"pitch":0.16}}}}},
+      {"id":"reach-pack-1","type":"pose","start":7.16,"duration":0.73,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.087},"head":{"pitch":0.05742},"rightShoulder":{"pitch":-3.355},"rightElbow":{"pitch":2.11},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"store-1","type":"interaction","start":7.89,"duration":0,"actor":"traveler","params":{"kind":"transfer-attachment","target":"coin-1","participants":[{"actor":"pack","role":"receiver","anchor":"opening"}],"attachment":{"hideOccupant":true,"depth":0.12,"scaleMode":"world"}}},
+      {"id":"pack-growth-1","type":"scale","start":7.89,"duration":0.46,"actor":"pack","params":{"from":4.1,"to":4.92,"easing":"ease-in-out"}},
+      {"id":"settle-1","type":"pose","start":7.89,"duration":0.29,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.087},"head":{"pitch":0.05916},"rightElbow":{"pitch":0.14},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"counter-1","type":"text","start":7.89,"duration":3.93,"params":{"text":"Coins collected  ·  1","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"pleased","type":"fade","start":8.15,"duration":0.08,"actor":"traveler","params":{"to":1,"initial":{"expression":"happy"}}},
+      {"id":"walk-light","type":"walk","start":8.36,"duration":1.8,"actor":"traveler","params":{"from":[395.76,1130],"to":[473.52,1130],"autoFace":false,"rig":{"bodyLean":0.087,"strideLength":14,"armSwing":0.35,"kneeBend":0.5175,"elbowBend":0.22,"cycleDuration":1.29}}},
+      {"id":"caption-out-2","type":"effect","start":9.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"caption-3","type":"text","start":10,"duration":5,"params":{"text":"More coins. More wealth.","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-3","type":"effect","start":10,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"spot-2","type":"pose","start":10.1,"duration":0.28,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.304},"head":{"pitch":-0.38},"rightElbow":{"pitch":0.22},"leftElbow":{"pitch":0.17}}}}},
+      {"id":"bend-2","type":"pose","start":10.38,"duration":0.47,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-1.35},"head":{"pitch":0.57},"leftHip":{"pitch":0.99},"rightHip":{"pitch":0.75},"leftKnee":{"pitch":-2.05},"rightKnee":{"pitch":-1.92},"leftAnkle":{"pitch":0.88},"rightAnkle":{"pitch":0.94},"leftShoulder":{"pitch":-0.08},"leftElbow":{"pitch":0.65},"rightShoulder":{"pitch":1.3},"rightElbow":{"pitch":0.14}}}}},
+      {"id":"pick-up-2","type":"interaction","start":10.85,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"coin-2","sourceAnchor":"right-hand","attachment":{"depth":0.2}}},
+      {"id":"reward-2","type":"sound","start":10.85,"duration":0.12,"params":{"effect":"ding"}},
+      {"id":"lift-2","type":"pose","start":10.91,"duration":0.44,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.174},"head":{"pitch":0.11484},"rightShoulder":{"pitch":1.03},"rightElbow":{"pitch":0.94},"leftElbow":{"pitch":0.16}}}}},
+      {"id":"reach-pack-2","type":"pose","start":11.35,"duration":0.47,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.174},"head":{"pitch":0.11484},"rightShoulder":{"pitch":-3.23},"rightElbow":{"pitch":1.93},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"store-2","type":"interaction","start":11.82,"duration":0,"actor":"traveler","params":{"kind":"transfer-attachment","target":"coin-2","participants":[{"actor":"pack","role":"receiver","anchor":"opening"}],"attachment":{"hideOccupant":true,"depth":0.12,"scaleMode":"world"}}},
+      {"id":"pack-growth-2","type":"scale","start":11.82,"duration":0.46,"actor":"pack","params":{"from":4.92,"to":6.15,"easing":"ease-in-out"}},
+      {"id":"settle-2","type":"pose","start":11.82,"duration":0.15,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.174},"head":{"pitch":0.11832},"rightElbow":{"pitch":0.14},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"counter-2","type":"text","start":11.82,"duration":2.77,"params":{"text":"Coins collected  ·  2","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"walk-moderate","type":"walk","start":12.15,"duration":1.04,"actor":"traveler","params":{"from":[473.52,1130],"to":[510.96,1130],"autoFace":false,"rig":{"bodyLean":0.174,"strideLength":12,"armSwing":0.29,"kneeBend":0.4905,"elbowBend":0.22,"cycleDuration":1.34}}},
+      {"id":"spot-3","type":"pose","start":13.13,"duration":0.18,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.36},"head":{"pitch":-0.38},"rightElbow":{"pitch":0.22},"leftElbow":{"pitch":0.17}}}}},
+      {"id":"bend-3","type":"pose","start":13.31,"duration":0.42,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-1.35},"head":{"pitch":0.57},"leftHip":{"pitch":0.99},"rightHip":{"pitch":0.75},"leftKnee":{"pitch":-2.05},"rightKnee":{"pitch":-1.92},"leftAnkle":{"pitch":0.88},"rightAnkle":{"pitch":0.94},"leftShoulder":{"pitch":-0.08},"leftElbow":{"pitch":0.65},"rightShoulder":{"pitch":1.3},"rightElbow":{"pitch":0.14}}}}},
+      {"id":"pick-up-3","type":"interaction","start":13.73,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"coin-3","sourceAnchor":"right-hand","attachment":{"depth":0.2}}},
+      {"id":"reward-3","type":"sound","start":13.73,"duration":0.12,"params":{"effect":"ding"}},
+      {"id":"lift-3","type":"pose","start":13.78,"duration":0.34,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.23},"head":{"pitch":0.15180000000000002},"rightShoulder":{"pitch":1.03},"rightElbow":{"pitch":0.94},"leftElbow":{"pitch":0.16}}}}},
+      {"id":"reach-pack-3","type":"pose","start":14.12,"duration":0.47,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.23},"head":{"pitch":0.15180000000000002},"rightShoulder":{"pitch":-3.055},"rightElbow":{"pitch":1.615},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"store-3","type":"interaction","start":14.59,"duration":0,"actor":"traveler","params":{"kind":"transfer-attachment","target":"coin-3","participants":[{"actor":"pack","role":"receiver","anchor":"opening"}],"attachment":{"hideOccupant":true,"depth":0.12,"scaleMode":"world"}}},
+      {"id":"pack-growth-3","type":"scale","start":14.59,"duration":0.46,"actor":"pack","params":{"from":6.15,"to":7.79,"easing":"ease-in-out"}},
+      {"id":"settle-3","type":"pose","start":14.59,"duration":0.15,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.23},"head":{"pitch":0.1564},"rightElbow":{"pitch":0.14},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"counter-3","type":"text","start":14.59,"duration":4.22,"params":{"text":"Coins collected  ·  3","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"caption-out-3","type":"effect","start":14.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"walk-heavier","type":"walk","start":14.92,"duration":1.37,"actor":"traveler","params":{"from":[510.96,1130],"to":[550.69,1130],"autoFace":false,"rig":{"bodyLean":0.3,"strideLength":10,"armSwing":0.22,"kneeBend":0.45899999999999996,"elbowBend":0.22,"cycleDuration":1.42}}},
+      {"id":"caption-4","type":"text","start":15,"duration":5,"params":{"text":"Just one more...","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-4","type":"effect","start":15,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"strain","type":"fade","start":15.7,"duration":0.08,"actor":"traveler","params":{"to":1,"initial":{"expression":"neutral"}}},
+      {"id":"spot-4","type":"pose","start":16.23,"duration":0.49,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.479},"head":{"pitch":-0.38},"rightElbow":{"pitch":0.22},"leftElbow":{"pitch":0.17}}}}},
+      {"id":"bend-4","type":"pose","start":16.72,"duration":0.68,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-1.35},"head":{"pitch":0.57},"leftHip":{"pitch":0.99},"rightHip":{"pitch":0.75},"leftKnee":{"pitch":-2.05},"rightKnee":{"pitch":-1.92},"leftAnkle":{"pitch":0.88},"rightAnkle":{"pitch":0.94},"leftShoulder":{"pitch":-0.08},"leftElbow":{"pitch":0.65},"rightShoulder":{"pitch":1.3},"rightElbow":{"pitch":0.14}}}}},
+      {"id":"pick-up-4","type":"interaction","start":17.4,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"coin-4","sourceAnchor":"right-hand","attachment":{"depth":0.2}}},
+      {"id":"reward-4","type":"sound","start":17.4,"duration":0.12,"params":{"effect":"ding"}},
+      {"id":"lift-4","type":"pose","start":17.51,"duration":0.55,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.349},"head":{"pitch":0.23034},"rightShoulder":{"pitch":1.03},"rightElbow":{"pitch":0.94},"leftElbow":{"pitch":0.16}}}}},
+      {"id":"reach-pack-4","type":"pose","start":18.06,"duration":0.75,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.349},"head":{"pitch":0.23034},"rightShoulder":{"pitch":-2.78},"rightElbow":{"pitch":1.12},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"store-4","type":"interaction","start":18.81,"duration":0,"actor":"traveler","params":{"kind":"transfer-attachment","target":"coin-4","participants":[{"actor":"pack","role":"receiver","anchor":"opening"}],"attachment":{"hideOccupant":true,"depth":0.12,"scaleMode":"world"}}},
+      {"id":"pack-growth-4","type":"scale","start":18.81,"duration":0.46,"actor":"pack","params":{"from":7.79,"to":9.84,"easing":"ease-in-out"}},
+      {"id":"settle-4","type":"pose","start":18.81,"duration":0.33,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.349},"head":{"pitch":0.23732},"rightElbow":{"pitch":0.14},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"counter-4","type":"text","start":18.81,"duration":9.62,"params":{"text":"Coins collected  ·  4","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"walk-heavy","type":"walk","start":19.32,"duration":0.9,"actor":"traveler","params":{"from":[550.69,1130],"to":[572.29,1130],"autoFace":false,"rig":{"bodyLean":0.349,"strideLength":9,"armSwing":0.16,"kneeBend":0.432,"elbowBend":0.22,"cycleDuration":1.49}}},
+      {"id":"caption-out-4","type":"effect","start":19.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"caption-5","type":"text","start":20,"duration":5,"params":{"text":"Every gain has a cost.","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-5","type":"effect","start":20,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"feel-the-weight","type":"pose","start":20.16,"duration":0.55,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.48},"head":{"pitch":0.144},"leftHip":{"pitch":0.24},"rightHip":{"pitch":0.14},"leftKnee":{"pitch":-0.53},"rightKnee":{"pitch":-0.42},"leftAnkle":{"pitch":0.24},"rightAnkle":{"pitch":0.2},"rightShoulder":{"pitch":0.23},"rightElbow":{"pitch":0.55},"leftShoulder":{"pitch":0.13}}}}},
+      {"id":"trudge","type":"walk","start":20.71,"duration":4.12,"actor":"traveler","params":{"from":[572.29,1130],"to":[621.73,1130],"autoFace":false,"rig":{"bodyLean":0.56,"strideLength":6,"armSwing":0.095,"kneeBend":0.40275,"elbowBend":0.22,"cycleDuration":1.55}}},
+      {"id":"exhausted","type":"fade","start":21,"duration":0.08,"actor":"traveler","params":{"to":1,"initial":{"expression":"sad"}}},
+      {"id":"check-the-coin","type":"pose","start":24.77,"duration":0.58,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.54},"head":{"pitch":0.162},"leftHip":{"pitch":0.24},"rightHip":{"pitch":0.14},"leftKnee":{"pitch":-0.53},"rightKnee":{"pitch":-0.42},"leftAnkle":{"pitch":0.24},"rightAnkle":{"pitch":0.2},"rightShoulder":{"pitch":0.23},"rightElbow":{"pitch":0.55},"leftShoulder":{"pitch":0.13}}}}},
+      {"id":"caption-out-5","type":"effect","start":24.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"caption-6","type":"text","start":25,"duration":5,"params":{"text":"When is enough?","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-6","type":"effect","start":25,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"hesitate","type":"pose","start":25.35,"duration":0.58,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.51},"head":{"pitch":0.43},"rightShoulder":{"pitch":0.22},"rightElbow":{"pitch":0.52},"leftHip":{"pitch":0.25},"rightHip":{"pitch":0.14},"leftKnee":{"pitch":-0.52},"rightKnee":{"pitch":-0.4},"leftAnkle":{"pitch":0.24},"rightAnkle":{"pitch":0.2}}}}},
+      {"id":"spot-5","type":"pose","start":25.93,"duration":0.33,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.74},"head":{"pitch":-0.38},"rightElbow":{"pitch":0.22},"leftElbow":{"pitch":0.17}}}}},
+      {"id":"bend-5","type":"pose","start":26.26,"duration":0.75,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-1.35},"head":{"pitch":0.57},"leftHip":{"pitch":0.99},"rightHip":{"pitch":0.75},"leftKnee":{"pitch":-2.05},"rightKnee":{"pitch":-1.92},"leftAnkle":{"pitch":0.88},"rightAnkle":{"pitch":0.94},"leftShoulder":{"pitch":-0.08},"leftElbow":{"pitch":0.65},"rightShoulder":{"pitch":1.3},"rightElbow":{"pitch":0.14}}}}},
+      {"id":"pick-up-5","type":"interaction","start":27.01,"duration":0,"actor":"traveler","params":{"kind":"attach","target":"coin-5","sourceAnchor":"right-hand","attachment":{"depth":0.2}}},
+      {"id":"reward-5","type":"sound","start":27.01,"duration":0.12,"params":{"effect":"ding"}},
+      {"id":"lift-5","type":"pose","start":27.12,"duration":0.52,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.61},"head":{"pitch":0.4026},"rightShoulder":{"pitch":1.03},"rightElbow":{"pitch":0.94},"leftElbow":{"pitch":0.16}}}}},
+      {"id":"reach-pack-5","type":"pose","start":27.64,"duration":0.79,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.61},"head":{"pitch":0.4026},"rightShoulder":{"pitch":-2.155},"rightElbow":{"pitch":-0.005},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"store-5","type":"interaction","start":28.43,"duration":0,"actor":"traveler","params":{"kind":"transfer-attachment","target":"coin-5","participants":[{"actor":"pack","role":"receiver","anchor":"opening"}],"attachment":{"hideOccupant":true,"depth":0.12,"scaleMode":"world"}}},
+      {"id":"pack-growth-5","type":"scale","start":28.43,"duration":0.46,"actor":"pack","params":{"from":9.84,"to":11.48,"easing":"ease-in-out"}},
+      {"id":"settle-5","type":"pose","start":28.43,"duration":0.42,"actor":"traveler","params":{"to":{"joints":{"spine":{"pitch":-0.61},"head":{"pitch":0.4148},"rightElbow":{"pitch":0.14},"leftElbow":{"pitch":0.14}}}}},
+      {"id":"counter-5","type":"text","start":28.43,"duration":6.57,"params":{"text":"Coins collected  ·  5","x":540,"y":1325,"size":32,"color":"#77592e","background":"#f4ead2"}},
+      {"id":"try-to-continue","type":"walk","start":29.03,"duration":3.01,"actor":"traveler","params":{"from":[621.73,1130],"to":[650.626,1130],"autoFace":false,"rig":{"bodyLean":0.61,"strideLength":5,"armSwing":0.09,"kneeBend":0.40049999999999997,"elbowBend":0.22,"cycleDuration":1.54}}},
+      {"id":"caption-out-6","type":"effect","start":29.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"caption-7","type":"text","start":30,"duration":5,"params":{"text":"Small gains. Big loss.","x":540,"y":583,"size":56,"color":"#26332e","maxWidth":900}},
+      {"id":"caption-in-7","type":"effect","start":30,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"stumble","type":"pose","start":31.98,"duration":0.56,"actor":"traveler","priority":1,"params":{"to":{"joints":{"spine":{"pitch":-0.85},"head":{"pitch":0.28},"leftHip":{"pitch":0.59},"rightHip":{"pitch":0.38},"leftKnee":{"pitch":-1.14},"rightKnee":{"pitch":-0.88},"leftAnkle":{"pitch":0.51},"rightAnkle":{"pitch":0.46},"rightShoulder":{"pitch":0.8},"rightElbow":{"pitch":0.31},"leftShoulder":{"pitch":0.45}}}}},
+      {"id":"stumble-forward","type":"move","start":32.04,"duration":0.5,"actor":"traveler","params":{"from":[650.626,1130],"to":[665.626,1130],"easing":"ease-in-out"}},
+      {"id":"knees-buckle","type":"pose","start":32.54,"duration":0.52,"actor":"traveler","params":{"to":{"joints":{"root":{"pitch":-0.16},"spine":{"pitch":-0.94},"head":{"pitch":0.42},"leftHip":{"pitch":0.79},"rightHip":{"pitch":0.36},"leftKnee":{"pitch":-1.94},"rightKnee":{"pitch":-2.04},"leftAnkle":{"pitch":0.78},"rightAnkle":{"pitch":0.83},"rightShoulder":{"pitch":1.44},"rightElbow":{"pitch":0.18},"leftShoulder":{"pitch":1.22}},"support":"knees"}}},
+      {"id":"slide-to-knees","type":"move","start":32.54,"duration":0.52,"actor":"traveler","params":{"from":[665.626,1130],"to":[683.626,1130],"easing":"ease-in-out"}},
+      {"id":"collapse","type":"pose","start":33.06,"duration":0.56,"actor":"traveler","params":{"to":{"joints":{"root":{"pitch":-1.57},"spine":{"pitch":0.16},"head":{"pitch":0.12},"leftHip":{"pitch":0.32},"rightHip":{"pitch":0.14},"leftKnee":{"pitch":-0.52},"rightKnee":{"pitch":-0.35},"rightShoulder":{"pitch":2.7},"rightElbow":{"pitch":0.15},"leftShoulder":{"pitch":2.52},"leftElbow":{"pitch":0.28}},"support":"body"}}},
+      {"id":"fall-forward","type":"move","start":33.06,"duration":0.56,"actor":"traveler","params":{"from":[683.626,1130],"to":[704.626,1130],"easing":"ease-in-out"}},
+      {"id":"spill-1","type":"interaction","start":33.41,"duration":0,"actor":"pack","params":{"kind":"detach","target":"coin-1"}},
+      {"id":"bounce-1","type":"path","start":33.41,"duration":0.92,"actor":"coin-1","params":{"path":{"type":"custom","segments":[{"type":"quadratic","from":[440.62041,1113.72021],"control":[263.72557,1094.72021],"to":[200.15399,1379.07486]},{"type":"quadratic","from":[200.15399,1379.07486],"control":[178.04213,1352.07486],"to":[164.22223,1379.07486]}]}}},
+      {"id":"spin-1","type":"rotate","start":33.41,"duration":0.92,"actor":"coin-1","params":{"from":-0.18,"to":-1.28}},
+      {"id":"spill-2","type":"interaction","start":33.49,"duration":0,"actor":"pack","params":{"kind":"detach","target":"coin-2"}},
+      {"id":"bounce-2","type":"path","start":33.49,"duration":1,"actor":"coin-2","params":{"path":{"type":"custom","segments":[{"type":"quadratic","from":[518.38041,1113.72021],"control":[452.20468,1090.72021],"to":[428.42278,1337.16452]},{"type":"quadratic","from":[428.42278,1337.16452],"control":[420.15081,1313.16452],"to":[414.98083,1337.16452]}]}}},
+      {"id":"spin-2","type":"rotate","start":33.49,"duration":1,"actor":"coin-2","params":{"from":-0.09,"to":2.1100000000000003}},
+      {"id":"impact","type":"sound","start":33.57,"duration":0.25,"params":{"effect":"thud"}},
+      {"id":"settle-on-ground","type":"pose","start":33.62,"duration":0.59,"actor":"traveler","params":{"to":{"joints":{"root":{"pitch":-1.65},"spine":{"pitch":0.12},"head":{"pitch":0.08},"leftHip":{"pitch":0.32},"rightHip":{"pitch":0.14},"leftKnee":{"pitch":-0.52},"rightKnee":{"pitch":-0.35},"rightShoulder":{"pitch":2.76},"rightElbow":{"pitch":0.15},"leftShoulder":{"pitch":2.67},"leftElbow":{"pitch":0.25}},"support":"body"}}},
+      {"id":"spill-4","type":"interaction","start":33.62,"duration":0,"actor":"pack","params":{"kind":"detach","target":"coin-4"}},
+      {"id":"bounce-4","type":"path","start":33.62,"duration":1.16,"actor":"coin-4","params":{"path":{"type":"custom","segments":[{"type":"quadratic","from":[595.55041,1113.72021],"control":[644.87422,1082.72021],"to":[662.59997,1299.86708]},{"type":"quadratic","from":[662.59997,1299.86708],"control":[668.76544,1281.86708],"to":[672.61887,1299.86708]}]}}},
+      {"id":"spin-4","type":"rotate","start":33.62,"duration":1.16,"actor":"coin-4","params":{"from":0.09,"to":-1.76}},
+      {"id":"coin-lands-1","type":"sound","start":33.87,"duration":0.1,"params":{"effect":"ding"}},
+      {"id":"coin-lands-2","type":"sound","start":33.99,"duration":0.1,"params":{"effect":"ding"}},
+      {"id":"coin-lands-4","type":"sound","start":34.2,"duration":0.1,"params":{"effect":"ding"}},
+      {"id":"caption-out-7","type":"effect","start":34.78,"duration":0.22,"priority":2,"params":{"color":"#faf8f1","opacity":1,"rect":[0,530,1080,106]}},
+      {"id":"reveal-distance","type":"camera","start":35,"duration":2.8,"params":{"mode":"zoom","to":0.63,"easing":"ease-in-out"}},
+      {"id":"frame-the-finish","type":"camera","start":35,"duration":2.8,"params":{"mode":"pan","to":[878.0443,1037],"easing":"ease-in-out"}},
+      {"id":"closing-title","type":"text","start":37.8,"duration":2.2,"priority":3,"params":{"text":"The Just One More Paradox","x":540,"y":735,"size":73,"color":"#26332e","maxWidth":930}},
+      {"id":"fade-in-title","type":"effect","start":37.8,"duration":0.28,"priority":4,"params":{"color":"#faf8f1","opacity":1,"rect":[0,681,1080,107]}},
+      {"id":"closing-message-first","type":"text","start":38.05,"duration":1.95,"priority":3,"params":{"text":"Not every profitable step","x":540,"y":850,"size":51,"color":"#26332e"}},
+      {"id":"closing-message-second","type":"text","start":38.05,"duration":1.95,"priority":3,"params":{"text":"leads to a profitable journey.","x":540,"y":916,"size":51,"color":"#26332e"}},
+      {"id":"fade-in-message","type":"effect","start":38.05,"duration":0.28,"priority":4,"params":{"color":"#faf8f1","opacity":1,"rect":[0,813,1080,143]}},
+      {"id":"closing-message-last","type":"text","start":38.75,"duration":1.25,"priority":3,"params":{"text":"Know when to stop.","x":540,"y":1235,"size":48,"color":"#2c6c4e","background":"#e8eee2"}},
+      {"id":"fade-in-closing","type":"effect","start":38.75,"duration":0.28,"priority":4,"params":{"color":"#faf8f1","opacity":1,"rect":[0,1175,1080,120]}}
+    ]
+  }
+}

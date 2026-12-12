@@ -1,0 +1,120 @@
+{
+  "template": "scene-engine",
+  "title": "Jump Motion",
+  "resolution": {"width": 1080, "height": 1920},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "assets": {
+    "marker": {"id": "bush", "config": {"color": "#df9555"}},
+    "target": {"id": "bush", "config": {"color": "#76d5ba"}}
+  },
+  "actors": [
+    {
+      "id": "vertical", "asset": "woman", "view": "right", "x": 540, "y": 1060, "scale": 11,
+      "appearance": {"clothing": "#ed8e49"}
+    },
+    {
+      "id": "forward", "asset": "woman", "view": "right", "x": 320, "y": 1060, "scale": 11,
+      "appearance": {"clothing": "#ed8e49"}
+    },
+    {
+      "id": "backward", "asset": "woman", "view": "right", "x": 760, "y": 1060, "scale": 11,
+      "appearance": {"clothing": "#ed8e49"}
+    },
+    {
+      "id": "diagonal", "asset": "woman", "view": "top", "x": 320, "y": 1190, "scale": 11,
+      "appearance": {"clothing": "#ed8e49"}
+    },
+    {
+      "id": "repeated", "asset": "woman", "view": "right", "x": 540, "y": 1060, "scale": 11,
+      "appearance": {"clothing": "#ed8e49"}
+    }
+  ],
+  "motions": [
+    {"id": "straight-up", "actor": "vertical", "type": "jump", "start": 0.8, "duration": 2.4, "height": 215},
+    {
+      "id": "forward-hop", "actor": "forward", "type": "jump", "start": 4.8, "duration": 2.4,
+      "height": 185, "displacement": [440, 0]
+    },
+    {
+      "id": "backward-hop", "actor": "backward", "type": "jump", "start": 8.8, "duration": 2.4,
+      "height": 180, "displacement": [-440, 0],
+      "projection": {"axis": [-0.12, -0.85], "scale": 0.00025}
+    },
+    {
+      "id": "diagonal-hop", "actor": "diagonal", "type": "jump", "start": 12.8, "duration": 2.4,
+      "height": 220, "displacement": [440, -430], "projection": "top"
+    },
+    {
+      "id": "bounce-in-place", "actor": "repeated", "type": "jump", "start": 16.65, "duration": 1.9,
+      "height": 145, "repeat": 2, "takeoffPose": "stride-left", "landingPose": "stride-right",
+      "landing": {"duration": 0.48, "squash": 0.38, "stretch": 0.28}
+    }
+  ],
+  "narration": [
+    [0.25, 3.9, "Jump straight up and land in the same spot."],
+    [4.25, 7.9, "Jump forward while keeping the same facing direction."],
+    [8.25, 11.9, "Jump backward while still facing forward."],
+    [12.25, 15.9, "From above, follow both ground axes as the jumper rises."],
+    [16.25, 20.7, "Repeat the jump with a takeoff pose and a springy landing."],
+    [21.0, 23.8, "Land in the original position each time."]
+  ],
+  "subtitles": [
+    [0, 4, "Vertical jump"],
+    [4, 8, "Forward jump"],
+    [8, 12, "Backward jump"],
+    [12, 16, "Diagonal jump · Top view"],
+    [16, 21, "Repeated jumps · Takeoff and landing poses"],
+    [21, 24, "Landing squash and stretch"]
+  ],
+  "scenes": [
+    {
+      "id": "vertical", "start": 0, "end": 4,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#2a435a"], [1, "#172a37"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "marker", "x": 540, "y": 1290, "scale": 2.8, "opacity": 0.68}]},
+        {"zIndex": 1, "elements": [{"actor": "vertical", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "forward", "start": 4, "end": 8,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#32574f"], [1, "#192e30"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "marker", "x": 320, "y": 1290, "scale": 2.8, "opacity": 0.68},
+          {"asset": "target", "x": 760, "y": 1290, "scale": 2.8, "opacity": 0.68}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "forward", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "backward", "start": 8, "end": 12,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#584156"], [1, "#2c2338"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "marker", "x": 760, "y": 1290, "scale": 2.8, "opacity": 0.68},
+          {"asset": "target", "x": 320, "y": 1290, "scale": 2.8, "opacity": 0.68}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "backward", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "diagonal", "start": 12, "end": 16,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [1, 1], "stops": [[0, "#2f5964"], [1, "#193743"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "marker", "x": 450, "y": 1190, "scale": 4.8, "opacity": 0.58},
+          {"asset": "target", "x": 890, "y": 760, "scale": 4.8, "opacity": 0.58}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "diagonal", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "repeated", "start": 16, "end": 24,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#514251"], [1, "#27283a"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "target", "x": 540, "y": 1290, "scale": 2.8, "opacity": 0.68}]},
+        {"zIndex": 1, "elements": [{"actor": "repeated", "x": 0, "y": 0}]}
+      ]
+    }
+  ]
+}

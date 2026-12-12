@@ -1,0 +1,357 @@
+# Implement Root-Level Project Showcase Dashboard
+
+Create a comprehensive interactive HTML dashboard at the root of the existing SVG Animation Project.
+
+## 1. Main objective
+
+Create index.html as the main entry point for the entire project.
+
+The dashboard must showcase all currently implemented engines, characters, movements, assets, animation capabilities and generated stories.
+
+Analyze the actual project files before implementation.
+
+Do not display unimplemented features as completed.
+
+## 2. Project overview
+
+Display actual project statistics:
+
+- Core engine count.
+- Shared module count.
+- Character renderer count.
+- Character preset count.
+- Supported motion count.
+- Vehicle asset count.
+- SVG asset count.
+- Story JSON count.
+- Generated HTML count.
+
+Derive these values from actual project files, manifests and registries during dashboard generation.
+
+Do not hardcode statistics.
+
+## 3. Core engine showcase
+
+Display all six core engines:
+
+- Scene Engine.
+- Actor Engine.
+- Motion Engine.
+- Timeline Engine.
+- Camera Engine.
+- Animation Engine.
+
+For each engine, display:
+
+- Description.
+- Source file path.
+- Supported capabilities.
+- Available demonstration.
+- Interactive preview where practical.
+- Relevant documentation.
+- JSON configuration example.
+
+## 4. Character library
+
+Display all implemented character styles:
+
+- Stick.
+- Rounded.
+- Classic.
+
+Display all registered character presets.
+
+Provide controls for:
+
+- Character style.
+- Character preset.
+- Viewing direction.
+- Height.
+- Body proportions.
+- Clothing colour.
+- Skin colour.
+- Hair colour.
+- Facial expression.
+- Accessories.
+- Pose.
+- Animation speed.
+- Skeleton visibility.
+
+Reuse actual production character renderers.
+
+Do not create duplicate character drawing logic.
+
+If a character style has not been implemented, mark it as unavailable.
+
+## 5. Character rig showcase
+
+Provide an interactive skeleton preview.
+
+Display:
+
+- Bones.
+- Joint names.
+- Joint positions.
+- Joint rotations.
+- Attachment anchors.
+- Body proportions.
+- Supported views.
+
+Allow selecting supported poses and inspecting joint movement.
+
+Reuse the existing Character Rig preview where available.
+
+## 6. Motion library
+
+Discover and display all implemented motion actions.
+
+Include supported categories:
+
+- Basic transformations.
+- Character movements.
+- Vehicle movements.
+- Path movements.
+- Pose changes.
+- Expressions.
+- Repeated actions.
+
+Provide interactive controls for supported parameters such as duration, speed, distance, jump height, easing and repetition.
+
+Show the corresponding JSON configuration.
+
+Use actual Motion Engine behavior rather than simulated dashboard animations.
+
+## 7. Camera showcase
+
+Demonstrate implemented camera capabilities:
+
+- Zoom.
+- Pan.
+- Rotation.
+- Shake.
+- Focus.
+- Actor tracking.
+- Multiple-actor framing.
+- Camera cuts.
+- Reset.
+- Camera boundaries.
+
+Keep subtitles stationary during camera movement.
+
+Reuse the Camera Engine.
+
+## 8. Timeline showcase
+
+Demonstrate:
+
+- Sequential actions.
+- Parallel actions.
+- Dependencies.
+- Delays.
+- Repetition.
+- Ping-pong actions.
+- Scene transitions.
+- Audio synchronization.
+
+Provide an interactive timeline with play, pause, seek and playback speed controls.
+
+## 9. Asset library
+
+Discover assets from the existing manifests and registries.
+
+Display categories for:
+
+- Vehicles.
+- Characters.
+- Environment.
+- Objects.
+- Traffic signs.
+- Expressions.
+- Components.
+- Accessories.
+- Other registered assets.
+
+Provide asset previews and supported configuration controls.
+
+Display asset ID, category, supported properties and example JSON.
+
+Provide search and category filtering.
+
+Reuse existing asset-preview.html and vehicle-preview.html functionality where appropriate.
+
+## 10. Audio showcase
+
+Display supported:
+
+- Narration options.
+- Voice languages.
+- Sound effects.
+- Background music capabilities.
+
+Provide user-triggered audio previews.
+
+Do not autoplay audio.
+
+Document browser voice availability limitations.
+
+## 11. Story and animation library
+
+Discover all JSON stories and generated HTML exports.
+
+For each story, display:
+
+- Story title.
+- Duration.
+- Resolution.
+- Template.
+- JSON source path.
+- HTML export path.
+- Available preview.
+- Open animation action.
+- View JSON action.
+- Copy JSON action.
+
+Support portrait and landscape previews.
+
+Load animations on demand to avoid loading every animation simultaneously.
+
+Include existing legacy stories and all generic engine demonstrations.
+
+## 12. JSON playground
+
+Provide an editable JSON configuration area.
+
+Support:
+
+- Loading an existing example.
+- Editing JSON.
+- JSON syntax validation.
+- Story schema validation.
+- Error reporting.
+- Previewing supported configurations.
+- Copying JSON.
+- Downloading JSON.
+
+Reuse existing validation and rendering APIs.
+
+If full browser-side compilation is not supported, provide the existing Node.js generation command instead of implementing a duplicate compiler or pretending the preview works.
+
+Do not allow arbitrary JavaScript execution from JSON input.
+
+## 13. Dashboard navigation
+
+Provide a responsive sidebar or tab navigation containing:
+
+- Overview.
+- Engines.
+- Characters.
+- Character Rig.
+- Motions.
+- Camera.
+- Timeline.
+- Assets.
+- Audio.
+- Stories.
+- JSON Playground.
+- Documentation.
+
+Support search where appropriate.
+
+Provide clear empty states for unavailable functionality.
+
+## 14. UI design
+
+Create a clean professional developer dashboard.
+
+Support:
+
+- Light mode.
+- Dark mode.
+- Responsive layout.
+- Search and filtering.
+- Interactive previews.
+- Expandable JSON examples.
+- Copy buttons.
+- Fullscreen animation previews.
+- Keyboard-accessible controls.
+
+Use HTML, CSS and JavaScript.
+
+Do not introduce external UI libraries or runtime dependencies.
+
+## 15. Dashboard generation
+
+Create scripts/generate-project-showcase.mjs if required.
+
+The script should discover actual project capabilities, manifests, stories, exports and documentation and generate the root index.html.
+
+Add an npm script named showcase to regenerate the dashboard.
+
+Ensure that newly added assets, stories and capabilities can appear after regenerating the dashboard without manually editing statistics or story lists.
+
+Reuse existing project preview generators where appropriate.
+
+Support opening the dashboard directly from the local filesystem.
+
+Avoid browser fetch operations that fail under file:// restrictions.
+
+Use embedded data or generated metadata where necessary.
+
+## 16. Restrictions
+
+- Preserve all six core engines.
+- Preserve existing character implementations.
+- Preserve existing stories and exports.
+- Do not duplicate engine logic.
+- Do not duplicate asset rendering logic.
+- Do not introduce external runtime dependencies.
+- Do not display planned functionality as implemented.
+- Do not modify unrelated story choreography.
+- Keep existing standalone HTML exports self-contained.
+- Read only relevant project files.
+
+## 17. Testing
+
+Verify:
+
+- Dashboard generation.
+- Accurate project statistics.
+- Navigation.
+- Engine demonstrations.
+- Character previews.
+- Motion previews.
+- Asset previews.
+- Search and filtering.
+- Story links.
+- JSON validation.
+- Copy functionality.
+- Light and dark modes.
+- Local filesystem compatibility.
+- Existing story compatibility.
+
+Run all regression tests.
+
+Verify browser functionality where available.
+
+## 18. Documentation
+
+Update all four maintained documentation files.
+
+Document dashboard usage, generation commands, supported sections, adding new assets and stories, and known limitations.
+
+## 19. Final report
+
+Provide:
+
+- Files created.
+- Files modified.
+- Dashboard sections.
+- Implemented interactive previews.
+- Actual project statistics.
+- Generation command.
+- Test results.
+- Known limitations.
+
+The objective is to provide a single root-level HTML dashboard from which every implemented project capability can be explored, tested and demonstrated.
+
+Proceed with implementation.

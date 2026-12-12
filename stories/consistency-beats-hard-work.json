@@ -1,0 +1,137 @@
+{
+  "template": "scene-engine",
+  "profile": "running-track",
+  "title": "Consistency Beats Sudden Hard Work",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "assets": {
+    "park-tree": "tree-large",
+    "small-tree": "tree-small",
+    "shrub": "bush"
+  },
+  "actors": [
+    {
+      "id": "red",
+      "asset": "man",
+      "view": "front",
+      "facingDirection": "right",
+      "y": -218,
+      "appearance": {
+        "clothing": "#dc4b52",
+        "skin": "#bd825f",
+        "hair": "#302c36"
+      }
+    },
+    {
+      "id": "green",
+      "asset": "man",
+      "view": "front",
+      "facingDirection": "right",
+      "y": 0,
+      "appearance": {
+        "clothing": "#189568",
+        "skin": "#af7257",
+        "hair": "#293132"
+      }
+    },
+    {
+      "id": "blue",
+      "asset": "man",
+      "view": "front",
+      "facingDirection": "right",
+      "y": 218,
+      "appearance": {
+        "clothing": "#3579d1",
+        "skin": "#cc936b",
+        "hair": "#312c36"
+      }
+    }
+  ],
+  "motions": [
+    {"id": "hop-1", "actor": "red", "type": "jump", "start": 3, "duration": 0.5, "height": 50, "from": [0,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-2", "actor": "red", "type": "jump", "start": 3.5, "duration": 0.5, "height": 50, "from": [77,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-3", "actor": "red", "type": "jump", "start": 4, "duration": 0.5, "height": 50, "from": [154,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-4", "actor": "red", "type": "jump", "start": 4.5, "duration": 0.5, "height": 50, "from": [231,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-5", "actor": "red", "type": "jump", "start": 5, "duration": 0.5, "height": 50, "from": [308,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-6", "actor": "red", "type": "jump", "start": 5.5, "duration": 0.5, "height": 50, "from": [385,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-7", "actor": "red", "type": "jump", "start": 6, "duration": 0.5, "height": 50, "from": [462,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-8", "actor": "red", "type": "jump", "start": 6.5, "duration": 0.5, "height": 50, "from": [539,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-9", "actor": "red", "type": "jump", "start": 7, "duration": 0.5, "height": 50, "from": [616,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-10", "actor": "red", "type": "jump", "start": 7.5, "duration": 0.5, "height": 50, "from": [693,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-11", "actor": "red", "type": "jump", "start": 8, "duration": 0.5, "height": 50, "from": [770,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-12", "actor": "red", "type": "jump", "start": 8.5, "duration": 0.5, "height": 50, "from": [847,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-13", "actor": "red", "type": "jump", "start": 9, "duration": 0.5, "height": 50, "from": [924,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-14", "actor": "red", "type": "jump", "start": 9.5, "duration": 0.5, "height": 50, "from": [1001,-218], "displacement": [77,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.09, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-15", "actor": "red", "type": "jump", "start": 10, "duration": 0.85, "height": 40, "from": [1078,-218], "displacement": [68,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.27, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-16", "actor": "red", "type": "jump", "start": 10.85, "duration": 1.1, "height": 30, "from": [1146,-218], "displacement": [54,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.44, "squash": 0.12, "stretch": 0.045}},
+    {"id": "hop-17", "actor": "red", "type": "jump", "start": 11.95, "duration": 1.7, "height": 20, "from": [1200,-218], "displacement": [39,0], "projection": "side", "initial": {"view": "right"}, "takeoffPose": "stride-left", "landingPose": "stride-right", "landing": {"duration": 0.77, "squash": 0.12, "stretch": 0.045}},
+    {"id": "exhaustion", "actor": "red", "type": "rotate", "start": 12.98, "duration": 0.65, "from": 0, "to": 1, "easing": "ease-in-out"},
+    {"id": "heavy-breathing", "actor": "red", "type": "rotate", "start": 13.63, "duration": 1.15, "loop": true, "keyframes": [{"at": 0, "state": {"rotation": 1}},{"at": 0.5, "state": {"rotation": 0.88}},{"at": 1, "state": {"rotation": 1}}], "easing": "ease-in-out"},
+    {"id": "steady-run", "actor": "green", "type": "run", "start": 3, "duration": 17.2, "from": [0,0], "to": [1505,0], "rate": 3.6, "autoFace": false, "initial": {"view": "right"}},
+    {"id": "runner-finish", "actor": "green", "type": "decelerate", "start": 20.2, "duration": 0.9, "from": [1505,0], "to": [1544.375,0]},
+    {"id": "victory-wave", "actor": "green", "type": "wave", "start": 21.12, "duration": 1.08},
+    {"id": "finish-celebration", "actor": "green", "type": "wave", "start": 26, "duration": 4},
+    {"id": "steady-walk", "actor": "blue", "type": "walk", "start": 3, "duration": 22.3, "from": [0,218], "to": [1505,218], "rate": 2.55, "autoFace": false, "initial": {"view": "right"}},
+    {"id": "walker-finish", "actor": "blue", "type": "decelerate", "start": 25.3, "duration": 0.65, "from": [1505,218], "to": [1526.9349775784754,218]}
+  ],
+  "scenes": [
+    {
+      "id": "race",
+      "start": 0,
+      "end": 30,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#77c7f3"
+          ],
+          [
+            0.46,
+            "#e8f8f4"
+          ],
+          [
+            1,
+            "#a7cc7d"
+          ]
+        ]
+      },
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "small-tree", "x": -510, "y": -620, "scale": 4.4},
+          {"asset": "park-tree", "x": -280, "y": -570, "scale": 4.1},
+          {"asset": "shrub", "x": -100, "y": -580, "scale": 2.8},
+          {"asset": "small-tree", "x": 170, "y": -610, "scale": 4.5},
+          {"asset": "park-tree", "x": 450, "y": -660, "scale": 4.7},
+          {"asset": "shrub", "x": 630, "y": -580, "scale": 3.1},
+          {"asset": "small-tree", "x": 875, "y": -635, "scale": 4.8},
+          {"asset": "park-tree", "x": 1100, "y": -635, "scale": 4.4},
+          {"asset": "shrub", "x": 1290, "y": -550, "scale": 3.6},
+          {"asset": "park-tree", "x": 1475, "y": -615, "scale": 4.9},
+          {"asset": "small-tree", "x": 1750, "y": -615, "scale": 4.3},
+          {"asset": "shrub", "x": 1870, "y": -552, "scale": 3.1},
+          {"asset": "park-tree", "x": 2040, "y": -625, "scale": 4.5},
+          {"asset": "small-tree", "x": -410, "y": 427, "scale": 4.2},
+          {"asset": "small-tree", "x": 1020, "y": 415, "scale": 4.1},
+          {"asset": "shrub", "x": 700, "y": 402, "scale": 2.8},
+          {"asset": "shrub", "x": 1180, "y": 458, "scale": 3.2}
+        ]},
+        {"zIndex": 1, "elements": [
+          {"actor": "red", "x": 0, "y": 0},
+          {"actor": "green", "x": 0, "y": 0},
+          {"actor": "blue", "x": 0, "y": 0}
+        ]}
+      ]
+    }
+  ]
+}

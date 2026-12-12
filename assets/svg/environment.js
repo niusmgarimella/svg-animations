@@ -4,6 +4,13 @@ export function building(p,{rect,ellipse,path,line,ink,glass}) {
   const skylight=(a,b)=>rect(a,b,14,9,2,glass)+line(`M ${a+3} ${b+3} h 8`,'#99c5d9',1.5);
   let details;
   switch(kind){
+    case 'house-front':
+      return rect(23,48,74,52,3,color,ink,2) +
+        rect(75,25,12,30,1,trim,ink,2) +
+        path('M 11 53 L 60 17 L 109 53 L 102 60 L 60 29 L 18 60 Z',trim,ink,2) +
+        rect(51,66,20,34,2,trim,ink,2) +
+        rect(30,64,14,15,2,'#f5d28f',ink,2) + rect(78,64,12,15,2,'#f5d28f',ink,2) +
+        line('M 15 101 H 105',ink,2);
     case 'house':
       details=path(`M ${x+8} ${y+17} L 60 ${y+7} L ${120-x-8} ${y+17} V ${y+h-16} H ${x+8} Z`,color,trim,3)+
         Array.from({length:4},(_,i)=>line(`M ${x+12} ${y+22+i*10} H ${120-x-12}`,trim,1.3)).join('')+
@@ -68,4 +75,87 @@ export function streetFurniture(p,{rect,ellipse,path,line,ink,glass}) {
     default: return rect(40,36,40,51,10,color,ink,2)+ellipse(60,38,22,16,trim,ink,2)+
       ellipse(60,38,13,7,glass)+path('M 51 61 H 69 L 65 72 H 55 Z','#dce9ce','none');
   }
+}
+
+export function woodenShipFrame({color, trim}, {path, line, ellipse}) {
+  return path('M 24 39 Q 66 57 132 51 L 665 51 Q 756 47 805 5 L 771 113 Q 721 189 631 209 Q 468 236 232 217 Q 139 205 83 147 Z',
+    color, '#302b29', 9) +
+    path('M 69 62 L 741 58 Q 724 92 696 119 L 633 188 Q 451 217 226 194 Q 148 173 108 128 Z', '#423228', 'none') +
+    line('M 43 43 Q 83 57 137 54 L 674 54 Q 747 49 798 12', trim, 10) +
+    line('M 105 147 Q 161 198 244 212 Q 471 234 636 202 Q 716 182 756 122', trim, 5) +
+    ellipse(734, 77, 6, 6, '#e9ae65') + ellipse(92, 78, 6, 6, '#e9ae65');
+}
+
+export function shipMast({color, trim}, {line, path, rect}) {
+  return line('M 28 286 L 28 24 M 27 56 L 56 73 M 26 226 L 4 284', '#4b3931', 7) +
+    line('M 25 285 V 26', color, 4) +
+    rect(18, 61, 20, 8, 2, trim) + rect(17, 272, 23, 12, 2, trim) +
+    path('M 28 28 V 9 Q 43 19 55 10 L 48 27 Q 38 30 28 24 Z', trim, '#3d3830', 2);
+}
+
+export function shipSail({color, trim}, {path, line}) {
+  return path('M 16 20 Q 93 59 175 49 Q 180 117 226 209 Q 138 183 12 222 Q 42 125 16 20 Z',
+    trim, '#786857', 5) +
+    path('M 26 36 Q 99 73 165 61 Q 172 125 203 193 Q 126 179 27 207 Q 47 124 26 36 Z',
+      color, 'none') +
+    line('M 48 47 Q 72 115 57 194 M 105 60 Q 118 124 120 183 M 154 58 Q 156 114 180 189', trim, 3) +
+    line('M 11 225 L 224 213 M 12 20 L 177 50', '#795f48', 4);
+}
+
+export function woodenDock({color, trim}, {path, rect, line, ellipse}) {
+  const boards = Array.from({length: 10}, (_, index) => {
+    const x = index * 124 + 30;
+    return line(`M ${x} 47 L ${x - 28} 302`, trim, 3) +
+      line(`M ${x + 15} 150 l -12 86`, '#e4ad77', 2);
+  }).join('');
+  return path('M 28 52 L 1234 39 L 1248 301 L 10 309 Z', color, '#3d3c35', 6) +
+    boards + path('M 10 307 L 1248 300 L 1244 336 L 14 337 Z', trim, '#4b4337', 4) +
+    rect(105, 326, 24, 30, 4, '#674c39') + rect(1122, 325, 24, 30, 4, '#674c39') +
+    line('M 33 56 L 1233 43', '#e4ad77', 5) +
+    ellipse(53, 80, 8, 8, '#826044') + ellipse(1192, 79, 8, 8, '#826044');
+}
+
+export function oceanSurface({color, trim}, {path, line}) {
+  const ripples = Array.from({length: 21}, (_, index) => {
+    const x = (index * 131 + 43) % 1160, y = 38 + index * 32;
+    return line(`M ${x} ${y} q 30 -8 58 0 t 58 0`, index % 3 === 0 ? '#def5e8' : trim, index % 3 === 0 ? 4 : 3);
+  }).join('');
+  return path('M 0 40 Q 310 5 620 34 T 1240 31 V 720 H 0 Z', color, 'none') + ripples;
+}
+
+export function displayPanel({color, trim, panelWidth: w, panelHeight: h, panelRows, panelStyle}, {rect, ellipse, line}) {
+  const x = (1000 - w) / 2, y = (1320 - h) / 2;
+  const body = rect(x, y, w, h, panelStyle === 'thought' ? 35 : 29, color, trim, 4);
+  if (panelStyle === 'thought') {
+    return body + ellipse(494, y + h + 16, 11, 9, color, trim, 3) +
+      ellipse(508, y + h + 38, 5, 5, color, trim, 2.5);
+  }
+  const shelves = Array.from({length: panelRows - 1}, (_, index) => {
+    const top = Math.round(y + h * (index + 1) / panelRows);
+    return line(`M ${x + 25} ${top} H ${x + w - 25}`, trim, 2);
+  });
+  return body + shelves.join('');
+}
+
+export function shopDoor({color, trim}, {rect, line, ellipse}) {
+  return rect(6, 4, 226, 443, 17, trim, '#50415b', 5) +
+    rect(24, 23, 190, 407, 11, color, '#50415b', 5) +
+    rect(43, 46, 152, 264, 9, '#c3e2df', '#5b5463', 4) +
+    line('M 58 130 L 114 74 M 130 123 L 165 88 M 47 188 H 192', '#f8fbef', 5) +
+    rect(45, 345, 145, 62, 8, color, trim, 4) +
+    ellipse(183, 329, 9, 9, '#f1c37b', '#6f5862', 3) +
+    line('M 14 446 H 225', '#514459', 7);
+}
+export function destinationFlag(_config, {ellipse, line, path}) {
+  return ellipse(29, 194, 24, 5, '#d4d4bd') +
+    path('M 31 15 C 56 4 76 28 109 14 L 109 61 C 78 75 60 52 31 64 Z', '#398263', '#275941', 3) +
+    path('M 34 49 C 59 40 79 64 107 51 V 60 C 79 72 59 50 34 62 Z', '#2c6c4e', 'none') +
+    line('M 29 191 V 12', '#33463b', 6) + ellipse(29, 10, 5, 5, '#33463b');
+}
+
+export function walkingRoad(_config, {rect, line}) {
+  return rect(0, 7, 2400, 66, 0, '#eeeadc') +
+    line('M 0 7 H 2400', '#b6ad96', 3) +
+    line('M 0 73 H 2400', '#e1d9c6', 2) +
+    line(Array.from({length: 34}, (_, i) => `M ${i * 72} 48 h 22`).join(' '), '#d9d0b9', 2);
 }

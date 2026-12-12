@@ -1,0 +1,230 @@
+# Phase 8 — Implement Stick Character Renderer
+
+Implement a reusable Stick Character Renderer using the existing common Character Rig created in Phase 7.
+
+## 1. Prerequisite verification
+
+Verify that the Character Rig, pose library, character presets and renderer interface are available and working.
+
+Read the four maintained documentation files and relevant character modules.
+
+If Phase 7 is incomplete, report the missing functionality before proceeding.
+
+## 2. Create renderer
+
+Create:
+
+- engine/characters/renderers/stick.js
+
+Register the Stick renderer through the existing character renderer interface.
+
+Do not create another skeleton or pose library.
+
+## 3. Drawing rules
+
+Use simple geometric elements:
+
+- Circle for the head.
+- Lines for the spine.
+- Lines for upper and lower arms.
+- Lines for upper and lower legs.
+- Circles for joints.
+- Simple shapes for hands and feet.
+
+Draw body parts using evaluated skeleton coordinates.
+
+Use configurable line widths, rounded line caps and smooth joint connections.
+
+Joint markers should be optional during normal rendering.
+
+## 4. Character types
+
+Support the existing common presets:
+
+- Man
+- Woman
+- Boy
+- Girl
+- Teenager
+- Elderly man
+- Elderly woman
+- Slim
+- Average
+- Broad
+- Athletic
+
+Reuse shared body proportions.
+
+Do not duplicate drawing implementations for each character.
+
+## 5. Character appearance
+
+Support configurable:
+
+- Body colour
+- Head colour
+- Line thickness
+- Head size
+- Height
+- Body proportions
+- Joint visibility
+- Joint colour
+- Eye visibility
+- Facial expressions
+- Hair
+- Simple clothing indicators
+
+Support accessories through existing attachment anchors:
+
+- Glasses
+- Cap
+- Helmet
+- Backpack
+- Walking stick
+- Handheld objects
+
+Keep the Stick style visually simple.
+
+## 6. Directional views
+
+Support the existing rig views:
+
+- Front
+- Back
+- Left
+- Right
+- Top
+- Front-left
+- Front-right
+- Back-left
+- Back-right
+
+Use correct view-specific joint visibility and depth ordering.
+
+Do not display front-facing facial features on back-facing characters.
+
+## 7. Character movements
+
+Reuse the existing Character Rig pose library for:
+
+- Standing
+- Walking
+- Running
+- Sprinting
+- Walking in place
+- Running in place
+- Vertical jumping
+- Forward jumping
+- Backward jumping
+- Sitting
+- Standing up
+- Waving
+- Bending
+- Kneeling
+- Crouching
+- Pointing
+- Clapping
+- Nodding
+- Turning
+- Falling
+
+Do not implement separate Stick-specific movement calculations.
+
+If a required pose is missing, extend the shared pose library rather than hardcoding it in the renderer.
+
+## 8. Engine integration
+
+Integrate Stick characters with the existing Actor Engine, Motion Engine, Timeline Engine, Camera Engine, Scene Engine and Animation Engine.
+
+Extend the existing actor JSON schema to select the Stick rendering style.
+
+Follow the actual schema and naming conventions established in Phase 7.
+
+Support position, scale, rotation, opacity, visibility, expressions and attachments.
+
+## 9. Character preview
+
+Create or extend assets/character-preview.html.
+
+Provide controls for:
+
+- Character preset.
+- Character style.
+- Viewing direction.
+- Body colour.
+- Line thickness.
+- Body proportions.
+- Expressions.
+- Accessories.
+- Pose selection.
+- Playback speed.
+- Skeleton visibility.
+
+Use the actual production Stick renderer.
+
+## 10. Demo animation
+
+Create:
+
+- stories/stick-character-demo.json
+- exports/stick-character-demo.html
+
+Demonstrate:
+
+1. Standing.
+2. Walking across a scene.
+3. Walking in place.
+4. Running.
+5. Running in place.
+6. Vertical jumping.
+7. Forward jumping.
+8. Sitting and standing up.
+9. Waving.
+10. Turning between front, side and back views.
+11. Carrying a simple attached object.
+12. Multiple Stick characters moving simultaneously.
+
+Use JSON-driven choreography and the existing six core engines.
+
+## 11. Testing
+
+Add tests for:
+
+- Renderer registration.
+- Skeleton coordinate rendering.
+- Character appearance.
+- Line thickness.
+- Body proportions.
+- Directional views.
+- Joint visibility.
+- Expressions.
+- Attachment positions.
+- Motion compatibility.
+- Deterministic frame rendering.
+- Standalone HTML generation.
+- Existing story compatibility.
+
+Run all regression tests.
+
+## 12. Restrictions
+
+- Reuse the common Character Rig.
+- Do not duplicate skeleton or motion logic.
+- Do not implement Rounded characters in this phase.
+- Preserve existing Classic characters.
+- Do not introduce external runtime dependencies.
+- Keep generated HTML standalone.
+- Avoid unrelated refactoring.
+- Read only relevant project files.
+
+## 13. Documentation
+
+Update all four maintained documentation files.
+
+Document Stick character configuration, supported presets, views, appearance options, accessories, motion compatibility and JSON examples.
+
+## 14. Final report
+
+Provide files created, files modified, supported features, JSON configuration, test results, preview path, demonstration path and known limitations.
+
+Complete and validate this phase before implementing Rounded characters.

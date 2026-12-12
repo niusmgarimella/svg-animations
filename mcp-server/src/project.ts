@@ -3,8 +3,8 @@ import { lstat, open, readdir, realpath } from "node:fs/promises";
 import { extname, join } from "node:path";
 
 const rootFiles = new Set([
-  "AGENTS.md", "README.md", "Generate-Engine-Context.txt",
-  "generate.mjs", "package.json", "test.mjs",
+  "AGENTS.md", "README.md", "ENGINE-CONTEXT.md", "Generate-Engine-Context.txt",
+  "generate.mjs", "package.json", "test.mjs", "test-timeline-engine.mjs",
 ]);
 const projectDirectories = new Set(["Ideas", "Upgrade", "assets", "engine", "exports", "scripts", "stories"]);
 const textExtensions = new Set([".css", ".html", ".js", ".json", ".md", ".mjs", ".svg", ".txt"]);

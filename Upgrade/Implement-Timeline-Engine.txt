@@ -1,0 +1,150 @@
+Implement Phase 4 — Timeline Engine in the existing SVG Animation Project.
+
+### 1. Create files
+
+- `engine/core/timeline-engine.js`
+- `stories/timeline-engine-demo.json`
+
+Before implementation, read the four maintained documentation files and analyze the existing Scene, Actor and Motion Engines, generator, player controls and audio modules.
+
+### 2. Implement Timeline Engine capabilities
+
+- Central animation clock.
+- Play, pause, resume, stop and restart.
+- Forward and backward seeking.
+- Playback speed control.
+- Absolute and relative action scheduling.
+- Sequential and parallel actions.
+- Action dependencies using unique IDs.
+- Delayed actions.
+- Action grouping and nested sequences.
+- Repetition, looping and ping-pong execution.
+- Scene transitions.
+- Actor appearance and disappearance.
+- Motion scheduling.
+- Narration, subtitle, background music and sound-effect synchronization.
+- Text and visual-effect scheduling.
+- Extensible support for future camera actions.
+- Action start and completion events.
+- Timeline completion events.
+
+### 3. Integration
+
+Integrate with the existing:
+
+- Scene Engine
+- Actor Engine
+- Motion Engine
+- Asset rendering system
+- Audio and narration modules
+- Player controls
+- HTML generator
+
+Reuse existing functionality. Do not introduce duplicate clocks, animation loops, motion calculations or player controls.
+
+The Timeline Engine must be independent of character rendering styles, including Classic SVG, Stick and Rounded characters.
+
+### 4. JSON configuration
+
+Support declarative configuration for:
+
+- Action ID
+- Actor ID
+- Action type
+- Start time
+- Duration
+- Delay
+- Dependencies
+- Repeat count
+- Playback direction
+- Priority
+- Action parameters
+
+Use seconds as the public JSON time unit.
+
+Automatically calculate dependent action timings when an earlier action's duration changes.
+
+### 5. Validation
+
+Detect and report:
+
+- Duplicate action IDs.
+- Invalid actor references.
+- Missing action dependencies.
+- Circular dependencies.
+- Invalid timestamps and durations.
+- Unsupported actions.
+- Incompatible overlapping actions.
+
+Allow compatible simultaneous actions, such as running while waving or moving while fading, when supported by the underlying engines.
+
+### 6. Deterministic rendering
+
+The same timestamp must always produce the same visual state, regardless of playback history.
+
+Support direct seeking without executing all previous frames.
+
+Preserve completed action states where appropriate and prevent accumulated transformations during repeated playback.
+
+Define explicit event behavior during seeking and restarting.
+
+### 7. Demo animation
+
+Create a demonstration containing:
+
+1. Character appearance.
+2. Walking.
+3. Running.
+4. Running in place.
+5. Vertical jumping.
+6. Forward jumping.
+7. Landing.
+8. Waving.
+9. Two characters moving simultaneously.
+10. Independent vehicle movement.
+11. Repeated actions.
+12. Dependency-based actions.
+13. Synchronized narration and subtitles.
+14. Scene transition.
+15. End card.
+
+Verify that the existing Motion Engine supports each action. Report missing capabilities instead of silently simulating unsupported functionality.
+
+### 8. Important restrictions
+
+- Preserve all existing stories and templates.
+- Do not break backward compatibility.
+- Do not create duplicate Timeline Engine files.
+- Do not add external dependencies.
+- Keep generated HTML standalone and self-contained.
+- Do not introduce story-specific logic into the core engine.
+- Do not implement Camera Engine or Animation Engine in this phase.
+- Avoid unnecessary changes to existing files.
+- Do not execute arbitrary JavaScript from story JSON.
+
+### 9. Testing
+
+Add automated tests covering scheduling, dependencies, parallel actions, repetition, conflicts, seeking, playback speed, deterministic evaluation and existing story compatibility.
+
+Run regression tests and generate the demonstration HTML.
+
+### 10. Documentation
+
+Update all four maintained documentation files with the Timeline Engine architecture, JSON schema, public methods, examples, integration details, limitations and test results.
+
+### 11. Final report
+
+Provide:
+
+- Files created and modified.
+- Implemented features.
+- Supported JSON properties.
+- Existing functionality reused.
+- Test results.
+- Generated demo HTML path.
+- Known limitations.
+- Pending enhancements.
+
+The primary objective is to create future animations using JSON configurations instead of repeatedly generating JavaScript, thereby minimizing Codex token consumption.
+
+Proceed with implementation.

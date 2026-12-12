@@ -1,0 +1,249 @@
+# Animation: Just One More Paradox
+
+## 1. Objective
+
+Create a 40-second animated short video explaining the Just One More Paradox using a joint-based stick figure.
+
+The paradox happens when every individual decision appears favorable, but repeatedly making the same decision produces a negative overall outcome.
+
+Communicate this concept through visual storytelling rather than lengthy explanations.
+
+## 2. Technical Requirements
+
+- Duration: 40 seconds.
+- Aspect ratio: 9:16.
+- Canvas resolution: 1080 × 1920.
+- Animation style: Joint-based stick figure.
+- Camera perspective: Side view.
+- Background: Minimalistic, clean and light.
+- Output: Self-contained HTML animation.
+- Provide Play, Pause, Restart and timeline seek controls outside the video canvas.
+- Support deterministic playback and frame rendering.
+
+## 3. Existing Engine Integration
+
+Before implementation, read the existing project documentation and engine APIs.
+
+Reuse existing engines and assets wherever applicable, particularly:
+
+- Character Engine.
+- Motion Engine.
+- Animation Engine.
+- Timeline Engine.
+- Camera Engine.
+- Interaction Engine.
+- Existing object and environment assets.
+
+Do not recreate existing engine functionality.
+
+Keep scene-specific logic separate from reusable engine logic. Do not modify core engines unless absolutely necessary.
+
+## 4. Characters and Objects
+
+### Main Character
+
+Use an existing joint-based stick figure with:
+
+- Circular head.
+- Articulated arms and legs.
+- Shoulder, elbow, hip and knee joints.
+- Natural walking movement.
+- Bending and reaching capabilities.
+- Adjustable body posture.
+- Ability to hold and release objects.
+
+### Objects
+
+- Gold coins distributed along the road.
+- Backpack attached to the character's back.
+- Horizontal walking road.
+- Destination marked with a flag.
+- Progressively increasing backpack size.
+- Optional coin counter showing collected coins.
+
+Reuse existing assets. Create only missing scene-specific objects using simple SVG shapes.
+
+## 5. Timeline and Storyboard
+
+### Scene 1 — The Journey (0–5 seconds)
+
+- Introduce the character wearing an empty backpack.
+- Show the destination flag ahead.
+- Character starts walking towards the destination.
+- Use natural arm and leg movements.
+- Camera follows the character from the side.
+
+Text: "Every decision seems reasonable."
+
+### Scene 2 — First Reward (5–10 seconds)
+
+- Character notices a gold coin on the road.
+- Character stops walking.
+- Character bends down and extends one hand.
+- Attach the coin to the hand after contact.
+- Character stands up and places the coin inside the backpack.
+- Backpack becomes slightly larger.
+- Character resumes walking.
+
+Text: "Just one more."
+
+### Scene 3 — Repeated Rewards (10–15 seconds)
+
+- Character discovers additional coins.
+- Repeat the stop, bend, collect and store sequence.
+- Increase the coin counter after every successful collection.
+- Gradually enlarge the backpack.
+- Character appears pleased with the rewards.
+
+Text: "More coins. More wealth."
+
+### Scene 4 — Increasing Burden (15–20 seconds)
+
+- Character continues collecting coins.
+- Backpack becomes noticeably larger.
+- Character's torso begins leaning forward.
+- Reduce walking speed slightly.
+- Reduce arm movement naturally to reflect the increasing burden.
+
+Text: "Just one more..."
+
+### Scene 5 — Hidden Cost (20–25 seconds)
+
+- Backpack becomes disproportionately large.
+- Character struggles to walk.
+- Reduce walking speed significantly.
+- Increase forward body inclination.
+- Introduce shorter steps and visible exhaustion.
+- Destination remains ahead.
+
+Text: "Every gain has a cost."
+
+### Scene 6 — Ignoring the Warning (25–30 seconds)
+
+- Character notices another coin.
+- Character hesitates briefly.
+- Despite exhaustion, character bends down and collects it.
+- Backpack reaches its maximum size.
+- Character attempts to continue walking but struggles to maintain balance.
+
+Text: "When is enough?"
+
+### Scene 7 — The Collapse (30–35 seconds)
+
+- Character takes a few difficult steps.
+- Knees gradually bend.
+- Character loses balance and collapses under the backpack's weight.
+- A few coins spill onto the road.
+- Character remains exhausted on the ground.
+- Destination remains unreached.
+
+Text: "Small gains. Big loss."
+
+### Scene 8 — The Realization (35–40 seconds)
+
+- Slowly zoom out using the Camera Engine.
+- Reveal the character, oversized backpack, scattered coins and distant destination.
+- Gradually fade the environment.
+- Display the final message prominently.
+
+Title: "The Just One More Paradox"
+
+Message: "Not every profitable step leads to a profitable journey."
+
+Closing text: "Know when to stop."
+
+## 6. Animation Behavior
+
+Use progressive character-state changes based on accumulated backpack weight.
+
+| Stage | Walking speed | Forward lean | Backpack scale |
+|---|---:|---:|---:|
+| Initial | 100% | 0° | 1.0 |
+| Light | 90% | 5° | 1.2 |
+| Moderate | 75% | 10° | 1.5 |
+| Heavy | 50% | 20° | 1.9 |
+| Overloaded | 20% | 35° | 2.4 |
+| Collapse | 0% | Collapse pose | 2.8 |
+
+Treat these values as relative targets and adapt them to the existing engine's coordinate system.
+
+Ensure:
+
+- Hands make contact with coins before picking them up.
+- Coins move with the hand during collection.
+- Backpack remains attached to the character.
+- Feet maintain reasonable ground contact.
+- Character movement reflects accumulated weight.
+- Transitions between walking, bending, standing and collapsing are natural.
+- Coins do not disappear before being placed inside the backpack.
+
+## 7. Camera Behavior
+
+- Maintain side-view perspective throughout.
+- Follow the character during walking.
+- Keep the character near the center of the visible canvas.
+- Avoid unnecessary camera movements.
+- Keep important objects within the vertical safe area.
+- Perform a slow zoom-out during the final scene.
+
+## 8. Visual Design
+
+- White or off-white background.
+- Dark stick figure.
+- Golden yellow coins.
+- Brown backpack.
+- Green destination flag.
+- Minimal environmental details.
+- Clear, readable typography.
+- Smooth text transitions.
+- No external images or unnecessary dependencies.
+
+## 9. Performance and Reusability
+
+- Maximize usage of existing local engines.
+- Reuse existing character definitions and animation presets.
+- Prefer declarative scene configuration over custom animation logic.
+- Avoid generating duplicate SVG assets.
+- Avoid unnecessary per-frame calculations.
+- Use the existing timeline as the single source of playback time.
+- Ensure restarting and seeking correctly restore character positions, coin states and backpack size.
+- Do not introduce unnecessary libraries.
+- Avoid unrelated project refactoring.
+
+## 10. Deliverables
+
+Create the animation in the project's existing animation output directory.
+
+Suggested output filename:
+
+`Just-One-More-Paradox.html`
+
+Follow existing project conventions for supporting scene configuration files.
+
+If necessary, bundle existing local dependencies into the final HTML so it can run independently.
+
+## 11. Acceptance Criteria
+
+- Total animation duration is exactly 40 seconds.
+- Video canvas uses a 9:16 aspect ratio.
+- Character movements use the existing joint-based skeleton.
+- Coin collection interactions are visually understandable.
+- Backpack grows progressively.
+- Walking speed decreases as weight increases.
+- Character collapses before reaching the destination.
+- Final message clearly communicates the paradox.
+- Playback controls work correctly.
+- Timeline seeking restores the correct scene state.
+- No console errors or broken dependencies.
+- Existing engines remain backward compatible.
+
+After implementation, validate the animation and provide a short summary of:
+
+- Engines reused.
+- Assets reused.
+- New files created.
+- Existing files modified.
+- Missing engine capabilities, if any.
+- Validation results.
+
+Do not implement unrelated functionality.

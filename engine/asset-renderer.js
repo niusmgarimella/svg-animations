@@ -1,14 +1,17 @@
-function drawAssetSprite(ctx, sprite, {x, y, rotation = 0, scale = 1, opacity = 1}) {
+function drawAssetSprite(ctx, sprite, {x, y, rotation = 0, scale = 1, opacity = 1, flipX = false, flipY = false}) {
   if (!sprite) return false;
   const {image, width, height, anchor, renderWidth, renderHeight} = sprite;
   ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rotation);
-  ctx.scale(scale, scale);
-  ctx.globalAlpha *= opacity;
-  ctx.drawImage(image, -renderWidth * anchor.x / width, -renderHeight * anchor.y / height,
-    renderWidth, renderHeight);
-  ctx.restore();
+  try {
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(flipX ? -scale : scale, flipY ? -scale : scale);
+    ctx.globalAlpha *= opacity;
+    ctx.drawImage(image, -renderWidth * anchor.x / width, -renderHeight * anchor.y / height,
+      renderWidth, renderHeight);
+  } finally {
+    ctx.restore();
+  }
   return true;
 }
 

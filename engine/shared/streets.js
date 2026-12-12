@@ -5,8 +5,8 @@ const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const bk=(p,D)=>p>D?p:D*Math.exp((p-D)/D);
 const FONT='Impact,"Arial Black",system-ui,sans-serif';
-function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function fr(x,y,w,h,r,c){rr(x,y,w,h,r);g.fillStyle=c;g.fill()}
+function rr(x,y,w,h,r,ctx=g){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function fr(x,y,w,h,r,c,ctx=g){rr(x,y,w,h,r,ctx);ctx.fillStyle=c;ctx.fill()}
 function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill()}
 const PAL=['#f2c9a0','#e8a2a2','#a6c8e0','#c9d9a3','#f0e1a1','#d4b5e3','#9fd3c7','#f4b183'];
 

@@ -1,0 +1,429 @@
+# Implement Phase 6 — Animation Engine
+
+Implement a reusable, generic, JSON-driven Animation Engine that orchestrates the existing engines in the SVG Animation Project.
+
+## 1. Create files
+
+- `engine/core/animation-engine.js`
+- `stories/animation-engine-demo.json`
+
+Before implementation, analyze the four maintained documentation files and relevant existing modules:
+
+- Scene Engine
+- Actor Engine
+- Motion Engine
+- Timeline Engine
+- Camera Engine
+- Scene Player
+- Asset Loader
+- Asset Renderer
+- Asset Registry
+- Player Controls
+- Audio and Narration modules
+- Generator
+- Tests
+
+Identify existing orchestration logic in scene-player.js and move reusable responsibilities into the Animation Engine where appropriate.
+
+## 2. Engine initialization
+
+The Animation Engine should:
+
+- Accept a complete story JSON configuration.
+- Validate the story configuration.
+- Initialize required engines.
+- Resolve asset dependencies.
+- Coordinate asset preloading.
+- Initialize the existing Timeline Engine clock.
+- Initialize the camera configuration.
+- Initialize audio and narration.
+- Prepare the initial animation frame.
+- Expose animation readiness.
+
+Do not initialize unnecessary engines or load unused assets.
+
+## 3. Engine orchestration
+
+Coordinate all five existing core engines:
+
+- Scene Engine for backgrounds, layers and transitions.
+- Actor Engine for characters, vehicles and objects.
+- Motion Engine for actor movement and transformations.
+- Timeline Engine for scheduling and playback.
+- Camera Engine for viewport transformations.
+
+Reuse their existing public APIs and responsibilities.
+
+Avoid duplicating their internal logic.
+
+## 4. Animation lifecycle
+
+Support the following lifecycle states:
+
+- Idle
+- Validating
+- Loading
+- Ready
+- Playing
+- Paused
+- Stopped
+- Completed
+- Error
+- Destroyed
+
+Provide predictable lifecycle transitions.
+
+Prevent invalid operations and duplicate playback loops.
+
+## 5. Playback controls
+
+Support:
+
+- Play
+- Pause
+- Resume
+- Stop
+- Restart
+- Replay
+- Seek
+- Forward
+- Backward
+- Playback speed
+- Mute
+- Unmute
+- Volume control
+- Loop playback
+- Frame-by-frame navigation
+- Direct timestamp evaluation
+
+Reuse the existing Timeline Engine clock.
+
+Do not introduce a second independent playback clock.
+
+## 6. Frame rendering pipeline
+
+Establish a consistent frame evaluation pipeline:
+
+1. Obtain the current playback timestamp.
+2. Evaluate timeline actions.
+3. Resolve the active scene and transition.
+4. Evaluate actor and motion states.
+5. Evaluate camera state.
+6. Prepare world-space rendering.
+7. Render backgrounds, scene layers, actors and objects.
+8. Render world-space effects.
+9. Restore camera transformations.
+10. Render screen-space overlays, subtitles and captions.
+11. Synchronize audio cues during playback.
+12. Notify frame subscribers.
+
+Adapt this pipeline to the actual existing engine APIs.
+
+Ensure direct frame evaluation does not unintentionally trigger audio or playback events.
+
+## 7. Asset management
+
+Reuse the existing asset pipeline.
+
+Support:
+
+- PNG assets.
+- SVG assets.
+- Vehicle assets.
+- Character assets.
+- Configurable asset variants.
+- Asset preloading.
+- Asset caching.
+- Shared asset instances where appropriate.
+- Missing asset validation.
+- Loading progress.
+- Resource cleanup.
+
+Do not regenerate or duplicate existing artwork unnecessarily.
+
+## 8. Audio synchronization
+
+Reuse existing audio and narration modules.
+
+Coordinate:
+
+- Narration.
+- Subtitles.
+- Background music.
+- Sound effects.
+- Volume.
+- Mute.
+- Playback speed.
+- Pause and resume.
+- Seeking.
+- Replay.
+- Audio cleanup.
+
+Prevent duplicate narration, overlapping unintended audio and orphaned audio resources.
+
+Document browser speech synthesis limitations.
+
+## 9. Public API
+
+Provide equivalent methods following existing project conventions:
+
+- createAnimationEngine()
+- initialize()
+- loadStory()
+- validate()
+- play()
+- pause()
+- resume()
+- stop()
+- restart()
+- seek()
+- setPlaybackSpeed()
+- setVolume()
+- mute()
+- unmute()
+- evaluate()
+- renderFrame()
+- getState()
+- getDuration()
+- getCurrentTime()
+- getProgress()
+- captureFrame()
+- subscribe()
+- unsubscribe()
+- destroy()
+
+Adapt method signatures to the existing architecture.
+
+Keep the core engine independent of browser DOM controls where practical.
+
+## 10. Event system
+
+Support lifecycle subscriptions for:
+
+- Loading started.
+- Loading progress.
+- Ready.
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Seek.
+- Frame rendered.
+- Scene changed.
+- Action started.
+- Action completed.
+- Animation completed.
+- Error.
+- Destroyed.
+
+Reuse Timeline Engine events instead of implementing duplicate action scheduling.
+
+Prevent duplicate event notifications and memory leaks.
+
+## 11. Deterministic rendering
+
+Ensure that the same story and timestamp produce the same visual frame.
+
+Support:
+
+- Forward seeking.
+- Backward seeking.
+- Replay.
+- Direct frame rendering.
+- Different playback speeds.
+- Deterministic camera shake.
+- Consistent actor states.
+- Consistent scene transitions.
+
+Avoid accumulated transformations and frame-dependent state errors.
+
+## 12. Frame capture and future video export
+
+Provide a reusable frame-rendering interface for future video generation.
+
+Support:
+
+- Rendering at an exact timestamp.
+- Configurable output resolution.
+- Configurable frame rate.
+- Frame index to timestamp conversion.
+- Canvas frame capture.
+- Portrait and landscape output.
+
+Do not implement FFmpeg, MP4 encoding or external video recording in this phase.
+
+Do not claim that Canvas frame capture includes audio.
+
+## 13. Error handling
+
+Validate:
+
+- Invalid story configurations.
+- Missing scenes.
+- Invalid actor references.
+- Invalid asset references.
+- Invalid motion actions.
+- Invalid timeline dependencies.
+- Invalid camera actions.
+- Invalid durations.
+- Unsupported configurations.
+
+Provide meaningful errors with relevant story paths and action IDs.
+
+Handle asset-loading and initialization failures gracefully.
+
+## 14. Player and generator integration
+
+Refactor scene-player.js into a thin standalone browser adapter.
+
+The adapter should primarily handle:
+
+- Canvas initialization.
+- Browser controls.
+- Browser-specific audio integration.
+- Connecting the Animation Engine to the UI.
+
+Keep reusable orchestration inside animation-engine.js.
+
+Update generate.mjs to include the required engine modules in generated HTML.
+
+Preserve existing scene-engine stories and legacy templates.
+
+Do not force migration of all existing stories in this phase.
+
+## 15. Performance optimization
+
+Implement appropriate optimizations:
+
+- Compile and validate configurations once.
+- Cache reusable assets.
+- Avoid unnecessary object creation per frame.
+- Avoid repeated asset decoding.
+- Avoid unnecessary engine initialization.
+- Reuse evaluated frame state where appropriate.
+- Prevent duplicate animation frame requests.
+- Clean up event subscriptions and audio resources.
+- Avoid retaining unused resources.
+
+Preserve deterministic rendering while optimizing performance.
+
+## 16. Demo animation
+
+Create a complete JSON-driven demonstration using all six core engines.
+
+Story concept: A character prepares for a running race, walks to the starting point, runs, jumps over an obstacle and reaches the finish line.
+
+Include:
+
+- Multiple scenes.
+- Multiple characters.
+- Walking.
+- Running.
+- Running in place.
+- Vertical jumping.
+- Forward jumping.
+- Parallel actions.
+- Sequential actions.
+- Camera zoom.
+- Camera pan.
+- Camera tracking.
+- Camera shake.
+- Scene transitions.
+- Narration.
+- Subtitles.
+- Background music.
+- Sound effects.
+- Text overlays.
+- Final end card.
+
+Reuse existing assets and supported actions.
+
+Do not create story-specific JavaScript choreography for this demonstration.
+
+## 17. Testing
+
+Add automated tests covering:
+
+- Engine initialization.
+- Story validation.
+- Asset readiness.
+- Lifecycle transitions.
+- Playback controls.
+- Playback speed.
+- Frame evaluation.
+- Engine coordination.
+- Camera integration.
+- Audio synchronization.
+- Event subscriptions.
+- Deterministic rendering.
+- Forward and backward seeking.
+- Replay.
+- Frame capture.
+- Error handling.
+- Resource cleanup.
+- Backward compatibility.
+- Standalone HTML generation.
+
+Run all existing regression tests.
+
+Generate `exports/animation-engine-demo.html`.
+
+Verify browser playback where available.
+
+## 18. Restrictions
+
+- Do not create duplicate engines.
+- Do not introduce a second playback clock.
+- Do not duplicate existing engine functionality.
+- Do not introduce external runtime dependencies.
+- Preserve existing assets, stories, templates and exports.
+- Keep generated HTML standalone and self-contained.
+- Avoid unrelated refactoring.
+- Read only relevant source files.
+- Do not introduce story-specific logic into the core engine.
+- Do not implement skeletal character rigging in this phase.
+- Do not implement MP4 export in this phase.
+
+## 19. Documentation
+
+Update all four maintained documentation files.
+
+Document:
+
+- Complete engine architecture.
+- Animation Engine responsibilities.
+- Public API.
+- Lifecycle states.
+- Frame rendering pipeline.
+- Story JSON schema.
+- Engine integration.
+- Asset management.
+- Playback controls.
+- Audio synchronization.
+- Frame capture.
+- Examples.
+- Known limitations.
+- Test results.
+
+Verify that ENGINE-CONTEXT.md exists and is consistent with the actual implementation.
+
+## 20. Final implementation report
+
+Provide:
+
+- Files created.
+- Files modified.
+- Engine responsibilities.
+- Existing functionality reused.
+- Supported features.
+- Public API.
+- JSON schema changes.
+- Test results.
+- Generated HTML path.
+- Performance considerations.
+- Known limitations.
+- Pending enhancements.
+
+The final objective is to generate complete animations using story JSON and reusable engines without requiring new JavaScript choreography for every video.
+
+Proceed with implementation.

@@ -1,0 +1,75 @@
+{
+  "template": "scene-engine",
+  "title": "Interaction Engine Demo",
+  "resolution": {"width": 960, "height": 540},
+  "actors": [
+    {"id": "maya", "rig": {"renderer": "rounded", "appearancePreset": "runner"}, "x": 135, "y": 321, "scale": 1.35, "view": "front-right"},
+    {"id": "arun", "rig": {"renderer": "stick", "preset": "teenager"}, "x": 537, "y": 321, "scale": 1.4, "view": "front-left"},
+    {"id": "spectator", "asset": "woman", "x": 78, "y": 269, "scale": 1.95, "view": "front"},
+    {"id": "bag", "asset": "shopping-bag", "x": 270, "y": 299, "scale": 1.18},
+    {"id": "bench", "asset": "bench", "x": 552, "y": 344, "scale": 2.3},
+    {"id": "sedan", "asset": "car-blue", "x": 718, "y": 343, "scale": 0.98}
+  ],
+  "interaction": {
+    "anchors": {
+      "sedan": {"exit-side": [42, 0]},
+      "bench": {"chair-seat": [0, 2]}
+    }
+  },
+  "scenes": [
+    {
+      "id": "plaza", "start": 0, "end": 26,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1],
+        "stops": [[0, "#d8ece8"], [0.49, "#edf4e7"], [0.50, "#c8dbcb"], [1, "#a9c6b5"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"actor": "bench", "x": 0, "y": 0}, {"actor": "sedan", "x": 0, "y": 0}]},
+        {"zIndex": 1, "elements": [
+          {"actor": "spectator", "x": 0, "y": 0}, {"actor": "maya", "x": 0, "y": 0}, {"actor": "arun", "x": 0, "y": 0}
+        ]},
+        {"zIndex": 2, "elements": [{"actor": "bag", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 26,
+    "actions": [
+      {"id": "heading", "type": "text", "duration": 26, "params": {"text": "A practice session at the plaza", "x": 480, "y": 75, "size": 42, "color": "#164638"}},
+      {"id": "greeting", "type": "interaction", "actor": "spectator", "start": 0.3, "duration": 3,
+        "params": {"kind": "wave-toward", "target": "maya"}},
+      {"id": "pickup", "type": "interaction", "actor": "maya", "start": 0.35, "duration": 2.2,
+        "params": {"kind": "pick-up", "target": "bag", "targetAnchor": "grip", "childAnchor": "grip", "attachment": {"depth": 0.05}}},
+      {"id": "walk", "type": "walk", "actor": "maya", "dependsOn": ["pickup"], "duration": 3,
+        "params": {"to": [285, 321], "autoFace": false}},
+      {"id": "carry", "type": "interaction", "actor": "maya", "start": 2.55, "duration": 3,
+        "params": {"kind": "carry", "target": "bag"}},
+      {"id": "exchange", "type": "interaction", "actor": "maya", "dependsOn": ["walk"], "delay": 0.2, "duration": 2.2,
+        "params": {"kind": "hand-over", "target": "bag", "childAnchor": "grip", "attachment": {"depth": 0.05},
+          "participants": [{"actor": "arun", "role": "receiver"}]}},
+      {"id": "throw", "type": "interaction", "actor": "arun", "dependsOn": ["exchange"], "delay": 0.4, "duration": 3,
+        "params": {"kind": "throw", "target": "bag", "trajectory": {"to": [320, 227], "height": 115}}},
+      {"id": "catch", "type": "interaction", "actor": "maya", "start": 10.75, "duration": 2.3,
+        "params": {"kind": "catch", "target": "bag", "targetAnchor": "grip", "childAnchor": "grip", "attachment": {"depth": 0.05}}},
+      {"id": "place", "type": "interaction", "actor": "maya", "dependsOn": ["catch"], "delay": 0.25, "duration": 1.5,
+        "params": {"kind": "put-down", "target": "bag"}},
+      {"id": "handshake", "type": "interaction", "actor": "maya", "dependsOn": ["place"], "delay": 0.35, "duration": 2,
+        "params": {"kind": "handshake", "target": "arun"}},
+      {"id": "rest", "type": "interaction", "actor": "arun", "start": 17.55, "duration": 1.6,
+        "params": {"kind": "sit-on-bench", "target": "bench"}},
+      {"id": "enter", "type": "interaction", "actor": "maya", "start": 17.55, "duration": 2.2,
+        "params": {"kind": "enter-vehicle", "target": "sedan"}},
+      {"id": "drive", "type": "drive", "actor": "sedan", "dependsOn": ["enter"], "duration": 2.75,
+        "params": {"to": [794, 270], "autoFace": false}},
+      {"id": "follow-car", "type": "camera", "start": 19.75, "duration": 2.75,
+        "params": {"mode": "follow", "target": "sedan", "offset": [-75, -32], "blend": 1}},
+      {"id": "stand", "type": "interaction", "actor": "arun", "start": 21.1, "duration": 1.5,
+        "params": {"kind": "stand-from-chair", "target": "bench", "distance": [-28, 5]}},
+      {"id": "exit", "type": "interaction", "actor": "maya", "dependsOn": ["drive"], "delay": 0.3, "duration": 1.55,
+        "params": {"kind": "exit-vehicle", "target": "sedan", "distance": [55, 20]}},
+      {"id": "caption-pickup", "type": "subtitle", "duration": 5.55, "params": {"text": "Pick up the bag and carry it across the plaza."}},
+      {"id": "caption-exchange", "type": "subtitle", "start": 5.75, "duration": 2.2, "params": {"text": "Pass the same bag from Rounded Maya to Stick Arun."}},
+      {"id": "caption-flight", "type": "subtitle", "start": 8.35, "duration": 6.45, "params": {"text": "A scripted arc takes the bag back to Maya."}},
+      {"id": "caption-friends", "type": "subtitle", "start": 15.15, "duration": 2, "params": {"text": "Both rigs align their hands for a handshake."}},
+      {"id": "caption-vehicle", "type": "subtitle", "start": 17.55, "duration": 8.3, "params": {"text": "Arun takes a seat. Maya enters, rides, and exits the car."}}
+    ]
+  }
+}

@@ -1,0 +1,277 @@
+# Implement Phase 5 — Camera Engine
+
+Implement a reusable, generic, JSON-driven Camera Engine in the existing SVG Animation Project.
+
+## 1. Create files
+
+- `engine/core/camera-engine.js`
+- `stories/camera-engine-demo.json`
+
+Before implementation, analyze the four maintained documentation files and the existing Scene Engine, Actor Engine, Motion Engine, Timeline Engine, scene-player.js, generator and player controls.
+
+Check for existing camera functionality and reuse it where appropriate.
+
+## 2. Camera capabilities
+
+Implement:
+
+- Horizontal and vertical panning.
+- Zoom in and zoom out.
+- Camera rotation.
+- Camera shake.
+- Instant camera cuts.
+- Smooth camera transitions.
+- Focus on an actor or object.
+- Follow moving characters.
+- Follow moving vehicles.
+- Frame multiple actors.
+- Camera boundaries.
+- Minimum and maximum zoom.
+- Camera tracking offsets.
+- Camera dead zones.
+- Directional look-ahead.
+- Camera keyframes.
+- Camera easing.
+- Camera reset.
+- Scene-specific camera configurations.
+- Global default camera configuration.
+
+## 3. Camera state
+
+Maintain independent camera state containing:
+
+- Position X.
+- Position Y.
+- Zoom.
+- Rotation.
+- Viewport width and height.
+- World boundaries.
+- Tracking target.
+- Tracking offset.
+- Shake configuration.
+- Camera constraints.
+
+Camera transformations must never modify actual actor positions, motion paths, collision coordinates or scene geometry.
+
+Support portrait and landscape resolutions.
+
+## 4. Timeline integration
+
+Use the existing Timeline Engine camera extension point.
+
+Support declarative camera actions for:
+
+- Pan.
+- Zoom.
+- Rotate.
+- Shake.
+- Focus.
+- Follow.
+- Frame multiple actors.
+- Cut.
+- Reset.
+
+Support absolute timing, dependency-based timing, sequential actions, parallel actions, repetition and easing.
+
+Follow the actual existing Timeline Engine conventions, including action IDs, type, duration, dependsOn and params.
+
+Do not introduce a second timeline or playback clock.
+
+## 5. Actor tracking
+
+Use evaluated Actor Engine and Motion Engine states at the current playback timestamp.
+
+Support:
+
+- Tracking stationary and moving actors.
+- Tracking vehicles and objects.
+- Tracking multiple actors.
+- Smooth target changes.
+- Configurable tracking offsets.
+- Dead zones.
+- Look-ahead based on movement direction.
+- Automatic zoom to frame multiple actors.
+- Defined behavior when an actor becomes hidden or unavailable.
+
+Tracking must work independently of character rendering styles, including Classic SVG and future Stick and Rounded characters.
+
+## 6. Rendering integration
+
+Integrate camera transformations into the existing scene-player.js and Scene Engine rendering pipeline.
+
+Use Canvas save, transform and restore operations correctly.
+
+Separate world-space rendering from screen-space rendering.
+
+World-space elements:
+
+- Characters.
+- Vehicles.
+- Roads.
+- Buildings.
+- Objects.
+- Environment.
+- World-space effects.
+
+Screen-space elements:
+
+- Subtitles.
+- Captions.
+- Titles.
+- End cards where appropriate.
+- Player controls.
+- Screen-space overlays.
+
+Screen-space elements must remain stationary and readable during camera zoom, pan, rotation and shake.
+
+Define explicit coordinate-space behavior for text and visual effects.
+
+## 7. Deterministic camera evaluation
+
+The same playback timestamp must always produce the same camera state.
+
+Support:
+
+- Forward seeking.
+- Backward seeking.
+- Pause and resume.
+- Replay.
+- Playback speed changes.
+- Direct frame evaluation.
+
+Do not accumulate camera transformations between frames.
+
+Use deterministic camera shake rather than uncontrolled random values.
+
+Camera tracking and smoothing must not depend on previously rendered frames.
+
+## 8. Validation
+
+Detect:
+
+- Invalid camera action types.
+- Invalid target actor IDs.
+- Invalid zoom values.
+- Invalid camera coordinates.
+- Invalid rotation values.
+- Invalid boundaries.
+- Invalid durations.
+- Invalid keyframes.
+- Conflicting camera actions.
+
+Allow compatible simultaneous actions such as pan and zoom or follow and shake.
+
+Define explicit conflict-resolution and camera constraint rules.
+
+## 9. Public API
+
+Provide equivalent methods following existing project conventions:
+
+- createCameraEngine()
+- validateCamera()
+- evaluate()
+- getCameraState()
+- getTransform()
+- worldToScreen()
+- screenToWorld()
+- applyTransform()
+- reset()
+
+Adapt the signatures to the existing architecture.
+
+## 10. Demo animation
+
+Create a demonstration containing:
+
+1. Wide establishing shot.
+2. Zoom towards a character.
+3. Follow a walking character.
+4. Follow a running character.
+5. Track a moving vehicle.
+6. Pan between two actors.
+7. Frame multiple actors.
+8. Rotate the camera.
+9. Apply camera shake.
+10. Combine pan and zoom.
+11. Perform an instant camera cut.
+12. Reset to the full scene.
+13. Display stationary subtitles throughout camera movement.
+14. Transition to an end card.
+
+Use existing assets and supported motion actions.
+
+Demonstrate Timeline Engine integration, including dependency-based camera actions.
+
+## 11. Restrictions
+
+- Preserve existing stories, templates and exports.
+- Maintain backward compatibility.
+- Do not create duplicate Camera Engine files.
+- Reuse the existing scene-player.js adapter.
+- Do not introduce external runtime dependencies.
+- Keep generated HTML standalone and self-contained.
+- Do not modify actual actor coordinates through camera actions.
+- Do not duplicate existing motion or timeline functionality.
+- Do not implement the Animation Engine in this phase.
+- Avoid unrelated refactoring.
+- Read only relevant project files.
+
+## 12. Testing
+
+Add automated tests for:
+
+- Default camera state.
+- Panning.
+- Zooming.
+- Rotation.
+- Camera shake.
+- Actor tracking.
+- Multiple-actor framing.
+- Camera boundaries.
+- Camera action conflicts.
+- Coordinate transformations.
+- World-to-screen and screen-to-world conversion.
+- Deterministic seeking.
+- Timeline integration.
+- Fixed subtitles and overlays.
+- Portrait and landscape resolutions.
+- Existing story compatibility.
+
+Run all regression tests and generate the camera demonstration HTML.
+
+## 13. Documentation
+
+Update all four maintained documentation files.
+
+Document:
+
+- Camera Engine architecture.
+- Supported JSON schema.
+- Camera actions.
+- Public API.
+- Coordinate systems.
+- Timeline integration.
+- Actor tracking.
+- Examples.
+- Known limitations.
+- Test results.
+
+If a referenced documentation file is missing, report it and restore it from available project information where appropriate.
+
+## 14. Final implementation report
+
+Provide:
+
+- Files created.
+- Files modified.
+- Features implemented.
+- Supported JSON properties.
+- Existing functionality reused.
+- Test results.
+- Generated demonstration HTML path.
+- Known limitations.
+- Pending enhancements.
+
+The objective is to support reusable cinematic camera movements entirely through JSON without generating story-specific JavaScript.
+
+Proceed with implementation.

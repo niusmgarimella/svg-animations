@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Walking and Turning</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef0f4;--fg:#15171c;--pn:#fff;--ac:#e63946;--bd:#cfd3dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f14;--fg:#eef0f4;--pn:#1a1d25;--bd:#333846}}
+:root[data-theme="dark"]{--bg:#0d0f14;--fg:#eef0f4;--pn:#1a1d25;--bd:#333846}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+#frame{height:min(calc(100dvh - 150px),calc((100vw - 20px)*1920/1080));aspect-ratio:1080/1920;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 8px 40px rgba(0,0,0,.45);max-width:100%}
+canvas{width:100%;height:100%;display:block}
+#bar{width:min(460px,100%);background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:14px}
+button.s{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+#tm{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+#hint{font-size:12px;opacity:.7;margin:0;text-align:center}
+</style></head><body>
+<div id="frame"><canvas id="c" width="1080" height="1920" aria-label="Walking and Turning"></canvas></div>
+<div id="bar">
+<div class="row"><button id="pp">▶ Play</button><button id="rp" class="s">↺ Replay</button><button id="snd" class="s">🔊 Sound on</button><span id="tm">0:00 / 0:24</span></div>
+<input id="seek" type="range" min="0" max="2400" value="0" aria-label="Progress">
+</div>
+<p id="hint">Click Play to start.</p>
+<script>
+const STORY={"voice":{"lang":"en-IN","gender":"male"},"narration":[[0.35,3,"Walk left along the path."],[3.3,6.6,"Turn and walk back to the right."],[7.15,9.4,"Pick up the pace to run."],[9.8,13.4,"Jump in an arc while fading out."],[14.2,16.7,"The car picks up speed."],[17.2,19.7,"It follows the curve."],[20.2,23.7,"It brakes smoothly to a stop."]],"template":"scene-engine","title":"Walking and Turning","resolution":{"width":1080,"height":1920},"assets":{"tree":"tree-large","cone":"traffic-cone","signal":"signal-green"},"actors":[{"id":"walker","asset":"woman","x":790,"y":1060,"scale":10,"view":"right","appearance":{"clothing":"#ed8e49","skin":"#ba805e","hair":"#352641"}},{"id":"car","asset":"car-blue","x":270,"y":1095,"scale":2.4,"view":"top"}],"motions":[{"id":"walking","actor":"walker","type":"walk","start":0,"duration":3,"from":[790,1060],"to":[310,1060],"autoFace":"directional","repeat":1,"pingPong":true},{"id":"wave","actor":"walker","type":"wave","start":6,"duration":1,"initial":{"view":"front","expression":"happy"},"final":{"expression":null}},{"id":"running","actor":"walker","type":"run","start":7,"duration":2.5,"to":[320,1060],"autoFace":"directional"},{"id":"jumping","actor":"walker","type":"jump","start":9.5,"duration":2.5,"to":[745,1060],"height":235,"autoFace":"directional"},{"id":"jump-fade","actor":"walker","type":"fade","start":10,"duration":2.5,"from":1,"to":0.3,"easing":"ease-in-out"},{"id":"finish-fade","actor":"walker","type":"fade","start":12.5,"duration":1.5,"to":0},{"id":"accelerate","actor":"car","type":"accelerate","start":14,"duration":3,"to":[270,780]},{"id":"bend","actor":"car","type":"turn","start":17,"duration":3,"path":{"type":"quadratic","from":[270,780],"control":[270,465],"to":[570,465]}},{"id":"brake","actor":"car","type":"brake","start":20,"duration":3,"to":[870,465]},{"id":"stop","actor":"car","type":"stop","start":23,"duration":1}],"subtitles":[[0,3,"Walk left along the path."],[3,7,"Turn and walk back to the right."],[7,9.5,"Pick up the pace to run."],[9.5,14,"Jump in an arc while fading out."],[14,17,"The car picks up speed."],[17,20,"It follows the curve."],[20,24,"It brakes smoothly to a stop."]],"scenes":[{"id":"walk","start":0,"end":7,"background":{"type":"linear-gradient","from":[0,0],"to":[0,1],"stops":[[0,"#284659"],[1,"#132d37"]]},"layers":[{"zIndex":0,"elements":[{"asset":"tree","x":150,"y":715,"scale":5.8,"opacity":0.7},{"asset":"tree","x":933,"y":759,"scale":4.5,"opacity":0.58},{"asset":"cone","x":190,"y":1218,"scale":2.4},{"asset":"cone","x":905,"y":1218,"scale":2.4}]},{"zIndex":1,"elements":[{"actor":"walker","x":0,"y":0}]}]},{"id":"run-and-jump","start":7,"end":14,"background":{"type":"linear-gradient","from":[0,0],"to":[0,1],"stops":[[0,"#284659"],[1,"#132d37"]]},"layers":[{"zIndex":0,"elements":[{"asset":"tree","x":150,"y":715,"scale":5.8,"opacity":0.7},{"asset":"tree","x":933,"y":759,"scale":4.5,"opacity":0.58},{"asset":"cone","x":190,"y":1218,"scale":2.4},{"asset":"cone","x":905,"y":1218,"scale":2.4}]},{"zIndex":1,"elements":[{"actor":"walker","x":0,"y":0}]}]},{"id":"drive","start":14,"end":24,"background":{"type":"linear-gradient","from":[0,0],"to":[1,1],"stops":[[0,"#3b4753"],[1,"#202b35"]]},"layers":[{"zIndex":0,"elements":[{"asset":"tree","x":866,"y":1197,"scale":6,"opacity":0.64},{"asset":"tree","x":696,"y":1412,"scale":4.5,"opacity":0.5},{"asset":"signal","x":790,"y":838,"scale":5},{"asset":"cone","x":468,"y":1035,"scale":2.6},{"asset":"cone","x":468,"y":1280,"scale":2.6}]},{"zIndex":1,"elements":[{"actor":"car","x":0,"y":0}]}]}]};
+const DURATION = 24;
+const sceneColor = /^#[0-9a-f]{6}$/i;
+const sceneName = /^[a-z0-9-]+$/;
+const slideDirections = ['left', 'right', 'up', 'down'];
+
+function sceneError(path, message) {
+  throw new Error(path + ': ' + message);
+}
+
+function sceneObject(value, path, fields) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    sceneError(path, 'expected an object');
+  }
+  if (fields) for (const key of Object.keys(value)) {
+    if (!fields.includes(key)) sceneError(path + '.' + key, 'unknown field');
+  }
+}
+
+function sceneNumber(value, path, min = -Infinity, max = Infinity) {
+  if (!Number.isFinite(value)) sceneError(path, 'expected a finite number');
+  if (value < min) sceneError(path, `must be at least ${min}`);
+  if (value > max) sceneError(path, `must be at most ${max}`);
+}
+
+function validateBackground(background, path) {
+  sceneObject(background, path);
+  if (background.type === 'solid') {
+    sceneObject(background, path, ['type', 'color']);
+    if (typeof background.color !== 'string' || !sceneColor.test(background.color)) {
+      sceneError(path + '.color', 'expected an opaque #RRGGBB color');
+    }
+    return;
+  }
+  if (background.type !== 'linear-gradient') {
+    sceneError(path + '.type', 'expected solid or linear-gradient');
+  }
+  sceneObject(background, path, ['type', 'from', 'to', 'stops']);
+  for (const key of ['from', 'to']) {
+    const point = background[key];
+    if (!Array.isArray(point) || point.length !== 2) {
+      sceneError(path + '.' + key, 'expected two normalized coordinates');
+    }
+    for (const axis of [0, 1]) sceneNumber(point[axis], `${path}.${key}[${axis}]`, 0, 1);
+  }
+  if (background.from.every((value, i) => value === background.to[i])) {
+    sceneError(path + '.to', 'must differ from the start point');
+  }
+  if (!Array.isArray(background.stops) || background.stops.length < 2) {
+    sceneError(path + '.stops', 'expected at least two [offset, color] stops');
+  }
+  let previous = 0;
+  for (const [i, stop] of background.stops.entries()) {
+    const stopPath = `${path}.stops[${i}]`;
+    if (!Array.isArray(stop) || stop.length !== 2) sceneError(stopPath, 'expected [offset, color]');
+    sceneNumber(stop[0], stopPath + '[0]', previous, 1);
+    if (typeof stop[1] !== 'string' || !sceneColor.test(stop[1])) {
+      sceneError(stopPath + '[1]', 'expected an opaque #RRGGBB color');
+    }
+    previous = stop[0];
+  }
+}
+
+function validateTransition(scene, path, first) {
+  const {transition} = scene;
+  if (transition === undefined) return;
+  sceneObject(transition, path);
+  const {type, duration, direction} = transition;
+  if (type === 'cut') {
+    sceneObject(transition, path, ['type']);
+    return;
+  }
+  if (!['fade', 'slide', 'crossfade'].includes(type)) {
+    sceneError(path + '.type', 'expected cut, fade, slide or crossfade');
+  }
+  if (first) sceneError(path, 'the first scene must start with a cut');
+  if (!Number.isFinite(duration) || duration <= 0 || scene.start + duration <= scene.start ||
+    scene.start + duration > scene.end) {
+    sceneError(path + '.duration', 'must be positive and fit within the incoming scene');
+  }
+  if (type === 'slide') {
+    sceneObject(transition, path, ['type', 'duration', 'direction']);
+    if (!slideDirections.includes(direction)) {
+      sceneError(path + '.direction', 'expected left, right, up or down');
+    }
+  } else {
+    sceneObject(transition, path, ['type', 'duration']);
+  }
+}
+
+function validateSceneConfig(config) {
+  const {resolution, scenes, assets = {}, actors = []} = config ?? {};
+  sceneObject(resolution, 'resolution', ['width', 'height']);
+  for (const key of ['width', 'height']) {
+    if (!Number.isSafeInteger(resolution[key]) || resolution[key] <= 0) {
+      sceneError('resolution.' + key, 'expected a positive integer');
+    }
+  }
+  sceneObject(assets, 'assets');
+  for (const [slot, selection] of Object.entries(assets)) {
+    const path = 'assets.' + slot;
+    if (!sceneName.test(slot)) sceneError(path, 'expected a lowercase asset alias');
+    const asset = typeof selection === 'string' ? {id: selection} : selection;
+    sceneObject(asset, path, ['id', 'config']);
+    if (typeof asset.id !== 'string' || !sceneName.test(asset.id)) {
+      sceneError(path + '.id', 'expected a manifest asset ID');
+    }
+    if (asset.config !== undefined) {
+      sceneObject(asset.config, path + '.config');
+    }
+  }
+  if (!Array.isArray(actors)) sceneError('actors', 'expected an array');
+  const actorIds = new Set(actors.map(actor => actor?.id).filter(id => typeof id === 'string'));
+  if (!Array.isArray(scenes) || !scenes.length) sceneError('scenes', 'expected a nonempty array');
+  let previousEnd = 0;
+  const ids = new Set();
+  for (const [i, scene] of scenes.entries()) {
+    const path = `scenes[${i}]`;
+    sceneObject(scene, path, ['id', 'start', 'end', 'background', 'layers', 'transition']);
+    if (typeof scene.id !== 'string' || !sceneName.test(scene.id) || ids.has(scene.id)) {
+      sceneError(path + '.id', 'expected a unique lowercase scene ID');
+    }
+    ids.add(scene.id);
+    if (scene.start !== previousEnd) {
+      sceneError(path + '.start', `expected ${previousEnd} for contiguous scenes`);
+    }
+    if (!Number.isFinite(scene.end) || scene.end <= scene.start) {
+      sceneError(path + '.end', 'must be a finite time greater than start');
+    }
+    previousEnd = scene.end;
+    validateBackground(scene.background, path + '.background');
+    validateTransition(scene, path + '.transition', i === 0);
+    if (!Array.isArray(scene.layers)) sceneError(path + '.layers', 'expected an array');
+    for (const [j, layer] of scene.layers.entries()) {
+      const layerPath = `${path}.layers[${j}]`;
+      sceneObject(layer, layerPath, ['zIndex', 'elements']);
+      sceneNumber(layer.zIndex, layerPath + '.zIndex');
+      if (!Array.isArray(layer.elements)) sceneError(layerPath + '.elements', 'expected an array');
+      for (const [k, element] of layer.elements.entries()) {
+        const elementPath = `${layerPath}.elements[${k}]`;
+        sceneObject(element, elementPath, ['asset', 'actor', 'x', 'y', 'scale', 'rotation', 'opacity', 'visible']);
+        if (element.actor !== undefined) {
+          if (element.asset !== undefined || !actorIds.has(element.actor)) {
+            sceneError(elementPath + '.actor', 'expected a declared actor ID without an asset alias');
+          }
+        } else if (typeof element.asset !== 'string' || !Object.hasOwn(assets, element.asset)) {
+          sceneError(elementPath + '.asset', 'expected a declared asset alias');
+        }
+        for (const key of ['x', 'y']) sceneNumber(element[key], elementPath + '.' + key);
+        sceneNumber(element.rotation === undefined ? 0 : element.rotation, elementPath + '.rotation');
+        if (element.scale !== undefined && (!Number.isFinite(element.scale) || element.scale <= 0)) {
+          sceneError(elementPath + '.scale', 'expected a positive finite scale');
+        }
+        sceneNumber(element.opacity === undefined ? 1 : element.opacity, elementPath + '.opacity', 0, 1);
+        if (element.visible !== undefined && typeof element.visible !== 'boolean') {
+          sceneError(elementPath + '.visible', 'expected a boolean');
+        }
+      }
+    }
+  }
+  return config;
+}
+
+function createSceneEngine(config, {
+  drawAsset,
+  drawActor,
+  createCanvas = () => document.createElement('canvas')
+} = {}) {
+  validateSceneConfig(config);
+  const {width, height} = config.resolution;
+  const scenes = JSON.parse(JSON.stringify(config.scenes));
+  for (const scene of scenes) scene.layers.sort((a, b) => a.zIndex - b.zIndex);
+  const duration = scenes.at(-1).end;
+  let buffer, bufferContext;
+
+  function getFrame(time) {
+    if (!Number.isFinite(time)) sceneError('time', 'expected finite playback seconds');
+    time = Math.max(0, Math.min(time, duration));
+    let lower = 0, upper = scenes.length - 1;
+    while (lower < upper) {
+      const middle = Math.floor((lower + upper) / 2);
+      if (time < scenes[middle].end) upper = middle;
+      else lower = middle + 1;
+    }
+    const {id, start, transition} = scenes[lower];
+    const transitioning = transition && transition.type !== 'cut' && time < start + transition.duration;
+    return {
+      time, sceneIndex: lower, sceneId: id,
+      previousSceneIndex: transitioning ? lower - 1 : null,
+      transition: transitioning ? transition.type : 'cut',
+      progress: transitioning ? (time - start) / transition.duration : 1
+    };
+  }
+
+  function drawScene(ctx, scene) {
+    const {background, layers} = scene;
+    if (background.type === 'solid') {
+      ctx.fillStyle = background.color;
+    } else {
+      const {from, to, stops} = background;
+      const gradient = ctx.createLinearGradient(from[0] * width, from[1] * height, to[0] * width, to[1] * height);
+      for (const [offset, color] of stops) gradient.addColorStop(offset, color);
+      ctx.fillStyle = gradient;
+    }
+    ctx.fillRect(0, 0, width, height);
+    for (const layer of layers) {
+      for (const {asset, actor, x, y, scale = 1, rotation = 0, opacity = 1, visible = true} of layer.elements) {
+        if (!visible || opacity === 0) continue;
+        const pose = {x, y, scale, rotation, opacity};
+        if (actor === undefined) drawAsset(ctx, asset, pose);
+        else drawActor(ctx, actor, pose);
+      }
+    }
+  }
+
+  function drawBuffered(ctx, scene, x, y) {
+    // Flatten each scene before compositing so opacity applies to the entire frame.
+    if (!buffer) {
+      buffer = createCanvas();
+      buffer.width = width;
+      buffer.height = height;
+      bufferContext = buffer.getContext('2d');
+    }
+    drawScene(bufferContext, scene);
+    ctx.drawImage(buffer, x, y);
+  }
+
+  function render(ctx, time) {
+    const frame = getFrame(time);
+    const current = scenes[frame.sceneIndex];
+    const previous = scenes[frame.previousSceneIndex];
+    const {progress, transition} = frame;
+    ctx.save();
+    try {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      if (transition === 'crossfade') {
+        drawScene(ctx, previous);
+        ctx.globalAlpha = progress;
+        if (progress > 0) drawBuffered(ctx, current, 0, 0);
+      } else if (transition === 'fade') {
+        drawScene(ctx, progress < 0.5 ? previous : current);
+        ctx.globalAlpha = 1 - Math.abs(2 * progress - 1);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, width, height);
+      } else if (transition === 'slide') {
+        const {direction} = current.transition;
+        const dx = direction === 'left' ? width : direction === 'right' ? -width : 0;
+        const dy = direction === 'up' ? height : direction === 'down' ? -height : 0;
+        const x = -Math.round(dx * progress), y = -Math.round(dy * progress);
+        drawBuffered(ctx, previous, x, y);
+        drawBuffered(ctx, current, x + dx, y + dy);
+      } else {
+        drawScene(ctx, current);
+      }
+    } finally {
+      ctx.restore();
+    }
+    return frame;
+  }
+
+  for (const [field, draw] of [['asset', drawAsset], ['actor', drawActor]]) {
+    if (typeof draw !== 'function' && scenes.some(scene => scene.layers.some(layer =>
+      layer.elements.some(element => element[field] !== undefined)))) {
+      throw new Error(field === 'asset' ? 'drawAsset: expected an asset drawing function' :
+        'drawActor: expected an actor drawing function');
+    }
+  }
+  return {width, height, duration, getFrame, render};
+}
+
+const actorViews = ['front', 'back', 'left', 'right', 'top',
+  'front-left', 'front-right', 'back-left', 'back-right'];
+const oppositeSide = {left: 'right', right: 'left', 'front-left': 'front-right',
+  'front-right': 'front-left', 'back-left': 'back-right', 'back-right': 'back-left'};
+const facingDirections = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'];
+const transformDefaults = {x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, visible: true, flipX: false, flipY: false};
+const actorFields = ['asset', 'appearance', 'pose', 'expression', 'attachments', 'view', 'facingDirection',
+  ...Object.keys(transformDefaults)];
+const attachmentFields = ['asset', 'config', 'anchor', ...Object.keys(transformDefaults)];
+const idPattern = /^[a-z0-9][a-z0-9_-]*$/;
+const copyActorData = value => JSON.parse(JSON.stringify(value));
+
+function actorError(path, reason) {
+  throw new Error(path + ': ' + reason);
+}
+
+function actorObject(value, path, fields) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) actorError(path, 'expected an object');
+  for (const key of Object.keys(value)) {
+    if (fields && !fields.includes(key)) actorError(path + '.' + key, 'unknown field');
+  }
+}
+
+function actorId(value, path) {
+  if (typeof value !== 'string' || !idPattern.test(value)) actorError(path, 'expected a lowercase ID');
+}
+
+function actorTransform(source, path) {
+  const result = {};
+  for (const [key, defaultValue] of Object.entries(transformDefaults)) {
+    const value = Object.hasOwn(source, key) ? source[key] : defaultValue;
+    if (typeof defaultValue === 'boolean' ? typeof value !== 'boolean' : !Number.isFinite(value)) {
+      actorError(path + '.' + key, 'expected ' + (typeof defaultValue === 'boolean' ? 'a boolean' : 'a finite number'));
+    }
+    result[key] = value;
+  }
+  if (result.scale <= 0) actorError(path + '.scale', 'must be positive');
+  if (result.opacity < 0 || result.opacity > 1) actorError(path + '.opacity', 'must be between 0 and 1');
+  return result;
+}
+
+function actorAsset(registry, id, path) {
+  actorId(id, path);
+  const asset = registry.get(id);
+  if (!['svg', 'png'].includes(asset?.format)) actorError(path, 'unknown asset ' + id);
+  return asset;
+}
+
+function assetSelection(asset, config, path) {
+  actorObject(config, path);
+  if (asset.format === 'png') {
+    if (Object.keys(config).length) actorError(path, 'PNG artwork does not support appearance properties');
+    return {id: asset.id};
+  }
+  try {
+    const resolved = svgProperties(asset, config);
+    return {id: asset.id, config: Object.fromEntries(Object.keys(config).sort().map(key => [key, resolved[key]]))};
+  } catch (error) {
+    actorError(path, error.message);
+  }
+}
+
+function defaultArtworkView(asset) {
+  return asset.actorViews?.default ?? (['up', 'right', 'down', 'left'].includes(asset.orientation) ? 'top' : 'front');
+}
+
+function artworkViews(asset) {
+  return asset.actorViews?.views ?? {[defaultArtworkView(asset)]: {}};
+}
+
+function resolveArtwork(registry, base, view, path) {
+  const views = artworkViews(base);
+  if (!Object.hasOwn(views, view)) return undefined;
+  const entry = views[view];
+  actorObject(entry, path, ['asset', 'config', 'mirrorOf', 'mirrorable', 'anchors', 'poses']);
+  if (Object.hasOwn(entry, 'mirrorable') && typeof entry.mirrorable !== 'boolean') {
+    actorError(path + '.mirrorable', 'expected a boolean');
+  }
+  let source = entry;
+  const mirrored = Object.hasOwn(entry, 'mirrorOf');
+  if (mirrored) {
+    if (entry.mirrorOf !== oppositeSide[view] || !Object.hasOwn(views, entry.mirrorOf) ||
+      views[entry.mirrorOf]?.mirrorable !== true || Object.hasOwn(views[entry.mirrorOf], 'mirrorOf')) {
+      actorError(path, 'mirrorOf must reference explicitly mirrorable opposite artwork');
+    }
+    if (Object.keys(entry).length !== 1) actorError(path, 'a mirror uses the source artwork and anchors');
+    source = views[entry.mirrorOf];
+  }
+  const asset = source.asset === undefined ? base : actorAsset(registry, source.asset, path + '.asset');
+  if (base.category !== asset.category) actorError(path + '.asset', 'view artwork must share the base category');
+  const config = source.config === undefined ? {} : source.config;
+  assetSelection(asset, config, path + '.config');
+  const anchors = source.anchors === undefined ? {} : source.anchors;
+  actorObject(anchors, path + '.anchors');
+  for (const [name, point] of Object.entries(anchors)) {
+    if (!Array.isArray(point) || point.length !== 2 || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) {
+      actorError(path + '.anchors.' + name, 'expected [x, y] in actor-local units');
+    }
+  }
+  if (source.poses !== undefined && (!Array.isArray(source.poses) || !source.poses.length ||
+    !source.poses.every(pose => asset.properties?.pose?.values.includes(pose)) ||
+    !source.poses.includes(config.pose ?? asset.defaults?.pose))) {
+    actorError(path + '.poses', 'expected registered poses including the view default');
+  }
+  return {asset, config, anchors, mirrored, poses: source.poses ?? asset.properties?.pose?.values ?? []};
+}
+
+function compileActor(registry, config, path) {
+  actorObject(config, path, ['id', ...actorFields]);
+  actorId(config.id, path + '.id');
+  const base = actorAsset(registry, config.asset, path + '.asset');
+  const defaultView = defaultArtworkView(base);
+  const view = config.view === undefined ? defaultView : config.view;
+  if (!actorViews.includes(view)) actorError(path + '.view', 'unknown view ' + view);
+  const available = new Map();
+  for (const name of Object.keys(artworkViews(base))) {
+    if (!actorViews.includes(name)) actorError(path + '.view', 'unknown registered view ' + name);
+    available.set(name, resolveArtwork(registry, base, name, path + '.views.' + name));
+  }
+  if (!available.has(defaultView)) actorError(path + '.view', 'registered default view has no artwork');
+  const artwork = available.get(view);
+  if (!artwork) actorError(path + '.view', base.id + ' has no artwork for ' + view);
+  const assetIds = new Set([base.id, ...Array.from(available.values(), item => item.asset.id)]);
+  const facingDirection = config.facingDirection === undefined ? 'up' : config.facingDirection;
+  if (!facingDirections.includes(facingDirection)) actorError(path + '.facingDirection', 'unknown direction ' + facingDirection);
+
+  const appearance = config.appearance === undefined ? {} : config.appearance;
+  actorObject(appearance, path + '.appearance');
+  for (const key of ['view', 'pose']) {
+    if (Object.hasOwn(appearance, key)) actorError(path + '.appearance.' + key, 'use the actor ' + key + ' field');
+  }
+  if (config.pose !== undefined && ![...available.values()].some(item => item.poses.includes(config.pose))) {
+    actorError(path + '.pose', 'no view supports pose ' + config.pose);
+  }
+  const candidates = [base, ...Array.from(available.values(), value => value.asset)];
+  for (const [key, value] of Object.entries(appearance)) {
+    const supported = candidates.find(asset => Object.hasOwn(asset.properties ?? {}, key));
+    if (!supported) actorError(path + '.appearance.' + key, 'property is unavailable for this actor');
+    assetSelection(supported, {[key]: value}, path + '.appearance');
+  }
+  const carried = {};
+  for (const key of Object.keys(artwork.asset.properties ?? {})) {
+    if (Object.hasOwn(appearance, key)) carried[key] = appearance[key];
+    else if (base !== artwork.asset && !['view', 'pose'].includes(key) && Object.hasOwn(base.defaults ?? {}, key)) {
+      carried[key] = base.defaults[key];
+    }
+  }
+  const selected = {...artwork.config, ...carried};
+  if (artwork.poses.includes(config.pose)) selected.pose = config.pose;
+  const body = assetSelection(artwork.asset, selected, path + '.appearance');
+  const state = {...config, ...actorTransform(config, path), view, facingDirection, appearance};
+  const parts = [{selection: body, pose: {x: 0, y: 0}}];
+  const attachments = config.attachments === undefined ? [] : config.attachments;
+  if (!Array.isArray(attachments)) actorError(path + '.attachments', 'expected an array');
+  const ids = new Set();
+  const addPart = (attachment, partPath, expression = false) => {
+    actorObject(attachment, partPath, expression ? attachmentFields : ['id', ...attachmentFields]);
+    if (!expression) {
+      actorId(attachment.id, partPath + '.id');
+      if (ids.has(attachment.id)) actorError(partPath + '.id', 'duplicate attachment ID');
+      ids.add(attachment.id);
+    }
+    const asset = actorAsset(registry, attachment.asset, partPath + '.asset');
+    if (!expression && asset.category === 'expressions') {
+      actorError(partPath + '.asset', 'use the actor expression field for facial expressions');
+    }
+    assetIds.add(asset.id);
+    const config = attachment.config === undefined ? {} : attachment.config;
+    let selection = assetSelection(asset, config, partPath + '.config');
+    const pose = actorTransform(attachment, partPath);
+    const anchor = attachment.anchor;
+    if (anchor !== undefined && (typeof anchor !== 'string' ||
+      ![...available.values()].some(item => Object.hasOwn(item.anchors, anchor)))) {
+      actorError(partPath + '.anchor', 'unknown anchor ' + anchor);
+    }
+    if (expression) {
+      if (base.category !== 'characters' || asset.category !== 'expressions') {
+        actorError(partPath + '.asset', 'expected an expression asset on a character');
+      }
+      const face = resolveArtwork(registry, asset, view, partPath + '.view');
+      if (!face || view === 'top' || view.startsWith('back')) return;
+      assetIds.add(face.asset.id);
+      selection = assetSelection(face.asset, {...face.config, ...config}, partPath + '.config');
+      pose.flipX = pose.flipX !== (face.mirrored !== artwork.mirrored);
+    }
+    if (anchor !== undefined && !Object.hasOwn(artwork.anchors, anchor)) return;
+    const [x, y] = anchor !== undefined ? artwork.anchors[anchor] :
+      expression ? artwork.anchors.expression ?? [0, -(artwork.asset.renderHeight + pose.scale * asset.renderHeight) / 2] :
+        [0, 0];
+    if (pose.visible && pose.opacity > 0) parts.push({selection, pose: {...pose, x: x + pose.x, y: y + pose.y}});
+  };
+  if (config.expression !== undefined && config.expression !== null) {
+    addPart(typeof config.expression === 'string' ? {asset: config.expression, scale: 0.45} : config.expression,
+      path + '.expression', true);
+  }
+  for (const [index, attachment] of attachments.entries()) addPart(attachment, `${path}.attachments[${index}]`);
+  state.attachments = attachments;
+  for (const {selection, pose} of parts) {
+    Object.freeze(selection.config);
+    Object.freeze(selection);
+    Object.freeze(pose);
+  }
+  return {state: copyActorData(state), view: {selection: body, mirrored: artwork.mirrored}, available, parts, assetIds};
+}
+
+function applyActorTransform(ctx, {x = 0, y = 0, rotation = 0, scale = 1, flipX = false, flipY = false,
+  opacity = 1}, mirrored = false) {
+  ctx.translate(x, y);
+  ctx.rotate(rotation);
+  ctx.scale(flipX !== mirrored ? -scale : scale, flipY ? -scale : scale);
+  ctx.globalAlpha *= opacity;
+}
+
+function createActorEngine(configs = [], {registry, drawAsset} = {}) {
+  if (typeof registry?.get !== 'function') actorError('registry', 'expected an asset registry');
+  function compileList(list) {
+    if (!Array.isArray(list)) actorError('actors', 'expected an array');
+    const result = new Map();
+    for (const [i, config] of list.entries()) {
+      const actor = compileActor(registry, config, `actors[${i}]`);
+      if (result.has(actor.state.id)) actorError(`actors[${i}].id`, 'duplicate actor ID');
+      result.set(actor.state.id, actor);
+    }
+    return result;
+  }
+  const initial = compileList(configs);
+  let actors = new Map(initial);
+  function requireActor(id) {
+    const actor = actors.get(id);
+    if (!actor) actorError('actor', 'unknown actor ' + id);
+    return actor;
+  }
+  function createActor(config) {
+    const actor = compileActor(registry, config, 'actor');
+    if (actors.has(actor.state.id)) actorError('actor.id', 'duplicate actor ID');
+    actors.set(actor.state.id, actor);
+    return copyActorData(actor.state);
+  }
+  function updateActor(id, patch) {
+    const {state} = requireActor(id);
+    actorObject(patch, 'actor update', actorFields);
+    const actor = compileActor(registry, {...state, ...patch}, 'actor ' + id);
+    actors.set(id, actor);
+    return copyActorData(actor.state);
+  }
+  function attachObject(id, attachment) {
+    return updateActor(id, {attachments: [...requireActor(id).state.attachments, attachment]});
+  }
+  function detachObject(id, attachmentId) {
+    const {attachments} = requireActor(id).state;
+    const remaining = attachments.filter(attachment => attachment.id !== attachmentId);
+    if (remaining.length === attachments.length) return false;
+    updateActor(id, {attachments: remaining});
+    return true;
+  }
+  function renderVariant(actor, {view = actor.state.view, pose = actor.state.pose,
+    expression = actor.state.expression, gesture = actor.state.appearance.gesture} = {}) {
+    const base = actor.state;
+    if (view === base.view && pose === base.pose && expression === base.expression &&
+      gesture === base.appearance.gesture) return actor;
+    actor.variants ??= new Map();
+    const key = JSON.stringify({view, pose, expression, gesture});
+    if (!actor.variants.has(key)) {
+      const appearance = gesture === undefined ? base.appearance : {...base.appearance, gesture};
+      actor.variants.set(key, compileActor(registry, {...base, appearance, view, pose, expression}, 'actor ' + base.id));
+    }
+    return actor.variants.get(key);
+  }
+  function renderActor(ctx, id, placement, overrides) {
+    const {state, parts, view} = renderVariant(requireActor(id), overrides);
+    const transform = overrides ? {...state, ...overrides} : state;
+    if (!transform.visible || transform.opacity === 0 || placement?.visible === false || placement?.opacity === 0) return;
+    if (typeof drawAsset !== 'function') actorError('drawAsset', 'expected an asset drawing function');
+    ctx.save();
+    try {
+      if (placement) applyActorTransform(ctx, placement);
+      applyActorTransform(ctx, transform, view.mirrored);
+      for (const {selection, pose} of parts) drawAsset(ctx, selection, pose);
+    } finally {
+      ctx.restore();
+    }
+  }
+  return {
+    createActor,
+    getActor: id => actors.has(id) ? copyActorData(actors.get(id).state) : undefined,
+    updateActor,
+    removeActor: id => actors.delete(id),
+    snapshot: () => Array.from(actors.values(), actor => copyActorData(actor.state)),
+    reset: list => { actors = list === undefined ? new Map(initial) : compileList(list); },
+    setView: (id, view) => updateActor(id, {view}),
+    getView: id => requireActor(id).state.view,
+    getAvailableViews: id => {
+      const {available} = requireActor(id);
+      return actorViews.filter(view => available.has(view));
+    },
+    resolveViewAsset: (id, view = requireActor(id).state.view) => {
+      const actor = requireActor(id);
+      if (view === actor.state.view) return copyActorData(actor.view);
+      if (!actor.available.has(view)) return undefined;
+      return copyActorData(compileActor(registry, {...actor.state, view}, 'actor ' + id).view);
+    },
+    setFacingDirection: (id, facingDirection) => updateActor(id, {facingDirection}),
+    flipActor: (id, axis = 'x') => {
+      if (!['x', 'y'].includes(axis)) actorError('flip axis', 'expected x or y');
+      const key = axis === 'x' ? 'flipX' : 'flipY';
+      return updateActor(id, {[key]: !requireActor(id).state[key]});
+    },
+    attachObject,
+    detachObject,
+    getAssetIds: () => [...new Set(Array.from(actors.values(), actor => [...actor.assetIds]).flat())],
+    getMotionProfile: id => {
+      const {available, state} = requireActor(id);
+      return {
+        views: [...available.keys()],
+        poses: [...new Set([...available.values()].flatMap(art => art.poses))],
+        gestures: [...new Set([...available.values()].flatMap(art => art.asset.properties?.gesture?.values ?? []))],
+        category: registry.get(state.asset).category,
+        topOrientation: available.get('top')?.asset.orientation
+      };
+    },
+    getRenderAssets: (id, overrides) => {
+      const {assetIds, parts} = renderVariant(requireActor(id), overrides);
+      return {ids: [...assetIds], selections: parts.map(({selection}) => copyActorData(selection))};
+    },
+    getAssetSelections: () => {
+      const selections = new Map();
+      for (const {parts} of actors.values()) {
+        for (const {selection} of parts) selections.set(JSON.stringify(selection), selection);
+      }
+      return Array.from(selections.values(), copyActorData);
+    },
+    renderActor,
+    render: ctx => { for (const id of actors.keys()) renderActor(ctx, id); }
+  };
+}
+function brakingTravel(cruiseTime, elapsed, interval) {
+  return cruiseTime + elapsed - elapsed ** 2 / (2 * interval);
+}
+
+// Integrate a linear drop from cruising speed to zero. The same positions are
+// used for rendering, counters and seeking, so the queue never needs a reset.
+function brakingY(start, s, brakeAt, stoppedAt, speed = SPEED) {
+  const elapsed = cl(s - brakeAt, 0, stoppedAt - brakeAt);
+  const distance = speed * brakingTravel(Math.min(s, brakeAt), elapsed, stoppedAt - brakeAt);
+  return start - distance;
+}
+
+const motionPositionTypes = ['move', 'walk', 'run', 'jump', 'drive', 'accelerate',
+  'decelerate', 'brake', 'reverse', 'turn', 'stop', 'path'];
+const motionTypes = [...motionPositionTypes, 'rotate', 'scale', 'flip', 'fade', 'appear',
+  'disappear', 'sit', 'stand', 'wave', 'dance'];
+const motionNumeric = ['x', 'y', 'rotation', 'scale', 'opacity'];
+const motionArtwork = ['view', 'pose', 'expression', 'gesture'];
+const motionStateFields = [...motionNumeric, ...motionArtwork, 'visible', 'flipX', 'flipY', 'facingDirection'];
+const compass = ['up', 'up-right', 'right', 'down-right', 'down', 'down-left', 'left', 'up-left'];
+const directionalArtwork = ['back', 'back-right', 'right', 'front-right', 'front', 'front-left', 'left', 'back-left'];
+const motionStepAngle = Math.PI / 4;
+const motionUnit = value => Math.max(0, Math.min(1, value));
+const motionMix = (a, b, t) => a * (1 - t) + b * t;
+const copyMotionValue = value => value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
+const motionPointMix = (a, b, t) => [motionMix(a[0], b[0], t), motionMix(a[1], b[1], t)];
+const motionDelta = (a, b) => [b[0] - a[0], b[1] - a[1]];
+const motionHeading = ([dx, dy]) => (Math.floor(Math.atan2(dx, -dy) / motionStepAngle + 0.5000000001) + 8) % 8;
+
+function motionError(path, message) {
+  throw new Error(path + ': ' + message);
+}
+
+function motionObject(value, path, fields) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) motionError(path, 'expected an object');
+  for (const key of Object.keys(value)) {
+    if (fields && !fields.includes(key)) motionError(path + '.' + key, 'unknown field');
+  }
+}
+
+function motionNumber(value, path) {
+  if (!Number.isFinite(value)) motionError(path, 'expected a finite number');
+  return value;
+}
+
+function motionPoint(value, path) {
+  if (!Array.isArray(value) || value.length !== 2) motionError(path, 'expected [x, y]');
+  return value.map((n, i) => motionNumber(n, path + '[' + i + ']'));
+}
+
+const motionEasings = {
+  linear: t => t,
+  'ease-in': t => t * t,
+  'ease-out': t => 2 * brakingTravel(0, t, 1),
+  'ease-in-out': t => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2,
+  bounce: t => {
+    if (t < 1 / 2.75) return 7.5625 * t * t;
+    if (t < 2 / 2.75) return 7.5625 * (t - 1.5 / 2.75) ** 2 + 0.75;
+    if (t < 2.5 / 2.75) return 7.5625 * (t - 2.25 / 2.75) ** 2 + 0.9375;
+    return 7.5625 * (t - 2.625 / 2.75) ** 2 + 0.984375;
+  },
+  elastic: t => 2 ** (-10 * t) * Math.sin((10 * t - 0.75) * 2 * Math.PI / 3) + 1,
+  step: () => 0
+};
+
+function motionEase(name, path) {
+  if (typeof name !== 'string' || !Object.hasOwn(motionEasings, name)) motionError(path, 'unknown easing ' + name);
+  return t => t === 0 || t === 1 ? t : motionEasings[name](t);
+}
+
+function easeMotion(name, progress) {
+  return motionEase(name, 'easing')(motionUnit(motionNumber(progress, 'progress')));
+}
+
+function motionPolyline(points, path) {
+  const lengths = points.slice(1).map((point, i) => Math.hypot(...motionDelta(points[i], point)));
+  const total = lengths.reduce((sum, length) => sum + length, 0);
+  if (!Number.isFinite(total) || lengths.includes(0)) motionError(path, 'expected distinct consecutive points of finite distance');
+  const segments = points.slice(1).map((point, i) => motionBezier([points[i], point]));
+  return motionSegments(segments, lengths.map(length => length / total));
+}
+
+function motionBezier(points) {
+  const edges = points.slice(1).map((point, i) => motionDelta(points[i], point));
+  const directions = edges.filter(vector => vector.some(Boolean)).map(motionHeading);
+  // For Béziers the tangent is a positive-weighted blend of the control edges.
+  const headings = new Set(directions).size <= 1 ? directions.slice(0, 1) : compass.map((_, i) => i);
+  function blend(values, t) {
+    let level = values;
+    while (level.length > 1) level = level.slice(1).map((point, i) => motionPointMix(level[i], point, t));
+    return level[0];
+  }
+  return {
+    point: t => blend(points, t),
+    tangent: (t, sign) => {
+      const vector = blend(edges, t);
+      if (vector.some(Boolean)) return vector.map(value => value * sign);
+      return blend(edges, motionUnit(t + (t < 0.5 ? 1 : -1) * 0.00001)).map(value => value * sign);
+    },
+    headings
+  };
+}
+
+function motionSegments(segments, weights) {
+  const ends = [];
+  for (const weight of weights) ends.push((ends.at(-1) ?? 0) + weight);
+  ends[ends.length - 1] = 1;
+  function segment(t, sign) {
+    const found = ends.findIndex(end => t < end || (sign < 0 && t === end));
+    const index = found < 0 ? ends.length - 1 : found;
+    const start = ends[index - 1] ?? 0;
+    return [segments[index], motionUnit((t - start) / (ends[index] - start))];
+  }
+  return {
+    point(t) { const [item, local] = segment(t, 1); return item.point(local); },
+    tangent(t, sign) { const [item, local] = segment(t, sign); return item.tangent(local, sign); },
+    headings: [...new Set(segments.flatMap(item => item.headings))]
+  };
+}
+
+function compileMotionPath(spec, path, customAllowed = true) {
+  motionObject(spec, path);
+  const point = key => motionPoint(spec[key], path + '.' + key);
+  const number = key => motionNumber(spec[key], path + '.' + key);
+  switch (spec.type) {
+    case 'linear':
+    case 'quadratic':
+    case 'cubic': {
+      const controls = {linear: [], quadratic: ['control'], cubic: ['control1', 'control2']}[spec.type];
+      motionObject(spec, path, ['type', 'from', 'to', ...controls]);
+      const points = ['from', ...controls, 'to'].map(point);
+      if (points.every(value => value[0] === points[0][0] && value[1] === points[0][1])) {
+        motionError(path, 'expected a path with nonzero length');
+      }
+      return motionBezier(points);
+    }
+    case 'circular': {
+      motionObject(spec, path, ['type', 'center', 'radius', 'startAngle', 'endAngle']);
+      const [x, y] = point('center');
+      const r = number('radius'), start = number('startAngle'), delta = number('endAngle') - start;
+      if (r <= 0 || !Number.isFinite(delta) || delta === 0) motionError(path, 'expected a positive radius and a nonzero sweep');
+      return {
+        point: t => [x + r * Math.cos(start + delta * t), y + r * Math.sin(start + delta * t)],
+        tangent: (t, sign) => {
+          const a = start + delta * t, direction = Math.sign(delta) * sign;
+          return [-Math.sin(a) * direction, Math.cos(a) * direction];
+        },
+        headings: compass.map((_, i) => i)
+      };
+    }
+    case 'waypoints':
+      motionObject(spec, path, ['type', 'points']);
+      if (!Array.isArray(spec.points) || spec.points.length < 2) motionError(path + '.points', 'expected at least two points');
+      return motionPolyline(spec.points.map((value, i) => motionPoint(value, path + '.points[' + i + ']')), path + '.points');
+    case 'zigzag': {
+      motionObject(spec, path, ['type', 'from', 'to', 'amplitude', 'teeth']);
+      const from = point('from'), to = point('to'), amplitude = number('amplitude'), teeth = number('teeth');
+      const [dx, dy] = motionDelta(from, to), length = Math.hypot(dx, dy);
+      if (!length || !Number.isFinite(length) || amplitude <= 0 || !Number.isSafeInteger(teeth) || teeth < 1 || teeth > 1000) {
+        motionError(path, 'expected distinct endpoints, positive amplitude and 1–1000 teeth');
+      }
+      const points = [from];
+      for (let i = 0; i < teeth; i++) {
+        const [x, y] = motionPointMix(from, to, (i + 1) / (teeth + 1));
+        const offset = (i % 2 ? -1 : 1) * amplitude;
+        points.push([x - dy / length * offset, y + dx / length * offset]);
+      }
+      return motionPolyline([...points, to], path);
+    }
+    case 'custom': {
+      if (!customAllowed) motionError(path + '.type', 'nested custom paths are unsupported');
+      motionObject(spec, path, ['type', 'segments']);
+      if (!Array.isArray(spec.segments) || !spec.segments.length) motionError(path + '.segments', 'expected a nonempty array');
+      const segments = spec.segments.map((value, i) => compileMotionPath(value, path + '.segments[' + i + ']', false));
+      for (let i = 1; i < segments.length; i++) {
+        if (Math.hypot(...motionDelta(segments[i - 1].point(1), segments[i].point(0))) > 1e-7) {
+          motionError(path + '.segments[' + i + ']', 'must begin at the previous segment end');
+        }
+      }
+      return motionSegments(segments, segments.map(() => 1 / segments.length));
+    }
+    default:
+      motionError(path + '.type', 'unknown path type ' + spec.type);
+  }
+}
+
+function sampleMotionPath(path, progress) {
+  return compileMotionPath(path, 'path').point(motionUnit(motionNumber(progress, 'progress')));
+}
+
+function validateMotionState(state, path, profile, allowPosition = true) {
+  motionObject(state, path, motionStateFields);
+  for (const [key, value] of Object.entries(state)) {
+    const at = path + '.' + key;
+    if (motionNumeric.includes(key)) {
+      motionNumber(value, at);
+      if (!allowPosition && (key === 'x' || key === 'y')) motionError(at, 'position keyframes cannot also use a path');
+      if (key === 'scale' && value <= 0) motionError(at, 'must be positive');
+      if (key === 'opacity' && (value < 0 || value > 1)) motionError(at, 'must be in [0, 1]');
+    } else if (key === 'view' && !profile.views.includes(value)) {
+      motionError(at, 'actor has no artwork for ' + value);
+    } else if (key === 'pose' && !profile.poses.includes(value)) {
+      motionError(at, 'actor does not support pose ' + value);
+    } else if (key === 'gesture' && !profile.gestures.includes(value)) {
+      motionError(at, 'actor does not support gesture ' + value);
+    } else if (key === 'facingDirection' && !compass.includes(value)) {
+      motionError(at, 'unknown facing direction ' + value);
+    } else if (['visible', 'flipX', 'flipY'].includes(key) && typeof value !== 'boolean') {
+      motionError(at, 'expected a boolean');
+    } else if (key === 'expression' && value !== null && typeof value !== 'string') {
+      motionObject(value, at, ['asset', 'config', 'anchor', 'x', 'y', 'scale', 'rotation', 'opacity', 'visible', 'flipX', 'flipY']);
+    }
+  }
+  return state;
+}
+
+function motionCycle(clip, time) {
+  const elapsed = time - clip.start;
+  const position = elapsed / clip.duration;
+  const rounded = Math.round(position);
+  const phase = Math.abs(position - rounded) < 1e-10 ? rounded : position;
+  const complete = phase >= clip.cycles;
+  const cycle = complete ? clip.cycles - 1 : Math.floor(phase);
+  const local = complete ? 1 : phase - cycle;
+  const backwards = clip.pingPong && cycle % 2 === 1;
+  return {progress: backwards ? 1 - local : local, complete, sign: backwards ? -1 : 1};
+}
+
+function motionTrack(frames, progress, numeric) {
+  const next = frames.findIndex(frame => frame.at > progress);
+  if (next < 0) return frames.at(-1).value;
+  const left = frames[next - 1], right = frames[next];
+  return numeric ? motionMix(left.value, right.value, (progress - left.at) / (right.at - left.at)) : left.value;
+}
+
+function motionPatch(clip, time) {
+  const {progress, complete, sign} = motionCycle(clip, time);
+  const eased = clip.ease(progress);
+  const t = motionUnit(eased);
+  const patch = {...clip.initial};
+  if (clip.path) [patch.x, patch.y] = clip.path.point(t);
+  for (const [key, frames] of clip.tracks) patch[key] = motionTrack(frames, t, motionNumeric.includes(key));
+  if (clip.overshoot) {
+    const frames = clip.tracks.get(clip.overshoot);
+    patch[clip.overshoot] = motionMix(frames[0].value, frames[1].value, eased);
+  }
+  if (clip.type === 'jump') patch.y = (patch.y ?? clip.seed.y) - 4 * clip.height * t * (1 - t);
+  if (clip.type === 'dance') patch.rotation = (patch.rotation ?? clip.seed.rotation) +
+    0.16 * Math.sin(t * clip.duration * clip.rate * Math.PI * 2) * Math.sin(t * Math.PI);
+  if (clip.autoFace) {
+    const slope = clip.ease(Math.min(1, progress + 0.00001)) - clip.ease(Math.max(0, progress - 0.00001));
+    const direction = sign * (slope < 0 ? -1 : 1);
+    const vector = clip.path ? clip.path.tangent(t, direction) : clip.positionTangent(t, direction);
+    if (vector.some(Boolean)) {
+      const index = motionHeading(vector);
+      patch.facingDirection = compass[index];
+      const wanted = clip.autoFace === 'top' ? 'top' : directionalArtwork[index];
+      if (clip.profile.views.includes(wanted)) patch.view = wanted;
+      else patch.view = clip.seed.view;
+      if (patch.view === 'top' && clip.headingOffset !== undefined && clip.autoFace === 'top') {
+        patch.rotation = (Math.atan2(vector[0], -vector[1]) + (clip.type === 'reverse' ? Math.PI : 0)) - clip.headingOffset;
+      }
+    }
+  }
+  if (clip.strides.length && !clip.tracks.has('pose')) {
+    patch.pose = complete ? clip.restPose :
+      clip.strides[Math.floor(t * clip.duration * clip.rate) % clip.strides.length];
+    if (patch.pose === undefined) delete patch.pose;
+  }
+  if (clip.wave && !clip.tracks.has('gesture')) patch.gesture = complete ? clip.restGesture : 'wave';
+  // Authored keyframe channels can override derived facing or gesture channels.
+  for (const key of ['view', 'facingDirection', 'rotation']) {
+    if (clip.autoFace && clip.tracks.has(key)) patch[key] = motionTrack(clip.tracks.get(key), t, motionNumeric.includes(key));
+  }
+  if (complete) Object.assign(patch, clip.final);
+  if (time === clip.start) Object.assign(patch, clip.initial);
+  if (patch.scale !== undefined) patch.scale = Math.max(Number.MIN_VALUE, patch.scale);
+  if (patch.opacity !== undefined) patch.opacity = motionUnit(patch.opacity);
+  return patch;
+}
+
+function compileMotion(spec, index, duration, profile, seed, base) {
+  const at = 'motions[' + index + ']';
+  motionObject(spec, at, ['id', 'actor', 'type', 'start', 'duration', 'from', 'to', 'initial', 'final',
+    'keyframes', 'path', 'easing', 'repeat', 'loop', 'pingPong', 'autoFace', 'axis', 'height', 'rate']);
+  const {type, start, path, initial = {}, final = {}, keyframes = []} = spec;
+  if (!motionTypes.includes(type)) motionError(at + '.type', 'unknown motion type ' + type);
+  if (!Number.isFinite(start) || start < 0 || start >= duration) motionError(at + '.start', 'must be within the story');
+  if (!Number.isFinite(spec.duration) || spec.duration <= 0 || start + spec.duration <= start) {
+    motionError(at + '.duration', 'must be positive and advance playback time');
+  }
+  for (const key of ['loop', 'pingPong']) {
+    if (spec[key] !== undefined && typeof spec[key] !== 'boolean') motionError(at + '.' + key, 'expected a boolean');
+  }
+  const repeat = spec.repeat === undefined ? (spec.loop ? 'infinite' : 0) : spec.repeat;
+  if (repeat !== 'infinite' && (!Number.isSafeInteger(repeat) || repeat < 0 || repeat === Number.MAX_SAFE_INTEGER)) {
+    motionError(at + '.repeat', 'expected a nonnegative repeat count or "infinite"');
+  }
+  if ((repeat === 'infinite' || repeat > 0) && (duration - start) / spec.duration > Number.MAX_SAFE_INTEGER) {
+    motionError(at + '.duration', 'too short to address repeat cycles within the story');
+  }
+  if (spec.axis !== undefined && (type !== 'flip' || !['x', 'y'].includes(spec.axis))) {
+    motionError(at + '.axis', 'expected x or y for flip');
+  }
+  if (spec.autoFace !== undefined && ![true, false, 'directional', 'top'].includes(spec.autoFace)) {
+    motionError(at + '.autoFace', 'expected a boolean, directional or top');
+  }
+  if (spec.height !== undefined && !['jump', 'sit', 'stand'].includes(type)) motionError(at + '.height', 'requires a jump, sit or stand motion');
+  if (spec.rate !== undefined && !['walk', 'run', 'dance'].includes(type)) motionError(at + '.rate', 'requires a walk, run or dance motion');
+  const height = spec.height === undefined ? (type === 'jump' ? 40 : 12) : motionNumber(spec.height, at + '.height');
+  const rate = spec.rate === undefined ? (type === 'run' ? 4 : 2) : motionNumber(spec.rate, at + '.rate');
+  if (height < 0 || rate <= 0) motionError(at, 'height must be nonnegative and rate must be positive');
+  validateMotionState(initial, at + '.initial', profile);
+  validateMotionState(final, at + '.final', profile);
+  if (!Array.isArray(keyframes)) motionError(at + '.keyframes', 'expected an array');
+  let previous = -1;
+  for (const [i, frame] of keyframes.entries()) {
+    const name = at + '.keyframes[' + i + ']';
+    motionObject(frame, name, ['at', 'state']);
+    if (!Number.isFinite(frame.at) || frame.at < 0 || frame.at > 1 || frame.at <= previous) {
+      motionError(name + '.at', 'expected strictly increasing progress in [0, 1]');
+    }
+    previous = frame.at;
+    validateMotionState(frame.state, name + '.state', profile, path === undefined);
+  }
+  const positionType = motionPositionTypes.includes(type);
+  const turningInPlace = type === 'turn' && path === undefined && !Array.isArray(spec.from) &&
+    !Array.isArray(spec.to) && !keyframes.some(({state}) => 'x' in state || 'y' in state);
+  if (path !== undefined && (!positionType || spec.from !== undefined || spec.to !== undefined)) {
+    motionError(at + '.path', 'use a position motion with either path or from/to points');
+  }
+  const scalar = {rotate: 'rotation', scale: 'scale', fade: 'opacity', flip: spec.axis === 'y' ? 'flipY' : 'flipX',
+    appear: 'visible', disappear: 'visible'}[type] ?? (turningInPlace ? 'rotation' : undefined);
+  const first = {}, last = {};
+  for (const [label, target] of [['from', first], ['to', last]]) {
+    if (spec[label] === undefined) continue;
+    if (scalar) target[scalar] = spec[label];
+    else if (positionType) [target.x, target.y] = motionPoint(spec[label], at + '.' + label);
+    else motionError(at + '.' + label, 'use keyframes for this motion type');
+    validateMotionState(target, at + '.' + label, profile);
+  }
+  if (['appear', 'disappear'].includes(type)) {
+    first.visible ??= type === 'appear' ? true : seed.visible;
+    last.visible ??= type === 'appear';
+  }
+  if (type === 'flip') last[scalar] ??= !(first[scalar] ?? initial[scalar] ?? seed[scalar]);
+  if (type === 'stop' && path === undefined) {
+    last.x ??= first.x ?? seed.x;
+    last.y ??= first.y ?? seed.y;
+  }
+  if (['sit', 'stand'].includes(type)) {
+    const stool = profile.poses.find(pose => pose === 'sitting' || pose === 'sit');
+    if (stool) {
+      const pose = type === 'sit' ? stool : profile.poses.find(value => value === 'standing');
+      if (pose) last.pose = pose;
+    } else {
+      const sit = type === 'sit';
+      last.y = sit ? seed.y + height : seed.y - (seed.scale < base.scale ? height : 0);
+      last.scale = sit ? seed.scale * 0.85 : Math.max(seed.scale, base.scale);
+    }
+  }
+  const keyChannels = keyframes.flatMap(frame => Object.keys(frame.state));
+  if (['rotate', 'scale', 'fade', 'turn'].includes(type) && scalar &&
+    !Object.hasOwn(last, scalar) && !keyChannels.includes(scalar)) motionError(at + '.to', 'expected a target or keyframe');
+  if (positionType && !scalar && !['jump', 'stop'].includes(type) && path === undefined &&
+    !['x', 'y'].some(key => Object.hasOwn(last, key) || keyChannels.includes(key))) {
+    motionError(at + '.to', 'expected a position target, path or position keyframe');
+  }
+  const tracks = new Map();
+  for (const key of new Set([...Object.keys(first), ...Object.keys(last), ...keyChannels])) {
+    const startValue = Object.hasOwn(first, key) ? first[key] : Object.hasOwn(initial, key) ? initial[key] : seed[key];
+    const frames = [{at: 0, value: startValue}];
+    if (Object.hasOwn(last, key)) frames.push({at: 1, value: last[key]});
+    for (const frame of keyframes) {
+      if (!Object.hasOwn(frame.state, key)) continue;
+      const value = {at: frame.at, value: copyMotionValue(frame.state[key])};
+      const match = frames.findIndex(existing => existing.at === frame.at);
+      if (match < 0) frames.push(value);
+      else frames[match] = value;
+    }
+    tracks.set(key, frames.sort((a, b) => a.at - b.at));
+  }
+  const compiledPath = path === undefined ? undefined : compileMotionPath(path, at + '.path');
+  const times = [...new Set([0, 1, ...['x', 'y'].flatMap(key => (tracks.get(key) ?? []).map(frame => frame.at))])].sort((a, b) => a - b);
+  const positionAt = t => ['x', 'y'].map(key => tracks.has(key) ? motionTrack(tracks.get(key), t, true) : initial[key] ?? seed[key]);
+  const vectors = times.slice(1).map((time, i) => motionDelta(positionAt(times[i]), positionAt(time)));
+  function positionTangent(t, sign) {
+    const next = times.slice(1).findIndex(end => t < end || (t === end && sign < 0));
+    return vectors[next < 0 ? vectors.length - 1 : next].map(value => value * sign);
+  }
+  const hasTravel = compiledPath || vectors.some(vector => vector.some(Boolean));
+  const defaultFacing = ['walk', 'run', 'drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'turn', 'stop'].includes(type);
+  const face = spec.autoFace ?? defaultFacing;
+  const autoFace = face && hasTravel ? (face === true ? (seed.view === 'top' ? 'top' : 'directional') : face) : false;
+  const headings = compiledPath?.headings ?? vectors.filter(vector => vector.some(Boolean)).map(motionHeading);
+  const headingOffset = compass.indexOf(profile.topOrientation);
+  const easing = spec.easing === undefined ? ({accelerate: 'ease-in', decelerate: 'ease-out', brake: 'ease-out',
+    stop: 'ease-out'}[type] ?? 'linear') : spec.easing;
+  const cycles = repeat === 'infinite' ? Infinity : repeat + 1;
+  const poseCycle = ['walk', 'run', 'dance'].includes(type);
+  return {
+    start, duration: spec.duration, type, seed, profile, tracks, initial: copyMotionValue(initial),
+    final: copyMotionValue(final), path: compiledPath, positionTangent,
+    cycles, pingPong: spec.pingPong ?? false, autoFace, headings,
+    headingOffset: headingOffset >= 0 && profile.category !== 'characters' ? headingOffset * motionStepAngle : undefined,
+    ease: motionEase(easing, at + '.easing'), easing, height, rate,
+    overshoot: ['rotate', 'scale', 'fade'].includes(type) && tracks.get(scalar)?.length === 2 &&
+      tracks.get(scalar)[1].at === 1 ? scalar : undefined,
+    strides: poseCycle ? ['stride-left', 'stride-right'].filter(pose => profile.poses.includes(pose)) : [],
+    restPose: profile.poses.includes('standing') ? 'standing' : seed.pose,
+    wave: type === 'wave' && profile.gestures.includes('wave'),
+    restGesture: seed.gesture ?? (profile.gestures.includes('none') ? 'none' : undefined)
+  };
+}
+
+function applyMotionClips(clips, time) {
+  const patch = {};
+  for (const clip of clips) {
+    if (clip.start > time) break;
+    Object.assign(patch, motionPatch(clip, time));
+  }
+  return patch;
+}
+
+function createMotionEngine(configs, {duration, actors} = {}) {
+  if (!Array.isArray(configs)) motionError('motions', 'expected an array');
+  if (!Number.isFinite(duration) || duration <= 0) motionError('duration', 'expected positive story duration');
+  if (configs.length && !actors) motionError('motions', 'expected an Actor Engine');
+  const records = configs.map((spec, index) => ({spec, index}));
+  const ids = new Set();
+  const groups = new Map();
+  for (const {spec, index} of records) {
+    const at = 'motions[' + index + ']';
+    motionObject(spec, at);
+    if (typeof spec.id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/.test(spec.id) || ids.has(spec.id)) {
+      motionError(at + '.id', 'expected a unique lowercase motion ID');
+    }
+    ids.add(spec.id);
+    if (typeof spec.actor !== 'string' || !actors.getActor(spec.actor)) motionError(at + '.actor', 'unknown actor ' + spec.actor);
+    if (!Number.isFinite(spec.start)) motionError(at + '.start', 'expected finite seconds');
+  }
+  for (const {spec, index} of records.sort((a, b) => a.spec.start - b.spec.start || a.index - b.index)) {
+    let group = groups.get(spec.actor);
+    if (!group) {
+      const base = actors.getActor(spec.actor);
+      group = {clips: [], base: {...base, gesture: base.appearance.gesture}, profile: actors.getMotionProfile(spec.actor)};
+      groups.set(spec.actor, group);
+    }
+    const seed = {...group.base, ...applyMotionClips(group.clips, spec.start)};
+    group.clips.push(compileMotion(spec, index, duration, group.profile, seed, group.base));
+  }
+
+  const assetIds = new Set();
+  const selections = new Map();
+  for (const [id, {clips, base, profile}] of groups) {
+    const values = new Map(motionArtwork.map(key => [key, new Map([[JSON.stringify(base[key]), base[key]]])]));
+    function add(key, value) { values.get(key).set(JSON.stringify(value), value); }
+    for (const clip of clips) {
+      for (const key of motionArtwork) {
+        for (const patch of [clip.initial, clip.final]) if (Object.hasOwn(patch, key)) add(key, patch[key]);
+        for (const frame of clip.tracks.get(key) ?? []) add(key, frame.value);
+      }
+      for (const pose of clip.strides) add('pose', pose);
+      if (clip.strides.length) add('pose', clip.restPose);
+      if (clip.wave) {
+        add('gesture', 'wave');
+        add('gesture', clip.restGesture);
+      }
+      if (clip.autoFace === 'top' && profile.views.includes('top')) add('view', 'top');
+      if (clip.autoFace === 'directional') {
+        const reversing = clip.pingPong || ['bounce', 'elastic'].includes(clip.easing);
+        for (const index of clip.headings) {
+          for (const direction of reversing ? [index, (index + 4) % 8] : [index]) {
+            const view = directionalArtwork[direction];
+            if (profile.views.includes(view)) add('view', view);
+          }
+        }
+      }
+    }
+    let variants = [{}];
+    for (const [key, options] of values) {
+      variants = variants.flatMap(variant => Array.from(options.values(), value => ({...variant, [key]: value})));
+    }
+    for (const variant of variants) {
+      let assets;
+      try {
+        assets = actors.getRenderAssets(id, variant);
+      } catch (error) {
+        motionError('motions for ' + id, error.message);
+      }
+      for (const asset of assets.ids) assetIds.add(asset);
+      for (const selection of assets.selections) selections.set(JSON.stringify(selection), selection);
+    }
+  }
+  return {
+    duration,
+    evaluate(time) {
+      time = Math.min(duration, Math.max(0, motionNumber(time, 'time')));
+      return new Map(Array.from(groups, ([id, {clips}]) => {
+        const patch = applyMotionClips(clips, time);
+        if (Object.hasOwn(patch, 'expression')) patch.expression = copyMotionValue(patch.expression);
+        return [id, patch];
+      }));
+    },
+    getAssetRequirements() {
+      return {ids: [...assetIds], selections: JSON.parse(JSON.stringify([...selections.values()]))};
+    }
+  };
+}
+
+function validateMotionConfig(configs, options) {
+  createMotionEngine(configs, options);
+  return configs;
+}
+function svgTools() {
+  const ink='#26354b', glass='#42637b';
+  const rect=(x,y,w,h,r,fill,stroke='none',sw=1)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const ellipse=(x,y,rx,ry,fill,stroke='none',sw=1)=>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const path=(d,fill='none',stroke=ink,sw=3)=>
+    `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const line=(d,stroke=ink,sw=3)=>path(d,'none',stroke,sw);
+  const text=(value,x,y,size,fill=ink)=>
+    `<text x="${x}" y="${y}" text-anchor="middle" font-family="sans-serif" font-size="${size}" font-weight="bold" fill="${fill}">${value}</text>`;
+  return {ink,glass,rect,ellipse,path,line,text};
+}
+
+function svgMarkup(asset, template, properties) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${asset.width}" height="${asset.height}" viewBox="0 0 ${asset.width} ${asset.height}">${template(properties,svgTools())}</svg>`;
+}
+
+// Property names and defaults come from the registry. Reject unsupported or
+// unbounded values before passing them to an SVG template.
+function svgProperties(asset, config = {}) {
+  if (!config || typeof config !== 'object' || Array.isArray(config)) {
+    throw Error('SVG configuration must be an object');
+  }
+  const result = {...asset.defaults};
+  for (const [key, value] of Object.entries(config)) {
+    const rule = Object.hasOwn(asset.properties, key) && asset.properties[key];
+    const valid = rule && (
+      (rule.type === 'color' && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) ||
+      (rule.type === 'choice' && rule.values.includes(value)) ||
+      (rule.type === 'number' && Number.isInteger(value) && value >= rule.min && value <= rule.max) ||
+      (rule.type === 'decimal' && Number.isFinite(value) && value >= rule.min && value <= rule.max)
+    );
+    if (!valid) throw Error('Invalid SVG property: ' + key);
+    result[key] = rule.type === 'color' ? value.toLowerCase() : value;
+  }
+  return result;
+}
+
+const SVG_TEMPLATES={"environment/greenery":function greenery(p,{ellipse,path,ink}) {
+  const {kind,color,trim,size}=p;
+  const art=kind==='bush'
+    ? ellipse(59,65,42,26,trim)+ellipse(40,58,23,19,color)+ellipse(71,54,25,23,color)+
+      ellipse(84,69,16,13,color)
+    : ellipse(60,61,43,43,trim,ink,2)+ellipse(45,44,25,24,color)+
+      ellipse(75,46,25,22,color)+ellipse(48,75,20,18,color)+ellipse(76,69,22,23,color)+
+      path('M 58 78 Q 56 62 66 53 M 58 72 L 46 62', 'none',trim,2.5);
+  return `<g transform="translate(60 60) scale(${size}) translate(-60 -60)">${art}
+    ${ellipse(48,43,11,7,'#ffffff20')}${ellipse(75,60,8,6,'#ffffff18')}</g>`;
+},
+"traffic/workZone":function workZone(p,{rect,path,line,ink}) {
+  const {color,kind}=p, white='#fff1dc';
+  if(kind==='traffic-cone') return rect(26,85,68,18,5,ink)+
+    path('M 34 89 L 54 21 Q 60 12 66 21 L 86 89 Z',color,ink,2)+
+    path('M 49 42 H 71 L 76 57 H 44 Z M 41 66 H 79 L 83 78 H 37 Z',white,'none');
+  return line('M 30 67 L 21 100 H 40 M 88 67 L 99 100 H 80',ink,6)+
+    rect(10,38,100,32,6,color,ink,2)+
+    path('M 15 65 L 35 42 H 48 L 28 65 Z M 47 65 L 67 42 H 80 L 60 65 Z M 79 65 L 99 42 H 107 V 48 L 92 65 Z',white,'none');
+},
+"traffic/signal":function signal(p,{rect,ellipse,ink}) {
+  const colors=['#ff525d','#ffc742','#42df8e'], dim=['#753e4c','#775c36','#35665b'];
+  return rect(33,11,54,98,12,ink)+rect(38,15,44,89,9,'#3f4f63')+
+    ['red','yellow','green'].map((name,i)=>{
+      const y=30+i*30, active=p.state===name;
+      return ellipse(60,y,14,14,'#1b2534')+ellipse(60,y,10,10,active?colors[i]:dim[i])+
+        (active?ellipse(57,y-3,4,2.5,'#ffffff85'):'');
+    }).join('');
+},
+"characters/character":function character(p,{rect,ellipse,line,path,ink}) {
+  const {clothing,skin,hair,kind,pose,gesture}=p;
+  const young=kind.startsWith('school-'), elderly=kind.startsWith('elderly-');
+  const female=['woman','elderly-woman','school-girl'].includes(kind);
+  const step=pose==='stride-left'?1:pose==='stride-right'?-1:0;
+  const wave=gesture==='wave', stop=gesture==='stop';
+  if (p.view && p.view !== 'top') {
+    const side = p.view === 'left';
+    const turned = p.view.endsWith('-left');
+    const back = p.view.startsWith('back');
+    const facingX = side ? 49 : turned ? 54 : 60;
+    const bodyWidth = side ? 21 : turned ? 28 : 32;
+    const stride = step * (side ? 11 : 5);
+    const farHandX = side ? 65 : 77, nearHandX = side ? 45 : 36;
+    const nearHandY = back ? 75 : wave ? 40 : stop ? 56 : 75 + step * 3;
+    const hem = female ? path(`M ${60-bodyWidth/2} 65 H ${60+bodyWidth/2} L ${64+bodyWidth/2} 81 H ${56-bodyWidth/2} Z`,clothing,ink,1.5) : '';
+    const legs = line(`M 54 71 L ${53-stride} 97 M 66 71 L ${67+stride} 97`,'#344665',8)+
+      rect(47-stride,93,12,10,4,ink)+rect(61+stride,93,12,10,4,ink);
+    const arms = line(`M 53 48 L ${nearHandX} ${nearHandY} M 67 48 L ${farHandX} 74`,clothing,9)+
+      ellipse(nearHandX,nearHandY,4.5,5,skin)+ellipse(farHandX,74,4.5,5,skin);
+    const torso = rect(60-bodyWidth/2,42,bodyWidth,35,10,clothing,ink,1.4)+hem;
+    const neck = rect(55,38,10,10,3,skin);
+    const head = (female ? ellipse(60,34,15,18,hair) : '')+
+      ellipse(60,32,side ? 11 : 12,13,skin,ink,1)+
+      (back ? ellipse(60,30,12,12,hair) : path('M 48 31 Q 46 18 60 18 Q 72 18 72 30 Q 62 23 48 31 Z',hair,'none'));
+    const face = back ? '' : (side ? '' : ellipse(facingX+6,32,1.2,1.4,ink))+
+      ellipse(facingX-(side ? -4 : 5),32,1.2,1.4,ink)+
+      (side ? path('M 50 30 L 46 36 L 51 37',skin,ink,1) : '')+
+      line(`M ${facingX-2} 39 q 2 2 4 0`,ink,1);
+    return legs+arms+torso+neck+head+face;
+  }
+  let extras='';
+  if(kind==='wheelchair-person') extras=rect(33,29,54,65,12,'#587585',ink,3)+
+    rect(27,41,10,50,5,ink)+rect(83,41,10,50,5,ink)+
+    rect(38,83,44,17,4,'#9eb8c6',ink,2)+line('M 39 45 H 80 M 42 88 H 78','#c4dadf',2);
+  const legs=kind==='wheelchair-person'
+    ? line('M 53 63 L 53 88 M 67 63 L 67 88','#334762',8)
+    : line(`M 53 67 L ${49-step*3} ${95-step*7} M 67 67 L ${71-step*3} ${95+step*7}`,'#344665',8)+
+      rect(43-step*3,91-step*7,12,12,4,ink)+rect(65-step*3,91+step*7,12,12,4,ink);
+  const rightX=wave?93:stop?96:85, rightY=wave?32:stop?53:73+step*6;
+  const arms=line(`M 45 49 Q 37 55 35 ${73-step*6} M 75 49 Q 86 59 ${rightX} ${rightY}`,clothing,9)+
+    ellipse(35,73-step*6,4.5,5,skin)+ellipse(rightX,rightY,4.5,5,skin);
+  const torso=rect(44,38,32,37,young?8:12,clothing,ink,1.4)+
+    path('M 49 66 Q 60 70 72 65 L 72 73 H 49 Z','#ffffff26','none');
+  const head=(female?ellipse(60,34,15,18,hair):'')+
+    ellipse(60,35,12,12,skin,ink,1)+ellipse(60,30,12,9,elderly?'#b6bac0':hair)+
+    path('M 51 28 Q 61 23 71 28 Q 67 34 54 33 Z',elderly?'#d9d9dc':hair,'none');
+  let kit='';
+  if(young||kind==='delivery-person') kit=rect(49,56,22,18,5,kind==='delivery-person'?'#df9a43':'#416d9c',ink,1.5)+
+    line('M 53 61 H 67','#ffffff80',2);
+  if(kind==='traffic-police') kit=rect(49,25,22,12,4,'#f4efe1',ink,1.5)+
+    line('M 47 55 L 72 59','#f6f4e6',4);
+  if(kind==='office-worker') kit=rect(27,68,15,14,3,'#393e52',ink,1.5);
+  if(elderly&&kind!=='wheelchair-person') kit+=line('M 35 76 L 31 103','#876245',3);
+  if(kind==='school-girl') kit+=path('M 45 63 H 75 L 80 79 H 40 Z',clothing,ink,1.5);
+  if(kind==='pedestrian') kit+=rect(77,68,16,19,4,'#eeb257',ink,1);
+  return extras+legs+arms+torso+head+kit;
+},
+"expressions/expression":function expression(p,{rect,ellipse,path,line,ink}) {
+  const mood=p.mood, eyes=(y=51)=>ellipse(45,y,3.7,4.2,ink)+ellipse(75,y,3.7,4.2,ink);
+  const frame=path('M 77 96 Q 69 101 60 101 C 34 101 17 84 17 60 S 34 18 60 18 S 103 35 103 60 Q 103 79 92 89 L 97 103 Z','#fffdf5',ink,3)+
+    ellipse(60,59,34,34,p.color,ink,1.4)+ellipse(47,37,11,4,'#ffffff32');
+  let features;
+  switch(mood){
+    case 'happy': features=line('M 40 51 Q 45 44 50 51 M 70 51 Q 75 44 80 51')+
+      path('M 44 64 Q 60 72 76 64 Q 72 82 60 81 Q 49 82 44 64 Z',ink);break;
+    case 'angry': features=eyes(54)+line('M 38 43 L 50 49 M 82 43 L 70 49 M 49 74 Q 60 63 71 74');break;
+    case 'frustrated': features=line('M 39 44 L 51 51 L 40 55 M 81 44 L 69 51 L 80 55')+
+      rect(48,64,24,11,4,'#fff6e7',ink,3)+line('M 55 65 V 73 M 64 65 V 73',ink,1.4);break;
+    case 'worried': features=eyes()+line('M 38 45 Q 43 40 50 41 M 70 41 Q 77 40 82 45 M 49 74 Q 60 67 71 74')+
+      path('M 85 52 Q 93 63 84 67 Q 76 63 85 52 Z','#4aa8db','none');break;
+    case 'shocked': features=ellipse(45,49,7,8,'#fff',ink,2)+ellipse(75,49,7,8,'#fff',ink,2)+eyes(51)+ellipse(60,70,8,10,ink);break;
+    case 'sad': features=eyes(53)+line('M 39 46 L 50 42 M 70 42 L 81 46 M 49 74 Q 60 63 71 74')+
+      path('M 42 58 Q 49 69 42 72 Q 35 69 42 58 Z','#4aa8db','none');break;
+    case 'confused': features=eyes()+line('M 39 43 Q 46 36 52 45 M 68 45 H 81 M 50 73 Q 57 67 70 72');break;
+    case 'relaxed': features=line('M 39 50 Q 45 57 51 50 M 69 50 Q 75 57 81 50 M 51 66 Q 60 74 69 66');break;
+    case 'sleepy': features=line('M 38 51 H 52 M 68 51 H 82')+ellipse(61,69,5,6,ink)+line('M 85 30 H 95 L 85 39 H 95', '#35618b',2);break;
+    default: features=eyes()+line('M 50 70 H 70');
+  }
+  return frame+features;
+}};
+function drawAssetSprite(ctx, sprite, {x, y, rotation = 0, scale = 1, opacity = 1, flipX = false, flipY = false}) {
+  if (!sprite) return false;
+  const {image, width, height, anchor, renderWidth, renderHeight} = sprite;
+  ctx.save();
+  try {
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(flipX ? -scale : scale, flipY ? -scale : scale);
+    ctx.globalAlpha *= opacity;
+    ctx.drawImage(image, -renderWidth * anchor.x / width, -renderHeight * anchor.y / height,
+      renderWidth, renderHeight);
+  } finally {
+    ctx.restore();
+  }
+  return true;
+}
+
+function drawBoundPng(ctx, sprite, x, y, width, height, heading = 'fixed') {
+  if (!sprite || sprite.format === 'svg') return false;
+  if (heading === sprite.orientation) {
+    ctx.drawImage(sprite.image, x, y, width, height);
+    return true;
+  }
+  const headings = ['up', 'right', 'down', 'left'];
+  const source = headings.indexOf(sprite.orientation);
+  const target = headings.indexOf(heading);
+  if (source === -1 || target === -1) return false;
+  const turns = target - source;
+  const sideways = Math.abs(turns) % 2 === 1;
+  const drawWidth = sideways ? height : width;
+  const drawHeight = sideways ? width : height;
+  ctx.save();
+  ctx.translate(x + width / 2, y + height / 2);
+  ctx.rotate(turns * Math.PI / 2);
+  ctx.drawImage(sprite.image, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+  ctx.restore();
+  return true;
+}
+// A single cache serves both formats. Cache pending decodes as well as
+// resolved images so simultaneous requests for one variant share a decode.
+function createAssetCache(images, templates = {}) {
+  const cache = new Map();
+  return function prepare(id, config) {
+    const asset = images[id];
+    const vector = asset.format === 'svg';
+    const properties = vector ? svgProperties(asset, config) : null;
+    const key = JSON.stringify([id, properties]);
+    if (!cache.has(key)) {
+      const pending = (async () => {
+        const image = new Image();
+        image.src = vector
+          ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup(asset, templates[asset.template], properties))
+          : asset.src;
+        await image.decode();
+        return {...asset, image};
+      })();
+      cache.set(key, pending);
+    }
+    return cache.get(key);
+  };
+}
+
+async function startWithEmbeddedAssets({slots, images}, start,
+  failureHint = 'Some artwork could not load. Click Play to use the Canvas artwork.') {
+  const controls = ['pp', 'rp', 'snd', 'seek'].map(id => document.getElementById(id));
+  const hint = document.getElementById('hint');
+  const readyHint = hint.textContent;
+  hint.textContent = 'Loading artwork…';
+  hint.setAttribute('aria-live', 'polite');
+  controls.forEach(control => { control.disabled = true; });
+
+  const prepare = createAssetCache(images, typeof SVG_TEMPLATES === 'undefined' ? {} : SVG_TEMPLATES);
+  const sprites = new Map();
+  const results = await Promise.allSettled(Object.entries(slots).map(async ([slot, selection]) => {
+    const {id, config} = typeof selection === 'string' ? {id:selection} : selection;
+    sprites.set(slot, await prepare(id, config));
+  }));
+
+  const drawEmbeddedPng = (ctx, slot, ...box) => drawBoundPng(ctx, sprites.get(slot), ...box);
+  const drawEmbeddedVehicle = typeof drawVehicleSprite === 'function'
+    ? (ctx, slot, state) => drawVehicleSprite(ctx, sprites.get(slot), state)
+    : undefined;
+  const drawEmbeddedAsset = (ctx, slot, pose) => drawAssetSprite(ctx, sprites.get(slot), pose);
+  start(drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset, images);
+  hint.textContent = results.some(result => result.status === 'rejected')
+    ? failureHint
+    : readyHint;
+  controls.forEach(control => { control.disabled = false; });
+}
+startWithEmbeddedAssets({"slots":{"tree":"tree-large","cone":"traffic-cone","signal":"signal-green","{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","skin":"#ba805e","view":"left"}},"{\"id\":\"car-blue\"}":{"id":"car-blue"},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"standing","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"standing","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"left\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"standing","skin":"#ba805e","view":"left"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","skin":"#ba805e","view":"front"}},"{\"id\":\"happy\",\"config\":{}}":{"id":"happy","config":{}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"stride-left\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"stride-left","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"stride-right\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"stride-right","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","hair":"#352641","pose":"standing","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"wave\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"wave","hair":"#352641","pose":"standing","skin":"#ba805e","view":"front"}},"{\"id\":\"woman\",\"config\":{\"clothing\":\"#ed8e49\",\"gesture\":\"none\",\"hair\":\"#352641\",\"pose\":\"standing\",\"skin\":\"#ba805e\",\"view\":\"front\"}}":{"id":"woman","config":{"clothing":"#ed8e49","gesture":"none","hair":"#352641","pose":"standing","skin":"#ba805e","view":"front"}}},"images":{"tree-large":{"id":"tree-large","type":"svg","category":"environment","template":"environment/greenery","width":120,"height":120,"renderWidth":60,"renderHeight":60,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"tree-large","color":"#71b77a","trim":"#428555","size":1},"properties":{"color":{"type":"color"},"trim":{"type":"color"},"size":{"type":"decimal","min":0.48,"max":1.12}},"format":"svg"},"traffic-cone":{"id":"traffic-cone","type":"svg","category":"traffic","template":"traffic/workZone","width":120,"height":120,"renderWidth":34,"renderHeight":34,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"kind":"traffic-cone","color":"#fa8937"},"properties":{"color":{"type":"color"}},"format":"svg"},"signal-green":{"id":"signal-green","type":"svg","category":"traffic","template":"traffic/signal","width":120,"height":120,"renderWidth":45,"renderHeight":45,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"state":"green"},"properties":{"state":{"type":"choice","values":["red","yellow","green"]}},"format":"svg"},"woman":{"id":"woman","type":"svg","category":"characters","template":"characters/character","width":120,"height":120,"renderWidth":36,"renderHeight":36,"anchor":{"x":60,"y":60},"orientation":"up","defaults":{"kind":"woman","clothing":"#d65f74","skin":"#ab6e51","hair":"#332c3b","pose":"standing","view":"top","gesture":"none"},"properties":{"clothing":{"type":"color"},"skin":{"type":"color"},"hair":{"type":"color"},"pose":{"type":"choice","values":["standing","stride-left","stride-right"]},"gesture":{"type":"choice","values":["none","wave","stop"]},"view":{"type":"choice","values":["front","back","left","top","front-left","back-left"]}},"actorViews":{"default":"top","views":{"front":{"config":{"view":"front"},"anchors":{"hand":[-7.2,4.5],"expression":[0,-24]}},"back":{"config":{"view":"back"},"anchors":{"hand":[-7.2,4.5]}},"left":{"config":{"view":"left"},"mirrorable":true,"anchors":{"hand":[-4.5,4.5]}},"right":{"mirrorOf":"left"},"top":{"anchors":{"hand":[7.5,3.9]}},"front-left":{"config":{"view":"front-left"},"mirrorable":true,"anchors":{"hand":[-7.2,4.5]}},"front-right":{"mirrorOf":"front-left"},"back-left":{"config":{"view":"back-left"},"mirrorable":true,"anchors":{"hand":[-7.2,4.5]}},"back-right":{"mirrorOf":"back-left"}}},"format":"svg"},"car-blue":{"id":"car-blue","category":"vehicles","properties":{},"format":"png","width":256,"height":512,"orientation":"up","renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"anchor":{"x":128,"y":256},"src":"data:image/png;base64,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","model":{"width":256,"height":512,"renderWidth":66.60162601626017,"renderHeight":133.20325203252034,"anchor":{"x":128,"y":256},"lights":{"brake":[[-17.92,47],[17.92,47]],"headlights":[[-17.92,-45],[17.92,-45]],"indicators":[[-24.96,-42],[24.96,-42],[-24.96,45],[24.96,45]],"emergency":[]}}},"happy":{"id":"happy","type":"svg","category":"expressions","template":"expressions/expression","width":120,"height":120,"renderWidth":51,"renderHeight":51,"anchor":{"x":60,"y":60},"orientation":"fixed","defaults":{"mood":"happy","color":"#ffd575"},"properties":{"mood":{"type":"choice","values":["happy","neutral","angry","frustrated","worried","shocked","sad","confused","relaxed","sleepy"]},"color":{"type":"color"}},"format":"svg"}}}, function (drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset, embeddedImages) {
+// Standalone player adapter. The core also renders directly into a Canvas context.
+const sceneActors = STORY.actors?.length ? createActorEngine(STORY.actors, {
+  registry: new Map(Object.entries(embeddedImages)),
+  drawAsset: (ctx, selection, pose) => drawEmbeddedAsset(ctx, JSON.stringify(selection), pose)
+}) : undefined;
+const sceneMotion = STORY.motions?.length ? createMotionEngine(STORY.motions, {
+  duration: DURATION, actors: sceneActors
+}) : undefined;
+let actorOverrides;
+const sceneEngine = createSceneEngine(STORY, {
+  drawAsset: typeof drawEmbeddedAsset === 'function' ? drawEmbeddedAsset : undefined,
+  drawActor: sceneActors && ((ctx, id, pose) => sceneActors.renderActor(ctx, id, pose, actorOverrides?.get(id)))
+});
+const captionScale = Math.min(sceneEngine.width, sceneEngine.height) / 540;
+const WORLD_WIDTH = sceneEngine.width / captionScale;
+const WORLD_HEIGHT = sceneEngine.height / captionScale;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=typeof WORLD_WIDTH==='number'?WORLD_WIDTH:540,H=typeof WORLD_HEIGHT==='number'?WORLD_HEIGHT:960,TAU=Math.PI*2;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const R=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const bk=(p,D)=>p>D?p:D*Math.exp((p-D)/D);
+const FONT='Impact,"Arial Black",system-ui,sans-serif';
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fr(x,y,w,h,r,c){rr(x,y,w,h,r);g.fillStyle=c;g.fill()}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill()}
+const PAL=['#f2c9a0','#e8a2a2','#a6c8e0','#c9d9a3','#f0e1a1','#d4b5e3','#9fd3c7','#f4b183'];
+
+/* ---------- world ---------- */
+function buildings(top,bot){
+ const cols=[[20,130],[-140,150],[-330,170],[-540,200]];
+ for(let sd=0;sd<2;sd++)for(let c=0;c<4;c++)for(let r=Math.floor(top/210)-1;r*210<bot;r++){
+  const i=r*7+c*3+sd*11,h=150+R(i)*45,y=r*210+R(i+1)*14;let x=cols[c][0],w=cols[c][1];if(sd)x=540-x-w;
+  const col=PAL[Math.floor(R(i+2)*8)];
+  fr(x+10,y+14,w,h,4,'rgba(0,0,0,.35)');fr(x+6,y+9,w,h,4,col);fr(x+6,y+9,w,h,4,'rgba(0,0,0,.3)');
+  fr(x,y,w,h,4,col);rr(x+6,y+6,w-12,h-12,3);g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=2;g.stroke();
+  if(R(i+3)>.45){dot(x+w*.3,y+h*.3,15,'#4d5a6e');dot(x+w*.3-3,y+h*.3-3,8,'#7d8da3')}
+  fr(x+w*.6,y+h*.55,26,18,3,'#d9dde3');fr(x+w*.6+4,y+h*.55+3,18,5,1,'#9aa3b0');
+  if(R(i+5)>.5)fr(x+14,y+h-34,50,18,3,'#5fae5f');
+ }
+ g.fillStyle='#8a8f98';g.fillRect(150,top,40,bot-top);g.fillRect(350,top,40,bot-top);
+}
+function road(top,bot){
+ g.fillStyle='#3a3e49';g.fillRect(190,top,160,bot-top);
+ g.fillStyle='#e8e8e8';g.fillRect(190,top,3,bot-top);g.fillRect(347,top,3,bot-top);
+ g.strokeStyle='rgba(255,255,255,.32)';g.lineWidth=4;g.lineCap='round';
+ for(let y=Math.floor(top/300)*300;y<bot;y+=300){g.beginPath();g.moveTo(256,y+16);g.lineTo(270,y);g.lineTo(284,y+16);g.stroke();g.beginPath();g.moveTo(256,y+36);g.lineTo(270,y+20);g.lineTo(284,y+36);g.stroke()}
+ for(let sd=0;sd<2;sd++)for(let r=Math.floor(top/92)-1;r*92<bot;r++){
+  const i=r*5+sd*17+3,ty=Math.floor(R(i)*3),x=sd?333:207,y=r*92+R(i+1)*20;if(R(i+4)<.2)continue;
+  if(ty==0){fr(x-3,y-20,6,40,3,'#222');fr(x-8,y-8,16,24,6,PAL[Math.floor(R(i+2)*8)]);fr(x-12,y-16,24,4,2,'#222')}
+  else if(ty==1){fr(x-13,y-22,26,44,3,'#8d5a2b');g.globalAlpha=.9;dot(x,y,15,PAL[Math.floor(R(i+2)*8)]);g.globalAlpha=1;dot(x,y,3,'#333')}
+  else{fr(x-2,y-24,4,48,2,'#222');fr(x-9,y-14,18,3,1,'#555');fr(x-4,y+2,8,10,3,'#c33')}
+ }
+}
+function wrap(tx,mw){const w=tx.split(' ');const L=[];let l='';for(const x of w){const q=l?l+' '+x:x;if(g.measureText(q).width>mw&&l){L.push(l);l=x}else l=q}L.push(l);return L}
+function subtitle(t,captions=VO){for(const v of captions){if(t>=v[0]&&t<=v[1]){const a=sm(v[0],v[0]+.2,t)*(1-sm(v[1]-.15,v[1],t));g.save();g.globalAlpha=a;g.font='800 25px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';const L=wrap(v[2],430),lh=32,bh=L.length*lh+18,y0=H-52-bh;
+ fr(34,y0,W-68,bh,14,'rgba(0,0,0,.66)');g.fillStyle='#fff';L.forEach((l,i)=>g.fillText(l,W/2,y0+9+lh*(i+.5)));g.restore()}}}
+const SC=STORY.scenes;
+function chip(tx,c,y){g.font='800 15px system-ui,sans-serif';const w=g.measureText(tx).width+30;fr(16,y,w,30,15,'rgba(0,0,0,.65)');dot(32,y+15,5,c);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(tx,44,y+16)}
+function fit(tx,mw,size){g.font='900 '+size+'px '+FONT;while(g.measureText(tx).width>mw&&size>12){size-=2;g.font='900 '+size+'px '+FONT}return size}
+function pop(t,t0){const u=cl((t-t0)/.55,0,1);const c1=1.70158,c3=c1+1;return u<=0?0:1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2)}
+function big(tx,y,size,col,t,t0,glow){const p=pop(t,t0);if(p<=0)return;g.save();g.translate(W/2,y);g.scale(p,p);g.globalAlpha=cl(p,0,1);g.textAlign='center';g.textBaseline='middle';fit(tx,470,size);if(glow){g.shadowColor=col;g.shadowBlur=26}g.fillStyle=col;g.fillText(tx,0,0);g.restore()}
+const VO=STORY.narration;
+function speak(tx){if(!('speechSynthesis' in window)||muted)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tx);u.rate=STORY.voice.lang.startsWith('te')?.95:1.05;const voices=speechSynthesis.getVoices(),lang=STORY.voice.lang,base=lang.split('-')[0],gender=STORY.voice.gender;const match=v=>gender==='female'?/female|shruti|mohini|samantha|karen/i.test(v.name):/male|ravi|rishi|david|daniel|alex|george|mark|fred|guy|james|aaron/i.test(v.name)&&!/female/i.test(v.name);const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(base.toLowerCase()));u.voice=candidates.find(v=>v.lang===lang&&match(v))||candidates.find(match)||candidates.find(v=>v.lang===lang)||candidates[0]||null;u.lang=u.voice?u.voice.lang:lang;speechSynthesis.speak(u)}
+
+let muted = false;
+
+function render(time) {
+  actorOverrides = sceneMotion?.evaluate(time);
+  sceneEngine.render(g, time);
+  g.save();
+  g.scale(captionScale, captionScale);
+  subtitle(time, STORY.subtitles ?? VO);
+  g.restore();
+}
+
+function cancelSpeech() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+function updateAudio(previous, time) {
+  if (time <= previous) return;
+  for (const [start, end, line] of VO) {
+    if (previous < end && time >= end) cancelSpeech();
+    if ((previous < start || previous === 0 && start === 0) &&
+      time >= start && time < Math.min(end, start + .45)) speak(line);
+  }
+}
+
+const $ = id => document.getElementById(id);
+const pp = $('pp'), seek = $('seek'), tm = $('tm'), snd = $('snd');
+const hasWebAudio = typeof openAudio === 'function';
+const fmt = value => {
+  const seconds = Math.max(0, Math.floor(value));
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+};
+let t = 0, playing = false, startedAt = 0, frame;
+
+function paint() {
+  render(t);
+  seek.value = t === DURATION ? Math.ceil(DURATION * 100) : Math.round(t * 100);
+  tm.textContent = fmt(t) + ' / ' + fmt(DURATION);
+}
+
+function loop(now) {
+  if (!playing) return;
+  const previous = t;
+  t = cl((now - startedAt) / 1000, previous, DURATION);
+  updateAudio(previous, t);
+  paint();
+  if (t === DURATION) pause();
+  else frame = requestAnimationFrame(loop);
+}
+
+function play() {
+  if (t === DURATION) t = 0;
+  if (hasWebAudio) {
+    if (!AC) openAudio();
+    else AC.resume();
+  }
+  if ('speechSynthesis' in window && !muted) speechSynthesis.resume();
+  $('hint').style.display = 'none';
+  playing = true;
+  startedAt = performance.now() - t * 1000;
+  pp.textContent = '⏸ Pause';
+  frame = requestAnimationFrame(loop);
+}
+
+function pause() {
+  playing = false;
+  cancelAnimationFrame(frame);
+  if (t === DURATION) {
+    if (hasWebAudio) closeAudio();
+    cancelSpeech();
+  } else {
+    if (hasWebAudio && AC) AC.suspend();
+    if ('speechSynthesis' in window) speechSynthesis.pause();
+  }
+  pp.textContent = '▶ Play';
+}
+
+pp.onclick = () => playing ? pause() : play();
+$('rp').onclick = () => {
+  cancelAnimationFrame(frame);
+  cancelSpeech();
+  if (hasWebAudio) closeAudio();
+  t = 0;
+  paint();
+  play();
+};
+snd.onclick = () => {
+  muted = !muted;
+  if (hasWebAudio && AC) master.gain.value = muted ? 0 : SOUND_LEVEL;
+  if (muted) cancelSpeech();
+  else if (playing && 'speechSynthesis' in window) speechSynthesis.resume();
+  snd.textContent = muted ? '🔇 Sound off' : '🔊 Sound on';
+};
+seek.oninput = () => {
+  cancelSpeech();
+  if (hasWebAudio) closeAudio();
+  t = cl(Number(seek.value) / 100, 0, DURATION);
+  startedAt = performance.now() - t * 1000;
+  if (playing && t < DURATION) {
+    if (hasWebAudio) openAudio();
+    if ('speechSynthesis' in window && !muted) speechSynthesis.resume();
+  }
+  paint();
+  if (playing && t === DURATION) pause();
+};
+addEventListener('keydown', event => {
+  if (event.code === 'Space' && !['BUTTON', 'INPUT'].includes(event.target.tagName)) {
+    event.preventDefault();
+    playing ? pause() : play();
+  }
+});
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+const fullscreen = $('fullscreen');
+if (fullscreen) {
+  const player = $('player');
+  fullscreen.disabled = !document.fullscreenEnabled;
+  fullscreen.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await player.requestFullscreen();
+    } catch {
+      $('hint').style.display = '';
+      $('hint').textContent = 'Fullscreen is unavailable in this browser.';
+    }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    fullscreen.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+  });
+}
+paint();
+
+}, "Some artwork could not load.");
+</script></body></html>

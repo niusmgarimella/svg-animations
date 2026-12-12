@@ -1,4 +1,4 @@
-function openAudio() {
+function openAudio({ambience = true} = {}) {
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
   } catch {
@@ -14,6 +14,10 @@ function openAudio() {
   for (let i = 0; i < samples.length; i++) {
     low = (low + .02 * (Math.random() * 2 - 1)) / 1.02;
     samples[i] = low * 3.5;
+  }
+  if (!ambience) {
+    AC.resume();
+    return;
   }
   const ambient = AC.createBufferSource();
   ambient.buffer = nb; ambient.loop = true;
@@ -39,6 +43,7 @@ function closeAudio() {
   AC = null;
 }
 
+// Road templates supply the cue and ambience rules below.
 function cancelSpeech() {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
 }

@@ -1,0 +1,59 @@
+{
+  "story": "Consistency Wins",
+  "scope": "This implementation turn, excluding the earlier showcase sorting work.",
+  "turn_id": "01a268ad-69a7-7772-a3ee-6b7e880751b9",
+  "usage_status": "Live snapshot. The final reply and any calls after the sampled event are excluded.",
+  "session_log": "~/.codex/sessions/2026/12/12/rollout-2026-12-12T10-41-19-01a268a9-a94a-73f1-9ce1-dc5154359d59.jsonl",
+  "turn_started_at_utc": "2026-12-12T05:15:24.986Z",
+  "usage_sampled_at_utc": "2026-12-12T05:21:07.812Z",
+  "token_usage": {
+    "total_input_tokens": 1655719,
+    "cached_input_tokens": 1612160,
+    "uncached_input_tokens": 43559,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 14439,
+    "reasoning_output_tokens": 2985,
+    "total_tokens_consumed": 1670158,
+    "estimated_api_cost": null,
+    "cost_note": "This Codex session log provides token usage and no API billing rate or charge."
+  },
+  "project_files_read": 21,
+  "file_read_scope": "Unique project files whose contents were directly inspected. Excludes metadata-only checks, generated HTML inspection by browser or tests, transitive tool reads, temporary files, and instructions supplied in chat.",
+  "files_created": 3,
+  "created_paths": [
+    "stories/consistency-wins-stick.json",
+    "exports/consistency-wins-stick.html",
+    "reports/consistency-wins-stick-usage.json"
+  ],
+  "files_modified": 1,
+  "modified_paths": [
+    "index.html"
+  ],
+  "reused_engines": [
+    "Scene Engine",
+    "Actor Engine",
+    "Character Rig",
+    "Stick renderer",
+    "Motion Engine",
+    "Timeline Engine",
+    "Camera Engine",
+    "Animation Engine",
+    "asset registry and renderer",
+    "standalone player"
+  ],
+  "reused_assets": [
+    "tree-large",
+    "tree-small",
+    "bench",
+    "destination-flag"
+  ],
+  "new_engine_code_lines": 0,
+  "elapsed_execution_seconds_at_report": 372.589,
+  "report_written_at_utc": "2026-12-12T05:21:37.575445+00:00",
+  "validation": [
+    "Standalone generation, showcase regeneration, and npm test passed.",
+    "Offline Chrome verified rendering, jump progression, gait, finishing order and timing, articulated poses, five-second final copy, seek, mute, pause, and replay.",
+    "Chrome listed Rishi as an installed en-IN voice. Audible speech was not assessed."
+  ],
+  "retrieve_final_usage": "After this turn completes, open the session JSONL above and locate the task_started and task_complete events for turn_id. Subtract the last event_msg token_count payload.info.total_token_usage before task_started from the last such snapshot through task_complete. Subtract cached_input_tokens from input_tokens for uncached input. duration_ms on task_complete records final elapsed time."
+}

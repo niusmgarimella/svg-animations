@@ -5,6 +5,18 @@ import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import {testSceneEngine} from './test-scene-engine.mjs';
+import {testActorEngine} from './test-actor-engine.mjs';
+import {testMotionEngine} from './test-motion-engine.mjs';
+import {testTimelineEngine} from './test-timeline-engine.mjs';
+import {testCameraEngine} from './test-camera-engine.mjs';
+import {testAnimationEngine} from './test-animation-engine.mjs';
+import {testCharacterRig} from './test-character-rig.mjs';
+import {testStickCharacter} from './test-stick-character.mjs';
+import {testRoundedCharacter} from './test-rounded-character.mjs';
+import {testAnimationStudio} from './test-animation-studio.mjs';
+import {testProjectShowcase} from './test-project-showcase.mjs';
+import {testInteractionEngine} from './test-interaction-engine.mjs';
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'road-safety-test-'));
 try {
@@ -43,6 +55,30 @@ try {
   new vm.Script(embeddedScript(html));
   assert.match(html, /max="6000"/);
   console.log('PASS appearance scene timing and standalone script');
+  await testSceneEngine(work);
+  console.log('PASS scene engine boundaries, rendering, transitions, seeking, and validation');
+  await testActorEngine(work);
+  console.log('PASS actor state, directional artwork, attachments, and standalone scene integration');
+  await testMotionEngine(work);
+  console.log('PASS motion types, paths, views, conflicts, repetition, jump projection and landing, and standalone seeking');
+  await testTimelineEngine(work);
+  console.log('PASS timeline scheduling, events, transport, synced audio, standalone demo, and existing stories');
+  await testCameraEngine(work);
+  console.log('PASS camera transforms, tracking, constraints, deterministic seeks, overlays, and standalone demos');
+  await testAnimationEngine(work);
+  console.log('PASS animation lifecycle, engine coordination, asset cleanup, audio, transport and capture');
+  await testCharacterRig(work);
+  console.log('PASS character rigs, projections, poses, attachments, scheduling, seeks and standalone rendering');
+  testStickCharacter(work);
+  console.log('PASS Stick renderer, appearance, views, choreography and offline preview');
+  testRoundedCharacter(work);
+  console.log('PASS Rounded renderer, shared motions, expressions, presets, and comparison preview');
+  testInteractionEngine(work);
+  console.log('PASS interaction phases, attachment transforms, constraints, shared poses, vehicle seats and offline demo');
+  await testAnimationStudio(work);
+  console.log('PASS Animation Studio state, shared choreography, screen layers, and standalone export');
+  testProjectShowcase(work);
+  console.log('PASS showcase generation, inventory, local paths, and offline bundle');
 } finally {
   fs.rmSync(work, {recursive: true, force: true});
 }
@@ -229,23 +265,23 @@ async function testRedLight() {
 async function testSvgLibrary() {
   const registry = loadAssetRegistry();
   const groups = {
-    environment: 'house apartment office-building shop hospital school restaurant petrol-station bus-stop tree-large tree-small bush street-light bench dustbin',
+    environment: 'house house-front apartment office-building shop hospital school restaurant petrol-station bus-stop tree-large tree-small bush street-light bench dustbin wooden-ship-frame ship-mast ship-sail wooden-dock ocean-surface display-panel shop-door destination-flag walking-road',
     traffic: 'signal-red signal-yellow signal-green no-parking no-stopping no-entry one-way speed-limit no-horn pedestrian-crossing school-zone parking-sign pickup-area traffic-cone barricade',
     characters: 'man woman elderly-man elderly-woman school-boy school-girl office-worker traffic-police delivery-person friend-waving pedestrian wheelchair-person',
     expressions: 'happy neutral angry frustrated worried shocked sad confused relaxed sleepy',
-    objects: 'mobile-phone helmet seat-belt water-puddle pothole garbage-bag shopping-bag wrist-watch'
+    objects: 'mobile-phone helmet character-glasses character-cap character-backpack character-walking-stick character-sunglasses character-police-cap character-handbag character-book character-umbrella character-briefcase character-wheelchair seat-belt water-puddle pothole garbage-bag shopping-bag wrist-watch wooden-plank hammer wooden-plank-stack ice-cream-cone gold-coin painting-easel paintbrush paint-palette office-desk office-chair desktop-computer salary-envelope savings-jar wall-calendar calendar-page wall-clock office-document canvas-cover'
   };
   const vectors = [...registry.values()].filter(asset=>asset.format==='svg');
-  assert.equal(vectors.length,60);
+  const groundAnchors = {'destination-flag': {x:29,y:194}, 'walking-road': {x:1200,y:7}};
   for(const [category,ids] of Object.entries(groups)){
     assert.deepEqual(vectors.filter(asset=>asset.category===category).map(asset=>asset.id).sort(),ids.split(' ').sort());
   }
   for(const asset of vectors){
-    assert.deepEqual(asset.anchor,{x:asset.width/2,y:asset.height/2});
+    assert.deepEqual(asset.anchor,groundAnchors[asset.id] ?? {x:asset.width/2,y:asset.height/2});
     assert.ok(asset.renderWidth>0 && asset.renderHeight>0);
     assert.ok(['up','fixed'].includes(asset.orientation));
     const markup=svgMarkup(asset,asset.implementation,svgProperties(asset));
-    assert.match(markup,/^<svg[^>]+viewBox="0 0 120 120">.+<\/svg>$/s);
+    assert.match(markup,new RegExp(`^<svg[^>]+viewBox="0 0 ${asset.width} ${asset.height}">.+</svg>$`,'s'));
     assert.doesNotMatch(markup,/<(?:image|script|foreignObject)|\b(?:href|src)=|undefined|NaN/);
   }
   const input='stories/roadside-pickup-svg.json', file=path.join(work,'svg.html');

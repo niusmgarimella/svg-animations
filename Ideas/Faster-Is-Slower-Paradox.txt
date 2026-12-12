@@ -1,0 +1,184 @@
+# Faster-Is-Slower Paradox — Stick Figure Animation
+
+## 1. Objective
+
+Create a 40-second animated short explaining the Faster-Is-Slower Paradox through two characters travelling towards the same destination.
+
+The animation should demonstrate how excessive speed can lead to exhaustion, while a sustainable pace can produce better results.
+
+## 2. Engine Utilization
+
+- Read the existing `ENGINE-CONTEXT.md` and relevant engine documentation.
+- Reuse all applicable existing engines, character definitions, motion presets and SVG assets.
+- Use the existing Motion Engine for walking and running.
+- Use the Character Engine for joint-based stick figures.
+- Use the Camera Engine for tracking and framing.
+- Use the Animation Engine for timeline coordination.
+- Reuse existing interaction, environment and audio capabilities wherever applicable.
+- Do not recreate existing engines.
+- Do not modify core engines unless absolutely necessary.
+- Prefer declarative scene configuration over custom animation logic.
+- Minimize token consumption by avoiding unnecessary project-wide analysis.
+
+## 3. Video Configuration
+
+- Title: The Faster-Is-Slower Paradox
+- Duration: 40 seconds
+- Aspect ratio: 9:16
+- Animation style: Joint-based stick figures
+- Camera perspective: Side view
+- Movement direction: Left to right
+- Voice-over: Calm female English voice
+- Background: Minimal outdoor road
+- Character 1: Red stick figure — aggressive runner
+- Character 2: Blue stick figure — consistent walker
+- Destination: Clearly visible finish flag
+
+## 4. Scene Timeline
+
+### Scene 1 — Introduction (0–5 seconds)
+
+- Display two characters standing at the same starting point.
+- Show the road and destination indicator.
+- Both characters look towards the destination.
+- Display title: "The Faster-Is-Slower Paradox."
+
+Voice-over:
+"Two people started towards the same destination."
+
+### Scene 2 — Aggressive Running (5–12 seconds)
+
+- Red character starts running aggressively.
+- Show coordinated arm and leg movements.
+- Add a slight forward body lean.
+- Blue character begins walking at a comfortable pace.
+- Red character quickly moves ahead.
+- Camera tracks both characters where possible.
+
+Voice-over:
+"One wanted to reach it as quickly as possible."
+
+### Scene 3 — Sustainable Walking (12–18 seconds)
+
+- Blue character continues walking consistently.
+- Maintain natural arm swings and leg movements.
+- Red character remains ahead but begins showing signs of fatigue.
+- Gradually reduce the runner's speed.
+
+Voice-over:
+"The other maintained a comfortable and sustainable pace."
+
+### Scene 4 — Exhaustion (18–25 seconds)
+
+- Red character gradually stops running.
+- Character bends forward with hands resting on knees.
+- Show breathing movements and small sweat droplets.
+- Blue character continues walking without interruption.
+
+Voice-over:
+"But the faster one exhausted his energy and was forced to stop."
+
+### Scene 5 — Overtaking (25–32 seconds)
+
+- Blue character approaches the exhausted runner.
+- Blue character overtakes the red character.
+- Red character attempts to resume movement but struggles.
+- Camera follows the blue character.
+- Maintain consistent walking speed.
+
+Voice-over:
+"The slower one kept moving, without losing momentum."
+
+### Scene 6 — Destination (32–37 seconds)
+
+- Blue character crosses the finish line.
+- Red character remains behind and slowly resumes walking.
+- Blue character raises both hands in celebration.
+- Display a subtle success animation.
+
+Voice-over:
+"And reached the destination first. Sometimes, moving slower is the fastest way forward."
+
+### Scene 7 — Final Message (37–40 seconds)
+
+- Freeze the characters.
+- Slightly dim the background.
+- Display the final message prominently.
+
+"Choose a pace you can sustain, not a speed you cannot maintain."
+
+Voice-over:
+"Choose a pace you can sustain."
+
+## 5. Motion Requirements
+
+- Use existing joint-based skeletons.
+- Walking and running cycles must visually match the character's forward movement.
+- Ensure legs do not appear to walk backwards.
+- Coordinate opposite arm and leg movements.
+- Prevent unnatural foot sliding.
+- Synchronize stride length with movement speed.
+- Maintain ground contact during walking.
+- Use natural transitions between idle, walking, running, exhaustion and celebration.
+- Avoid teleportation, sudden position changes and excessive bouncing.
+- Maintain consistent character proportions throughout the animation.
+
+## 6. Camera Requirements
+
+- Use side-view tracking.
+- Keep both characters visible during important comparison scenes.
+- Avoid abrupt camera movements.
+- Maintain consistent ground alignment.
+- Reveal the destination naturally.
+- Do not allow characters to move outside the visible frame unintentionally.
+
+## 7. Audio Requirements
+
+- Use a calm, natural female English voice-over.
+- Synchronize narration with the scene timeline.
+- Add subtle footsteps for walking and running.
+- Add heavy breathing during exhaustion.
+- Add a subtle success sound at the finish line.
+- Keep background music optional and quieter than narration.
+- Ensure narration does not overlap between scenes.
+- Use existing local audio capabilities where available.
+
+## 8. Technical Requirements
+
+- Generate a standalone HTML animation.
+- Embed all required SVG, CSS, JavaScript and available audio assets.
+- Avoid external CDN dependencies.
+- Support offline playback.
+- Provide Play, Pause, Restart, Seek and Mute controls.
+- Ensure deterministic timeline playback.
+- Ensure seeking and restarting correctly reset character states.
+- Optimize browser rendering.
+- Reuse existing project architecture.
+- Do not introduce unnecessary dependencies.
+
+## 9. Validation
+
+Verify that:
+
+- Total duration is 40 seconds.
+- Both characters start from the same position.
+- Red character initially moves faster.
+- Red character stops because of exhaustion.
+- Blue character overtakes and finishes first.
+- Walking and running directions are visually correct.
+- Character movements are synchronized with narration.
+- The HTML works independently without external dependencies.
+- Existing engine functionality remains unaffected.
+
+## 10. Deliverables
+
+Generate:
+
+- `Faster-Is-Slower-Paradox.html`
+- Scene configuration using the existing project conventions.
+- A concise summary of reused engines.
+- A list of any modified or newly created files.
+- Validation results.
+- Any limitations related to offline voice-over or audio generation.
+
+Do not provide lengthy explanations or duplicate existing engine code. Focus on generating the animation using the existing reusable infrastructure.

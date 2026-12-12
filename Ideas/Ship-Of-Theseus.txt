@@ -1,0 +1,292 @@
+# Ship of Theseus — Animation Implementation
+
+## Objective
+
+Create a 40-second vertical animated short explaining the Ship of Theseus philosophical paradox using the existing Animation Project architecture.
+
+The video must communicate the concept clearly, even when played without audio.
+
+## 1. Project reuse
+
+Read AGENTS.md and the relevant sections of ENGINE-CONTEXT.md.
+
+Use the existing scene-engine template.
+
+Reuse the following implementations:
+
+- Scene Engine
+- Actor Engine
+- Motion Engine
+- Timeline Engine
+- Camera Engine
+- Animation Engine
+- Interaction Engine
+- Character Rig
+- Rounded Character Renderer
+- Asset Loader and Renderer
+- Existing audio and playback systems
+
+Refer to the relevant existing demo story JSON files.
+
+Do not create a separate animation engine or duplicate existing functionality.
+
+Avoid reading unrelated stories, generated HTML files, Base64 assets or entire engine implementations unnecessarily.
+
+## 2. Video configuration
+
+- Title: Ship of Theseus
+- Duration: exactly 40 seconds
+- Resolution: 1080 × 1920
+- Aspect ratio: 9:16
+- Frame rate: 30 FPS
+- Style: clean, minimalist 2D vector animation
+- Primary camera: side view
+- Secondary camera: front-facing character reactions and close-ups
+- Narration: English, preferably Indian English male voice
+- Subtitles: English
+- Output: standalone offline HTML
+
+## Character Animation Requirements — Stick Characters
+
+Use the existing joint-based Stick Character Renderer instead of the Rounded Character Renderer.
+
+Set `rig.renderer` to `stick` for both characters.
+
+Reference `stories/stick-character-demo.json` and the Character Rig and Stick Character sections of ENGINE-CONTEXT.md.
+
+### Character A — Ship Owner
+
+- Blue stick figure.
+- Circular head.
+- Minimal facial expressions.
+- Visible articulated arms and legs.
+- Standing, walking, pointing and thinking poses.
+
+### Character B — Carpenter
+
+- Brown stick figure.
+- Circular head.
+- Optional yellow work cap.
+- Articulated arms and legs.
+- Walking, reaching, bending, carrying and hammering poses.
+
+### Animation Requirements
+
+- Reuse the existing 22-joint skeleton.
+- Use side views for physical interactions.
+- Use front views for character reactions.
+- Synchronize hand positions with wooden plank actors.
+- Use the Interaction Engine for picking up, carrying and placing planks.
+- Reuse existing motion and pose implementations.
+- Use simple, natural movements without excessive animation complexity.
+- Maintain consistent character proportions throughout all six scenes.
+- Keep ships, planks, tools and environments as colored SVG assets.
+- Do not create a new character renderer.
+- Preserve the original 40-second timeline and all other story requirements.
+
+Prioritize existing local engine functionality and minimize newly generated code.
+
+## 4. Reusable assets
+
+Check the asset manifests before implementation.
+
+If unavailable, create and register the following reusable SVG assets:
+
+- wooden-ship-frame
+- wooden-plank
+- ship-mast
+- ship-sail
+- wooden-dock
+- ocean-surface
+- hammer
+- wooden-plank-stack
+
+The wooden-plank asset must support configurable dimensions, color, rotation and weathering.
+
+Use dark brown for original planks and light golden brown for replacement planks.
+
+Construct the visible ship hull using 12 individually addressable plank actors.
+
+Do not create 12 separate SVG implementations. Reuse one configurable plank asset.
+
+Preserve the original plank actor identities throughout the animation.
+
+## 5. Scene choreography
+
+### Scene 1: Original ship — 0 to 5 seconds
+
+Show a wooden ship floating beside a dock.
+
+All 12 hull planks are original dark-brown wood.
+
+The owner stands on the dock and looks proudly at the ship.
+
+Add gentle water movement and subtle ship rocking.
+
+Camera: wide side view with a gentle zoom.
+
+Narration:
+"Imagine a wooden ship called the Ship of Theseus."
+
+### Scene 2: First replacement — 5 to 12 seconds
+
+Highlight one damaged plank.
+
+The carpenter approaches, removes the damaged plank and places it in a storage area.
+
+The carpenter picks up a new plank and installs it in the same position.
+
+Use Interaction Engine attachments and detachments wherever supported.
+
+Ensure the character's hand aligns with the plank during contact.
+
+Display replacement counter: 1/12.
+
+Narration:
+"One day, a damaged plank is replaced. Surely, it is still the same ship."
+
+### Scene 3: Passage of time — 12 to 22 seconds
+
+Show an accelerated passage of time using day and night transitions.
+
+Gradually replace the remaining 11 original planks.
+
+Each removed plank must move to the storage area.
+
+Each new plank must occupy the corresponding original position.
+
+Update the replacement counter from 1/12 to 12/12.
+
+Use reusable timeline groups and existing motion actions.
+
+Avoid excessive camera movement.
+
+Narration:
+"Over the years, every wooden plank is gradually replaced with a new one."
+
+### Scene 4: Completely replaced ship — 22 to 28 seconds
+
+Reveal the ship with all 12 replacement planks.
+
+Show the owner looking thoughtful.
+
+Display:
+
+Original planks: 0/12
+Replacement planks: 12/12
+
+Narration:
+"Not a single original plank remains. Is it still the same ship?"
+
+### Scene 5: Reconstruction — 28 to 35 seconds
+
+Show the carpenter rebuilding a second ship using the 12 discarded original planks.
+
+Use accelerated assembly animation.
+
+Move the existing original plank actors into their corresponding positions in the second ship.
+
+Do not simply recolor or duplicate the first ship's hull.
+
+Reveal both completed ships.
+
+Label the ships:
+
+Ship A — Continuous history, new planks.
+Ship B — Reconstructed, original planks.
+
+Narration:
+"Now imagine rebuilding another ship using all the original planks."
+
+### Scene 6: Final question — 35 to 40 seconds
+
+Show both ships clearly within the vertical viewport.
+
+Use a wide camera framing or vertically arranged comparison if necessary.
+
+The owner looks between the two ships.
+
+Gradually reduce background brightness while keeping both ships visible.
+
+Display the final question:
+
+WHICH IS THE REAL
+SHIP OF THESEUS?
+
+Narration:
+"Which one is the original Ship of Theseus?"
+
+Hold the final composition until exactly 40 seconds.
+
+Do not provide a definitive philosophical answer.
+
+## 6. Animation quality
+
+- Use time-based deterministic animations.
+- Maintain consistent character proportions.
+- Use existing easing and interpolation functions.
+- Avoid floating objects and disconnected hands.
+- Maintain consistent ship dimensions.
+- Keep the plank positions aligned with the hull.
+- Ensure removed planks remain visible in storage until reconstruction.
+- Use subtle ocean movement.
+- Keep captions inside mobile-safe areas.
+- Prevent overlapping narration.
+- Keep background effects below narration volume.
+- Ensure the final comparison is visually understandable.
+
+## 7. Architecture restrictions
+
+- Prefer JSON-driven choreography.
+- Reuse all relevant existing engines.
+- Do not add external libraries.
+- Do not use external APIs.
+- Do not create unnecessary PNG assets.
+- Do not duplicate engine logic inside the story.
+- Do not modify existing engines unless a required behavior is genuinely unsupported.
+- If new behavior is necessary, implement it as a small reusable extension and document it.
+- Preserve all existing stories and exports.
+- Embed required assets using the existing exporter.
+
+## 8. Deliverables
+
+Create:
+
+- stories/ship-of-theseus.json
+- exports/ship-of-theseus.html
+
+Register any new reusable SVG assets in the existing asset registry.
+
+Update relevant documentation only when reusable capabilities or assets are added.
+
+Refresh the project showcase.
+
+## 9. Build and validation
+
+Run:
+
+node generate.mjs stories/ship-of-theseus.json
+
+npm run showcase
+
+npm test
+
+Verify:
+
+- Exactly 40 seconds of playback
+- 1080 × 1920 resolution
+- Correct scene boundaries
+- All 12 original planks are replaced
+- All 12 original planks are reused in the second ship
+- Character interactions are aligned
+- Camera framing is correct
+- Narration and subtitles are synchronized
+- Play, pause, replay and seeking work
+- Direct seeking produces deterministic results
+- Standalone HTML works offline visually
+- No console errors
+- Existing tests continue to pass
+
+Report generated files, reused engines, reused characters, new assets, engine modifications if any, test results and limitations.
+
+Prioritize maximum reuse and minimum token consumption.

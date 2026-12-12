@@ -1,0 +1,564 @@
+{
+  "template": "scene-engine",
+  "title": "A Movement Workshop",
+  "resolution": {"width": 1440, "height": 810},
+  "playback": {"frameRate": 30, "volume": 0.82},
+  "camera": {"minZoom": 1, "maxZoom": 1.5, "bounds": {"minX": 0, "minY": 0, "maxX": 1440, "maxY": 810}},
+  "assets": {"tree": "tree-large", "bench": "bench", "cone": "traffic-cone", "shop": "school"},
+  "actors": [
+    {
+      "id": "round-runner",
+      "x": 240,
+      "y": 420,
+      "scale": 1.72,
+      "view": "front",
+      "rig": {"appearancePreset": "runner", "height": 103},
+      "appearance": {
+        "skin": "#bd8061",
+        "hair": "#432c36",
+        "hairStyle": "bun",
+        "clothing": "#bf6270",
+        "clothingStyle": "sport",
+        "trousers": "#3f526c",
+        "bodyColor": "#36465a",
+        "face": "happy",
+        "shading": true,
+        "blink": false
+      }
+    },
+    {
+      "id": "stick-runner",
+      "x": 775,
+      "y": 420,
+      "scale": 1.72,
+      "view": "front",
+      "rig": {"appearancePreset": "runner", "height": 103, "renderer": "stick"},
+      "appearance": {
+        "skin": "#bd8061",
+        "hair": "#432c36",
+        "hairStyle": "bun",
+        "clothing": "#bf6270",
+        "clothingStyle": "sport",
+        "trousers": "#3f526c",
+        "bodyColor": "#36465a",
+        "face": "happy",
+        "shading": true,
+        "blink": false
+      }
+    },
+    {
+      "id": "teacher",
+      "x": 445,
+      "y": 467,
+      "scale": 1.83,
+      "view": "front-right",
+      "rig": {"appearancePreset": "teacher", "height": 105},
+      "appearance": {
+        "skin": "#cf9673",
+        "hair": "#583a45",
+        "hairStyle": "long",
+        "clothing": "#80689b",
+        "eyeColor": "#3d667d",
+        "shading": true
+      },
+      "expression": "neutral"
+    },
+    {
+      "id": "engineer",
+      "x": 1050,
+      "y": 555,
+      "scale": 1.7,
+      "view": "front-left",
+      "rig": {"appearancePreset": "engineer", "height": 109},
+      "appearance": {"skin": "#aa7657", "hairStyle": "short", "clothing": "#3e7880", "shading": true},
+      "expression": "happy"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "comparison",
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#f6eedb",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#f6eedb"],
+          [0.31, "#cfddc7"],
+          [0.31, "#bdcfb6"],
+          [0.43, "#bdcfb6"],
+          [0.43, "#e4b09b"],
+          [0.56, "#e9b89e"],
+          [0.56, "#fff6dc"],
+          [0.566, "#fff6dc"],
+          [0.566, "#db9d86"],
+          [0.75, "#e6aa93"],
+          [0.75, "#c4d9c5"],
+          [1, "#abc7b1"]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset": "tree", "x": 132, "y": 235, "scale": 2.7},
+            {"asset": "tree", "x": 1288, "y": 229, "scale": 2.9},
+            {"asset": "bench", "x": 720, "y": 305, "scale": 1.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor": "round-runner", "x": 0, "y": 0, "scale": 1},
+            {"actor": "stick-runner", "x": 0, "y": 0, "scale": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#deddef",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#deddef"],
+          [0.34, "#c3c5dd"],
+          [0.34, "#d7d2ed"],
+          [0.64, "#e9dbca"],
+          [0.64, "#cbb7b0"],
+          [1, "#e4cfc1"]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset": "shop", "x": 740, "y": 297, "scale": 1.52},
+            {"asset": "tree", "x": 178, "y": 318, "scale": 2.13},
+            {"asset": "bench", "x": 543, "y": 479, "scale": 2.05},
+            {"asset": "tree", "x": 1242, "y": 311, "scale": 2.0}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [{"actor": "teacher", "x": 0, "y": 0, "scale": 1}, {"actor": "engineer", "x": 0, "y": 0, "scale": 1}]
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "background": {"type": "solid", "color": "#213746"},
+      "layers": [{"zIndex": 0, "elements": [{"asset": "cone", "x": 720, "y": 248, "scale": 4.8}]}]
+    }
+  ],
+  "timeline": {
+    "duration": 39,
+    "actions": [
+      {"id": "open", "type": "scene", "duration": 0, "params": {"scene": "comparison"}},
+      {
+        "id": "title",
+        "type": "text",
+        "duration": 3.1,
+        "params": {"text": "A movement workshop", "x": 720, "y": 98, "size": 58, "color": "#25404a"}
+      },
+      {
+        "id": "rounded-label",
+        "type": "text",
+        "duration": 2.7,
+        "params": {"text": "Rounded", "x": 240, "y": 497, "size": 34, "color": "#284753"}
+      },
+      {
+        "id": "stick-label",
+        "type": "text",
+        "duration": 2.7,
+        "params": {"text": "Stick", "x": 775, "y": 497, "size": 34, "color": "#284753"}
+      },
+      {
+        "id": "matched-choreography",
+        "type": "sequence",
+        "start": 1,
+        "actions": [
+          {
+            "id": "walk-across",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "walk-across-round-runner",
+                "type": "walk",
+                "duration": 2.4,
+                "actor": "round-runner",
+                "params": {"to": [350, 420]}
+              },
+              {
+                "id": "walk-across-stick-runner",
+                "type": "walk",
+                "duration": 2.4,
+                "actor": "stick-runner",
+                "params": {"to": [885, 420]}
+              }
+            ]
+          },
+          {
+            "id": "walk-in-place",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "walk-in-place-round-runner",
+                "type": "walk",
+                "duration": 1.4,
+                "actor": "round-runner",
+                "params": {"rig": {"variant": "walking-in-place"}}
+              },
+              {
+                "id": "walk-in-place-stick-runner",
+                "type": "walk",
+                "duration": 1.4,
+                "actor": "stick-runner",
+                "params": {"rig": {"variant": "walking-in-place"}}
+              }
+            ]
+          },
+          {
+            "id": "run-across",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "run-across-round-runner",
+                "type": "run",
+                "duration": 2,
+                "actor": "round-runner",
+                "params": {"to": [475, 420]}
+              },
+              {
+                "id": "run-across-stick-runner",
+                "type": "run",
+                "duration": 2,
+                "actor": "stick-runner",
+                "params": {"to": [1010, 420]}
+              }
+            ]
+          },
+          {
+            "id": "run-in-place",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "run-in-place-round-runner",
+                "type": "run",
+                "duration": 1.2,
+                "actor": "round-runner",
+                "params": {"rig": {"variant": "running-in-place"}}
+              },
+              {
+                "id": "run-in-place-stick-runner",
+                "type": "run",
+                "duration": 1.2,
+                "actor": "stick-runner",
+                "params": {"rig": {"variant": "running-in-place"}}
+              }
+            ]
+          },
+          {
+            "id": "sprint",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "sprint-round-runner",
+                "type": "run",
+                "duration": 1.5,
+                "actor": "round-runner",
+                "params": {"to": [590, 420], "rig": {"variant": "sprinting"}}
+              },
+              {
+                "id": "sprint-stick-runner",
+                "type": "run",
+                "duration": 1.5,
+                "actor": "stick-runner",
+                "params": {"to": [1125, 420], "rig": {"variant": "sprinting"}}
+              }
+            ]
+          },
+          {
+            "id": "vertical-jump",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "vertical-jump-round-runner",
+                "type": "jump",
+                "duration": 1.7,
+                "actor": "round-runner",
+                "params": {"height": 86, "projection": "side", "landing": {"duration": 0.35}}
+              },
+              {
+                "id": "vertical-jump-stick-runner",
+                "type": "jump",
+                "duration": 1.7,
+                "actor": "stick-runner",
+                "params": {"height": 86, "projection": "side", "landing": {"duration": 0.35}}
+              }
+            ]
+          },
+          {
+            "id": "forward-jump",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "forward-jump-round-runner",
+                "type": "jump",
+                "duration": 2,
+                "actor": "round-runner",
+                "params": {"height": 106, "projection": "side", "landing": {"duration": 0.35}, "displacement": [150, 0]}
+              },
+              {
+                "id": "forward-jump-stick-runner",
+                "type": "jump",
+                "duration": 2,
+                "actor": "stick-runner",
+                "params": {"height": 106, "projection": "side", "landing": {"duration": 0.35}, "displacement": [150, 0]}
+              }
+            ]
+          },
+          {
+            "id": "backward-jump",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "backward-jump-round-runner",
+                "type": "jump",
+                "duration": 1.8,
+                "actor": "round-runner",
+                "params": {
+                  "height": 77,
+                  "projection": "side",
+                  "landing": {"duration": 0.35},
+                  "displacement": [-90, 0],
+                  "rig": {"variant": "jump-backward"}
+                }
+              },
+              {
+                "id": "backward-jump-stick-runner",
+                "type": "jump",
+                "duration": 1.8,
+                "actor": "stick-runner",
+                "params": {
+                  "height": 77,
+                  "projection": "side",
+                  "landing": {"duration": 0.35},
+                  "displacement": [-90, 0],
+                  "rig": {"variant": "jump-backward"}
+                }
+              }
+            ]
+          },
+          {
+            "id": "sit",
+            "type": "parallel",
+            "actions": [
+              {"id": "sit-round-runner", "type": "sit", "duration": 1.35, "actor": "round-runner"},
+              {"id": "sit-stick-runner", "type": "sit", "duration": 1.35, "actor": "stick-runner"}
+            ]
+          },
+          {
+            "id": "stand",
+            "type": "parallel",
+            "actions": [
+              {
+                "id": "stand-round-runner",
+                "type": "stand",
+                "duration": 1.05,
+                "actor": "round-runner",
+                "params": {"final": {"view": "back"}}
+              },
+              {
+                "id": "stand-stick-runner",
+                "type": "stand",
+                "duration": 1.05,
+                "actor": "stick-runner",
+                "params": {"final": {"view": "back"}}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "workshop-scene",
+        "type": "scene",
+        "duration": 0.7,
+        "start": 18.4,
+        "params": {"scene": "workshop", "transition": "crossfade"}
+      },
+      {
+        "id": "workshop-title",
+        "type": "text",
+        "duration": 3.25,
+        "params": {"text": "Expressions and gestures", "x": 720, "y": 98, "size": 58, "color": "#25404a"},
+        "start": 19.1
+      },
+      {
+        "id": "follow-teacher",
+        "type": "camera",
+        "duration": 13.65,
+        "start": 19.15,
+        "params": {"mode": "follow", "target": "teacher", "offset": [70, -48], "blend": 1.75}
+      },
+      {
+        "id": "workshop-zoom",
+        "type": "camera",
+        "duration": 2.0,
+        "start": 19.15,
+        "params": {"mode": "zoom", "to": 1.22, "easing": "ease-in-out"}
+      },
+      {
+        "id": "engineer-walk",
+        "type": "walk",
+        "duration": 3.3,
+        "actor": "engineer",
+        "params": {"to": [815, 555]},
+        "start": 19.4
+      },
+      {
+        "id": "engineer-wave",
+        "type": "wave",
+        "duration": 2.4,
+        "actor": "engineer",
+        "params": {"initial": {"view": "front", "expression": "laughing"}},
+        "start": 27.5
+      },
+      {
+        "id": "gesture-study",
+        "type": "sequence",
+        "start": 19.4,
+        "actions": [
+          {
+            "id": "wave",
+            "type": "wave",
+            "duration": 1.6,
+            "actor": "teacher",
+            "params": {"initial": {"expression": "happy"}}
+          },
+          {
+            "id": "point",
+            "type": "pose",
+            "duration": 1.4,
+            "actor": "teacher",
+            "params": {"to": "pointing", "initial": {"expression": "confused"}, "final": {"expression": "angry"}}
+          },
+          {
+            "id": "bend",
+            "type": "pose",
+            "duration": 1.6,
+            "actor": "teacher",
+            "params": {"to": "bending", "initial": {"view": "right", "expression": "worried"}}
+          },
+          {
+            "id": "kneel",
+            "type": "pose",
+            "duration": 1.5,
+            "actor": "teacher",
+            "params": {"to": "kneeling", "initial": {"expression": "sad"}}
+          },
+          {
+            "id": "crouch",
+            "type": "pose",
+            "duration": 1.3,
+            "actor": "teacher",
+            "params": {"to": "crouching", "initial": {"expression": "scared"}}
+          },
+          {
+            "id": "stand-up",
+            "type": "stand",
+            "duration": 0.9,
+            "actor": "teacher",
+            "params": {"final": {"view": "front-left", "expression": "neutral"}}
+          },
+          {
+            "id": "clap",
+            "type": "pose",
+            "duration": 1.6,
+            "actor": "teacher",
+            "params": {"to": "clapping", "initial": {"expression": "laughing"}}
+          },
+          {
+            "id": "nod",
+            "type": "pose",
+            "duration": 1.2,
+            "actor": "teacher",
+            "params": {"to": "nodding", "initial": {"expression": "happy"}}
+          },
+          {
+            "id": "turn",
+            "type": "pose",
+            "duration": 1.8,
+            "actor": "teacher",
+            "params": {"to": "turning", "initial": {"view": "front"}}
+          },
+          {
+            "id": "fall",
+            "type": "pose",
+            "duration": 1.4,
+            "actor": "teacher",
+            "params": {
+              "to": "falling",
+              "initial": {"expression": "surprised"},
+              "keyframes": [{"at": 0.75, "state": {"expression": "sleeping"}}]
+            }
+          }
+        ]
+      },
+      {
+        "id": "closing",
+        "type": "scene",
+        "duration": 0.7,
+        "start": 34.3,
+        "params": {"scene": "closing", "transition": "crossfade"}
+      },
+      {
+        "id": "end-headline",
+        "type": "text",
+        "duration": 4,
+        "dependsOn": ["closing"],
+        "params": {"text": "Make room to move", "x": 720, "y": 418, "size": 76}
+      },
+      {
+        "id": "end-support",
+        "type": "text",
+        "duration": 4,
+        "dependsOn": ["closing"],
+        "params": {"text": "Warm up and keep the practice area clear", "x": 720, "y": 502, "size": 38, "color": "#e3e9da"}
+      },
+      {
+        "id": "end-banner",
+        "type": "text",
+        "duration": 4,
+        "dependsOn": ["closing"],
+        "params": {"text": "Practice safely", "x": 720, "y": 578, "size": 35, "color": "#223742", "background": "#f5d27a"}
+      }
+    ]
+  },
+  "subtitles": [
+    [0, 2.75, "Same rig. Two character styles."],
+    [2.75, 4.8, "Walk across the floor, then walk in place."],
+    [4.8, 8, "Run across, then run in place."],
+    [8, 9.5, "Sprinting drives the arms and knees harder."],
+    [9.5, 11.2, "Jump up."],
+    [11.2, 13.2, "Jump forward."],
+    [13.2, 15, "Jump backward."],
+    [15, 17.4, "Sit, stand, and turn to show the back view."],
+    [19.4, 22.4, "Wave and point. The book moves with the hand."],
+    [22.4, 26.8, "Bend, kneel, and crouch."],
+    [26.8, 30.5, "Stand, clap, and nod."],
+    [30.5, 32.3, "Watch the pose turn."],
+    [32.3, 34.3, "A controlled fall finishes the sequence."]
+  ],
+  "narration": [
+    [0.3, 2.7, "The same poses drive both character styles."],
+    [9.6, 12.8, "Jump up, then forward."],
+    [19.7, 22.2, "Now try a wave and a point."],
+    [26.9, 30.2, "Stand up, clap, and nod."],
+    [35.3, 38.6, "Warm up and keep the practice area clear."]
+  ]
+}

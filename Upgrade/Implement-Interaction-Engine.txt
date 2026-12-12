@@ -1,0 +1,405 @@
+# Phase 11 — Implement Interaction Engine
+
+Implement a reusable, JSON-driven Interaction Engine in the existing SVG Animation Project.
+
+The objective is to enable characters, vehicles, objects and environmental assets to interact with each other without requiring custom JavaScript choreography for every story.
+
+## 1. Analyze existing architecture
+
+Read the four maintained documentation files and relevant source files:
+
+- Scene Engine
+- Actor Engine
+- Motion Engine
+- Timeline Engine
+- Camera Engine
+- Animation Engine
+- Character Rig
+- Character Pose Library
+- Character Renderer Interface
+- Stick Character Renderer
+- Rounded Character Renderer
+- Existing Classic Character Renderer
+- Asset Registry
+- Asset Renderer
+- Project Showcase Dashboard
+- Story validation and generation logic
+
+Identify existing attachment, pose, motion, transformation and interaction capabilities before implementation.
+
+Reuse existing functionality instead of duplicating it.
+
+Follow the actual project JSON schema and naming conventions.
+
+## 2. Create modules
+
+Create:
+
+- engine/extensions/interaction-engine.js
+- engine/interactions/interaction-registry.js
+- engine/interactions/interaction-anchors.js
+- engine/interactions/interaction-handlers.js
+- engine/interactions/interaction-constraints.js
+
+Adapt the folder structure if existing project conventions provide a better organization.
+
+Keep interaction handlers modular and extensible.
+
+Do not create separate core engines for individual interactions.
+
+## 3. Interaction architecture
+
+The Interaction Engine must coordinate:
+
+- Source actor.
+- Target actor or object.
+- Interaction type.
+- Start time.
+- Duration.
+- Interaction phases.
+- Relative positions.
+- Attachment anchors.
+- Character poses.
+- Object state changes.
+- Completion state.
+
+Support interactions between:
+
+- Character and character.
+- Character and object.
+- Character and vehicle.
+- Character and environment.
+- Object and object.
+- Vehicle and vehicle.
+- Multiple actors and a shared target.
+
+Use a registered interaction-handler architecture.
+
+Do not allow arbitrary JavaScript execution from story JSON.
+
+## 4. Interaction lifecycle
+
+Support interaction phases where applicable:
+
+- Pending.
+- Approaching.
+- Aligning.
+- Reaching.
+- Contact.
+- Engaged.
+- Releasing.
+- Recovering.
+- Completed.
+- Cancelled.
+
+Allow interaction handlers to define only the phases they require.
+
+Support configurable phase durations.
+
+Support completion, cancellation and interruption.
+
+Define deterministic behavior when seeking into the middle of an interaction.
+
+Interaction state must be reproducible from the story configuration and timestamp.
+
+Do not depend on previous rendered frames.
+
+## 5. Interaction anchors
+
+Reuse existing Character Rig attachment anchors.
+
+Support anchors for:
+
+### Characters
+
+- Head.
+- Chest.
+- Back.
+- Left hand.
+- Right hand.
+- Both hands.
+- Waist.
+- Left foot.
+- Right foot.
+
+### Objects
+
+- Center.
+- Top.
+- Bottom.
+- Left.
+- Right.
+- Handle.
+- Grip.
+- Attachment point.
+- Custom named anchor.
+
+### Vehicles
+
+- Driver seat.
+- Passenger seat.
+- Rear seat.
+- Door.
+- Door handle.
+- Steering wheel.
+- Handlebar.
+- Pedal.
+- Footrest.
+- Cargo area.
+- Trunk.
+- Tow point.
+
+### Environment
+
+- Chair seat.
+- Chair backrest.
+- Table surface.
+- Door handle.
+- Doorway.
+- Stair step.
+- Ground contact point.
+- Wall contact point.
+
+Support asset-specific anchor definitions.
+
+Calculate anchor positions using actor position, scale, rotation, view and parent transformations.
+
+Maintain consistent coordinate spaces.
+
+Provide optional anchor visualization for debugging.
+
+Do not assume every existing asset supports every anchor.
+
+## 6. Attachment and detachment system
+
+Implement reusable attachment relationships.
+
+Support:
+
+- Attach object to character.
+- Attach character to vehicle.
+- Attach object to vehicle.
+- Attach object to another object.
+- Detach object.
+- Transfer attachment between actors.
+- Change attachment anchor.
+- Attach multiple objects to an actor.
+
+Support configurable:
+
+- Position offset.
+- Rotation offset.
+- Scale behavior.
+- Visibility inheritance.
+- Rotation inheritance.
+- Parent movement inheritance.
+- Depth ordering.
+
+When detaching, preserve the current world transformation by default.
+
+Prevent circular attachment relationships.
+
+Prevent conflicting ownership of the same object.
+
+Ensure attached objects follow character joint movement.
+
+## 7. Character-to-object interactions
+
+Implement:
+
+- Reach.
+- Grab.
+- Pick up.
+- Hold.
+- Carry.
+- Drop.
+- Put down.
+- Push.
+- Pull.
+- Hand over.
+- Receive.
+- Throw.
+- Catch.
+- Use object.
+- Place object on surface.
+
+Support left-handed, right-handed and two-handed interactions.
+
+For picking up an object, coordinate:
+
+1. Approach target.
+2. Align with target.
+3. Bend or reach.
+4. Establish hand contact.
+5. Attach object.
+6. Return to standing pose.
+
+For carrying an object, preserve the attachment while the character walks, runs or turns.
+
+For putting down an object, coordinate reaching, placement, detachment and recovery.
+
+For throwing and catching, support deterministic scripted trajectories and timed attachment changes.
+
+Do not claim realistic projectile physics until the Physics Engine is implemented.
+
+## 8. Character-to-character interactions
+
+Implement:
+
+- Greet.
+- Wave toward another character.
+- Handshake.
+- High five.
+- Hug.
+- Hand over object.
+- Receive object.
+- Hold hands.
+- Walk together.
+- Assist another character.
+
+Support synchronized poses between participating characters.
+
+Align participants using configurable contact points and relative offsets.
+
+Maintain character identity and appearance.
+
+Support characters of different heights and body proportions.
+
+Prevent unintended position snapping.
+
+Support Stick and Rounded characters using the same interaction definitions.
+
+For Classic characters, use existing supported poses and report unsupported articulated interactions.
+
+## 9. Character-to-vehicle interactions
+
+Implement:
+
+- Approach vehicle.
+- Open vehicle door.
+- Close vehicle door.
+- Enter vehicle.
+- Exit vehicle.
+- Sit in driver seat.
+- Sit in passenger seat.
+- Mount bicycle.
+- Dismount bicycle.
+- Mount motorcycle.
+- Dismount motorcycle.
+- Hold steering wheel.
+- Hold handlebar.
+- Load object into vehicle.
+- Unload object from vehicle.
+
+Support actor visibility changes when entering or exiting vehicles.
+
+Support seat occupancy and seat assignment.
+
+Ensure characters attached to vehicles follow vehicle movement.
+
+Support vehicle-specific seat and door anchors.
+
+Reuse existing vehicle assets.
+
+If a vehicle is a static PNG without independently movable doors or wheels, provide an explicitly documented approximation or use a compatible layered asset.
+
+Do not claim articulated vehicle features for static images.
+
+Keep bicycle pedaling and motorcycle riding poses extensible.
+
+## 10. Character-to-environment interactions
+
+Implement:
+
+- Open door.
+- Close door.
+- Sit on chair.
+- Stand up from chair.
+- Sit on bench.
+- Lean against wall.
+- Place object on table.
+- Pick object from table.
+- Press button.
+- Climb a step.
+
+Use existing registered environmental assets where possible.
+
+Support configurable contact points and object states.
+
+Reuse existing character poses.
+
+Implement only the additional shared poses required for supported interactions.
+
+Avoid creating interaction-specific copies of character renderers.
+
+## 11. Object-to-object and vehicle interactions
+
+Support:
+
+- Attach objects.
+- Detach objects.
+- Stack objects.
+- Place objects inside containers.
+- Load cargo.
+- Unload cargo.
+- Connect vehicles using a tow point.
+- Disconnect vehicles.
+
+Implement deterministic relative positioning and attachment behavior.
+
+Treat towing as coordinated scripted movement in this phase.
+
+Do not implement force-based towing, realistic collisions or rigid-body simulation.
+
+## 12. Multi-actor interactions
+
+Support interactions involving multiple participants.
+
+Examples:
+
+- Two characters carrying a box.
+- Two characters passing an object.
+- Group greeting.
+- One character assisting another.
+- Multiple characters entering a vehicle.
+
+Allow participant roles such as:
+
+- Initiator.
+- Receiver.
+- Holder.
+- Helper.
+- Driver.
+- Passenger.
+
+Coordinate participant positions, poses and timing.
+
+Define attachment ownership clearly when multiple actors share an object.
+
+Validate missing participants and incompatible roles.
+
+## 13. Character pose integration
+
+Reuse the common Character Rig and pose library.
+
+Support interaction-specific pose adjustments for:
+
+- Arm reaching.
+- Elbow bending.
+- Knee bending.
+- Body leaning.
+- Hand alignment.
+- Sitting.
+- Grabbing.
+- Holding.
+- Carrying.
+- Pushing.
+- Pulling.
+
+Implement lightweight two-bone inverse kinematics for arm alignment if required and compatible with the existing rig.
+
+Handle unreachable targets using joint limits, approach adjustments or a documented fallback.
+
+Do not introduce a full-body inverse kinematics system in this phase.
+
+Keep pose

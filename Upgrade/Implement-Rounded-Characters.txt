@@ -1,0 +1,391 @@
+# Phase 9 — Implement Rounded Character Renderer
+
+Implement reusable cartoon-style characters using circles and ellipses, powered by the existing common Character Rig.
+
+## 1. Prerequisite verification
+
+Verify that the following are available and working:
+
+- Common Character Rig.
+- Character pose library.
+- Character presets.
+- Character renderer interface.
+- Stick Character Renderer.
+
+Read the four maintained documentation files and relevant source files.
+
+Reuse the architecture established in Phases 7 and 8.
+
+## 2. Create renderer
+
+Create:
+
+- engine/characters/renderers/rounded.js
+
+Register Rounded as a supported rendering style.
+
+Use Rounded as the default for newly declared rigged characters when no style is specified.
+
+Do not change the default rendering of existing legacy characters.
+
+## 3. Drawing rules
+
+Construct the character body primarily from circles and ellipses:
+
+- Head — circle or ellipse.
+- Neck — ellipse.
+- Chest — ellipse.
+- Torso — ellipse.
+- Pelvis — ellipse.
+- Shoulders — circles.
+- Upper arms — rotated ellipses.
+- Elbows — circles.
+- Lower arms — rotated ellipses.
+- Wrists — circles.
+- Hands — circles or ellipses.
+- Upper legs — rotated ellipses.
+- Knees — circles.
+- Lower legs — rotated ellipses.
+- Ankles — circles.
+- Feet — rotated ellipses.
+
+Use overlapping shapes to create smooth, connected body parts.
+
+Calculate limb positions, lengths and rotations from the evaluated skeleton.
+
+Avoid visible gaps between joints during movement.
+
+Use additional simple shapes for facial details, clothing and accessories when necessary.
+
+## 4. Character appearance
+
+Support configurable:
+
+- Skin colour.
+- Hair colour.
+- Hair style.
+- Eye colour.
+- Clothing colour.
+- Clothing style.
+- Trouser colour.
+- Shoe colour.
+- Head size.
+- Shoulder width.
+- Body width.
+- Limb thickness.
+- Height.
+- Body proportions.
+- Outline colour.
+- Outline thickness.
+
+Support optional shading and highlights while keeping the characters lightweight.
+
+## 5. Character presets
+
+Create reusable appearance presets for:
+
+### General characters
+
+- Man
+- Woman
+- Boy
+- Girl
+- Teenager
+- Elderly man
+- Elderly woman
+
+### Education
+
+- Student
+- Teacher
+
+### Professional
+
+- Doctor
+- Nurse
+- Engineer
+- Office worker
+
+### Public services
+
+- Police officer
+- Traffic police officer
+- Firefighter
+
+### Transportation
+
+- Driver
+- Rider
+- Delivery person
+
+### Sports
+
+- Runner
+- Athlete
+- Cyclist
+
+### Accessibility
+
+- Wheelchair user
+- Person with walking stick
+
+Reuse the common skeleton and body proportion presets.
+
+Implement profession-specific characters through appearance configurations and accessories rather than separate renderer implementations.
+
+Treat wheelchair movement and cycling as specialized interactions; do not claim they are supported merely because their appearance presets exist.
+
+## 6. Facial expressions
+
+Support:
+
+- Neutral
+- Happy
+- Sad
+- Angry
+- Worried
+- Surprised
+- Confused
+- Scared
+- Laughing
+- Crying
+- Sleeping
+
+Allow expressions to change through existing Actor and Timeline Engine actions.
+
+Support deterministic blinking where appropriate.
+
+## 7. Hair styles
+
+Support:
+
+- Bald
+- Short hair
+- Long hair
+- Curly hair
+- Ponytail
+- Bun
+- Grey hair
+
+Maintain consistent appearance across viewing directions.
+
+## 8. Accessories
+
+Support reusable attachments for:
+
+- Glasses
+- Sunglasses
+- Cap
+- Helmet
+- Police cap
+- Backpack
+- Handbag
+- Watch
+- Walking stick
+- Mobile phone
+- Book
+- Umbrella
+- Briefcase
+- Handheld objects
+
+Reuse registered project assets where possible.
+
+Use existing skeleton attachment anchors.
+
+Accessories must follow the relevant body parts during movement.
+
+## 9. Directional views
+
+Support:
+
+- Front
+- Back
+- Left
+- Right
+- Top
+- Front-left
+- Front-right
+- Back-left
+- Back-right
+
+Reuse the common rig projections.
+
+Implement correct:
+
+- Limb visibility.
+- Near-side and far-side ordering.
+- Facial visibility.
+- Hair appearance.
+- Accessory visibility.
+- Clothing appearance.
+
+Do not claim true 3D character rendering.
+
+## 10. Character movements
+
+Reuse all supported common skeletal poses and animation cycles.
+
+Demonstrate:
+
+- Standing.
+- Walking.
+- Walking in place.
+- Running.
+- Running in place.
+- Sprinting.
+- Vertical jumping.
+- Forward jumping.
+- Backward jumping.
+- Sitting.
+- Standing up.
+- Waving.
+- Pointing.
+- Bending.
+- Kneeling.
+- Crouching.
+- Clapping.
+- Nodding.
+- Turning.
+- Falling.
+
+Do not implement separate movement logic for Rounded characters.
+
+The same pose and timestamp should produce equivalent skeletal movement in both Stick and Rounded characters.
+
+## 11. Engine integration
+
+Integrate Rounded characters with all six existing core engines.
+
+Support the existing actor transformations, motion actions, timeline scheduling, camera tracking and animation lifecycle.
+
+Ensure that changing a character from Stick to Rounded does not require changes to its choreography.
+
+Use backward-compatible JSON configuration.
+
+## 12. Character preview
+
+Extend assets/character-preview.html.
+
+Support:
+
+- Stick and Rounded style selection.
+- Existing Classic characters where compatible.
+- Character preset selection.
+- All supported viewing directions.
+- Skin colour.
+- Hair colour.
+- Hair style.
+- Clothing colour.
+- Body proportions.
+- Limb thickness.
+- Expressions.
+- Accessories.
+- Pose selection.
+- Animation playback.
+- Playback speed.
+- Skeleton visibility.
+
+Use the actual production renderers.
+
+Allow side-by-side comparison of Stick and Rounded characters using the same pose.
+
+## 13. Demo animation
+
+Create:
+
+- stories/rounded-character-demo.json
+- exports/rounded-character-demo.html
+
+Demonstrate multiple character presets performing walking, running, jumping, sitting, waving and turning.
+
+Include:
+
+- Front, back and side views.
+- Running in place.
+- Vertical jumping.
+- Forward jumping.
+- Independent elbow and knee movements.
+- Facial expression changes.
+- Accessory movement.
+- Simultaneous character actions.
+- Camera tracking.
+- Scene transitions.
+
+Also demonstrate Stick and Rounded characters performing identical choreography side by side.
+
+## 14. Performance
+
+Keep the renderer lightweight.
+
+Reuse evaluated skeleton coordinates.
+
+Avoid unnecessary per-frame object creation.
+
+Avoid external images for basic body parts.
+
+Do not generate separate SVG or PNG files for every colour, pose or character variation.
+
+Keep all rendering procedural and configurable.
+
+## 15. Testing
+
+Add tests for:
+
+- Renderer registration.
+- Body part rendering.
+- Joint connections.
+- Appearance configuration.
+- Character presets.
+- Body proportions.
+- Expressions.
+- Hair styles.
+- Directional views.
+- Accessories.
+- Motion compatibility.
+- Style switching.
+- Deterministic seeking.
+- Standalone HTML generation.
+- Existing story compatibility.
+
+Run all regression tests.
+
+## 16. Restrictions
+
+- Reuse the existing Character Rig.
+- Reuse the shared pose library.
+- Do not duplicate motion logic.
+- Preserve Stick characters.
+- Preserve existing Classic characters.
+- Do not introduce external runtime dependencies.
+- Do not regenerate existing assets unnecessarily.
+- Keep generated HTML standalone.
+- Avoid unrelated refactoring.
+- Read only relevant project files.
+
+## 17. Documentation
+
+Update all four maintained documentation files.
+
+Document Rounded character architecture, supported presets, appearance properties, views, expressions, accessories, motion compatibility, JSON schema and examples.
+
+## 18. Final report
+
+Provide:
+
+- Files created.
+- Files modified.
+- Supported character presets.
+- Supported movements.
+- Supported expressions.
+- Supported views.
+- Supported accessories.
+- JSON configuration.
+- Test results.
+- Character preview path.
+- Demonstration path.
+- Performance considerations.
+- Known limitations.
+
+Clearly distinguish implemented features from future enhancements.
+
+Complete implementation and run all regression tests.

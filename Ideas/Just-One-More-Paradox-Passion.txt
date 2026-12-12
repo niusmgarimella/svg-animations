@@ -1,0 +1,311 @@
+# Animation — The Dream That Never Started
+
+## 1. Objective
+
+Create a 60-second emotional stick figure animation explaining the Just One More Paradox through a person's career, financial responsibilities and postponed passion.
+
+Every individual decision appears reasonable, but continuously postponing a dream eventually results in a lifetime of missed opportunities.
+
+The message should not discourage employment or financial responsibility. It should encourage people to make time for their passion alongside their responsibilities.
+
+## 2. Technical Requirements
+
+- Duration: Exactly 60 seconds.
+- Resolution: 1080 × 1920.
+- Aspect ratio: 9:16.
+- Style: Joint-based stick figure animation.
+- Output: Self-contained HTML animation.
+- Narration: Female English voice-over.
+- Background music: Soft, emotional instrumental music, if an appropriate licensed local asset is available.
+- Subtitles synchronized with narration.
+- Playback controls: Play, Pause, Restart, Seek and Mute.
+
+## 3. Engine Integration
+
+Read existing project documentation before implementation.
+
+Reuse existing local engines, character definitions, animation presets and SVG assets.
+
+Use the Timeline, Motion, Character, Animation, Camera and Interaction engines wherever applicable.
+
+Do not recreate existing functionality or unnecessarily modify core engines.
+
+## 4. Characters and Assets
+
+Main character:
+
+- Male stick figure.
+- Initially 22 years old.
+- Gradually ages throughout the animation.
+- Passion: Painting.
+- Profession: Office employee.
+
+Required objects:
+
+- Painting canvas and easel.
+- Paintbrush and color palette.
+- Office desk, chair and computer.
+- Salary envelope.
+- Savings jar.
+- House.
+- Car.
+- Calendar.
+- Clock.
+- Retirement certificate.
+
+Represent aging using posture, hair color, walking speed and simple facial expressions.
+
+## 5. Detailed Storyboard and Voice-over
+
+### Scene 1 — The Dream (0–7 seconds)
+
+Visual:
+
+- Introduce a young character happily painting on a canvas.
+- Show colorful artwork.
+- Character imagines becoming a successful artist.
+- Display age: 22.
+
+Female voice-over:
+
+"He had a dream. Painting was his passion. But first, he wanted to become financially stable."
+
+On-screen text: "Age 22 — The Dream"
+
+### Scene 2 — The First Job (7–14 seconds)
+
+Visual:
+
+- Character receives a job offer.
+- Happily accepts the offer.
+- Places the paintbrush beside the unfinished painting.
+- Transition to an office environment.
+- Character works at a computer and receives his first salary.
+
+Female voice-over:
+
+"He took a job and told himself, just a few more years. Then, I'll follow my passion."
+
+On-screen text: "Just a few more years..."
+
+### Scene 3 — The Next Goal (14–22 seconds)
+
+Visual:
+
+- Calendar pages turn rapidly.
+- Character receives salary increments.
+- Savings jar gradually fills.
+- Character purchases a house.
+- Show the unfinished painting gathering dust.
+- Display age: 30.
+
+Female voice-over:
+
+"A few years passed. He wanted a house, some savings, and a little more security. His dream could wait."
+
+On-screen text: "Just one more goal."
+
+### Scene 4 — Growing Responsibilities (22–30 seconds)
+
+Visual:
+
+- Character continues working.
+- Introduce family responsibilities, bills and monthly payments.
+- Character purchases a car.
+- Office workload increases.
+- Character looks at his painting but returns to work.
+- Display age: 40.
+
+Female voice-over:
+
+"Then came responsibilities, bills, and new commitments. Every reason to postpone his dream seemed perfectly reasonable."
+
+On-screen text: "Just one more responsibility."
+
+### Scene 5 — Almost Settled (30–38 seconds)
+
+Visual:
+
+- Character receives a promotion.
+- Show a bigger office desk.
+- Character appears successful but tired.
+- Calendar pages continue turning.
+- Hair gradually becomes grey.
+- Character looks at the unused paintbrush.
+- Display age: 50.
+
+Female voice-over:
+
+"He earned more, achieved more, and kept waiting for the perfect moment. Just one more promotion. Just one more year."
+
+On-screen text: "Almost settled..."
+
+### Scene 6 — Finally Retired (38–46 seconds)
+
+Visual:
+
+- Character receives a retirement certificate.
+- Colleagues wave goodbye.
+- Character returns home.
+- Walks slowly towards the old painting canvas.
+- Removes the dusty cover.
+- Display age: 65.
+
+Female voice-over:
+
+"Finally, he retired. He had the time and the financial security he had always wanted."
+
+On-screen text: "Finally, I have time."
+
+### Scene 7 — The Realization (46–53 seconds)
+
+Visual:
+
+- Character picks up the old paintbrush.
+- Looks at the unfinished painting.
+- Show a transparent silhouette of his younger self painting happily.
+- Character begins painting again.
+- His expression shows both happiness and regret.
+- Camera slowly zooms in.
+
+Female voice-over:
+
+"He could still follow his passion. But he could never recover the years he had spent waiting."
+
+On-screen text: "Money saved. Time lost."
+
+### Scene 8 — The Message (53–60 seconds)
+
+Visual:
+
+- Create a split-screen comparison.
+- Left side: Character continuously postponing his passion.
+- Right side: Younger character working during the day and painting during the evening.
+- Fade into the final title.
+
+Female voice-over:
+
+"That's the Just One More Paradox. Build your future, but don't postpone your life. Start today, even if it's small."
+
+Final title:
+
+"THE JUST ONE MORE PARADOX"
+
+Closing message:
+
+"Don't wait to live the life you're working for."
+
+## 6. Voice-over Requirements
+
+Use a natural adult female English voice.
+
+Voice characteristics:
+
+- Warm.
+- Calm.
+- Reflective.
+- Emotionally expressive.
+- Natural pronunciation.
+- Approximately 140–150 words per minute, adjusted for each scene.
+
+Emotional progression:
+
+- Beginning: Hopeful.
+- Career progression: Positive and neutral.
+- Repeated postponement: Increasingly reflective.
+- Retirement: Bittersweet.
+- Ending: Encouraging.
+
+Inspect existing local audio and narration capabilities.
+
+Prefer generating a fixed narration audio track using an available, authorized TTS provider.
+
+Synchronize narration, subtitles and animation with the master timeline.
+
+If prerecorded audio generation is unavailable, use browser SpeechSynthesis as a preview fallback.
+
+Do not assume a female voice is available on every device. Provide a voice selector when necessary.
+
+Clearly report if the fallback cannot support deterministic audio rendering or video export.
+
+Do not introduce paid API dependencies without approval.
+
+## 7. Visual Storytelling
+
+Use gradual visual changes to communicate the passage of time.
+
+Age progression:
+
+- 22: Energetic and enthusiastic.
+- 30: Ambitious and optimistic.
+- 40: Busy and responsible.
+- 50: Successful but exhausted.
+- 65: Older and reflective.
+
+Use the unfinished painting as a recurring visual symbol throughout the animation.
+
+As time passes:
+
+- Dust accumulates on the canvas.
+- Calendar pages turn.
+- Financial assets increase.
+- Character posture changes.
+- Hair gradually becomes grey.
+
+Do not portray retirement or old age as the end of creative possibilities.
+
+## 8. Color and Camera Direction
+
+Use a minimalistic background and simple SVG objects.
+
+Color progression:
+
+- Passion scenes: Warm and colorful.
+- Office scenes: Neutral and muted.
+- Repetitive work scenes: Gradually desaturated.
+- Retirement scene: Soft and reflective.
+- Final message: Warm and hopeful.
+
+Use gentle camera movements, scene transitions and selective zooming.
+
+Avoid unnecessary visual complexity.
+
+## 9. Performance Requirements
+
+- Maximize existing local engine usage.
+- Reuse character skeletons and animation presets.
+- Prefer declarative timeline configurations.
+- Avoid duplicate SVG definitions.
+- Avoid unnecessary per-frame calculations.
+- Synchronize animation and audio with a single master playback clock.
+- Ensure seeking restores the correct character age, environment, object state and subtitle.
+- Pause and resume narration together with animation.
+- Do not introduce unnecessary dependencies.
+
+## 10. Deliverables
+
+Create the following animation using existing project conventions:
+
+`Just-One-More-Paradox-Passion.html`
+
+Create supporting narration or scene configuration files only when necessary.
+
+Bundle dependencies into the final HTML wherever practical.
+
+## 11. Acceptance Criteria
+
+- Exactly 60 seconds of animation.
+- Correct 9:16 aspect ratio.
+- Female voice-over when a supported voice is available.
+- Synchronized narration and subtitles.
+- Five recognizable character age stages.
+- Clear progression of financial achievements.
+- Recurring unfinished painting.
+- Emotionally meaningful retirement scene.
+- Clear explanation of the paradox.
+- Positive and practical closing message.
+- Working playback controls.
+- No console errors.
+- Maximum reuse of existing engines.
+
+After implementation, report engines reused, assets reused, new files, modified files, audio implementation, limitations and validation results.

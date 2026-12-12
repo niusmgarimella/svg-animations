@@ -1,0 +1,141 @@
+{
+  "template": "scene-engine",
+  "title": "Ready for Race Day",
+  "resolution": {"width": 1440, "height": 810},
+  "playback": {"frameRate": 30, "volume": 0.78},
+  "voice": {"lang": "en-IN", "gender": "male"},
+  "camera": {
+    "minZoom": 1, "maxZoom": 2.1,
+    "bounds": {"minX": 0, "minY": 0, "maxX": 1440, "maxY": 810}
+  },
+  "assets": {
+    "tree": "tree-large", "bench": "bench", "cone": "traffic-cone", "course-car": "car-blue",
+    "hurdle": {"id": "barricade", "config": {"color": "#eeb856"}}
+  },
+  "actors": [
+    {"id": "leela", "asset": "woman", "x": 265, "y": 378, "view": "right", "scale": 4.1,
+      "appearance": {"clothing": "#eb7965", "skin": "#ba805d", "hair": "#352641"}},
+    {"id": "dev", "asset": "man", "x": 535, "y": 518, "view": "right", "scale": 4,
+      "appearance": {"clothing": "#63b9c2", "skin": "#a66d50", "hair": "#342a31"}}
+  ],
+  "scenes": [
+    {
+      "id": "warm-up",
+      "background": {"type": "linear-gradient", "space": "world", "matte": "#18343b", "from": [0, 0], "to": [0, 1],
+        "stops": [[0, "#1a3e49"], [0.34, "#315f57"], [0.34, "#674b54"], [0.56, "#755158"], [0.56, "#d7ab85"], [0.565, "#d7ab85"], [0.565, "#69474d"], [0.75, "#69474d"], [0.75, "#213a42"], [1, "#172d36"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 129, "y": 179, "scale": 2.9},
+          {"asset": "tree", "x": 1295, "y": 163, "scale": 2.55},
+          {"asset": "bench", "x": 720, "y": 226, "scale": 2},
+          {"asset": "course-car", "x": 1087, "y": 147, "scale": 0.75, "rotation": 1.5707963267948966},
+          {"asset": "cone", "x": 581, "y": 284, "scale": 1.4},
+          {"asset": "cone", "x": 581, "y": 595, "scale": 1.4}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "leela", "x": 0, "y": 0}, {"actor": "dev", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "race",
+      "camera": {"x": 720, "y": 405, "zoom": 1},
+      "background": {"type": "linear-gradient", "space": "world", "matte": "#18343b", "from": [0, 0], "to": [0, 1],
+        "stops": [[0, "#1a3e49"], [0.34, "#315f57"], [0.34, "#674b54"], [0.56, "#755158"], [0.56, "#d7ab85"], [0.565, "#d7ab85"], [0.565, "#69474d"], [0.75, "#69474d"], [0.75, "#213a42"], [1, "#172d36"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [
+          {"asset": "tree", "x": 129, "y": 179, "scale": 2.9},
+          {"asset": "tree", "x": 1295, "y": 163, "scale": 2.55},
+          {"asset": "bench", "x": 720, "y": 226, "scale": 2},
+          {"asset": "course-car", "x": 1087, "y": 147, "scale": 0.75, "rotation": 1.5707963267948966},
+          {"asset": "hurdle", "x": 944, "y": 413, "scale": 1.28},
+          {"asset": "cone", "x": 1195, "y": 284, "scale": 1.4},
+          {"asset": "cone", "x": 1195, "y": 595, "scale": 1.4}
+        ]},
+        {"zIndex": 1, "elements": [{"actor": "leela", "x": 0, "y": 0}, {"actor": "dev", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "end-card",
+      "camera": {"zoom": 1},
+      "background": {"type": "solid", "color": "#142533"},
+      "layers": [{"zIndex": 0, "elements": [{"asset": "cone", "x": 720, "y": 247, "scale": 4.5}]}]
+    }
+  ],
+  "timeline": {
+    "duration": 24,
+    "actions": [
+      {"id": "open", "type": "scene", "duration": 0, "params": {"scene": "warm-up"}},
+      {"id": "race-title", "type": "text", "duration": 3.8, "params": {"text": "Ready for race day", "x": 720, "y": 101, "size": 66}},
+      {"id": "start-marker", "type": "text", "duration": 7.4, "params": {"text": "START", "space": "world", "x": 586, "y": 311, "size": 21, "color": "#ffe7a7"}},
+      {"id": "music", "type": "music", "duration": 24, "params": {"notes": [48, null, 55, 60, 52, null, 55, 57, 48, null, 55, 60, 53, 55, 57, null], "beat": 0.44, "volume": 0.06}},
+      {"id": "prepare-for-race", "type": "sequence", "start": 1.2, "actions": [
+        {"id": "walk-to-start", "type": "parallel", "actions": [
+          {"id": "leela-walks", "type": "walk", "actor": "leela", "duration": 2.6, "params": {"to": [535, 378]}},
+          {"id": "warmup-camera", "type": "camera", "duration": 2.6, "params": {"mode": "follow", "target": "leela", "offset": [45, 40], "easing": "ease-in-out", "blend": 1.15}},
+          {"id": "warmup-zoom", "type": "camera", "duration": 2.6, "params": {"mode": "zoom", "to": 1.6, "easing": "ease-in-out"}}
+        ]},
+        {"id": "warmup-in-place", "type": "parallel", "actions": [
+          {"id": "leela-runs-in-place", "type": "run", "actor": "leela", "duration": 1.6, "params": {"to": [535, 378], "rate": 5}},
+          {"id": "warmup-label", "type": "text", "duration": 1.6, "params": {"text": "Warm up", "x": 720, "y": 100, "size": 56}}
+        ]},
+        {"id": "leela-hops", "type": "jump", "actor": "leela", "duration": 1.8,
+          "params": {"projection": "side", "height": 108, "landing": {"duration": 0.30}, "final": {"pose": "standing"}}}
+      ]},
+      {"id": "start-race-scene", "type": "scene", "dependsOn": ["prepare-for-race"], "delay": 0.2, "duration": 0.6,
+        "params": {"scene": "race", "transition": "crossfade"}},
+      {"id": "mark-finish", "type": "text", "start": 7.4, "duration": 11.6,
+        "params": {"text": "FINISH", "space": "world", "x": 1196, "y": 310, "size": 24, "color": "#ffe7a7"}},
+      {"id": "start-cue", "type": "sound", "dependsOn": ["start-race-scene"], "duration": 0.35, "params": {"effect": "ding"}},
+      {"id": "dev-runs", "type": "run", "actor": "dev", "dependsOn": ["start-race-scene"], "duration": 9.2,
+        "params": {"to": [1205, 518], "rate": 4.6}},
+      {"id": "race-camera", "type": "camera", "dependsOn": ["start-race-scene"], "duration": 8.5,
+        "params": {"mode": "follow", "target": "leela", "lookAhead": 55, "offset": [13, 28], "blend": 1.1, "smoothing": 0.16}},
+      {"id": "race-zoom", "type": "camera", "dependsOn": ["start-race-scene"], "duration": 2.4,
+        "params": {"mode": "zoom", "to": 1.54, "easing": "ease-in-out"}},
+      {"id": "leela-races", "type": "sequence", "dependsOn": ["start-race-scene"], "actions": [
+        {"id": "approach-hurdle", "type": "run", "actor": "leela", "duration": 3.2, "params": {"to": [825, 378], "rate": 5}},
+        {"id": "clear-hurdle", "type": "parallel", "actions": [
+          {"id": "leela-jumps-forward", "type": "jump", "actor": "leela", "duration": 2.3,
+            "params": {"projection": "side", "height": 143, "displacement": [244, 0], "takeoffPose": "stride-right",
+              "landingPose": "stride-left", "landing": {"duration": 0.4, "squash": 0.29}, "final": {"pose": "standing"}}},
+          {"id": "landing-cue", "type": "sound", "start": 1.9, "duration": 0.4, "params": {"effect": "kick"}},
+          {"id": "landing-shake", "type": "camera", "start": 1.9, "duration": 0.4,
+            "params": {"mode": "shake", "amount": [5, 12], "rotation": 0.012, "frequency": 8, "seed": 17}}
+        ]},
+        {"id": "leela-finishes", "type": "run", "actor": "leela", "duration": 3,
+          "params": {"to": [1232, 378], "rate": 4.5}}
+      ]},
+      {"id": "sweep-the-finish", "type": "camera", "dependsOn": ["leela-races"], "duration": 2,
+        "params": {"mode": "pan", "to": [1100, 450], "easing": "ease-in-out"}},
+      {"id": "ease-out-finish", "type": "camera", "dependsOn": ["leela-races"], "duration": 2,
+        "params": {"mode": "zoom", "to": 1.33, "easing": "ease-in-out"}},
+      {"id": "finish-cue", "type": "sound", "dependsOn": ["leela-races"], "duration": 0.8, "params": {"effect": "ding"}},
+      {"id": "closing-scene", "type": "scene", "dependsOn": ["sweep-the-finish"], "delay": 0.5, "duration": 0.6,
+        "params": {"scene": "end-card", "transition": "crossfade"}},
+      {"id": "end-headline", "type": "text", "dependsOn": ["closing-scene"], "duration": 4.4,
+        "params": {"text": "Make every practice count", "x": 720, "y": 414, "size": 73}},
+      {"id": "end-warning", "type": "text", "dependsOn": ["closing-scene"], "duration": 4.4,
+        "params": {"text": "Keep the track clear", "x": 720, "y": 493, "size": 35, "color": "#ff9189"}},
+      {"id": "end-banner", "type": "text", "dependsOn": ["closing-scene"], "duration": 4.4,
+        "params": {"text": "Warm up. Run your own race.", "x": 720, "y": 559, "size": 36, "background": "#ffd56f", "color": "#152630"}},
+      {"id": "end-tag", "type": "text", "dependsOn": ["closing-scene"], "duration": 4.4,
+        "params": {"text": "#RaceDay", "x": 720, "y": 624, "size": 25, "color": "#d3dce3"}}
+    ]
+  },
+  "narration": [
+    [1.35, 3.7, "Leela walks to the start."],
+    [4.0, 7.05, "Quick steps and a hop warm her up."],
+    [8.3, 10.85, "Leela and Dev are off."],
+    [11.25, 13.45, "Leela clears the hurdle."],
+    [15.15, 18.5, "Both runners push for the finish."],
+    [19.8, 23.2, "Warm up and run your own race."]
+  ],
+  "subtitles": [
+    [0, 1.2, "Race day at the practice track."],
+    [1.2, 3.8, "Leela walks to the start."],
+    [3.8, 5.4, "Quick steps on the spot."],
+    [5.4, 7.2, "A small jump warms her up."],
+    [8, 11.2, "Leela and Dev are off."],
+    [11.2, 13.5, "Leela clears the hurdle."],
+    [13.5, 18.5, "Both runners push for the finish."]
+  ]
+}

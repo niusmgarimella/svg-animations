@@ -1,0 +1,193 @@
+# Phase 7 — Implement Common Character Rig
+
+Implement a reusable articulated 2D character skeleton in the existing SVG Animation Project.
+
+## 1. Analyze existing architecture
+
+Read the four maintained documentation files and relevant source files, particularly:
+
+- Actor Engine
+- Motion Engine
+- Timeline Engine
+- Animation Engine
+- Asset Registry
+- Existing SVG character implementations
+
+Reuse existing functionality and preserve backward compatibility.
+
+## 2. Create modules
+
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+- engine/characters/character-presets.js
+- engine/characters/character-renderer.js
+
+Adapt module names to existing project conventions if necessary.
+
+## 3. Common skeleton
+
+Implement a hierarchical skeleton containing:
+
+- Root
+- Pelvis
+- Spine
+- Chest
+- Neck
+- Head
+- Left and right shoulders
+- Left and right elbows
+- Left and right wrists
+- Left and right hands
+- Left and right hips
+- Left and right knees
+- Left and right ankles
+- Left and right feet
+
+Support:
+
+- Independent joint rotations.
+- Parent-child transformations.
+- Forward kinematics.
+- Configurable limb lengths.
+- Configurable body proportions.
+- Joint rotation constraints.
+- Body lean.
+- Head rotation.
+- Attachment anchors.
+- Ground contact.
+- Smooth pose interpolation.
+
+Keep skeletal calculations completely independent of visual rendering.
+
+## 4. Character views
+
+Support skeletal configurations for:
+
+- Front
+- Back
+- Left
+- Right
+- Top
+- Front-left
+- Front-right
+- Back-left
+- Back-right
+
+Define view-specific joint projection, visibility and depth ordering.
+
+Maintain consistent character identity across views.
+
+Do not simulate side views solely by compressing the front view.
+
+## 5. Character presets
+
+Create reusable body proportion presets for:
+
+- Adult man
+- Adult woman
+- Boy
+- Girl
+- Teenager
+- Elderly man
+- Elderly woman
+- Slim body
+- Average body
+- Broad body
+- Athletic body
+
+Presets should configure the same common skeleton rather than duplicate skeleton implementations.
+
+## 6. Pose library
+
+Implement reusable skeletal poses and animation cycles for:
+
+- Standing
+- Walking
+- Walking in place
+- Running
+- Running in place
+- Sprinting
+- Vertical jumping
+- Forward jumping
+- Backward jumping
+- Sitting
+- Standing up
+- Waving
+- Pointing
+- Bending
+- Kneeling
+- Crouching
+- Clapping
+- Nodding
+- Shaking head
+- Turning
+- Falling
+
+Support configurable:
+
+- Movement speed
+- Stride length
+- Arm swing
+- Knee bending
+- Elbow bending
+- Body lean
+- Cycle duration
+- Takeoff pose
+- Landing pose
+- Landing recovery
+
+Separate skeletal movement from actor world-position movement.
+
+Keep the architecture extensible for future dancing, climbing, swimming, cycling, carrying, pushing, pulling and throwing actions.
+
+## 7. Attachment system
+
+Provide reusable attachment anchors for:
+
+- Head
+- Neck
+- Chest
+- Back
+- Left hand
+- Right hand
+- Waist
+- Left foot
+- Right foot
+
+Attachments must follow the corresponding joint transformations.
+
+## 8. Engine integration
+
+Integrate the common skeleton with the existing:
+
+- Actor Engine for character state.
+- Motion Engine for joint animation.
+- Timeline Engine for action scheduling.
+- Animation Engine for orchestration.
+- Camera Engine for actor framing.
+
+Reuse the existing playback clock.
+
+Ensure deterministic joint evaluation for any timestamp.
+
+Support forward seeking, backward seeking, replay and direct frame rendering.
+
+Do not duplicate existing motion actions.
+
+## 9. Renderer interface
+
+Define a common character renderer interface that accepts:
+
+- Evaluated skeleton.
+- Character appearance.
+- Character proportions.
+- Character view.
+- Joint visibility.
+- Depth ordering.
+- Attachments.
+
+The interface must support future Stick, Rounded and Classic renderers.
+
+Do not implement production Stick or Rounded renderers in this phase.
+
+Preserve
