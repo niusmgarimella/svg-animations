@@ -10,7 +10,7 @@ const studioMotionChoices = [
 ];
 
 function animationStudio({el, button, field, input, select, status, copyText, announce, cleanups, registry, profiles}) {
-  const storageKey = 'animation-studio-story-v1';
+  const storageKey = studioStorageKey;
   const demo = SHOWCASE.stories.find(entry => entry.id === 'animation-studio-demo').story;
   const motionDemo = SHOWCASE.stories.find(entry => entry.id === 'studio-motion-integration-demo')?.story;
   const transitionDemo = SHOWCASE.stories.find(entry => entry.id === 'motion-transition-demo')?.story;
@@ -278,7 +278,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   function drawLeft() {
     const story = get(), scene = activeScene(story);
     const layout = story.resolution;
-    const stock = Object.entries(SHOWCASE.assets).map(([id, value]) => [id, titleCase(id) + ' · ' + value.group]);
+    const stock = Object.entries(SHOWCASE.assets).map(([id, value]) => [id, (value.name ?? titleCase(id)) + ' · ' + value.group]);
     let chosenStock = 'tree-small';
     const add = select(studioMotionChoices, 'walk');
     add.setAttribute('aria-label', 'Action to add');
@@ -1242,6 +1242,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       button('Download story JSON', () => report(download))),
     el('p', {}, 'Save the downloaded story in the project’s stories folder. From the project root, run the production exporter.'),
     command, button('Copy export command', () => copyText(command.textContent)),
+    el('a', {href: '#video-export', className: 'button'}, 'Video Export settings'),
     el('details', {}, el('summary', {}, 'Live story JSON'), jsonView));
   exportBox.ontoggle = () => {
     command.textContent = 'node generate.mjs stories/' + exportName() + '.json';

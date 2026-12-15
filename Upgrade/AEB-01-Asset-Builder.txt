@@ -1,0 +1,353 @@
+# AEB-01 — Asset Builder Implementation
+
+## 1. Objective
+
+Implement a reusable, local Asset Builder within the existing SVG Animation Project.
+
+The Asset Builder must allow users to browse, import, configure, preview and register SVG and PNG assets without requiring AI for routine asset management.
+
+Extend the existing project architecture. Do not create a separate application or duplicate existing engine functionality.
+
+## 2. Existing project analysis
+
+Before implementation, read:
+
+- `AGENTS.md`
+- `ENGINE-CONTEXT.md`
+- `STORY-GENERATION-CONTEXT.md`
+- `docs/ASSET-REFERENCE.md`
+- `docs/STUDIO-REFERENCE.md`
+- `assets/manifest.json`
+- `assets/vehicles/manifest.json`
+- `engine/asset-registry.mjs`
+- `engine/asset-loader.js`
+- `engine/asset-renderer.js`
+- `scripts/generate-asset-preview.mjs`
+- `scripts/generate-project-showcase.mjs`
+
+Inspect the relevant showcase implementation and existing tests.
+
+Reuse existing asset registration, validation, rendering, caching and preview functionality wherever possible.
+
+Avoid loading unrelated stories, generated HTML files or motion engine implementations.
+
+## 3. Architecture requirements
+
+Integrate Asset Builder into the existing root-level project showcase.
+
+Provide a dedicated navigation entry:
+
+`index.html#asset-builder`
+
+Suggested new files:
+
+```text
+assets/
+  custom/
+    svg/
+    png/
+
+scripts/
+  showcase/
+    asset-builder.js
+    asset-builder-model.js
+    asset-builder.css
+
+docs/
+  ASSET-BUILDER-REFERENCE.md
+```
+
+Adapt these filenames to existing architectural conventions where necessary.
+
+Do not introduce a new frontend framework.
+
+Use existing JavaScript, HTML, CSS, Canvas and SVG capabilities.
+
+## 4. Asset Builder interface
+
+Create a professional three-panel editor.
+
+### Left panel — Asset Library
+
+Provide:
+
+- Search by asset name and ID.
+- Category filters.
+- Asset type filters: SVG and PNG.
+- Built-in and custom asset filters.
+- Asset thumbnails.
+- Import Asset control.
+- Selection of existing registered assets.
+
+Suggested categories:
+
+- Characters
+- Vehicles
+- Buildings
+- Nature
+- Furniture
+- Roads
+- Traffic
+- Food
+- Objects
+- Backgrounds
+- Custom
+
+Derive existing categories from the asset registry rather than replacing them.
+
+### Center panel — Asset Preview
+
+Provide:
+
+- Canvas or SVG preview using the existing rendering pipeline.
+- Zoom in and zoom out.
+- Fit to viewport.
+- Reset preview.
+- Grid visibility.
+- Transparent background preview.
+- Light and dark preview backgrounds.
+- Asset bounding box.
+- Anchor point visualization.
+- Asset rotation and scaling controls.
+- Native orientation visualization.
+
+Preview changes must update locally without AI requests.
+
+### Right panel — Asset Properties
+
+Provide editable properties where supported:
+
+- Asset ID.
+- Display name.
+- Category.
+- Description.
+- Asset type.
+- Native width and height.
+- Recommended render dimensions.
+- Default scale where supported.
+- Native orientation.
+- Default anchor.
+- Named interaction anchors.
+- Supported configurable colors.
+- Existing asset-specific configuration properties.
+
+Clearly distinguish editable properties from read-only metadata.
+
+Do not introduce unsupported manifest properties without an explicit compatibility design.
+
+## 5. SVG import
+
+Allow users to select an existing local SVG file.
+
+Requirements:
+
+- Validate that the selected file is valid SVG.
+- Read its width, height and viewBox.
+- Allow manual dimensions when they cannot be determined reliably.
+- Preserve vector quality.
+- Display a preview before registration.
+- Support transparent backgrounds.
+- Generate a unique asset ID.
+- Allow category selection.
+- Allow anchor configuration.
+- Support static SVG artwork initially.
+
+Reject unsafe SVG content, including executable scripts, event handlers, unsafe external references and unsupported active content.
+
+Do not execute imported SVG as application code.
+
+Existing configurable SVG templates must continue to work unchanged.
+
+Do not automatically convert arbitrary SVG files into configurable JavaScript templates.
+
+## 6. PNG import
+
+Allow users to select an existing local PNG file.
+
+Requirements:
+
+- Validate the file format.
+- Read image dimensions.
+- Preserve transparency.
+- Display a preview.
+- Allow asset ID and category selection.
+- Allow recommended render dimensions.
+- Allow native orientation selection.
+- Allow anchor configuration.
+- Preserve the original image quality.
+
+Use the existing PNG asset pipeline.
+
+## 7. Asset anchor editor
+
+Implement a visual anchor editor.
+
+Users should be able to:
+
+- View the default anchor.
+- Move the default anchor using pointer controls.
+- Add named anchors.
+- Rename named anchors.
+- Edit anchor coordinates numerically.
+- Remove custom named anchors.
+- Reset anchor positions.
+
+Suggested anchor presets:
+
+- Center
+- Top center
+- Bottom center
+- Left center
+- Right center
+- Grip
+- Seat
+- Attachment
+
+Use the coordinate conventions already supported by the asset and interaction engines.
+
+Convert between preview coordinates and native asset coordinates correctly.
+
+Do not change existing interaction engine behavior.
+
+## 8. Asset configuration
+
+For existing configurable SVG assets, expose the configuration properties supported by their manifest definitions.
+
+Use appropriate controls:
+
+- Color picker for colors.
+- Numeric input for dimensions.
+- Slider for bounded numeric properties.
+- Dropdown for enumerated values.
+- Checkbox for Boolean properties.
+
+Validate values against existing supported configuration rules.
+
+Do not expose arbitrary configuration properties that the renderer cannot interpret.
+
+Allow users to reset configurations to their defaults.
+
+Preserve built-in assets. Saving a customized variant must not silently overwrite its original definition.
+
+## 9. Local persistence and asset registration
+
+The existing showcase runs locally from `index.html`.
+
+Browser JavaScript cannot reliably write directly into the project filesystem across all supported browsers.
+
+Implement a dependency-free, local-first persistence approach.
+
+### Required workflow
+
+1. User imports or configures an asset.
+2. Asset Builder validates the asset.
+3. User previews the asset.
+4. Asset Builder prepares a registration package.
+5. User downloads the artwork and registration metadata.
+6. A local Node.js registration utility installs the asset into the project.
+7. The existing registry and showcase recognize the registered asset after regeneration.
+
+Suggested command:
+
+```sh
+node scripts/register-asset.mjs <registration-package>
+```
+
+The exact package format and command arguments may follow existing project conventions.
+
+The registration utility must:
+
+- Validate asset metadata.
+- Validate the supplied artwork.
+- Prevent path traversal.
+- Detect duplicate IDs.
+- Prevent accidental file overwrites.
+- Preserve existing manifest entries.
+- Write artwork into the appropriate custom asset directory.
+- Update the existing manifest using its supported schema.
+- Avoid leaving partial registrations after failures.
+- Report the registered asset ID and file path.
+
+Support static imported SVG assets through a minimal, backward-compatible extension to the existing asset pipeline if required.
+
+Do not introduce a parallel asset registry.
+
+Browser storage may be used for temporary drafts, but it must not be treated as permanent project asset registration.
+
+Do not introduce a local HTTP server or external dependencies for this phase without approval.
+
+## 10. Integration with the existing asset pipeline
+
+Registered custom assets must work with:
+
+- Existing asset registry.
+- Asset preview.
+- Animation Studio asset selection.
+- Scene Engine.
+- Actor Engine where applicable.
+- Existing Canvas rendering pipeline.
+- Existing asset caching.
+- Existing standalone HTML exporter.
+
+The existing exporter must embed referenced custom assets into standalone HTML.
+
+Generated HTML must not depend on the original local asset file after export.
+
+Preserve compatibility with all existing asset IDs and story JSON files.
+
+Make only the minimal necessary changes to shared asset infrastructure.
+
+## 11. Asset management safeguards
+
+Implement:
+
+- Duplicate asset ID detection.
+- Invalid filename detection.
+- Invalid dimension detection.
+- Unsupported file format detection.
+- Unsafe SVG detection.
+- Invalid anchor coordinate detection.
+- Invalid configuration detection.
+- Clear validation messages.
+- Reset and cancel controls.
+- Confirmation before discarding unsaved changes.
+
+Built-in assets must not be deleted or overwritten through Asset Builder.
+
+Do not implement permanent asset deletion in this phase.
+
+## 12. Offline requirements
+
+Asset Builder must operate locally.
+
+Do not use:
+
+- AI APIs.
+- Cloud storage.
+- External image services.
+- External CDN dependencies.
+- Remote asset processing.
+- Automatic Codex calls.
+
+Browsing, previewing, configuring and registering assets must not consume AI tokens during normal application usage.
+
+## 13. Testing
+
+Add focused automated tests following the existing project testing conventions.
+
+Cover:
+
+- SVG import validation.
+- Unsafe SVG rejection.
+- PNG import validation.
+- Asset ID generation.
+- Duplicate ID rejection.
+- Metadata validation.
+- Anchor coordinate conversion.
+- Configuration validation.
+- Registration package generation.
+- Local registration utility.
+- Manifest preservation.
+- Registry compatibility.
+- Custom asset rendering.
+- Standalone asset embedding

@@ -1,0 +1,38 @@
+{
+  "template": "scene-engine",
+  "title": "Video capture fixture",
+  "resolution": {"width": 320, "height": 180},
+  "assets": {"cone": "traffic-cone", "car": "blue-car", "sign": "video-test-sign"},
+  "actors": [
+    {"id": "walker", "x": 36, "y": 140, "view": "right", "rig": {"renderer": "stick", "height": 64}, "appearance": {"bodyColor": "#D7573B"}},
+    {"id": "runner", "x": 148, "y": 128, "view": "right", "rig": {"renderer": "rounded", "height": 65}, "appearance": {"clothing": "#287574"}}
+  ],
+  "scenes": [
+    {
+      "id": "arrival", "start": 0, "end": 0.625, "background": {"type": "solid", "color": "#8DAFD4"},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "sign", "x": 19, "y": 55}, {"asset": "cone", "x": 265, "y": 137, "scale": 0.55}]},
+        {"zIndex": 1, "elements": [{"actor": "walker", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "departure", "start": 0.625, "end": 1.25, "transition": {"type": "crossfade", "duration": 0.25},
+      "background": {"type": "solid", "color": "#E3D6AC"},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "car", "x": 85, "y": 120, "scale": 0.4}, {"asset": "sign", "x": 19, "y": 55}]},
+        {"zIndex": 1, "elements": [{"actor": "runner", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "narration": [[0, 1.25, "Walk, then run."]],
+  "subtitles": [[0, 1.25, "Walk, then run."]],
+  "timeline": {
+    "duration": 1.25,
+    "actions": [
+      {"id": "walk", "type": "walk", "actor": "walker", "start": 0, "duration": 0.625, "params": {"to": [108, 140], "autoFace": false}},
+      {"id": "pan", "type": "camera", "start": 0, "duration": 0.625, "params": {"mode": "pan", "to": [171, 86]}},
+      {"id": "run", "type": "run", "actor": "runner", "start": 0.625, "duration": 0.625, "params": {"to": [275, 128], "autoFace": false}},
+      {"id": "title", "type": "text", "start": 0, "duration": 1.25, "params": {"text": "Motion study", "x": 160, "y": 22, "size": 18, "color": "#182D37"}}
+    ]
+  }
+}

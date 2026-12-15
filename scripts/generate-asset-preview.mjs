@@ -54,6 +54,9 @@ const names={buildingWidth:'Building width',buildingHeight:'Building height',clo
  state:'Signal state',pose:'Walking pose',gesture:'Hand gesture',mood:'Expression'};
 const $=id=>document.getElementById(id);
 const title=id=>id.split('-').map(part=>part[0].toUpperCase()+part.slice(1)).join(' ');
+for(const asset of Object.values(ASSETS)){
+ if(!Object.hasOwn(groups,asset.category))groups[asset.category]=title(asset.category);
+}
 const prepare=createAssetCache(ASSETS,SVG_TEMPLATES);
 const gallery=$('gallery'), preview=$('preview'), buttons=new Map(), inspector=document.querySelector('.inspector');
 let active='car-blue', config={}, revision=0;
@@ -76,7 +79,7 @@ async function refresh(){
 function choose(id,scroll){
  active=id;config={};
  const asset=ASSETS[id];
- $('name').textContent=title(id);
+ $('name').textContent=asset.name??title(id);
  $('meta').textContent=id+' · '+asset.format.toUpperCase()+' · '+measure(asset.renderWidth)+' × '+measure(asset.renderHeight)+' world units';
  for(const [key,button] of buttons)button.setAttribute('aria-pressed',key===id);
  $('properties').replaceChildren();
@@ -111,7 +114,7 @@ for(const [category,label] of Object.entries(groups)){
   const name=document.createElement('span'), meta=document.createElement('small');
   button.className='card';button.type='button';button.setAttribute('aria-pressed','false');
   canvas.className='checker';canvas.width=256;canvas.height=256;canvas.setAttribute('aria-hidden','true');
-  name.textContent=title(id);meta.textContent=id+' · '+measure(asset.renderWidth)+' × '+measure(asset.renderHeight);
+  name.textContent=asset.name??title(id);meta.textContent=id+' · '+measure(asset.renderWidth)+' × '+measure(asset.renderHeight);
   button.append(canvas,name,meta);buttons.set(id,button);cards.append(button);
   button.addEventListener('click',()=>choose(id,true));
   prepare(id).then(sprite=>paint(canvas,sprite),()=>{meta.textContent='Image unavailable';});

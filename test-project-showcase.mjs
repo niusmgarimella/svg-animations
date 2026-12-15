@@ -31,7 +31,7 @@ export function testProjectShowcase(work) {
   assert.deepEqual(Object.keys(data.assets), [...assets.keys()]);
   for (const asset of Object.values(data.assets)) {
     if (asset.format === 'png') assert.ok(fs.existsSync(asset.src), asset.id);
-    if (asset.format === 'svg') assert.ok(asset.template, asset.id);
+    if (asset.format === 'svg') assert.ok(asset.template || fs.existsSync(asset.src), asset.id);
   }
   for (const engine of data.engines) {
     assert.ok(fs.existsSync(engine.source));
@@ -53,6 +53,8 @@ export function testProjectShowcase(work) {
   const generated = fs.readFileSync(generateProjectShowcase(path.join(work, 'index.html')), 'utf8');
   assert.equal(generated, fs.readFileSync('index.html', 'utf8'));
   assert.doesNotMatch(generated, /<script[^>]+src=|<link[^>]+rel=["']stylesheet|\bfetch\(/);
+  assert.match(generated, /\['asset-builder', 'Asset Builder'/);
+  assert.match(generated, /\['video-export', 'Video Export'/);
   const script = generated.match(/<script>([\s\S]*)<\/script>/)[1];
   assert.doesNotThrow(() => new vm.Script(script));
   const embedded = JSON.parse(script.match(/\nconst SHOWCASE = (.*);\n/)[1]);

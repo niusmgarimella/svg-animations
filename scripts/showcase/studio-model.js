@@ -1,6 +1,8 @@
 import {isCharacterTuningOption} from '../../engine/characters/character-poses.js';
 import {independentMotionRegistry} from '../../engine/motions/motion-registry.js';
 
+export const studioStorageKey = 'animation-studio-story-v1';
+
 export function createStudioHistory(story, limit = 50) {
   let current = structuredClone(story);
   const past = [], future = [];

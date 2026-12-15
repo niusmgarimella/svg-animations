@@ -17,6 +17,10 @@ For a new story, build only its JSON with `node generate.mjs stories/NEW.json`. 
 
 Run `npm run showcase` after documentation navigation, asset registrations, or story inventory changes. Open `index.html` with the checkout present. Check links, Studio, the silent JSON Playground and a standalone export. The [Phase 9 report](../reports/FINAL-REGRESSION-REPORT.md) records historical engine and browser measurements.
 
+Run `node --test tests/asset-builder.test.mjs` for Asset Builder import, registration, and embedding checks. The tests register fixture artwork in temporary projects and exercise the shared artwork cache without changing the project manifest.
+
+Run `node --test tests/video-engine.test.mjs` for video math, CLI, dependency and process checks. The [Video Export reference](VIDEO-EXPORT-REFERENCE.md#verification) documents the optional real Chromium and encoder tests.
+
 ## Route context by the task
 
 | Task | Read |

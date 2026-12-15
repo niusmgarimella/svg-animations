@@ -1,0 +1,89 @@
+# Don't Block the Junction
+
+## Objective
+Create a 40-second road safety animation demonstrating how entering a congested junction, even when the signal is green, creates unnecessary traffic jams.
+
+## Animation Configuration
+- Duration: 40 seconds
+- Resolution: 1920 × 1080
+- Frame rate: 30 FPS
+- Camera: Top-down view
+- Traffic system: Indian left-hand traffic
+- Voice-over: Indian English male
+- Subtitles: English
+- Reuse existing engines, vehicle assets and traffic infrastructure.
+
+## Scene 1 — Normal Traffic (0–5 seconds)
+- Display a four-way road junction.
+- Include traffic signals, stop lines, lane markings and a yellow box junction.
+- Show cars, motorcycles and auto-rickshaws waiting at signals.
+- Traffic beyond one side of the junction is congested.
+
+## Scene 2 — Green Signal (5–10 seconds)
+- One direction receives a green signal.
+- Vehicles ahead are stationary because of congestion.
+- Highlight the insufficient space beyond the junction.
+
+Voice-over: “A green signal doesn't always mean you should move forward.”
+
+## Scene 3 — Blocking the Junction (10–20 seconds)
+- An impatient driver enters the junction.
+- Other vehicles follow.
+- Vehicles stop inside the junction because there is insufficient space ahead.
+- The traffic signal changes from green to amber and then red.
+- Vehicles remain trapped inside the junction.
+
+Voice-over: “When the road ahead is blocked, entering the junction only makes traffic worse.”
+
+## Scene 4 — Consequences (20–25 seconds)
+- Cross traffic receives a green signal.
+- Vehicles cannot proceed because the junction is blocked.
+- Show congestion building in the affected direction.
+- Add brief honking effects if supported by existing assets.
+
+Voice-over: “Your impatience can stop an entire direction of traffic.”
+
+## Scene 5 — Correct Behaviour (25–35 seconds)
+- Replay the original traffic situation.
+- The signal turns green.
+- This time, the responsible driver waits behind the stop line.
+- Traffic ahead gradually clears.
+- Once sufficient space becomes available, vehicles cross completely.
+- The junction remains clear for cross traffic.
+
+Voice-over: “Wait until there is enough space to cross completely. A few seconds of patience can save everyone minutes of frustration.”
+
+## Scene 6 — Final Message (35–40 seconds)
+
+Display:
+
+**GREEN MEANS GO. NOT BLOCK.**
+
+**Don't enter unless you can exit.**
+
+Keep the junction clear.
+
+## Visual Requirements
+- Maintain correct Indian left-hand traffic movement.
+- Maintain consistent vehicle orientation and scale.
+- Vehicles must not overlap or pass through each other.
+- Ensure traffic signals are synchronized with vehicle movement.
+- Clearly distinguish incorrect and correct behaviour.
+- Use smooth acceleration, braking and stopping.
+- Keep the junction visible throughout the demonstration.
+
+## Implementation Requirements
+- Follow the existing Animation Studio JSON-first workflow.
+- Read AGENTS.md before implementation.
+- Reuse existing registered assets and engines.
+- Use existing road-safety stories as references where necessary.
+- Register the story with Token Analytics before authoring.
+- Generate only `stories/dont-block-junction.json` using the scene-engine template.
+- Validate using the existing Studio-compatible JSON validator.
+- Record actual token usage where available.
+- Do not modify existing engines or assets.
+- Do not introduce new dependencies.
+- Do not generate HTML.
+- Do not execute generate.mjs.
+- Do not rebuild the showcase or refresh the analytics dashboard.
+- Report the generated JSON path and validation status, then stop.

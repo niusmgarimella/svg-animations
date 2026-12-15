@@ -11,7 +11,7 @@ function createAssetCache(images, templates = {}, limit = Infinity) {
     if (!cache.has(key)) {
       const pending = (async () => {
         const image = new Image();
-        image.src = vector
+        image.src = vector && asset.template
           ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup(asset, templates[asset.template], properties))
           : asset.src;
         await image.decode();

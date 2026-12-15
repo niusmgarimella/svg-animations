@@ -111,6 +111,7 @@ function svgProperties(asset, config = {}) {
     const valid = rule && (
       (rule.type === 'color' && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) ||
       (rule.type === 'choice' && rule.values.includes(value)) ||
+      (rule.type === 'boolean' && typeof value === 'boolean') ||
       (rule.type === 'number' && Number.isInteger(value) && value >= rule.min && value <= rule.max) ||
       (rule.type === 'decimal' && Number.isFinite(value) && value >= rule.min && value <= rule.max)
     );
@@ -3624,7 +3625,7 @@ function createAssetCache(images, templates = {}, limit = Infinity) {
     if (!cache.has(key)) {
       const pending = (async () => {
         const image = new Image();
-        image.src = vector
+        image.src = vector && asset.template
           ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup(asset, templates[asset.template], properties))
           : asset.src;
         await image.decode();

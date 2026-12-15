@@ -1,0 +1,746 @@
+{
+  "template": "scene-engine",
+  "title": "Let’s Learn Numbers and Addition!",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "playback": {
+    "frameRate": 30
+  },
+  "voice": {
+    "lang": "en-US",
+    "gender": "female",
+    "rate": 0.9
+  },
+  "narration": [
+    [0.41,2.1,"Hello, little friend!"],
+    [2.14,4.42,"Numbers help us count things."],
+    [4.49,5.95,"Let’s count together."],
+    [6.04,6.73,"One."],
+    [6.78,7.5,"Two."],
+    [7.55,8.27,"Three."],
+    [8.33,9.03,"Four."],
+    [9.1,9.87,"Five!"],
+    [10.29,12.18,"Look at these red counters!"],
+    [12.35,13.66,"One counter."],
+    [14.04,15.42,"Two counters."],
+    [15.92,17.32,"Three counters."],
+    [17.78,19.88,"We have three counters!"],
+    [20.24,21.85,"You have two counters."],
+    [21.95,24.24,"I give you one more counter."],
+    [24.33,26.77,"Now let’s count them together."],
+    [26.92,27.58,"One."],
+    [27.66,28.33,"Two."],
+    [28.4,29.12,"Three!"],
+    [29.31,31.65,"Two plus one equals three."],
+    [31.75,34.77,"Addition means putting things together."],
+    [35.21,38.18,"Two blue balls and two yellow balls."],
+    [38.38,39.7,"Put them together."],
+    [39.87,42.09,"Now we have four balls."],
+    [42.16,44.87,"Two plus two equals four!"],
+    [45.16,46.18,"Your turn!"],
+    [46.3,47.82,"Three coins plus one more."],
+    [47.9,49.2,"How many coins?"],
+    [53,53.66,"Four!"],
+    [53.77,54.87,"Great job!"],
+    [55.13,56.13,"Well done!"],
+    [56.22,58.5,"You learned numbers and addition."],
+    [58.62,59.87,"Keep counting!"]
+  ],
+  "assets": {
+    "board-frame": {
+      "id": "display-panel",
+      "config": {
+        "color": "#8DBAA9",
+        "trim": "#709C8D",
+        "panelWidth": 980,
+        "panelHeight": 536
+      }
+    },
+    "board-surface": {
+      "id": "display-panel",
+      "config": {
+        "color": "#FFFEF5",
+        "trim": "#D7E4D7",
+        "panelWidth": 947,
+        "panelHeight": 501
+      }
+    },
+    "chalk-tray": {
+      "id": "display-panel",
+      "config": {
+        "color": "#ACC9B9",
+        "trim": "#7EA99A",
+        "panelWidth": 922,
+        "panelHeight": 75
+      }
+    },
+    "floor-shadow": {
+      "id": "display-panel",
+      "config": {
+        "color": "#C0D5D9",
+        "trim": "#C0D5D9",
+        "panelWidth": 560,
+        "panelHeight": 90
+      }
+    },
+    "classroom-clock": {
+      "id": "wall-clock",
+      "config": {
+        "color": "#EFE0B8",
+        "trim": "#726489"
+      }
+    },
+    "number-backdrop": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#F1EDE2",
+        "trim": "#F1EDE2"
+      }
+    }
+  },
+  "actors": [
+    {"id":"teacher","x":1635,"y":838,"scale":2.82,"view":"front-left","expression":"happy","rig":{"renderer":"rounded","appearancePreset":"teacher","height":115},"appearance":{"skin":"#B47B59","hair":"#3D2C35","hairStyle":"bun","clothing":"#805CA4","clothingStyle":"jacket","trousers":"#4A4169","shoes":"#37314B"},"attachments":[]},
+    {"id":"child","x":282,"y":838,"scale":2.65,"view":"front-right","expression":"happy","rig":{"renderer":"rounded","preset":"girl","height":82},"appearance":{"skin":"#D19A72","hair":"#473032","hairStyle":"curly","clothing":"#289C95","clothingStyle":"shirt","trousers":"#46628F","shoes":"#554566"}},
+    {"id":"count-counter-1","asset":"graphic-circle","x":725,"y":452,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":false},
+    {"id":"count-counter-2","asset":"graphic-circle","x":960,"y":452,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":false},
+    {"id":"count-counter-3","asset":"graphic-circle","x":1195,"y":452,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":false},
+    {"id":"count-glow-1","asset":"graphic-circle","x":725,"y":452,"scale":0.72,"appearance":{"color":"#FFE4A3","trim":"#FFE4A3"},"visible":false,"opacity":0.89},
+    {"id":"count-glow-2","asset":"graphic-circle","x":960,"y":452,"scale":0.72,"appearance":{"color":"#FFE4A3","trim":"#FFE4A3"},"visible":false,"opacity":0.89},
+    {"id":"count-glow-3","asset":"graphic-circle","x":1195,"y":452,"scale":0.72,"appearance":{"color":"#FFE4A3","trim":"#FFE4A3"},"visible":false,"opacity":0.89},
+    {"id":"pair-counter-one","asset":"graphic-circle","x":676,"y":448,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":true},
+    {"id":"pair-counter-two","asset":"graphic-circle","x":852,"y":448,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":true},
+    {"id":"teacher-counter","asset":"graphic-circle","x":1450,"y":586,"scale":0.54,"appearance":{"color":"#D7444F","trim":"#A33348"},"visible":false},
+    {"id":"blue-ball-one","asset":"graphic-circle","x":640,"y":450,"scale":0.54,"appearance":{"color":"#3184CE","trim":"#286AA2"},"attachments":[{"id":"shine","asset":"graphic-circle","x":-36,"y":-42,"scale":0.2,"opacity":0.84,"config":{"color":"#C0E6F8","trim":"#C0E6F8"}}]},
+    {"id":"blue-ball-two","asset":"graphic-circle","x":810,"y":450,"scale":0.54,"appearance":{"color":"#3184CE","trim":"#286AA2"},"attachments":[{"id":"shine","asset":"graphic-circle","x":-36,"y":-42,"scale":0.2,"opacity":0.84,"config":{"color":"#C0E6F8","trim":"#C0E6F8"}}]},
+    {"id":"yellow-ball-one","asset":"graphic-circle","x":1110,"y":450,"scale":0.54,"appearance":{"color":"#EAB632","trim":"#AD771E"},"attachments":[{"id":"shine","asset":"graphic-circle","x":-36,"y":-42,"scale":0.2,"opacity":0.84,"config":{"color":"#FFF1B2","trim":"#FFF1B2"}}]},
+    {"id":"yellow-ball-two","asset":"graphic-circle","x":1280,"y":450,"scale":0.54,"appearance":{"color":"#EAB632","trim":"#AD771E"},"attachments":[{"id":"shine","asset":"graphic-circle","x":-36,"y":-42,"scale":0.2,"opacity":0.84,"config":{"color":"#FFF1B2","trim":"#FFF1B2"}}]},
+    {"id":"question-coin-1","asset":"gold-coin","x":596,"y":449,"scale":3.64},
+    {"id":"question-coin-2","asset":"gold-coin","x":760,"y":449,"scale":3.64},
+    {"id":"question-coin-3","asset":"gold-coin","x":924,"y":449,"scale":3.64},
+    {"id":"question-coin-4","asset":"gold-coin","x":1303,"y":449,"scale":3.64},
+    {"id":"confetti-1","asset":"graphic-circle","x":476,"y":264,"scale":0.076,"appearance":{"color":"#DD607F","trim":"#DD607F"},"opacity":0},
+    {"id":"confetti-2","asset":"graphic-circle","x":539,"y":323,"scale":0.047,"appearance":{"color":"#62B6AD","trim":"#62B6AD"},"opacity":0},
+    {"id":"confetti-3","asset":"graphic-circle","x":512,"y":545,"scale":0.047,"appearance":{"color":"#ECB64E","trim":"#ECB64E"},"opacity":0},
+    {"id":"confetti-4","asset":"graphic-circle","x":476,"y":618,"scale":0.076,"appearance":{"color":"#9970B9","trim":"#9970B9"},"opacity":0},
+    {"id":"confetti-5","asset":"graphic-circle","x":565,"y":527,"scale":0.047,"appearance":{"color":"#5E9DDA","trim":"#5E9DDA"},"opacity":0},
+    {"id":"confetti-6","asset":"graphic-circle","x":605,"y":245,"scale":0.047,"appearance":{"color":"#EDBA56","trim":"#EDBA56"},"opacity":0},
+    {"id":"confetti-7","asset":"graphic-circle","x":1316,"y":264,"scale":0.076,"appearance":{"color":"#EDBA56","trim":"#EDBA56"},"opacity":0},
+    {"id":"confetti-8","asset":"graphic-circle","x":1407,"y":316,"scale":0.047,"appearance":{"color":"#9970B9","trim":"#9970B9"},"opacity":0},
+    {"id":"confetti-9","asset":"graphic-circle","x":1441,"y":259,"scale":0.047,"appearance":{"color":"#62B6AD","trim":"#62B6AD"},"opacity":0},
+    {"id":"confetti-10","asset":"graphic-circle","x":1366,"y":552,"scale":0.076,"appearance":{"color":"#5E9DDA","trim":"#5E9DDA"},"opacity":0},
+    {"id":"confetti-11","asset":"graphic-circle","x":1449,"y":596,"scale":0.047,"appearance":{"color":"#DD607F","trim":"#DD607F"},"opacity":0},
+    {"id":"confetti-12","asset":"graphic-circle","x":1388,"y":650,"scale":0.047,"appearance":{"color":"#EDBA56","trim":"#EDBA56"},"opacity":0}
+  ],
+  "scenes": [
+    {
+      "id": "introduction-to-numbers",
+      "start": 0,
+      "end": 10,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"asset":"number-backdrop","x":960,"y":455,"scale":1.25}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counting-objects",
+      "start": 10,
+      "end": 20,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"count-glow-1","x":0,"y":0},
+            {"actor":"count-glow-2","x":0,"y":0},
+            {"actor":"count-glow-3","x":0,"y":0},
+            {"actor":"count-counter-1","x":0,"y":0},
+            {"actor":"count-counter-2","x":0,"y":0},
+            {"actor":"count-counter-3","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "understanding-addition",
+      "start": 20,
+      "end": 35,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"pair-counter-one","x":0,"y":0},
+            {"actor":"pair-counter-two","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"actor":"teacher-counter","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "another-addition-example",
+      "start": 35,
+      "end": 45,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"blue-ball-one","x":0,"y":0},
+            {"actor":"blue-ball-two","x":0,"y":0},
+            {"actor":"yellow-ball-one","x":0,"y":0},
+            {"actor":"yellow-ball-two","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "question-time",
+      "start": 45,
+      "end": 55,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"question-coin-1","x":0,"y":0},
+            {"actor":"question-coin-2","x":0,"y":0},
+            {"actor":"question-coin-3","x":0,"y":0},
+            {"actor":"question-coin-4","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "celebration",
+      "start": 55,
+      "end": 60,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#EBE3F4"
+          ],
+          [
+            0.69,
+            "#F4EBF6"
+          ],
+          [
+            0.691,
+            "#B3C9CF"
+          ],
+          [
+            0.711,
+            "#B3C9CF"
+          ],
+          [
+            0.712,
+            "#D9E8E9"
+          ],
+          [
+            1,
+            "#E9F0EE"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"board-frame","x":960,"y":460,"scale":1.13},
+            {"asset":"board-surface","x":960,"y":452,"scale":1.13},
+            {"asset":"chalk-tray","x":960,"y":750,"scale":0.69},
+            {"asset":"classroom-clock","x":260,"y":228,"scale":0.84},
+            {"asset":"floor-shadow","x":282,"y":836,"scale":0.37},
+            {"asset":"floor-shadow","x":1635,"y":836,"scale":0.42}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"confetti-1","x":0,"y":0},
+            {"actor":"confetti-2","x":0,"y":0},
+            {"actor":"confetti-3","x":0,"y":0},
+            {"actor":"confetti-4","x":0,"y":0},
+            {"actor":"confetti-5","x":0,"y":0},
+            {"actor":"confetti-6","x":0,"y":0},
+            {"actor":"confetti-7","x":0,"y":0},
+            {"actor":"confetti-8","x":0,"y":0},
+            {"actor":"confetti-9","x":0,"y":0},
+            {"actor":"confetti-10","x":0,"y":0},
+            {"actor":"confetti-11","x":0,"y":0},
+            {"actor":"confetti-12","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"child","x":0,"y":0},
+            {"actor":"teacher","x":0,"y":0}
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {"id":"introduction-title","type":"text","start":0,"duration":10,"params":{"text":"Let’s learn numbers!","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"teacher-waves-hello","type":"pose","actor":"teacher","start":0.42,"duration":2,"params":{"to":"waving","initial":{"expression":"happy"}}},
+      {"id":"child-waves-back","type":"pose","actor":"child","start":1.45,"duration":1.57,"params":{"to":"waving"}},
+      {"id":"count-with-us","type":"text","start":4.4,"duration":5.6,"params":{"text":"Count with us","x":960,"y":645,"size":54,"color":"#215E50"}},
+      {"id":"teacher-invites-counting","type":"pose","actor":"teacher","start":4.6,"duration":0.58,"params":{"to":{"joints":{"rightShoulder":{"pitch":0.2,"roll":-1.28},"rightElbow":{"pitch":0.24,"roll":-0.14},"head":{"yaw":-0.13}}}}},
+      {"id":"numeral-1-step-1","type":"text","start":6.04,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":198,"color":"#CF5155"}},
+      {"id":"numeral-1-step-2","type":"text","start":6.073333333333333,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":213,"color":"#CF5155"}},
+      {"id":"numeral-1-step-3","type":"text","start":6.1066666666666665,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":226,"color":"#CF5155"}},
+      {"id":"numeral-1-step-4","type":"text","start":6.14,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":238,"color":"#CF5155"}},
+      {"id":"numeral-1-step-5","type":"text","start":6.173333333333334,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":245,"color":"#CF5155"}},
+      {"id":"numeral-1-step-6","type":"text","start":6.206666666666667,"duration":0.033333,"params":{"text":"1","x":960,"y":445,"size":250,"color":"#CF5155"}},
+      {"id":"numeral-1-step-7","type":"text","start":6.24,"duration":0.54,"params":{"text":"1","x":960,"y":445,"size":252,"color":"#CF5155"}},
+      {"id":"numeral-2-step-1","type":"text","start":6.78,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":198,"color":"#157E79"}},
+      {"id":"numeral-2-step-2","type":"text","start":6.8133333333333335,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":213,"color":"#157E79"}},
+      {"id":"numeral-2-step-3","type":"text","start":6.846666666666667,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":226,"color":"#157E79"}},
+      {"id":"numeral-2-step-4","type":"text","start":6.88,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":238,"color":"#157E79"}},
+      {"id":"numeral-2-step-5","type":"text","start":6.913333333333334,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":245,"color":"#157E79"}},
+      {"id":"numeral-2-step-6","type":"text","start":6.946666666666667,"duration":0.033333,"params":{"text":"2","x":960,"y":445,"size":250,"color":"#157E79"}},
+      {"id":"numeral-2-step-7","type":"text","start":6.98,"duration":0.57,"params":{"text":"2","x":960,"y":445,"size":252,"color":"#157E79"}},
+      {"id":"numeral-3-step-1","type":"text","start":7.55,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":198,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-2","type":"text","start":7.583333333333333,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":213,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-3","type":"text","start":7.616666666666666,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":226,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-4","type":"text","start":7.6499999999999995,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":238,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-5","type":"text","start":7.683333333333334,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":245,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-6","type":"text","start":7.716666666666667,"duration":0.033333,"params":{"text":"3","x":960,"y":445,"size":250,"color":"#2A62A5"}},
+      {"id":"numeral-3-step-7","type":"text","start":7.75,"duration":0.58,"params":{"text":"3","x":960,"y":445,"size":252,"color":"#2A62A5"}},
+      {"id":"numeral-4-step-1","type":"text","start":8.33,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":198,"color":"#714591"}},
+      {"id":"numeral-4-step-2","type":"text","start":8.363333333333333,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":213,"color":"#714591"}},
+      {"id":"numeral-4-step-3","type":"text","start":8.396666666666667,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":226,"color":"#714591"}},
+      {"id":"numeral-4-step-4","type":"text","start":8.43,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":238,"color":"#714591"}},
+      {"id":"numeral-4-step-5","type":"text","start":8.463333333333333,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":245,"color":"#714591"}},
+      {"id":"numeral-4-step-6","type":"text","start":8.496666666666666,"duration":0.033333,"params":{"text":"4","x":960,"y":445,"size":250,"color":"#714591"}},
+      {"id":"numeral-4-step-7","type":"text","start":8.53,"duration":0.57,"params":{"text":"4","x":960,"y":445,"size":252,"color":"#714591"}},
+      {"id":"numeral-5-step-1","type":"text","start":9.1,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":198,"color":"#936217"}},
+      {"id":"numeral-5-step-2","type":"text","start":9.133333333333333,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":213,"color":"#936217"}},
+      {"id":"numeral-5-step-3","type":"text","start":9.166666666666666,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":226,"color":"#936217"}},
+      {"id":"numeral-5-step-4","type":"text","start":9.2,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":238,"color":"#936217"}},
+      {"id":"numeral-5-step-5","type":"text","start":9.233333333333333,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":245,"color":"#936217"}},
+      {"id":"numeral-5-step-6","type":"text","start":9.266666666666666,"duration":0.033333,"params":{"text":"5","x":960,"y":445,"size":250,"color":"#936217"}},
+      {"id":"numeral-5-step-7","type":"text","start":9.299999999999999,"duration":0.7,"params":{"text":"5","x":960,"y":445,"size":252,"color":"#936217"}},
+      {"id":"teacher-relaxes-after-counting","type":"pose","actor":"teacher","start":9.72,"duration":0.27,"params":{"to":"standing"}},
+      {"id":"counting-title","type":"text","start":10,"duration":10,"params":{"text":"Count the red counters","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"child-counts-counters","type":"pose","actor":"child","start":12.3,"duration":0.46,"params":{"to":{"joints":{"leftShoulder":{"pitch":0.2,"roll":1.22},"leftElbow":{"pitch":0.23,"roll":0.13},"head":{"yaw":0.12}}}}},
+      {"id":"count-counter-1-appear","type":"appear","actor":"count-counter-1","start":12.35,"duration":0.033333,"params":{}},
+      {"id":"count-glow-1-appear","type":"appear","actor":"count-glow-1","start":12.35,"duration":0.033333,"params":{}},
+      {"id":"count-counter-1-highlight-grow","type":"scale","actor":"count-counter-1","start":12.35,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"counter-label-1","type":"text","start":12.4,"duration":7.6,"params":{"text":"1","x":725,"y":592,"size":89,"color":"#233C51"}},
+      {"id":"count-counter-1-highlight-settle","type":"scale","actor":"count-counter-1","start":12.56,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"count-glow-1-highlight-fade","type":"fade","actor":"count-glow-1","start":12.62,"duration":0.46,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"count-counter-2-appear","type":"appear","actor":"count-counter-2","start":14.04,"duration":0.033333,"params":{}},
+      {"id":"count-glow-2-appear","type":"appear","actor":"count-glow-2","start":14.04,"duration":0.033333,"params":{}},
+      {"id":"count-counter-2-highlight-grow","type":"scale","actor":"count-counter-2","start":14.04,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"counter-label-2","type":"text","start":14.09,"duration":5.91,"params":{"text":"2","x":960,"y":592,"size":89,"color":"#233C51"}},
+      {"id":"count-counter-2-highlight-settle","type":"scale","actor":"count-counter-2","start":14.25,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"count-glow-2-highlight-fade","type":"fade","actor":"count-glow-2","start":14.309999999999999,"duration":0.46,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"count-counter-3-appear","type":"appear","actor":"count-counter-3","start":15.92,"duration":0.033333,"params":{}},
+      {"id":"count-glow-3-appear","type":"appear","actor":"count-glow-3","start":15.92,"duration":0.033333,"params":{}},
+      {"id":"count-counter-3-highlight-grow","type":"scale","actor":"count-counter-3","start":15.92,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"counter-label-3","type":"text","start":15.97,"duration":4.03,"params":{"text":"3","x":1195,"y":592,"size":89,"color":"#233C51"}},
+      {"id":"count-counter-3-highlight-settle","type":"scale","actor":"count-counter-3","start":16.13,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"count-glow-3-highlight-fade","type":"fade","actor":"count-glow-3","start":16.19,"duration":0.46,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"counter-total","type":"text","start":17.78,"duration":2.22,"params":{"text":"3 Red Counters","x":960,"y":700,"size":52,"color":"#FFFDF2","background":"#215E50"}},
+      {"id":"child-lowers-counting-hand","type":"pose","actor":"child","start":17.78,"duration":0.48,"params":{"to":"standing"}},
+      {"id":"addition-title","type":"text","start":20,"duration":15,"params":{"text":"What does plus mean?","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"child-shows-the-pair","type":"pose","actor":"child","start":20.15,"duration":0.55,"params":{"to":{"joints":{"leftShoulder":{"pitch":0.2,"roll":1.22},"leftElbow":{"pitch":0.23,"roll":0.13},"head":{"yaw":0.12}}}}},
+      {"id":"group-of-two","type":"text","start":20.36,"duration":5.37,"params":{"text":"2","x":764,"y":595,"size":90,"color":"#CF5155"}},
+      {"id":"teacher-brings-one-counter","type":"pose","actor":"teacher","start":21.76,"duration":1.36,"params":{"to":{"joints":{"rightShoulder":{"pitch":0.2,"roll":-1.28},"rightElbow":{"pitch":0.24,"roll":-0.14},"head":{"yaw":-0.13}}}}},
+      {"id":"teacher-holds-the-counter","type":"interaction","actor":"teacher","start":21.93,"duration":0,"params":{"kind":"attach","target":"teacher-counter","sourceAnchor":"right-hand","childAnchor":"center","attachment":{"scaleMode":"world","inheritRotation":false}}},
+      {"id":"teacher-counter-appear","type":"appear","actor":"teacher-counter","start":21.95,"duration":0.033333,"params":{}},
+      {"id":"teacher-releases-the-counter","type":"interaction","actor":"teacher","start":23.14,"duration":0,"params":{"kind":"detach","target":"teacher-counter"}},
+      {"id":"teacher-counter-joins-lesson","type":"move","actor":"teacher-counter","start":23.14,"duration":0.76,"params":{"to":[969.0714,407.1004],"easing":"ease-in-out"}},
+      {"id":"plus-between-counter-groups","type":"text","start":23.92,"duration":1.81,"params":{"text":"+","x":1003,"y":450,"size":132,"color":"#215E50"}},
+      {"id":"group-of-one","type":"text","start":23.93,"duration":1.8,"params":{"text":"1","x":1238,"y":595,"size":90,"color":"#CF5155"}},
+      {"id":"plus-means-together-first","type":"text","start":24.35,"duration":2.47,"params":{"text":"+ means put together","x":960,"y":695,"size":49,"color":"#215E50"}},
+      {"id":"teacher-lowers-giving-hand","type":"pose","actor":"teacher","start":24.7,"duration":0.73,"params":{"to":"standing"}},
+      {"id":"pair-counter-one-joins-group","type":"move","actor":"pair-counter-one","start":25.73,"duration":1.06,"params":{"to":[752,448],"easing":"ease-in-out"}},
+      {"id":"pair-counter-two-joins-group","type":"move","actor":"pair-counter-two","start":25.73,"duration":1.06,"params":{"to":[960,448],"easing":"ease-in-out"}},
+      {"id":"teacher-counter-joins-group","type":"move","actor":"teacher-counter","start":25.73,"duration":1.06,"params":{"to":[899.0714,407.1004],"easing":"ease-in-out"}},
+      {"id":"pair-counter-one-highlight-grow","type":"scale","actor":"pair-counter-one","start":26.92,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"sum-counter-label-1","type":"text","start":26.92,"duration":8.08,"params":{"text":"1","x":752,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"pair-counter-one-highlight-settle","type":"scale","actor":"pair-counter-one","start":27.130000000000003,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"pair-counter-two-highlight-grow","type":"scale","actor":"pair-counter-two","start":27.66,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"sum-counter-label-2","type":"text","start":27.66,"duration":7.34,"params":{"text":"2","x":960,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"pair-counter-two-highlight-settle","type":"scale","actor":"pair-counter-two","start":27.87,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"teacher-counter-highlight-grow","type":"scale","actor":"teacher-counter","start":28.4,"duration":0.21,"params":{"to":0.6048,"easing":"ease-in-out"}},
+      {"id":"sum-counter-label-3","type":"text","start":28.4,"duration":6.6,"params":{"text":"3","x":1168,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"teacher-counter-highlight-settle","type":"scale","actor":"teacher-counter","start":28.61,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"child-acknowledges-three","type":"pose","actor":"child","start":29.26,"duration":0.52,"params":{"to":"nodding","initial":{"expression":"happy"}}},
+      {"id":"counter-equation","type":"text","start":29.31,"duration":5.69,"params":{"text":"2 + 1 = 3","x":960,"y":689,"size":83,"color":"#FFFDF2","background":"#215E50"}},
+      {"id":"child-relaxes-after-addition","type":"pose","actor":"child","start":33.84,"duration":0.48,"params":{"to":"standing"}},
+      {"id":"another-example-title","type":"text","start":35,"duration":10,"params":{"text":"Let’s add some more","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"teacher-presents-the-two-groups","type":"pose","actor":"teacher","start":35.35,"duration":0.56,"params":{"to":{"joints":{"rightShoulder":{"pitch":0.2,"roll":-1.28},"rightElbow":{"pitch":0.24,"roll":-0.14},"head":{"yaw":-0.13}}}}},
+      {"id":"blue-ball-group-count","type":"text","start":35.4,"duration":2.98,"params":{"text":"2","x":725,"y":597,"size":89,"color":"#2A62A5"}},
+      {"id":"yellow-ball-group-count","type":"text","start":36.64,"duration":1.74,"params":{"text":"2","x":1195,"y":597,"size":89,"color":"#936217"}},
+      {"id":"plus-between-ball-groups","type":"text","start":37.22,"duration":1.16,"params":{"text":"+","x":960,"y":451,"size":132,"color":"#215E50"}},
+      {"id":"blue-ball-one-joins-group","type":"move","actor":"blue-ball-one","start":38.38,"duration":1.39,"params":{"to":[670,450],"easing":"ease-in-out"}},
+      {"id":"blue-ball-two-joins-group","type":"move","actor":"blue-ball-two","start":38.38,"duration":1.39,"params":{"to":[863,450],"easing":"ease-in-out"}},
+      {"id":"yellow-ball-one-joins-group","type":"move","actor":"yellow-ball-one","start":38.38,"duration":1.39,"params":{"to":[1057,450],"easing":"ease-in-out"}},
+      {"id":"yellow-ball-two-joins-group","type":"move","actor":"yellow-ball-two","start":38.38,"duration":1.39,"params":{"to":[1250,450],"easing":"ease-in-out"}},
+      {"id":"blue-ball-one-highlight-grow","type":"scale","actor":"blue-ball-one","start":39.87,"duration":0.21,"params":{"to":0.594,"easing":"ease-in-out"}},
+      {"id":"combined-ball-label-1","type":"text","start":39.87,"duration":5.13,"params":{"text":"1","x":670,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"blue-ball-one-highlight-settle","type":"scale","actor":"blue-ball-one","start":40.08,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"blue-ball-two-highlight-grow","type":"scale","actor":"blue-ball-two","start":40.37,"duration":0.21,"params":{"to":0.594,"easing":"ease-in-out"}},
+      {"id":"combined-ball-label-2","type":"text","start":40.37,"duration":4.63,"params":{"text":"2","x":863,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"blue-ball-two-highlight-settle","type":"scale","actor":"blue-ball-two","start":40.58,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"yellow-ball-one-highlight-grow","type":"scale","actor":"yellow-ball-one","start":40.87,"duration":0.21,"params":{"to":0.594,"easing":"ease-in-out"}},
+      {"id":"combined-ball-label-3","type":"text","start":40.87,"duration":4.13,"params":{"text":"3","x":1057,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"yellow-ball-one-highlight-settle","type":"scale","actor":"yellow-ball-one","start":41.08,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"yellow-ball-two-highlight-grow","type":"scale","actor":"yellow-ball-two","start":41.4,"duration":0.21,"params":{"to":0.594,"easing":"ease-in-out"}},
+      {"id":"combined-ball-label-4","type":"text","start":41.4,"duration":3.6,"params":{"text":"4","x":1250,"y":585,"size":80,"color":"#233C51"}},
+      {"id":"yellow-ball-two-highlight-settle","type":"scale","actor":"yellow-ball-two","start":41.61,"duration":0.28,"params":{"to":0.54,"easing":"ease-in-out"}},
+      {"id":"ball-equation","type":"text","start":42.16,"duration":2.84,"params":{"text":"2 + 2 = 4","x":960,"y":689,"size":83,"color":"#FFFDF2","background":"#215E50"}},
+      {"id":"teacher-relaxes-after-balls","type":"pose","actor":"teacher","start":42.23,"duration":0.55,"params":{"to":"standing"}},
+      {"id":"question-title","type":"text","start":45,"duration":10,"params":{"text":"Your turn!","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"plus-between-coin-groups","type":"text","start":46.38,"duration":5.82,"params":{"text":"+","x":1111,"y":449,"size":120,"color":"#215E50"}},
+      {"id":"child-thinks-during-question","type":"pose","actor":"child","start":47.77,"duration":4.43,"params":{"to":"thinking","initial":{"expression":"neutral"}}},
+      {"id":"question-equation","type":"text","start":47.9,"duration":5.1,"params":{"text":"3 + 1 = ?","x":960,"y":667,"size":89,"color":"#714591"}},
+      {"id":"question-coin-1-joins-group","type":"move","actor":"question-coin-1","start":52.2,"duration":0.79,"params":{"to":[670,449],"easing":"ease-in-out"}},
+      {"id":"question-coin-2-joins-group","type":"move","actor":"question-coin-2","start":52.2,"duration":0.79,"params":{"to":[863,449],"easing":"ease-in-out"}},
+      {"id":"question-coin-3-joins-group","type":"move","actor":"question-coin-3","start":52.2,"duration":0.79,"params":{"to":[1057,449],"easing":"ease-in-out"}},
+      {"id":"question-coin-4-joins-group","type":"move","actor":"question-coin-4","start":52.2,"duration":0.79,"params":{"to":[1250,449],"easing":"ease-in-out"}},
+      {"id":"child-gets-the-answer","type":"pose","actor":"child","start":52.98,"duration":0.68,"params":{"to":"nodding","initial":{"expression":"happy"}}},
+      {"id":"question-answer","type":"text","start":53,"duration":2,"params":{"text":"3 + 1 = 4","x":960,"y":607,"size":83,"color":"#FFFDF2","background":"#215E50"}},
+      {"id":"great-job","type":"text","start":53.77,"duration":1.23,"params":{"text":"Great Job!","x":960,"y":705,"size":51,"color":"#714591"}},
+      {"id":"celebration-title","type":"text","start":55,"duration":5,"params":{"text":"Well done!","x":960,"y":118,"size":60,"color":"#215E50"}},
+      {"id":"teacher-celebrates","type":"pose","actor":"teacher","start":55.11,"duration":2.3,"params":{"to":"waving-both","initial":{"expression":"happy"}}},
+      {"id":"final-count-message","type":"text","start":55.23,"duration":4.77,"params":{"text":"Numbers help us count.","x":960,"y":396,"size":61,"color":"#215E50"}},
+      {"id":"child-celebrates","type":"pose","actor":"child","start":55.25,"duration":2.46,"params":{"to":"waving-both","initial":{"expression":"laughing"},"final":{"expression":"happy"}}},
+      {"id":"confetti-1-fade-in","type":"fade","actor":"confetti-1","start":55.34,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-1-float","type":"move","actor":"confetti-1","start":55.34,"duration":2.12,"params":{"to":[452,328],"easing":"ease-in-out"}},
+      {"id":"confetti-5-fade-in","type":"fade","actor":"confetti-5","start":55.34,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-5-float","type":"move","actor":"confetti-5","start":55.34,"duration":2.12,"params":{"to":[541,603],"easing":"ease-in-out"}},
+      {"id":"confetti-9-fade-in","type":"fade","actor":"confetti-9","start":55.34,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-9-float","type":"move","actor":"confetti-9","start":55.34,"duration":2.12,"params":{"to":[1465,347],"easing":"ease-in-out"}},
+      {"id":"confetti-2-fade-in","type":"fade","actor":"confetti-2","start":55.45,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-2-float","type":"move","actor":"confetti-2","start":55.45,"duration":2.12,"params":{"to":[515,399],"easing":"ease-in-out"}},
+      {"id":"confetti-6-fade-in","type":"fade","actor":"confetti-6","start":55.45,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-6-float","type":"move","actor":"confetti-6","start":55.45,"duration":2.12,"params":{"to":[581,333],"easing":"ease-in-out"}},
+      {"id":"confetti-10-fade-in","type":"fade","actor":"confetti-10","start":55.45,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-10-float","type":"move","actor":"confetti-10","start":55.45,"duration":2.12,"params":{"to":[1390,616],"easing":"ease-in-out"}},
+      {"id":"confetti-3-fade-in","type":"fade","actor":"confetti-3","start":55.56,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-3-float","type":"move","actor":"confetti-3","start":55.56,"duration":2.12,"params":{"to":[488,633],"easing":"ease-in-out"}},
+      {"id":"confetti-7-fade-in","type":"fade","actor":"confetti-7","start":55.56,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-7-float","type":"move","actor":"confetti-7","start":55.56,"duration":2.12,"params":{"to":[1340,328],"easing":"ease-in-out"}},
+      {"id":"confetti-11-fade-in","type":"fade","actor":"confetti-11","start":55.56,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-11-float","type":"move","actor":"confetti-11","start":55.56,"duration":2.12,"params":{"to":[1473,672],"easing":"ease-in-out"}},
+      {"id":"confetti-4-fade-in","type":"fade","actor":"confetti-4","start":55.67,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-4-float","type":"move","actor":"confetti-4","start":55.67,"duration":2.12,"params":{"to":[452,682],"easing":"ease-in-out"}},
+      {"id":"confetti-8-fade-in","type":"fade","actor":"confetti-8","start":55.67,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-8-float","type":"move","actor":"confetti-8","start":55.67,"duration":2.12,"params":{"to":[1431,392],"easing":"ease-in-out"}},
+      {"id":"confetti-12-fade-in","type":"fade","actor":"confetti-12","start":55.67,"duration":0.21,"params":{"to":0.85,"easing":"ease-in-out"}},
+      {"id":"confetti-12-float","type":"move","actor":"confetti-12","start":55.67,"duration":2.12,"params":{"to":[1412,738],"easing":"ease-in-out"}},
+      {"id":"final-addition-message","type":"text","start":56.13,"duration":3.87,"params":{"text":"Addition puts things together!","x":960,"y":512,"size":58,"color":"#714591"}},
+      {"id":"confetti-1-fade-out","type":"fade","actor":"confetti-1","start":56.6,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-5-fade-out","type":"fade","actor":"confetti-5","start":56.6,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-9-fade-out","type":"fade","actor":"confetti-9","start":56.6,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-2-fade-out","type":"fade","actor":"confetti-2","start":56.71,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-6-fade-out","type":"fade","actor":"confetti-6","start":56.71,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-10-fade-out","type":"fade","actor":"confetti-10","start":56.71,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-3-fade-out","type":"fade","actor":"confetti-3","start":56.82,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-7-fade-out","type":"fade","actor":"confetti-7","start":56.82,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-11-fade-out","type":"fade","actor":"confetti-11","start":56.82,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-4-fade-out","type":"fade","actor":"confetti-4","start":56.93,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-8-fade-out","type":"fade","actor":"confetti-8","start":56.93,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"confetti-12-fade-out","type":"fade","actor":"confetti-12","start":56.93,"duration":0.97,"params":{"to":0,"easing":"ease-in-out"}},
+      {"id":"teacher-smiles-at-the-child","type":"pose","actor":"teacher","start":57.53,"duration":1.24,"params":{"to":"nodding"}}
+    ]
+  }
+}

@@ -22,8 +22,9 @@ Use **Transition** in the incoming action inspector to enable a pose blend and e
 
 Use the Export panel to download validated JSON and get the local Node command for standalone HTML. The editor preserves imported fields. Top-level clips with independently authored starts can be dragged. Use the inspector for timing inside groups or after dependencies. Existing custom joint poses, complex paths, and custom interaction anchors retain their JSON values and require source editing for advanced changes. A project with top-level legacy motions or a rendering profile keeps its original choreography.
 
-Drafts save in browser storage. Undo and redo apply during the current session.
+Drafts save in browser storage. Undo and redo apply during the current session. [Video Export](../index.html#video-export) builds a terminal command for saved Scene Engine JSON. Download any Studio edits to the project before running that command. [Video Export reference](VIDEO-EXPORT-REFERENCE.md)
 
+Use [Asset Builder](../index.html#asset-builder) to prepare SVG or PNG registrations. After installation and showcase regeneration, the Studio asset selector lists the new asset alongside the built-in artwork. [Asset Builder reference](ASSET-BUILDER-REFERENCE.md)
 
 Use the timeline ruler to seek. For top-level clips with independent starts, drag to move or resize. The Action inspector edits dependencies, repeats and groups. Motion speed applies to one locomotion clip. Preview speed applies to the whole timeline. Use the JSON source for advanced imported fields.
 

@@ -1,0 +1,145 @@
+# Let's Learn Numbers and Addition!
+
+## Objective
+
+Create a 60-second educational animation explaining numbers, counting and basic addition to a 5-year-old child.
+
+## Animation requirements
+
+- Duration: Exactly 60 seconds.
+- Resolution: 1920 × 1080.
+- Frame rate: 30 FPS.
+- Characters: Friendly rounded teacher and child.
+- Style: Colourful, playful and child-friendly.
+- Background: Simple pastel-coloured classroom.
+- Voice-over: Cheerful, slow-paced female English voice.
+- Subtitles: Large, readable and synchronized with narration.
+- Use existing animation engines, character rigs and registered assets.
+- Avoid unnecessary background elements and distracting movements.
+
+## Scene 1 — Introduction to Numbers (0–10 seconds)
+
+### Visuals
+- A friendly teacher waves at the child.
+- Display numbers 1, 2, 3, 4 and 5 individually.
+- Each number appears with a different colour and gentle scaling animation.
+- Highlight each number as it is spoken.
+
+### Voice-over
+“Hello, little friend! Numbers help us count things. Let's count together. One, two, three, four, five!”
+
+## Scene 2 — Counting Objects (10–20 seconds)
+
+### Visuals
+- Display three red apples, appearing one at a time.
+- Display the corresponding number below each apple.
+- Highlight each apple during counting.
+- Finally, display “3 Apples”.
+
+### Voice-over
+“Look at these apples! One apple, two apples, three apples. We have three apples!”
+
+## Scene 3 — Understanding Addition (20–35 seconds)
+
+### Visuals
+- The child stands beside two apples.
+- The teacher brings one more apple.
+- Display the number 2 below the first group.
+- Display the number 1 below the second group.
+- Introduce the plus symbol between the groups.
+- Move both groups together.
+- Count all three apples individually.
+- Reveal the equation: 2 + 1 = 3.
+- Explain the plus symbol visually.
+
+### Voice-over
+“You have two apples. I give you one more apple. Now let's count them together. One, two, three! Two plus one equals three. Addition means putting things together.”
+
+## Scene 4 — Another Addition Example (35–45 seconds)
+
+### Visuals
+- Display two blue balls on the left.
+- Display two yellow balls on the right.
+- Move both groups towards the centre.
+- Count the four balls individually.
+- Reveal the equation: 2 + 2 = 4.
+
+### Voice-over
+“Two blue balls and two yellow balls. Put them together. Now we have four balls. Two plus two equals four!”
+
+## Scene 5 — Question Time (45–55 seconds)
+
+### Visuals
+- Display three yellow stars on the left.
+- Display one yellow star on the right.
+- Show the equation: 3 + 1 = ?
+- Allow three seconds for the child to answer.
+- Bring all four stars together.
+- Reveal the answer: 3 + 1 = 4.
+- Display “Great Job!”
+
+### Voice-over
+“Your turn! Three stars plus one more. How many stars?”
+
+Pause for three seconds.
+
+“Four! Great job!”
+
+## Scene 6 — Celebration (55–60 seconds)
+
+### Visuals
+- Teacher and child celebrate happily.
+- Display colourful confetti using supported effects.
+- Display the final message:
+
+“Numbers help us count.
+Addition puts things together!”
+
+### Voice-over
+“Well done! You learned numbers and addition. Keep counting!”
+
+## Visual and educational guidelines
+
+- Synchronize object appearances with spoken counting.
+- Keep all objects clearly separated while counting.
+- Physically combine object groups to demonstrate addition.
+- Reveal equations only after demonstrating the corresponding objects.
+- Use large numbers and mathematical symbols.
+- Avoid fast camera movements.
+- Maintain consistent character appearances.
+- Ensure mathematical accuracy throughout.
+- Keep narration within the allocated scene durations.
+
+## Asset requirements
+
+Verify existing registered assets for apples, balls and stars.
+
+If unavailable, use suitable existing graphical assets, such as configurable coloured circles, while keeping the narration and captions consistent with the displayed objects.
+
+Do not create new assets or modify engines without approval.
+
+## Implementation workflow
+
+Follow the existing JSON-first Animation Studio workflow.
+
+1. Read AGENTS.md and relevant project references.
+2. Reuse existing engines, characters, assets and motion providers.
+3. Register the story with Token Analytics before authoring.
+4. Generate Studio-compatible scene-engine JSON.
+5. Save the story as stories/numbers-and-addition.json.
+6. Run the existing JSON-only validation.
+7. Correct validation errors until validation passes.
+8. Record actual token usage where available. Leave unavailable measurements pending.
+9. Report the generated JSON path and validation status.
+10. Stop.
+
+## Restrictions
+
+- Generate only story JSON.
+- Do not generate HTML.
+- Do not execute generate.mjs.
+- Do not modify existing engines.
+- Do not modify existing stories.
+- Do not introduce new dependencies.
+- Do not automatically refresh the showcase or Token Analytics Dashboard.
+- Do not fabricate token usage.

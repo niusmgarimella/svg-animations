@@ -9,9 +9,9 @@ Use this reference with the story idea to draft original road-safety, educationa
 ### Codex responsibilities
 
 1. Read the specified `Ideas/` file. Load only the relevant references and reuse existing engines, characters, assets and motion providers.
-2. Register the new story path with Token Analytics before authoring. Save the operation ID.
+2. Register the new story path with Token Analytics before authoring. Use `start --vscode` for a dedicated local VS Code Codex story turn. Save the operation ID.
 3. Save Studio-compatible `scene-engine` JSON under `stories/`. Run the [JSON-only validator](#json-only-validation), correct any validation errors and repeat the check until it passes.
-4. Record the authoring outcome and collect actual token usage where available. Leave unavailable or incomplete measurements pending.
+4. Record the authoring outcome after validation. Use `finish --vscode` in the same local VS Code turn to queue collection and finalization. For other clients, collect measured usage with the scoped CLI or manual workflow. Leave unavailable or incomplete measurements pending.
 5. Report the generated JSON path and validation status, then stop.
 
 During normal story generation, do not execute `node generate.mjs`, generate or regenerate standalone HTML, run `npm run showcase`, automatically refresh the Token Analytics Dashboard, or validate HTML playback. The targeted JSON check is sufficient for ordinary authoring. Do not run the entire regression suite unnecessarily, modify existing engines, assets or completed stories, introduce functionality without user approval, or fabricate usage. HTML generation requires an explicit user request or a manual user command. These rules take precedence over older authoring and export instructions in linked references.
@@ -139,7 +139,7 @@ For additional configurations, see `stories/animation-studio-demo.json` for edit
 
 ## Hybrid animation workflow
 
-Use this knowledge file and the idea for planning in ChatGPT when useful. Reserve MCP for focused asset or capability lookups that the uploaded context does not answer. Codex authors and validates the JSON locally. The user handles visual review and final rendering.
+Use this knowledge file and the idea for planning in ChatGPT when useful. Reserve MCP for focused asset or capability lookups that the uploaded context does not answer. Codex authors and validates the JSON locally. The user handles visual review and final rendering. After saving the reviewed Scene Engine JSON, the user can run the separate [Video Export command](docs/VIDEO-EXPORT-REFERENCE.md) to create a silent MP4 or WebM. The story authoring operation still ends after JSON validation and usage tracking.
 
 ### Manual Animation Studio review
 
@@ -165,17 +165,16 @@ Open the resulting file under `exports/` for standalone playback. It bundles its
 
 ## Token Analytics
 
-From the project root, initialize with `npm run analytics -- init` only if the checkout has no analytics store. Register a new story before authoring and save the printed operation ID. Use `start --type revision --story STORY_ID` for a tracked revision.
+From the project root, initialize with `npm run analytics -- init` only if the checkout has no analytics store. In local VS Code Codex, use one dedicated turn per story creation or revision. Register before writing JSON and save the operation ID. Use `start --type revision --story STORY_ID --vscode` for a tracked revision.
 
 ```sh
-npm run analytics -- start stories/NEW.json
-npm run analytics -- finish OPERATION_ID
-npm run analytics -- review
+npm run analytics -- start stories/NEW.json --vscode
+npm run analytics -- finish OPERATION_ID --vscode
 ```
 
-Run `finish OPERATION_ID` after the JSON passes validation. The operation records story metadata from the JSON. An HTML export is optional and is not a prerequisite for completing authoring.
+Run `finish` after the JSON passes validation. In VS Code, a bounded local collector waits for the recorded completion, then verifies the operation markers, session and counters before recording usage and closing the operation. The current turn's final counts may arrive after the final reply. To retry afterward, run `npm run analytics -- collect-vscode OPERATION_ID` to preview, then repeat with `--confirm`. Supply `--file` with one external rollout if the original session is unavailable to automatic lookup. Authoring completes with the validated JSON.
 
-For a dedicated CLI turn, pipe one `codex exec --json` run to `npm run analytics -- collect OPERATION_ID`. The collector requires an explicitly supplied CLI stream. VS Code session logs use a different format and require the JSON fallback. Use a verified turn total or a before/after pair from the same cumulative counter epoch that isolates the story operation.
+For other clients, register and finish without `--vscode`. Pipe a dedicated `codex exec --json` run to `npm run analytics -- collect OPERATION_ID` for CLI capture. Use a verified turn total or a before/after pair from the same cumulative counter epoch if structured collection is unavailable.
 
 ```sh
 npm run analytics -- import measured.json --operation OPERATION_ID --scope operation

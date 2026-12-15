@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {embeddedSvgSources, loadAssetRegistry, svgProperties} from './engine/asset-registry.mjs';
+import {embeddedSvgSources, loadAssetRegistry, readAssetFile, svgProperties} from './engine/asset-registry.mjs';
+import {builderReadSvg} from './assets/static-artwork.js';
 import {compileAnimationStory} from './engine/core/animation-engine.js';
 import {bundleIndependentMotion} from './scripts/bundle-independent-motion.mjs';
 
@@ -119,13 +120,12 @@ export function validate(s,registry){
   throw Error('Five savings takeaways required');
  return s;
 }
-function embedAssets(story,registry,requirements){
+function embedAssets(story,registry,requirements,directory){
  const embeddedSlots=requirements?.slots??{...story.assets};
  const assignments=[...Object.entries(embeddedSlots),...(requirements?.ids??[]).map(id=>['',id])];
  const decodeIds=new Set(Object.values(embeddedSlots).map(selection=>typeof selection==='string'?selection:selection.id));
  if(!assignments.length)return '';
- const directory=fs.realpathSync(path.join(root,'assets'));
- registry??=loadAssetRegistry();
+ registry??=loadAssetRegistry(directory);
  const slots=templates[story.template]?.slots;
  const loaded=new Map(), svgAssets=[];
  for(const [slot,selection] of assignments){
@@ -139,8 +139,15 @@ function embedAssets(story,registry,requirements){
     svgProperties(asset,config);
    }
    if(!loaded.has(id)){
-    if(decodeIds.has(id))svgAssets.push(asset);
-    const {implementation,...data}=asset;
+    const {implementation,file,...data}=asset;
+    if(decodeIds.has(id)){
+     if(implementation)svgAssets.push(asset);
+     else{
+      const svg=builderReadSvg(new TextDecoder('utf-8',{fatal:true}).decode(readAssetFile(directory,asset)));
+      if(svg.width!==asset.width||svg.height!==asset.height)throw Error('SVG dimensions do not match manifest: '+id);
+      data.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.markup);
+     }
+    }
     loaded.set(id,data);
    }
    continue;
@@ -158,15 +165,8 @@ function embedAssets(story,registry,requirements){
     loaded.set(id,{id,format,category,properties,actorViews,orientation,width,height,renderWidth,renderHeight,anchor,interactionAnchors});
     continue;
    }
-   const {file:relativeFile,width,height,orientation,renderWidth,renderHeight,anchor,lights}=asset;
-   if(typeof relativeFile!=='string'||!relativeFile.toLowerCase().endsWith('.png')||
-    path.isAbsolute(relativeFile)||relativeFile.includes('\\')||relativeFile.split('/').includes('..')){
-    throw Error('Invalid PNG path for asset: '+id);
-   }
-   const file=fs.realpathSync(path.join(directory,relativeFile));
-   const relative=path.relative(directory,file);
-   if(relative.startsWith('..'+path.sep)||path.isAbsolute(relative))throw Error('PNG path escapes assets directory: '+id);
-   const bytes=fs.readFileSync(file);
+   const {width,height,orientation,renderWidth,renderHeight,anchor,lights}=asset;
+   const bytes=readAssetFile(directory,asset);
    if(bytes.length<33||!bytes.subarray(0,8).equals(pngSignature)||
     bytes.readUInt32BE(8)!==13||bytes.toString('ascii',12,16)!=='IHDR')throw Error('Invalid PNG: '+id);
    if(!Number.isInteger(width)||width<=0||!Number.isInteger(height)||height<=0||
@@ -190,10 +190,9 @@ export function storyOutputInfo(story, compiled){
  }
  return {width:size[0],height:size[1],duration:boundaries.at(-1)};
 }
-export function generate(file,out){
- const s=JSON.parse(fs.readFileSync(file,'utf8'));
+function buildStoryHtml(s,{assetDirectory=path.join(root,'assets'),capture=false}={}){
  const generic=s?.template==='scene-engine';
- const registry=generic?sceneRegistry(s):undefined;
+ const registry=generic&&(Object.keys(s.assets??{}).length||s.actors?.length)?loadAssetRegistry(assetDirectory):undefined;
  const compiled=generic?compileAnimationStory(s,{registry,profiles:sceneProfileFactories}):undefined;
  const {actors,motion,timeline,camera,interaction,requirements}=compiled??{};
  if(!generic)validate(s);
@@ -214,7 +213,9 @@ export function generate(file,out){
    '<label><input id="repeat-playback" type="checkbox"> Loop</label></div>':'',
   description:description?'<meta name="claude:search" content="'+escapeAttribute(description)+'">':''
  };
- const head=fs.readFileSync(path.join(engine,shell+'.html'),'utf8')
+ const head=capture?`<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:">
+</head><body>`:fs.readFileSync(path.join(engine,shell+'.html'),'utf8')
   .replace(/{{(\w+)}}/g,(_,key)=>shellValues[key]);
  const sharedSource=name=>fs.readFileSync(path.join(engine,'shared',name+'.js'),'utf8').replace(/^export /gm,'');
  const inline=file=>fs.readFileSync(path.join(engine,file),'utf8')
@@ -222,11 +223,11 @@ export function generate(file,out){
  const profile=generic&&s.profile?inline(sceneProfiles[s.profile]):'';
  const source=fs.readFileSync(path.join(engine,script),'utf8');
  const hasSound=timeline?.hasActions('sound');
- const audio=hasSound||timeline?.hasActions('music')?sharedSource('timeline-audio').split('// Road templates supply')[0]+
+ const audio=!capture&&(hasSound||timeline?.hasActions('music'))?sharedSource('timeline-audio').split('// Road templates supply')[0]+
   (hasSound?sharedSource('sound-effects'):''):'';
- const js=audio+'\n'+profile+'\n'+source
+ const js=audio+'\n'+profile+'\n'+(capture?inline('video/capture-host.js'):source)
   .replace(/^\/\/ @include ([a-z-]+)\n/gm,(_,name)=>sharedSource(name));
- const assets=embedAssets(s,registry,requirements);
+ const assets=embedAssets(s,registry,requirements,assetDirectory);
  const vehicleRenderer=!generic&&assets&&Object.values(assets.data.images).some(asset=>asset.model)
   ? inline('shared/vehicle-sprites.js') : '';
  const artwork=assets?embeddedSvgSources(assets.svgAssets,Object.values(assets.data.images).some(asset=>asset.format==='svg'))+
@@ -236,7 +237,7 @@ export function generate(file,out){
   assets?artwork+'startWithEmbeddedAssets('+artworkData+
    ', function (drawEmbeddedPng, drawEmbeddedVehicle, drawEmbeddedAsset, embeddedImages) {\n'+js+'\n});':js;
  const data=JSON.stringify(s).replaceAll('<','\\u003c');
- const narrationAudio=generic&&s.narrationAudio?
+ const narrationAudio=generic&&!capture&&s.narrationAudio?
   'const EMBEDDED_NARRATION = "data:audio/wav;base64,'+
     fs.readFileSync(path.join(root,'assets','audio',s.narrationAudio)).toString('base64')+'";\n':'';
  const animationCore=generic?sharedSource('typography')+inline('core/animation-engine.js'):'';
@@ -252,13 +253,24 @@ export function generate(file,out){
   bundleIndependentMotion()+inline('core/motion-engine.js'):'';
  const cameraCore=camera?inline('core/camera-engine.js'):'';
  const interactionCore=interaction?interactionSources.map(inline).join('\n'):'';
- fs.mkdirSync(path.dirname(out),{recursive:true});
  const timelineSource=source.includes('// @include player-controls')
   ?fs.readFileSync(path.join(engine,'core','timeline-engine.js'),'utf8').replace(/^import .*\n/gm,'').replace(/^export /gm,''):'';
  const timelineCore=timeline?timelineSource:timelineSource.split('// The exporter shares the clock')[0];
  const timing='const DURATION = '+duration+';\n'+
   (boundaries===shortScenes?'':'const FINAL_START = '+boundaries.at(-2)+';\n');
- fs.writeFileSync(out,head+'<script>\nconst STORY='+data+';\n'+timing+narrationAudio+rigCore+sceneCore+actorCore+motionCore+timelineCore+cameraCore+interactionCore+animationCore+animation+'\n</script></body></html>');
+ const html=head+'<script>\nconst STORY='+data+';\n'+timing+narrationAudio+rigCore+sceneCore+actorCore+motionCore+timelineCore+cameraCore+interactionCore+animationCore+animation+'\n</script></body></html>';
+ return {html,width,height,duration};
+}
+
+export function buildVideoCaptureHost(story,{assetDirectory}={}){
+ if(story?.template!=='scene-engine')throw Error('Video export requires a Scene Engine story (template: scene-engine).');
+ return buildStoryHtml(story,{assetDirectory,capture:true});
+}
+
+export function generate(file,out,{assetDirectory}={}){
+ const {html}=buildStoryHtml(JSON.parse(fs.readFileSync(file,'utf8')),{assetDirectory});
+ fs.mkdirSync(path.dirname(out),{recursive:true});
+ fs.writeFileSync(out,html);
  return out;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{const arg=process.argv[2];if(!arg)throw Error('Usage: node generate.mjs stories/friendship.json [output.html]');const file=path.resolve(arg);const name=path.basename(file,'.json');const out=path.resolve(process.argv[3]||path.join(root,'exports',(name==='reduce-pollution'?'Reduce-Pollution':name)+'.html'));console.log(generate(file,out));}catch(e){console.error(e.message);process.exitCode=1;}}

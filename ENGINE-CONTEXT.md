@@ -22,6 +22,7 @@ Story idea → story JSON → local Node exporter → standalone HTML → Canvas
 | Animation | Compilation, preloading, playback transport, audio integration and frame capture | [Playback and lifecycle](docs/ANIMATION-REFERENCE.md#animation-engine) | [Animation demo](stories/animation-engine-demo.json) |
 | Interaction | Timed actor and prop contact, ownership, carry, seating and vehicle controls | [Interaction actions](docs/INTERACTION-REFERENCE.md#interaction-engine) | [Interaction demo](stories/interaction-engine-demo.json) |
 | Character Rig | Shared skeleton, poses and anchors for Stick, Rounded and the diagnostic renderer | [Articulated characters](docs/CHARACTER-REFERENCE.md#character-rig) | [Stick demo](stories/stick-character-demo.json) |
+| Video export | Offline frame capture, FFmpeg encoding, and FFprobe verification | [Video Export](docs/VIDEO-EXPORT-REFERENCE.md) | [Animation demo](stories/animation-engine-demo.json) |
 | Asset pipeline | Asset selection, manifest validation, preloading, caching and rendering | [Asset reference](docs/ASSET-REFERENCE.md) | [PNG and SVG roadside pickup](stories/roadside-pickup-svg.json) |
 
 ## Authoring and verification

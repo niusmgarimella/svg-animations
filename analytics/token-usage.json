@@ -101,6 +101,28 @@
       "duration": 60,
       "creationDuration": 60,
       "exportPath": null
+    },
+    {
+      "id": "abf1f102-e4de-4c65-b5f2-4d43b1d0f152",
+      "path": "stories/numbers-and-addition.json",
+      "aliases": [],
+      "title": "Let’s Learn Numbers and Addition!",
+      "createdAt": "2026-12-15T15:37:47.951Z",
+      "generatedAt": "2026-12-15T15:41:37.011Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": null
+    },
+    {
+      "id": "0ec9d334-8ab2-4d04-bb2b-cbd90c93a849",
+      "path": "stories/dont-block-junction.json",
+      "aliases": [],
+      "title": "Don’t Block the Junction",
+      "createdAt": "2026-12-15T16:04:13.107Z",
+      "generatedAt": "2026-12-15T16:08:56.934Z",
+      "duration": 40,
+      "creationDuration": 40,
+      "exportPath": null
     }
   ],
   "operations": [
@@ -165,10 +187,20 @@
       "type": "creation",
       "startedAt": "2026-12-15T13:37:52.089Z",
       "finishedAt": "2026-12-15T13:41:57.509Z",
-      "closedAt": null,
+      "closedAt": "2026-12-15T16:22:30.236Z",
       "outcome": "succeeded",
-      "sessionId": null,
-      "baseline": null
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "baseline": {
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        }
+      }
     },
     {
       "id": "da8b9779-25ba-48be-8d69-193458981663",
@@ -176,10 +208,62 @@
       "type": "revision",
       "startedAt": "2026-12-15T13:52:47.120Z",
       "finishedAt": "2026-12-15T13:54:42.691Z",
-      "closedAt": null,
+      "closedAt": "2026-12-15T16:22:30.254Z",
       "outcome": "succeeded",
-      "sessionId": null,
-      "baseline": null
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "baseline": {
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "usage": {
+          "input_tokens": 825543,
+          "cached_input_tokens": 762843,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 11460,
+          "reasoning_output_tokens": 2220,
+          "total_tokens": 837003
+        }
+      }
+    },
+    {
+      "id": "8682fa87-926b-447d-8069-eb45783508b8",
+      "storyId": "abf1f102-e4de-4c65-b5f2-4d43b1d0f152",
+      "type": "creation",
+      "startedAt": "2026-12-15T15:37:47.951Z",
+      "finishedAt": "2026-12-15T15:41:37.011Z",
+      "closedAt": "2026-12-15T16:22:30.262Z",
+      "outcome": "succeeded",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "baseline": {
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "usage": {
+          "input_tokens": 15677782,
+          "cached_input_tokens": 15444521,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 92515,
+          "reasoning_output_tokens": 24961,
+          "total_tokens": 15770297
+        }
+      }
+    },
+    {
+      "id": "2e1c03c2-4bae-46d8-a201-a75dada978fe",
+      "storyId": "0ec9d334-8ab2-4d04-bb2b-cbd90c93a849",
+      "type": "creation",
+      "startedAt": "2026-12-15T16:04:13.107Z",
+      "finishedAt": "2026-12-15T16:08:56.934Z",
+      "closedAt": "2026-12-15T16:22:30.271Z",
+      "outcome": "succeeded",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "baseline": {
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "usage": {
+          "input_tokens": 18318317,
+          "cached_input_tokens": 18058494,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 103900,
+          "reasoning_output_tokens": 28718,
+          "total_tokens": 18422217
+        }
+      }
     }
   ],
   "records": [
@@ -383,6 +467,122 @@
         "from": 14228871,
         "to": 16177725,
         "eventId": "07192ca0393b3fb719aa231ca95b6cc267d344db8565379e83b6b3a342b38cd3"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "a7fc026e433dfa46bcf8fade66dc7a0a2d61b580f2111622a1425fb72a10423c",
+      "storyId": "accc4aaf-d26c-4e5a-831e-e54b0c6195aa",
+      "operationId": "b868e1ea-e408-4de8-a2d1-c0b063c403c8",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T16:22:30.236Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 825543,
+        "cached_input_tokens": 762843,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11460,
+        "reasoning_output_tokens": 2220,
+        "total_tokens": 837003
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "from": 0,
+        "to": 837003,
+        "eventId": "78461d33b7c82a1aa01de80c14b7425e3aa771d07fecc5343a84ad94fab35356"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "ed27acd557dca34f36bfeb3555c2644dca898b7b33deb7ba454403113396d848",
+      "storyId": "accc4aaf-d26c-4e5a-831e-e54b0c6195aa",
+      "operationId": "da8b9779-25ba-48be-8d69-193458981663",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "operationType": "revision",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T16:22:30.254Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 669884,
+        "cached_input_tokens": 654002,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5621,
+        "reasoning_output_tokens": 1557,
+        "total_tokens": 675505
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "from": 837003,
+        "to": 1512508,
+        "eventId": "a6f1c6007ae7aced72214943f8dfd4ca161742103f607604cffec8a5bfe8e26e"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "7f78ac32f8cc8e276fe5f42a29a31d8a769ebdb1eee16c8e940a19644ef5df2a",
+      "storyId": "abf1f102-e4de-4c65-b5f2-4d43b1d0f152",
+      "operationId": "8682fa87-926b-447d-8069-eb45783508b8",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T16:22:30.262Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 2640535,
+        "cached_input_tokens": 2613973,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11385,
+        "reasoning_output_tokens": 3757,
+        "total_tokens": 2651920
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "from": 15770297,
+        "to": 18422217,
+        "eventId": "d45255e597563ab5f386c681fe55d8031ed3bfd65f9758b2c260559f55dabefa"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "a5874944814fade919ab43e0387771c70d1b784beef724e5a2487ecb34c01528",
+      "storyId": "0ec9d334-8ab2-4d04-bb2b-cbd90c93a849",
+      "operationId": "2e1c03c2-4bae-46d8-a201-a75dada978fe",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T16:22:30.271Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 2892203,
+        "cached_input_tokens": 2866711,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13973,
+        "reasoning_output_tokens": 5115,
+        "total_tokens": 2906176
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "from": 18422217,
+        "to": 21328393,
+        "eventId": "1fcb5181a2ea4554381ca2644cde06e73a89f6b666f5ed749d93b365ac19e1fa"
       },
       "issue": null
     }

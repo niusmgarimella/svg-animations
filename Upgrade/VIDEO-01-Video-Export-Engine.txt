@@ -1,0 +1,505 @@
+# VIDEO-01 — Video Export Engine
+
+## 1. Objective
+
+Implement a reusable, offline Video Export Engine that converts existing animation story JSON files into MP4 and WebM videos.
+
+Reuse the existing Animation Engine, Scene Engine, Actor Engine, Motion Engine, Timeline Engine, Camera Engine, Interaction Engine and asset infrastructure.
+
+Do not recreate animation logic or introduce a separate rendering engine.
+
+Video generation must not require AI during normal operation.
+
+## 2. Existing project analysis
+
+Before implementation, inspect:
+
+- `AGENTS.md`
+- `ENGINE-CONTEXT.md`
+- `STORY-GENERATION-CONTEXT.md`
+- `docs/ANIMATION-REFERENCE.md`
+- `docs/STUDIO-REFERENCE.md`
+- `docs/ASSET-REFERENCE.md`
+- `docs/ASSET-BUILDER-REFERENCE.md`
+- `engine/core/animation-engine.js`
+- `generate.mjs`
+- `package.json`
+- `test-animation-engine.mjs`
+- Existing standalone HTML generation and browser initialization logic.
+
+Reuse the existing Animation Engine public APIs:
+
+- `initialize()`
+- `renderFrame()`
+- `captureFrame()`
+- `frameTime()`
+- `getDuration()`
+- `destroy()`
+
+Avoid reading unrelated stories, generated HTML files and motion provider implementations unless necessary.
+
+## 3. Dependency approval
+
+The proposed video pipeline uses:
+
+- Headless Chromium through Playwright or another suitable browser automation mechanism.
+- FFmpeg for video encoding.
+- FFprobe for output verification.
+
+Inspect the current environment for available tools.
+
+Before installing new dependencies or downloading browser binaries, report the required dependencies and obtain approval as required by AGENTS.md.
+
+Do not introduce external AI services or cloud rendering.
+
+## 4. Suggested project structure
+
+```text
+svg-animations/
+├── generate-video.mjs
+├── engine/
+│   └── video/
+│       ├── video-engine.mjs
+│       ├── frame-capture.mjs
+│       ├── video-encoder.mjs
+│       └── video-options.mjs
+├── scripts/
+│   └── showcase/
+│       ├── video-export.js
+│       └── video-export.css
+├── videos/
+├── docs/
+│   └── VIDEO-EXPORT-REFERENCE.md
+└── test-video-engine.mjs
+```
+
+Adapt this structure to the existing project conventions.
+
+Keep temporary rendering files separate from permanent project files.
+
+## 5. Command-line interface
+
+Implement the following command:
+
+```bash
+node generate-video.mjs stories/example.json
+```
+
+Support optional arguments:
+
+```bash
+node generate-video.mjs stories/example.json \
+  --width 1920 \
+  --height 1080 \
+  --fps 30 \
+  --format mp4 \
+  --quality high \
+  --fit contain
+```
+
+Support:
+
+- Story JSON input.
+- Output file path.
+- Width and height.
+- Frame rate.
+- Video format.
+- Quality preset.
+- Aspect ratio handling.
+- Optional start and end timestamps.
+- Temporary frame retention for debugging.
+- Explicit overwrite permission.
+- Help command.
+
+Default settings:
+
+- MP4.
+- 30 FPS.
+- Authored story aspect ratio, fitted within Full HD.
+- High quality.
+- Silent video.
+- No accidental overwrite.
+
+Default output:
+
+`videos/<story-name>.mp4`
+
+## 6. Deterministic frame rendering
+
+Use the existing Animation Engine frame capture APIs.
+
+Workflow:
+
+1. Read and validate story JSON.
+2. Resolve all required assets.
+3. Prepare an isolated browser rendering host.
+4. Initialize the Animation Engine.
+5. Wait until all required assets are decoded.
+6. Obtain the story duration.
+7. Calculate the required frame count.
+8. Render each frame at its exact timestamp.
+9. Transfer frames to the video encoder.
+10. Finalize and verify the output video.
+11. Release resources.
+
+Calculate frame timestamps using frame index divided by FPS.
+
+Use a consistent frame-count policy such as ceiling of duration multiplied by FPS.
+
+Do not use real-time screen recording.
+
+Do not use arbitrary sleep intervals to control animation timing.
+
+Rendering must be independent of the machine's playback performance.
+
+Do not dispatch narration or sound cues while capturing visual frames.
+
+## 7. Existing engine compatibility
+
+The exported video must preserve:
+
+- Scene backgrounds.
+- Scene transitions.
+- Stick figure characters.
+- Sprite characters.
+- Character colors.
+- Walking.
+- Running.
+- Sprinting.
+- Jumping.
+- Motion transitions.
+- Custom poses.
+- Camera movement.
+- Zoom and tracking.
+- Timeline actions.
+- Interaction animations.
+- Text overlays.
+- Captions.
+- Built-in SVG assets.
+- Built-in PNG assets.
+- Custom assets registered through Asset Builder.
+
+Reuse the same rendering pipeline used by Animation Studio.
+
+Do not modify approved motion provider implementations.
+
+## 8. Resolution and aspect ratio
+
+Support:
+
+| Preset | Resolution |
+|---|---|
+| HD | 1280 × 720 |
+| Full HD | 1920 × 1080 |
+| 4K | 3840 × 2160 |
+| Vertical | 1080 × 1920 |
+| Square | 1080 × 1080 |
+| Custom | User-defined |
+
+Support 24, 25, 30, 50 and 60 FPS.
+
+Validate custom dimensions and frame rates.
+
+Support three explicit aspect ratio modes:
+
+- Contain: preserve the entire authored scene with padding.
+- Cover: preserve proportions while cropping excess content.
+- Stretch: resize without preserving proportions.
+
+Use Contain by default.
+
+The existing captureFrame API can stretch content when both output dimensions differ from the authored aspect ratio. Prevent unintended stretching by applying the selected fit mode in the export pipeline.
+
+Do not automatically recompose scenes or change camera framing.
+
+## 9. Video encoding
+
+Use FFmpeg.
+
+### MP4
+
+- H.264 video encoding.
+- YUV420P pixel format.
+- Broad playback compatibility.
+- Fast-start metadata placement.
+
+### WebM
+
+- VP9 video encoding where available.
+- Suitable quality-based compression.
+
+Provide low, medium and high quality presets.
+
+Check encoder availability before starting rendering.
+
+Report unsupported codecs clearly.
+
+Prefer streaming frames directly into FFmpeg with backpressure handling rather than storing thousands of frames in memory.
+
+Allow temporary image sequences as an optional debugging mechanism.
+
+Use safe process argument handling without shell command interpolation.
+
+## 10. Audio scope
+
+VIDEO-01 focuses on reliable visual video export.
+
+Existing browser narration, synthesized music and sound effects must not be assumed to be captured automatically.
+
+Provide a clear warning when a story contains audio cues that will not be included in the exported video.
+
+Do not silently claim that the exported video includes narration.
+
+Full synchronized audio export, narration synthesis, sound effects, music mixing and audio editing will be implemented separately in VIDEO-02 or AUDIO-01.
+
+Preserve visual captions in the exported video.
+
+## 11. Progress reporting
+
+Display:
+
+- Story name.
+- Duration.
+- Output resolution.
+- Frame rate.
+- Total frames.
+- Rendered frames.
+- Percentage completed.
+- Elapsed time.
+- Estimated remaining time.
+- Current processing stage.
+- Final output location.
+- Final file size.
+
+Example:
+
+```text
+VIDEO EXPORT
+Story: Dichotomy of Control
+Duration: 40 seconds
+Resolution: 1920x1080
+FPS: 30
+Total frames: 1200
+
+Rendering: 600/1200
+Progress: 50%
+```
+
+Handle cancellation gracefully.
+
+Terminate browser and encoder processes when cancelled or when an error occurs.
+
+Remove incomplete outputs and temporary files unless debugging retention is enabled.
+
+## 12. Animation Studio integration
+
+Add a Video Export section to the existing project showcase.
+
+Suggested navigation:
+
+`index.html#video-export`
+
+Provide:
+
+- Story selection.
+- Output filename.
+- Resolution selection.
+- FPS selection.
+- Video format.
+- Quality selection.
+- Aspect ratio mode.
+- Duration information.
+- Estimated frame count.
+- Generated export command.
+- Copy Command button.
+
+The current local HTML showcase cannot directly execute arbitrary Node.js or FFmpeg commands.
+
+For this phase, generate a validated command that the user can copy and execute in the terminal.
+
+Do not introduce a local server solely to execute export commands.
+
+If Animation Studio contains unsaved story changes, instruct the user to export the updated story JSON before generating the video.
+
+Future Electron integration can invoke the same Video Export Engine directly.
+
+## 13. Error handling
+
+Handle:
+
+- Missing story files.
+- Invalid story JSON.
+- Missing assets.
+- Unsupported story profiles.
+- Missing browser dependencies.
+- Missing FFmpeg.
+- Unsupported codecs.
+- Invalid dimensions.
+- Invalid frame rates.
+- Invalid output paths.
+- Existing output files.
+- Browser initialization failures.
+- Frame rendering failures.
+- Encoding failures.
+- Insufficient disk space where detectable.
+- Interrupted exports.
+
+Provide actionable error messages.
+
+Do not leave orphaned processes or incomplete final videos.
+
+## 14. Offline operation
+
+After initial dependency installation, video export must operate entirely locally.
+
+Do not use:
+
+- AI APIs.
+- Cloud rendering.
+- Remote image processing.
+- External video generation services.
+- Automatic Codex requests.
+- Remote CDN resources.
+
+Ensure the rendering host uses only local or embedded project assets.
+
+Normal video export must not consume AI tokens.
+
+## 15. Testing
+
+Add focused automated tests for:
+
+- CLI argument parsing.
+- Resolution validation.
+- Frame rate validation.
+- Frame count calculation.
+- Deterministic frame timestamps.
+- Aspect ratio handling.
+- FFmpeg argument generation.
+- Missing dependency detection.
+- Output path validation.
+- Cancellation.
+- Temporary file cleanup.
+- Existing asset compatibility.
+- Custom asset compatibility.
+- MP4 export.
+- WebM export.
+
+Generate short test videos containing:
+
+1. A walking character.
+2. A running character.
+3. A camera movement.
+4. A scene transition.
+5. A registered SVG or PNG asset.
+6. A text overlay.
+
+Use FFprobe to verify:
+
+- Video duration within expected frame-level tolerance.
+- Resolution.
+- Frame rate.
+- Codec.
+- Video stream availability.
+
+Compare representative rendered frames against the existing Animation Engine output.
+
+Run the existing regression suite.
+
+Do not modify completed production stories.
+
+Do not fabricate test results if required dependencies are unavailable.
+
+## 16. Documentation
+
+Create:
+
+`docs/VIDEO-EXPORT-REFERENCE.md`
+
+Update relevant sections in:
+
+- `README.md`
+- `ENGINE-CONTEXT.md`
+- `STORY-GENERATION-CONTEXT.md`
+- `docs/ANIMATION-REFERENCE.md`
+- `docs/STUDIO-REFERENCE.md`
+
+Document:
+
+- Video Engine architecture.
+- Dependency installation.
+- Export commands.
+- Supported formats.
+- Resolution presets.
+- Frame rates.
+- Aspect ratio modes.
+- Quality presets.
+- Output location.
+- Error handling.
+- Offline workflow.
+- Audio limitations.
+- Future Electron integration.
+
+Keep documentation concise.
+
+## 17. Acceptance criteria
+
+VIDEO-01 is complete when:
+
+1. A valid story JSON can generate an MP4 video.
+2. WebM export works with the required encoder.
+3. Existing engines are reused.
+4. Frame rendering is deterministic.
+5. Resolution and FPS are configurable.
+6. Aspect ratio is preserved by default.
+7. Custom registered assets are supported.
+8. Captions appear in exported videos.
+9. Progress is displayed.
+10. Temporary resources are cleaned up.
+11. Output metadata is verified.
+12. Video Export settings are available in the showcase.
+13. Existing stories and browser playback remain compatible.
+14. Relevant tests pass.
+15. Routine video generation requires no AI calls.
+
+## 18. Scope restrictions
+
+Do not implement:
+
+- Electron desktop application.
+- Environment Builder.
+- Audio Studio.
+- AI voice generation.
+- AI video generation.
+- Cloud rendering.
+- New character engines.
+- New motion engines.
+- Video editing timeline.
+- Automatic video generation during story authoring.
+
+Preserve the existing JSON-first story generation workflow.
+
+## 19. Final implementation report
+
+Provide:
+
+- Implementation status.
+- Architecture decisions.
+- Dependencies required.
+- New files.
+- Modified files.
+- Features implemented.
+- Export commands.
+- Sample video output paths.
+- Verified video metadata.
+- Tests executed.
+- Test results.
+- Rendering performance measurements, if available.
+- Known limitations.
+- Unresolved issues.
+- Deviations from the prompt.
+- Actual AI token usage, if reliably available.
+
+Stop after completing VIDEO-01.
+
+Do not proceed to audio export or desktop development without explicit approval.

@@ -59,7 +59,8 @@ const docs = [
     ['Motion providers', 'MOTION-REFERENCE'], ['Motion transitions', 'TRANSITION-REFERENCE'],
     ['Timeline actions', 'TIMELINE-REFERENCE'], ['Camera', 'CAMERA-REFERENCE'],
     ['Playback and capture', 'ANIMATION-REFERENCE'], ['Interactions', 'INTERACTION-REFERENCE'],
-    ['Animation Studio', 'STUDIO-REFERENCE'], ['Assets', 'ASSET-REFERENCE'],
+    ['Animation Studio', 'STUDIO-REFERENCE'], ['Video Export', 'VIDEO-EXPORT-REFERENCE'],
+    ['Assets', 'ASSET-REFERENCE'], ['Asset Builder', 'ASSET-BUILDER-REFERENCE'],
     ['Fixed templates', 'LEGACY-TEMPLATES'], ['Validation', 'VALIDATION-REFERENCE']
   ].map(([title, file]) => ({title, path: 'docs/' + file + '.md'})),
   {title: 'Token Analytics workflow', path: 'analytics/README.md'},
@@ -135,12 +136,15 @@ export function generateProjectShowcase(output = path.join(root, 'index.html'), 
   ];
   const audio = inline('engine/shared/timeline-audio.js').split('// Road templates supply')[0];
   const narration = inline('engine/shared/narration.js').split('\n').filter(line => !line.startsWith('const VO=')).join('\n');
-  const studio = ['scripts/showcase/studio-model.js', 'scripts/showcase/studio.js'];
+  const studio = ['scripts/showcase/studio-model.js', 'scripts/showcase/studio.js',
+    'assets/static-artwork.js', 'scripts/showcase/asset-builder-model.js', 'scripts/showcase/asset-builder.js',
+    'engine/video/video-options.mjs', 'scripts/showcase/video-export.js'];
   const source = '\nconst SHOWCASE = ' + json(data) + ';\n' + embeddedSvgSources(vectors) +
     bundleIndependentMotion() + modules.map(inline).join('\n') + '\n' + audio + '\n' + narration + '\n' + studio.map(inline).join('\n') +
     '\n' + inline('scripts/showcase/token-dashboard.js') + '\n' + read('scripts/showcase/dashboard.js');
   const html = read('scripts/showcase/dashboard.html')
-    .replace('/* SHOWCASE_STYLE */', () => read('scripts/showcase/dashboard.css') + '\n' + read('scripts/showcase/studio.css') + '\n' + read('scripts/showcase/token-dashboard.css'))
+    .replace('/* SHOWCASE_STYLE */', () => ['dashboard', 'studio', 'token-dashboard', 'asset-builder', 'video-export']
+      .map(name => read('scripts/showcase/' + name + '.css')).join('\n'))
     .replace('/* SHOWCASE_SCRIPT */', () => source);
   fs.writeFileSync(output, html);
   return output;

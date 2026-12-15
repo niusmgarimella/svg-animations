@@ -138,7 +138,7 @@
         card(el('h3', {}, 'Motion and timing'), el('p', {}, 'Scrub movement, camera shots, and timed sequences.'),
           actions(link('Motion library', '#motions'), link('Timeline', '#timeline'))),
         card(el('h3', {}, 'Asset and audio libraries'), el('p', {}, 'Inspect registered artwork and audition browser audio.'),
-          actions(link('Assets', '#assets'), link('Audio', '#audio'))))
+          actions(link('Assets', '#assets'), link('Asset Builder', '#asset-builder'), link('Audio', '#audio'))))
     ];
   }
 
@@ -639,11 +639,15 @@
   const sections = [
     ['overview', 'Overview', '⌂', overview],
     ['studio', 'Animation Studio', '◧', () => [animationStudio({el, button, field, input, select, status, copyText, announce,
-      cleanups, registry, profiles})]], ['engines', 'Engines', '▤', engineGallery],
+      cleanups, registry, profiles})]],
+    ['video-export', 'Video Export', '▣', () => videoExportPanel({el, title, card, field, input, select, button, link, copyText, stories})],
+    ['engines', 'Engines', '▤', engineGallery],
     ['characters', 'Characters', '♙', characters], ['character-rig', 'Character Rig', '⌘', rig],
     ['motions', 'Motions', '↝', motions], ['camera', 'Camera', '◉', () => featureDemo('camera')],
     ['timeline', 'Timeline', '≋', () => featureDemo('timeline')], ['interactions', 'Interactions', '↔', () => featureDemo('interaction')],
     ['assets', 'Assets', '◇', assetLibrary],
+    ['asset-builder', 'Asset Builder', '✧', () => [assetBuilder({el, title, button, field, input, select, link,
+      cleanups, registry, setLeaveGuard: guard => { leaveGuard = guard; }})]],
     ['audio', 'Audio', '♪', audioLibrary], ['stories', 'Stories', '▷', storyLibrary],
     ['token-analytics', 'Token Analytics', '◧', () => renderTokenDashboard(
       {el, title, card, actions, field, input, select, button, link, modal}, SHOWCASE.tokenAnalytics)],
@@ -662,11 +666,16 @@
   menu.onclick = () => setMenu(!nav.classList.contains('expanded'));
   $('viewer-close').onclick = () => $('viewer').close();
   $('viewer').addEventListener('close', () => $('viewer-body').replaceChildren());
-  let current;
+  let current, leaveGuard;
   function navigate() {
     if (location.hash === '#main' && current) return;
     const [id, label, , render] = sections.find(([key]) => '#' + key === location.hash) ?? sections[0];
     if (current === id) return;
+    if (leaveGuard && !leaveGuard()) {
+      history.replaceState(null, '', '#' + current);
+      return;
+    }
+    leaveGuard = undefined;
     if ($('viewer').open) $('viewer').close();
     for (const cleanup of cleanups.splice(0)) cleanup();
     for (const item of nav.children) {

@@ -28,6 +28,7 @@ export function svgProperties(asset, config = {}) {
     const valid = rule && (
       (rule.type === 'color' && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)) ||
       (rule.type === 'choice' && rule.values.includes(value)) ||
+      (rule.type === 'boolean' && typeof value === 'boolean') ||
       (rule.type === 'number' && Number.isInteger(value) && value >= rule.min && value <= rule.max) ||
       (rule.type === 'decimal' && Number.isFinite(value) && value >= rule.min && value <= rule.max)
     );

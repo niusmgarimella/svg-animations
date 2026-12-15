@@ -2,6 +2,8 @@
 
 For stories, look up selected IDs in [the main manifest](../assets/manifest.json) or [the vehicle manifest](../assets/vehicles/manifest.json). Use category, native orientation and supported views. Read dimensions for scale and read anchors where contact or attachment requires them. The [actor reference](CHARACTER-REFERENCE.md#actor-engine) describes view profiles. Use [MCP asset lookup](../mcp-server/README.md#tools) with an exact ID if available. Inspect raw SVG implementations, PNG data, Base64 and export bundles only when diagnosing rendering or extending artwork.
 
+Use [Asset Builder](../index.html#asset-builder) to register an imported SVG or PNG, or to publish a configured template snapshot. The Node installer adds the entry to the existing manifest. [Asset Builder reference](ASSET-BUILDER-REFERENCE.md)
+
 ## PNG artwork
 
 Place reusable PNGs in `assets/`. Register general PNGs under `png` in [the asset manifest](../assets/manifest.json) with their file paths, dimensions, and orientation. The registry also reads the existing vehicle manifest. Use `up`, `right`, `down`, or `left` for the direction a vehicle faces in the file. Use `fixed` for scenery.
@@ -36,6 +38,8 @@ exports/
 ```
 
 The files in `assets/svg/` group reusable templates by category. The manifest defines each asset's defaults, configurable properties, native box, Canvas size, anchor, and orientation. A story slot can select an ID, or an ID and configuration, such as `"friend": {"id":"friend-waving","config":{"gesture":"none","clothing":"#4d89c7"}}`.
+
+The `svg` table also supports file-backed entries with `file: "custom/svg/<id>.svg"` and `properties: []`. These entries use the same dimensions, orientation, anchor, and optional named interaction anchors as template entries. Registered assets can include a display `name` and `description` for the showcase. During export, file-backed SVGs are checked and embedded as vector data URLs.
 
 The files `engine/asset-loader.js` and `engine/asset-renderer.js` handle decoding, caching, and Canvas transforms. During export, only referenced PNGs, SVG entries, and their shared template implementations are embedded. The player decodes each selected configuration before playback. Templates choose when to display a pose, signal, or expression.
 

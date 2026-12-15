@@ -9,7 +9,8 @@ import { normalizeUsage, tokenFields } from './token-usage-model.mjs';
 const operationTypes = ['creation', 'revision', 'engine-development', 'unassigned'];
 const outcomes = ['open', 'succeeded', 'failed', 'abandoned'];
 const attributions = ['confirmed', 'unassigned', 'conflict', 'excluded'];
-const sources = ['codex-exec-jsonl', 'manual-json'];
+export const vscodeUsageSource = 'codex-vscode-rollout';
+const sources = ['codex-exec-jsonl', 'manual-json', vscodeUsageSource];
 const scopes = ['turn', 'operation', 'cumulative'];
 const identifier = /^(?:[a-f\d]{24,64}|[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12})$/i;
 const iso = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
@@ -164,11 +165,17 @@ function overlaps(a, b) {
   const first = a.boundary;
   const second = b.boundary;
   if (first.eventId === second.eventId) return true;
-  if (first.scope === 'cumulative' && second.scope === 'cumulative') {
-    return first.reference === second.reference && first.from < second.to && second.from < first.to;
-  }
   const sameOperation = a.operationId && a.operationId === b.operationId;
   const sameSession = a.sessionId && a.sessionId === b.sessionId;
+  const verifiedRollout = a.source === vscodeUsageSource || b.source === vscodeUsageSource;
+  if (verifiedRollout && sameOperation) return true;
+  if (verifiedRollout && (!a.sessionId || !b.sessionId) &&
+    ['input_tokens', 'output_tokens', 'total_tokens'].every(field =>
+      a.usage[field] !== null && a.usage[field] === b.usage[field])) return true;
+  if (first.scope === 'cumulative' && second.scope === 'cumulative') {
+    return (first.reference === second.reference || verifiedRollout && sameSession)
+      && first.from < second.to && second.from < first.to;
+  }
   const sameSource = first.reference && first.reference === second.reference;
   if (first.scope === 'turn' && second.scope === 'turn' && sameSession
     && (a.completeness === 'partial' || b.completeness === 'partial')) return true;
@@ -426,6 +433,37 @@ export function recordUsage(root, inputs, operationId) {
   }));
 }
 
+export function saveVscodeUsage(root, evidence, operationId, { confirm = false } = {}) {
+  const apply = state => {
+    const op = getOperation(state, operationId);
+    const input = evidence.record;
+    const baseline = evidence.baseline;
+    const pending = reason => ({ status: 'pending', reason });
+    expect(evidence.status === 'verified' && evidence.operationId === op.id && input.source === vscodeUsageSource &&
+      input.boundary.scope === 'cumulative' && input.boundary.reference === baseline.reference &&
+      baseline.usage.total_tokens === input.boundary.from && identifier.test(input.sessionId) &&
+      !input.partial && tokenFields.every(field => input.usage[field] !== null),
+    'Expected verified VS Code operation evidence.');
+    if (op.outcome !== 'succeeded' || !op.storyId || !op.finishedAt) return pending('The story has not finished successfully.');
+    if (op.sessionId && op.sessionId !== input.sessionId) return pending('The operation is bound to another session.');
+    if (op.baseline && (op.baseline.reference !== baseline.reference ||
+      !tokenFields.every(field => op.baseline.usage[field] === baseline.usage[field]))) {
+      return pending('The verified baseline disagrees with the registered baseline.');
+    }
+    const { record, duplicate } = propose(state, input, operationId);
+    if (record.attributionStatus !== 'confirmed') return pending('This measurement overlaps or conflicts with existing usage.');
+    if (state.records.some(other => other.operationId === operationId && other.recordId !== record.recordId &&
+      other.attributionStatus !== 'excluded')) return pending('The operation already has usage that requires review.');
+    if (!confirm) return { status: 'verified', duplicate, record, baseline };
+    if (!duplicate) state.records.push(record);
+    op.sessionId ??= input.sessionId;
+    op.baseline ??= baseline;
+    op.closedAt ??= now();
+    return { status: 'collected', duplicate, record, baseline };
+  };
+  return confirm ? update(root, apply) : apply(readAnalytics(root));
+}
+
 export function resolveUsage(root, { recordId, operationId, replace = false, dismiss = false }) {
   return update(root, state => {
     const record = state.records.find(record => record.recordId === recordId);
@@ -437,6 +475,8 @@ export function resolveUsage(root, { recordId, operationId, replace = false, dis
       record.issue = 'excluded-by-user';
     } else {
       const op = getOperation(state, operationId);
+      expect(record.source !== vscodeUsageSource || record.operationId === op.id,
+        'Verified VS Code usage is tied to its recorded operation.');
       expect(!op.sessionId || !record.sessionId || op.sessionId === record.sessionId, 'Selected operation is bound to a different session.');
       expect(record.recordedAt >= op.startedAt, 'Usage was collected before this operation began.');
       const assigned = { ...record, operationId, storyId: op.storyId, operationType: op.type };
