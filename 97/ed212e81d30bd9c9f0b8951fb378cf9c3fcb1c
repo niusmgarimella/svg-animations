@@ -1,0 +1,177 @@
+engine/asset-registry.mjs
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 23
+  s_0fe628ac9f9be8::t_9d89ad5082f355 14-16,26-32,53,60-73
+  s_0fe628ac9f9be8::t_9e3b28ede41b1b 74
+scripts/register-asset.mjs
+  s_0fe628ac9f9be8::t_a893ad12af9dae 83-85
+  s_0fe628ac9f9be8::t_e5c4ba212a1706 1-82,86-155
+reports/AEB-01-IMPLEMENTATION-REPORT.md
+  s_0fe628ac9f9be8::t_32f3a46fb0253d 1-25
+engine/video/frame-capture.mjs
+  s_0fe628ac9f9be8::t_504c5702a6967d 1-146
+scripts/showcase/studio.js
+  s_0fe628ac9f9be8::t_7060f31267e537 1245
+  s_0fe628ac9f9be8::t_f2f46b081d91ff 13
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 281
+scripts/showcase/video-export.js
+  s_0fe628ac9f9be8::t_4375bcd0914e99 1-107
+docs/ANIMATION-REFERENCE.md
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 52
+ENGINE-CONTEXT.md
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 25
+STORY-GENERATION-CONTEXT.md
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 142
+  s_0fe628ac9f9be8::t_d9aa722d183fc3 12,14,168,171-172,175,177
+docs/ASSET-REFERENCE.md
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 5-6,42
+  s_0fe628ac9f9be8::t_ec7779c7fba170 43
+scripts/showcase/asset-builder.js
+  s_0fe628ac9f9be8::t_068eeb846cda7a 426
+  s_0fe628ac9f9be8::t_fda26020415aff 30,133,177,401
+  s_0fe628ac9f9be8::t_a893ad12af9dae 255,518-521
+  s_0fe628ac9f9be8::t_efaa91a165d790 1-29,31-132,134-176,178-254,256-400,402-425,427-517,522-630
+scripts/generate-project-showcase.mjs
+  s_0fe628ac9f9be8::t_7060f31267e537 62-63,140-141,146
+  s_0fe628ac9f9be8::t_e7fa7159d997b7 139,147
+tests/asset-builder.test.mjs
+  s_0fe628ac9f9be8::t_50510be245b132 1-224
+stories/dont-block-junction.json
+  s_0fe628ac9f9be8::t_122492cf425ff1 1-1459
+engine/asset-loader.js
+  s_0fe628ac9f9be8::t_9c7162ed9a4561 14
+scripts/token-analytics.mjs
+  s_0fe628ac9f9be8::t_01368f292ae324 1,3,6,10,13,25-26,29,41-42,44,48,74-118,131-163,172
+assets/svg/components.js
+  s_0fe628ac9f9be8::t_9c7162ed9a4561 31
+tests/token-usage-vscode.test.mjs
+  s_0fe628ac9f9be8::t_f0e65176078a4c 1-79,81-135,137-207
+  s_0fe628ac9f9be8::t_5f1df3d73826f0 80,136
+scripts/showcase/studio-model.js
+  s_0fe628ac9f9be8::t_f2f46b081d91ff 4-5
+generate.mjs
+  s_0fe628ac9f9be8::t_29c1fe293521e2 193,216-218,226,228,240,261-273
+  s_0fe628ac9f9be8::t_289f9e6e2f7cd5 4-5,123,128,142-150,168-169,195,230
+Upgrade/VIDEO-01-Video-Export-Engine.txt
+  h_66e6661b58dc06 1-505
+docs/ASSET-BUILDER-REFERENCE.md
+  s_0fe628ac9f9be8::t_fda26020415aff 1-32
+tests/fixtures/video-export-story.json
+  s_0fe628ac9f9be8::t_4ec830f10ab7cc 1-38
+README.md
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 19-20
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 36-39
+docs/VALIDATION-REFERENCE.md
+  s_0fe628ac9f9be8::t_9cd998edd381b3 20-21
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 22-23
+index.html
+  s_0fe628ac9f9be8::t_aff301ffb5423a 187-196,198-200,202-221,223-225,228-240,308,6606,8435,9440-9601,9605-10054,10056-10225,10227-10317,10322-10429,10969,11477-11478,11497,11502-11506
+  s_0fe628ac9f9be8::t_32f3a46fb0253d 197,201,222,226-227,10226
+  s_0fe628ac9f9be8::t_57d2a9a52cd6c7 9602-9604,10055,10318-10321
+  s_0fe628ac9f9be8::t_c7824337a61766 11470,11472
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 241-259,7905-7906,8167,9399,10430-10677,11471
+  s_0fe628ac9f9be8::t_6d339c43119993 10678
+  h_66e6661b58dc06 277
+Ideas/Dont-Block-Junction.txt
+  h_66e6661b58dc06 1-89
+scripts/showcase/asset-builder.css
+  s_0fe628ac9f9be8::t_fda26020415aff 1-9,11-13,15-34,36-38,41-53
+  s_0fe628ac9f9be8::t_068eeb846cda7a 10,14,35,39-40
+Upgrade/AEB-01-Asset-Builder.txt
+  h_66e6661b58dc06 1-353
+docs/VIDEO-EXPORT-REFERENCE.md
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 1-42
+tests/video-engine.test.mjs
+  s_0fe628ac9f9be8::t_4ec830f10ab7cc 1-188,215-230,232-278
+  s_0fe628ac9f9be8::t_72d8ec424c2730 189-214
+  s_0fe628ac9f9be8::t_3b38321dce84ed 231
+analytics/README.md
+  s_0fe628ac9f9be8::t_d9aa722d183fc3 9-11,15-38,48,83
+scripts/analytics/vscode-usage-adapter.mjs
+  s_0fe628ac9f9be8::t_ce4c957f232f29 5,74,80
+  s_0fe628ac9f9be8::t_01368f292ae324 48-49,58,211
+  s_0fe628ac9f9be8::t_3572523bfe2b52 1-4,6-47,50-57,59-73,75-79,81-128,130-147,152,154-161,165-202,204-210,212-224
+  s_0fe628ac9f9be8::t_5027435f714d3e 153
+  s_0fe628ac9f9be8::t_50e9fb5f2f3948 129,148-151,162-164,203
+scripts/showcase/dashboard.js
+  s_0fe628ac9f9be8::t_03a90505c1af9f 141,649-650,669,674-678
+  s_0fe628ac9f9be8::t_5114cb5d758092 642,644
+  s_0fe628ac9f9be8::t_7060f31267e537 643
+engine/video/capture-host.js
+  s_0fe628ac9f9be8::t_4913e87ac6e5ba 1-37
+stories/numbers-and-addition.json
+  s_0fe628ac9f9be8::t_8f26c0efa521cf 1-746
+analytics/token-usage.json
+  s_0fe628ac9f9be8::t_9c3a0123f611d7 120,122-124,252,254
+  s_0fe628ac9f9be8::t_443faf8ab4d087 109,111-113,231,233
+  s_0fe628ac9f9be8::t_b8109e7d96265f 190,192-203,211,213-224,232,234-245,253,255-266,472-587
+  s_0fe628ac9f9be8::t_610f5fbe44cb82 104-108,110,114,225-230
+  s_0fe628ac9f9be8::t_e194051d4e0c92 115-119,121,125,246-251
+scripts/analytics/story-session-manager.mjs
+  s_0fe628ac9f9be8::t_3d42d6db735539 12-13,170,172-178,436-441,443-466,478-479
+  s_0fe628ac9f9be8::t_01368f292ae324 442
+  s_0fe628ac9f9be8::t_5027435f714d3e 171
+scripts/generate-asset-preview.mjs
+  s_0fe628ac9f9be8::t_657219ed5ad489 57-59,82,117
+test-project-showcase.mjs
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 34,56
+  s_0fe628ac9f9be8::t_5114cb5d758092 57
+engine/video/video-engine.mjs
+  s_0fe628ac9f9be8::t_9ad21a0882c654 1-22,24,26-96,105-116,118-140
+  s_0fe628ac9f9be8::t_8fbafd33fd3dc9 23,25,97-104,117
+AGENTS.md
+  s_0fe628ac9f9be8::t_d9aa722d183fc3 12,14
+assets/character-preview.html
+  s_0fe628ac9f9be8::t_a0660570034abe 114,3628
+Ideas/Numbers-and-Addition.txt
+  h_66e6661b58dc06 1-145
+docs/STUDIO-REFERENCE.md
+  s_0fe628ac9f9be8::t_0402f57a78bb5f 25
+  s_0fe628ac9f9be8::t_d66e9dfdbbe30a 27
+engine/video/video-options.mjs
+  s_0fe628ac9f9be8::t_4913e87ac6e5ba 1-129
+  s_0fe628ac9f9be8::t_9ad21a0882c654 130-138
+reports/VIDEO-01-IMPLEMENTATION-REPORT.md
+  s_0fe628ac9f9be8::t_c7824337a61766 1-40
+engine/video/video-encoder.mjs
+  s_0fe628ac9f9be8::t_504c5702a6967d 1-26,28-33,35,42-76,78-83,85-92,94-125,127-148,151-155
+  s_0fe628ac9f9be8::t_7060f31267e537 27,34,36-41,77,84,93,126,149-150
+assets/asset-preview.html
+  s_0fe628ac9f9be8::t_aff301ffb5423a 67,77-110,668,735,743-745,768,803
+assets/static-artwork.js
+  s_0fe628ac9f9be8::t_e5c4ba212a1706 1-162,166-234
+  s_0fe628ac9f9be8::t_a893ad12af9dae 163-165
+exports/motion-transition-demo.html
+  s_0fe628ac9f9be8::t_e7520ff62952d9 5401,5482
+generate-video.mjs
+  s_0fe628ac9f9be8::t_9ad21a0882c654 1-74
+scripts/showcase/asset-builder-model.js
+  s_0fe628ac9f9be8::t_da2104d7da7618 2-33,35-127
+  s_0fe628ac9f9be8::t_c4e442e7c2e47e 1,34
+scripts/showcase/video-export.css
+  s_0fe628ac9f9be8::t_4375bcd0914e99 1-18
+exports/dont-block-junction.html
+  h_66e6661b58dc06 1-4483
+exports/numbers-and-addition.html
+  h_66e6661b58dc06 1-6422
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97ed212e81d30bd9c9f0b8951fb378cf9c3fcb1c",
+  "prompts": {},
+  "humans": {
+    "h_66e6661b58dc06": {
+      "author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  },
+  "sessions": {
+    "s_0fe628ac9f9be8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279ec-31f1-7221-94fd-1aaad61026e4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  }
+}
