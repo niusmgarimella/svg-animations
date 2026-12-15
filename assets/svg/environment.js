@@ -1,3 +1,21 @@
+export function farmLandscape({kind, color, trim}, {path, line, ellipse}) {
+  if (kind === 'ridge') {
+    return '<g transform="translate(0 108) scale(1 .55)">' +
+      path('M 0 166 L 78 115 L 168 153 L 283 59 L 374 124 L 459 20 L 552 128 L 615 91 L 720 164 V 240 H 0 Z', color, 'none') +
+      path('M 421 65 L 459 20 L 501 68 L 468 59 L 456 75 L 446 61 Z M 259 79 L 283 59 L 310 78 L 292 75 L 279 87 Z', '#DEE3DB', 'none') +
+      path('M 0 180 Q 165 141 328 182 T 720 158 V 240 H 0 Z', trim, 'none') + '</g>';
+  }
+  if (kind === 'plot') {
+    return path('M 111 47 Q 360 35 609 47 L 706 226 Q 360 247 14 226 Z', color, trim, 3) +
+      line('M 90 89 Q 360 81 630 89 M 64 134 Q 360 128 656 134 M 38 182 Q 360 175 682 182', trim, 4) +
+      line('M 115 66 Q 360 57 605 66 M 83 111 Q 360 101 637 111 M 57 156 Q 360 147 663 156 M 29 203 Q 360 195 691 203', '#FFFFFF30', 2);
+  }
+  if (kind === 'cracks') {
+    return line('M 162 79 l 18 16 -9 17 22 18 m -13 -35 23 -11 m -32 28 -24 6 M 398 58 l -21 17 15 19 -12 16 m -3 -35 -26 -8 M 520 119 l 29 11 -8 28 34 12 m -26 -40 21 -17 M 301 158 l 16 11 -8 18 23 15 m -23 -15 -26 6 M 111 184 l 22 -14 22 10 16 -10', trim, 4);
+  }
+  return ellipse(120, 120, 113, 113, color, trim, 1.5);
+}
+
 export function building(p,{rect,ellipse,path,line,ink,glass}) {
   const {kind,color,trim,buildingWidth:w,buildingHeight:h}=p, x=(120-w)/2,y=(120-h)/2;
   const wall=rect(x,y+3,w,h,9,ink)+rect(x+2,y,w-4,h-4,8,trim)+rect(x+7,y+5,w-14,h-14,5,color);

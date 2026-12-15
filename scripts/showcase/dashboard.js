@@ -150,14 +150,14 @@
           el('p', {className: 'meta'}, link(engine.source, engine.source, '')),
           engine.capabilities ? list(engine.capabilities) : null,
           actions(demo?.export ? button('Preview demo', () => preview(demo.title, demo.export, demo.height > demo.width), 'primary') : null,
-            demo ? external('Demo JSON', demo.source) : null, link('Engine reference', 'ENGINE-CONTEXT.md#' + engine.id + '-engine')),
+            demo ? external('Demo JSON', demo.source) : null, link('Engine reference', engine.reference)),
           engine.example ? example(engine.example) : null);
       })),
       el('h2', {className: 'panel-title'}, 'Engine extensions'),
       card(el('h3', {}, 'Interaction Engine'), el('p', {}, 'Coordinate characters, objects, vehicles, and environmental landmarks through the Timeline Engine.'),
         actions(link('Interaction library', '#interactions', 'button primary'),
           link('Extension source', 'engine/extensions/interaction-engine.js'),
-          link('Interaction reference', 'ENGINE-CONTEXT.md#interaction-engine'))),
+          link('Interaction reference', 'docs/INTERACTION-REFERENCE.md#interaction-engine'))),
       el('h2', {className: 'panel-title'}, 'Shared modules'),
       card(chips(SHOWCASE.shared.map(source => source.replace('engine/shared/', ''))))];
   }
@@ -180,7 +180,7 @@
         el('p', {}, 'Choose a supported pose or scrub a movement. Select a joint to inspect its coordinates, rotation, attachment anchors, and body proportions.'),
         actions(button('Inspect the rig', () => preview('Character Rig inspector', previewPath + '?inspect=rig'), 'primary'),
           external('Open standalone inspector', previewPath + '?inspect=rig'),
-          link('Rig reference', 'ENGINE-CONTEXT.md#character-rig'))),
+          link('Rig reference', 'docs/CHARACTER-REFERENCE.md#character-rig'))),
       el('h2', {className: 'panel-title'}, 'Pose library'), card(chips(characterPoseNames.map(names)))];
   }
 
@@ -363,7 +363,7 @@
           actions: story.story.timeline.actions.filter(action => action.type === 'camera').slice(0, 1)}
           : story.story.timeline, interactions ? 'Interaction JSON excerpt' : camera ? 'Camera JSON excerpt' : 'Timeline JSON'))),
       interactions ? card(el('h2', {}, 'Registered interactions'), chips(SHOWCASE.interactionTypes.map(names)),
-        link('Interaction reference', 'ENGINE-CONTEXT.md#interaction-engine')) : null];
+        link('Interaction reference', 'docs/INTERACTION-REFERENCE.md#interaction-engine')) : null];
   }
 
   function assetLibrary() {
@@ -645,6 +645,8 @@
     ['timeline', 'Timeline', '≋', () => featureDemo('timeline')], ['interactions', 'Interactions', '↔', () => featureDemo('interaction')],
     ['assets', 'Assets', '◇', assetLibrary],
     ['audio', 'Audio', '♪', audioLibrary], ['stories', 'Stories', '▷', storyLibrary],
+    ['token-analytics', 'Token Analytics', '◧', () => renderTokenDashboard(
+      {el, title, card, actions, field, input, select, button, link, modal}, SHOWCASE.tokenAnalytics)],
     ['json-playground', 'JSON Playground', '{}', playground], ['documentation', 'Documentation', '▧', documentation]
   ];
   const nav = $('nav');

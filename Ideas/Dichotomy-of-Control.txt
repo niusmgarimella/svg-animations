@@ -1,0 +1,125 @@
+# The Philosophy of the Dichotomy of Control
+
+## Objective
+
+Create a 60-second stick-figure animation explaining the Stoic philosophy of the Dichotomy of Control through the story of two farmers.
+
+## Animation Requirements
+
+- Duration: 60 seconds.
+- Style: Joint-based stick-figure animation.
+- Characters: Two farmers with different colours.
+- Voice-over: Calm English male voice.
+- Background: Agricultural fields, mountains, clouds and sunlight.
+- Reuse existing Animation Studio engines, characters, motion providers and SVG assets.
+- Maintain consistent character proportions throughout the animation.
+
+## Scene 1 — Equal Beginnings (0–10 seconds)
+
+Show two neighbouring agricultural fields.
+
+Both farmers walk into their respective fields, bend down and plant seeds.
+
+Both fields have identical soil and environmental conditions.
+
+**Voice-over:**
+
+"Two farmers planted seeds on the same day, under the same sky, hoping for the same rain."
+
+## Scene 2 — Waiting for Rain (10–20 seconds)
+
+Both farmers look towards the sky.
+
+The sun continues shining without rain.
+
+The first farmer becomes frustrated, raises his hands and complains.
+
+The second farmer calmly observes his surroundings and notices a nearby well.
+
+**Voice-over:**
+
+"But the rain never came. One farmer became frustrated with the weather, while the other started looking for a solution."
+
+## Scene 3 — Different Responses (20–35 seconds)
+
+The first farmer sits beneath a tree, repeatedly looking towards the sky.
+
+The second farmer walks towards the well, collects water in a bucket and returns to his field.
+
+Show him watering the plants.
+
+Repeat the watering activity using appropriate timeline transitions to represent several days.
+
+**Voice-over:**
+
+"The first farmer spent his days worrying about something he could not control. The second focused his energy on something he could control — his own actions."
+
+## Scene 4 — Different Outcomes (35–45 seconds)
+
+Show the passage of time through sunrise and sunset transitions.
+
+The first farmer's field becomes dry.
+
+The second farmer's plants gradually grow green and healthy.
+
+Both farmers stand in their respective fields.
+
+Use a wide camera shot to highlight the contrast.
+
+**Voice-over:**
+
+"Both faced the same circumstances. But their responses were different, and so were their results."
+
+## Scene 5 — The Philosophy (45–55 seconds)
+
+Transition to a clean background with two circles.
+
+### Within Your Control
+
+- Your efforts
+- Your decisions
+- Your attitude
+- Your actions
+
+### Outside Your Control
+
+- The weather
+- Other people's opinions
+- The past
+- Final outcomes
+
+**Voice-over:**
+
+"This is the Stoic philosophy of the Dichotomy of Control. Focus on what you can control, and accept what you cannot."
+
+## Scene 6 — Closing Message (55–60 seconds)
+
+Show the second farmer peacefully standing beside his growing plants.
+
+Gradually display the following text:
+
+**Control your efforts.**
+
+**Accept uncertainty.**
+
+**Protect your peace.**
+
+**Voice-over:**
+
+"You cannot control the rain, but you can choose how to water your plants."
+
+## Technical Instructions
+
+- Follow the existing Animation Studio workflow.
+- Generate the story using the existing JSON schema.
+- Reuse existing Scene, Actor, Motion, Timeline, Camera, Animation and Interaction engines.
+- Reuse existing SVG assets wherever possible.
+- Use existing motion providers for walking, bending and hand movements.
+- Create missing assets only when necessary.
+- Do not duplicate or rewrite existing engines.
+- Ensure natural forward walking and consistent character positioning.
+- Synchronize voice-over, subtitles and scene transitions.
+- Validate the story JSON and make it available in Animation Studio for preview.
+- Track actual token consumption using the existing Token Analytics workflow.
+- Do not modify previously generated stories.
+- Keep standalone HTML generation separate from story creation.

@@ -1,5 +1,7 @@
 const studioMotionChoices = [
-  ['walk', 'Walk'], ['backward', 'Walk backward'], ['run', 'Run'], ['sprint', 'Sprint'], ['jump', 'Jump'],
+  ...[['walk', 'Walking'], ['run', 'Running'], ['sprint', 'Sprinting'], ['jump', 'Jumping']]
+    .filter(([type]) => independentMotionRegistry.has(type)),
+  ['backward', 'Walk backward'],
   ['sit', 'Sit'], ['stand', 'Stand / Get up'], ['wave', 'Wave'], ['waving-both', 'Wave both hands'],
   ['standing', 'Idle'], ['crouching', 'Crouch'], ['bending', 'Bend'], ['turning', 'Turn'],
   ['clapping', 'Clap'], ['dancing', 'Dance'], ['falling', 'Fall'], ['move', 'Move'],
@@ -10,6 +12,8 @@ const studioMotionChoices = [
 function animationStudio({el, button, field, input, select, status, copyText, announce, cleanups, registry, profiles}) {
   const storageKey = 'animation-studio-story-v1';
   const demo = SHOWCASE.stories.find(entry => entry.id === 'animation-studio-demo').story;
+  const motionDemo = SHOWCASE.stories.find(entry => entry.id === 'studio-motion-integration-demo')?.story;
+  const transitionDemo = SHOWCASE.stories.find(entry => entry.id === 'motion-transition-demo')?.story;
   const compile = story => compileAnimationStory(story, {registry, profiles});
   const blank = () => ({title: 'Untitled animation', template: 'scene-engine', resolution: {width: 960, height: 540},
     playback: {frameRate: 30, volume: .8}, actors: [], assets: {},
@@ -73,7 +77,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   const redo = button('Redo', () => { history.redo(); refresh(); });
   let sceneId, actorId, actionId, placement, inspect = 'actor', groupTarget, currentPlan, timer, refreshTimer, disposed = false;
   let engine, recordingSource, position = 0, revision = 0;
-  let storageMessage = '';
+  let storageMessage = '', validatedStory;
 
   function number(label, value, update, options = {}) {
     const {min, max, step = .1, optional = false} = options;
@@ -196,6 +200,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     const story = get();
     const token = ++revision;
     clearTimeout(timer);
+    validatedStory = story;
     try {
       currentPlan = compile(story);
       status(notice, 'Story valid. Updating preview…');
@@ -209,6 +214,8 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       status(notice, detail + (engine?.getState().ready ? ' The preview shows the last valid edit.' : ''), true);
     }
     drawTimeline();
+    const action = actionEntry(story)?.action;
+    if (inspect === 'action' && (independentMotionRegistry.has(action?.type) || canEditTransition(action))) drawRight();
   }
 
   function refresh() {
@@ -230,6 +237,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     clearTimeout(refreshTimer);
     clearTimeout(timer);
     revision++;
+    status(notice, 'Checking story…');
     refreshTimer = setTimeout(validateDraft, 80);
   }
 
@@ -245,7 +253,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       actorId = studioId(stock ? assetId(stock) : 'character', collection.map(actor => actor.id));
       const scene = activeScene(story);
       const actor = {id: actorId, x: Math.round(story.resolution.width * .38), y: Math.round(story.resolution.height * .72),
-        scale: rig ? 1.25 : 1, ...(rig ? {view: 'front-right', rig: {renderer: style}} : {asset: stock ?? 'man'})};
+        scale: rig ? 1.25 : 1, ...(rig ? {view: 'right', rig: {renderer: style}} : {asset: stock ?? 'man'})};
       collection.push(actor);
       studioPlace(scene, {actor: actorId, x: 0, y: 0});
       inspect = 'actor';
@@ -526,7 +534,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     ];
   }
 
-  const positionTypes = ['walk', 'run', 'move', 'jump', 'drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'path'];
+  const positionTypes = [...independentMotionRegistry.list().map(provider => provider.name), 'move', 'drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'path'];
   const easing = ['linear', 'ease-in', 'ease-out', 'ease-in-out', 'bounce', 'elastic', 'step'];
   const cameraModes = ['pan', 'zoom', 'follow', 'focus', 'frame', 'rotate', 'shake', 'cut', 'reset'];
 
@@ -544,28 +552,22 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     change(story => {
       const timeline = studioTimeline(story), source = actorAt(story);
       const selected = groupTarget && actionEntries(story).find(({action}) => action.id === groupTarget)?.action;
-      const rigOnly = !['walk', 'run', 'jump', 'sit', 'stand', 'wave', 'move', 'camera', 'interaction',
+      const characterMotion = option === 'backward' || independentMotionRegistry.has(option);
+      const rigOnly = !characterMotion && !['sit', 'stand', 'wave', 'move', 'camera', 'interaction',
         'narration', 'subtitle', 'text', 'music', 'sound'].includes(option);
-      const type = option === 'sprint' ? 'run' : option === 'backward' ? 'walk' : rigOnly ? 'pose' : option;
-      const actorRequired = ['walk', 'run', 'jump', 'sit', 'stand', 'wave', 'move', 'pose', 'interaction'].includes(type);
+      const type = option === 'backward' ? 'walk' : rigOnly ? 'pose' : option;
+      const actorRequired = characterMotion || ['sit', 'stand', 'wave', 'move', 'pose', 'interaction'].includes(type);
       if (actorRequired && !source) throw Error('Add and select an actor first.');
-      if (rigOnly && !source.rig) throw Error('Select a Stick or Rounded character for this pose.');
+      if (rigOnly && !source.rig) throw Error('Select an articulated character for this pose.');
       const id = studioId(type, actionEntries(story).map(entry => entry.action.id));
       const previous = source && currentPlan?.evaluate(position).actors.get(source.id);
-      const x = previous?.x ?? source?.x ?? 0, y = previous?.y ?? source?.y ?? 0;
       let params = {};
       let length = 1.5;
-      if (['walk', 'run', 'move'].includes(type)) {
-        params = {to: [x + (option === 'backward' ? -130 : 160), y]};
+      if (characterMotion) {
+        ({params, duration: length} = studioCharacterMotion(option, source, previous));
+      } else if (type === 'move') {
+        params = {to: [(previous?.x ?? source.x ?? 0) + 160, previous?.y ?? source.y ?? 0]};
         length = 2;
-        if (option === 'backward') {
-          const leftFacing = ['left', 'front-left', 'back-left'].includes(source.view);
-          params = {to: [x + (leftFacing ? 130 : -130), y], autoFace: false,
-            initial: {view: leftFacing ? 'left' : 'right'}, rig: {variant: 'walking-backward'}};
-        }
-        if (option === 'sprint') params.rig = {variant: 'sprinting'};
-      } else if (type === 'jump') {
-        params = {height: 80, projection: 'side', landing: {duration: .25}};
       } else if (type === 'pose') {
         params = {to: option};
       } else if (type === 'camera') {
@@ -652,6 +654,49 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     return fields;
   }
 
+  function providerFields(action, source, requested, resolutions, mixed) {
+    const selection = [['auto', 'Auto'], ['independent', 'Independent']];
+    if (action.type !== 'sprint') selection.push(['legacy', 'Legacy']);
+    const distinct = new Map(resolutions.map(record => [
+      JSON.stringify([record.resolvedProvider, record.fallbackReason]), record]));
+    const label = value => value === 'auto' ? 'Auto' : titleCase(value);
+    const details = resolutions.length ? [...distinct.values()].map(record => el('dl', {},
+      el('dt', {}, 'Resolved'), el('dd', {}, label(record.resolvedProvider)),
+      ...(record.engineVersion ? [el('dt', {}, 'Engine version'), el('dd', {}, record.engineVersion),
+        el('dt', {}, record.category === 'locomotion' ? 'Native cycle' : 'Native action'),
+        el('dd', {}, record.nativeDuration + ' s'),
+        el('dt', {}, 'Category'), el('dd', {}, titleCase(record.category))] : []),
+      el('dt', {}, 'Compatibility'), el('dd', {}, record.compatibility === 'fallback' ? 'Legacy fallback' : 'Compatible'),
+      ...(record.fallbackReason ? [el('dt', {}, 'Reason'), el('dd', {}, record.fallbackReason)] : []))) :
+      [el('p', {}, validatedStory === get() ? 'Provider unavailable. See the validation message.' : 'Checking provider…')];
+    return [
+      choices('Motion provider', selection, requested, value => changeAction(next => studioSetMotionProvider(next, value, Boolean(source?.rig)))),
+      el('section', {className: 'studio-provider meta', ariaLabel: 'Motion provider information', ariaLive: 'polite'},
+        el('h3', {}, titleCase(action.type) + ' provider'),
+        el('p', {}, 'Requested ' + label(requested)), ...details,
+        mixed && el('p', {}, 'Timeline instances use different providers. Select an explicit provider to edit its tuning.')),
+      action.type === 'sprint' ? null :
+        el('p', {className: 'meta'}, 'Switching to an explicit provider clears tuning that only the other provider uses.')
+    ];
+  }
+
+  function facingField(params) {
+    const view = params.initial?.view;
+    const selected = view === 'left' || view === 'right' ? view : params.autoFace === false ? 'fixed' :
+      typeof params.autoFace === 'string' ? params.autoFace : params.autoFace === true ? 'travel' : '';
+    return choices('Facing', [['', 'Motion default'], ['travel', 'Follow travel'], ['fixed', 'Keep actor view'],
+      ['left', 'Face left'], ['right', 'Face right']], selected, value => changeAction(next => {
+      const options = next.params ??= {};
+      const side = value === 'left' || value === 'right';
+      if (options.initial || side) {
+        const initial = options.initial ??= {};
+        assign(initial, 'view', side ? value : undefined);
+        if (!Object.keys(initial).length) delete options.initial;
+      }
+      assign(options, 'autoFace', side || value === 'fixed' ? false : value === 'travel' ? true : value || undefined);
+    }));
+  }
+
   function motionFields(action, params) {
     const fields = [];
     const source = actors().find(actor => actor.id === action.actor);
@@ -659,19 +704,51 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     const item = currentPlan?.timeline?.getSchedule().find(entry => entry.id === action.id);
     const atStart = item && currentPlan?.evaluate(item.start).actors.get(action.actor);
     const origin = params.from ?? [atStart?.x ?? base[0], atStart?.y ?? base[1]];
+    const native = independentMotionRegistry.get(action.type);
+    const provider = params.rig?.provider ?? 'auto';
+    const resolutions = validatedStory === get() ? currentPlan?.timeline?.getMotionProviders()
+      .filter(record => record.actionId === action.id) ?? [] : [];
+    const mixed = new Set(resolutions.map(record => record.resolvedProvider)).size > 1;
+    const usesIndependent = Boolean(native && !mixed &&
+      (resolutions[0] ? resolutions[0].resolvedProvider === 'independent' : provider !== 'legacy'));
+    const legacyControls = !mixed && !usesIndependent;
+    const tune = (key, value) => changeAction(next => assign((next.params ??= {}).rig ??= {}, key, value));
+    if (native) fields.push(...providerFields(action, source, provider, resolutions, mixed));
     if (positionTypes.includes(action.type)) {
       const isJump = action.type === 'jump';
-      const allowInPlace = ['walk', 'run', 'jump'].includes(action.type);
+      const independentJump = isJump && usesIndependent;
+      const vertical = independentJump && params.rig?.mode === 'vertical';
+      const allowInPlace = Boolean(native);
       const path = params.path;
-      const mode = path ? path.type : params.displacement ? 'displacement' : params.to ? 'destination' : 'in-place';
+      const positionKeys = params.keyframes?.some(({state}) => 'x' in state || 'y' in state);
+      const mode = path ? path.type : params.displacement ? 'displacement' : params.to ? 'destination' :
+        positionKeys ? 'keyframes' : independentJump && !vertical ? 'native-distance' : 'in-place';
       const standardPath = ['linear', 'quadratic', 'cubic', 'waypoints'].includes(mode);
       const builtInTypes = [['destination', 'Destination'], ['linear', 'Straight path'], ['quadratic', 'Curve'],
         ['cubic', 'Curve with two handles'], ['waypoints', 'Waypoints']];
-      if (isJump) builtInTypes.splice(0, builtInTypes.length, ['destination', 'Destination'], ['displacement', 'Jump distance']);
-      if (allowInPlace) builtInTypes.unshift(['in-place', isJump ? 'Vertical jump' : 'In place']);
-      fields.push(choices('Travel mode', builtInTypes, mode, value => changeAction(next => {
-        const options = next.params;
-        for (const key of ['from', 'to', 'displacement', 'path', 'keyframes']) delete options[key];
+      if (isJump) builtInTypes.splice(0, builtInTypes.length,
+        ['destination', 'Destination'], ['displacement', 'Displacement']);
+      if (independentJump) builtInTypes.unshift(['native-distance', 'Provider distance']);
+      else if (allowInPlace) builtInTypes.unshift(['in-place', isJump ? 'Vertical jump' : 'In place']);
+      if (mode === 'keyframes') builtInTypes.push(['keyframes', 'Authored position keyframes']);
+      if (independentJump) {
+        fields.push(choices('Jump mode', [['forward', 'Forward jump'], ['vertical', 'Vertical jump']],
+          params.rig?.mode ?? 'forward', value => changeAction(next => studioSetJumpMode(next, value, origin))));
+        const legacyHeight = params.height !== undefined && params.rig?.height === undefined;
+        fields.push(number('Jump height (provider units)', params.rig?.height ?? params.height ?? native.defaultHeight,
+          value => legacyHeight ? changeParam('height', value) : tune('height', value), {min: 0, step: .01}));
+        if (!vertical && mode === 'native-distance') {
+          fields.push(number('Jump distance (world units)', params.rig?.distance ?? native.defaultDistance,
+            value => tune('distance', value), {min: 0, step: .01}));
+        } else if (!vertical) {
+          fields.push(el('p', {className: 'meta'}, 'The authored travel controls set the jump’s ground distance.'));
+        }
+      }
+      if (!vertical) fields.push(choices('Travel mode', builtInTypes, mode, value => changeAction(next => {
+        if (value === 'keyframes') return;
+        const options = next.params ??= {};
+        studioClearTravel(options);
+        if (['linear', 'quadratic', 'cubic', 'waypoints'].includes(value)) delete options.from;
         if (value === 'destination') options.to = [origin[0] + 140, origin[1]];
         if (value === 'displacement') options.displacement = [140, 0];
         if (['linear', 'quadratic', 'cubic', 'waypoints'].includes(value)) {
@@ -682,8 +759,8 @@ function animationStudio({el, button, field, input, select, status, copyText, an
           };
         }
       })));
-      if (path && !standardPath) fields.push(el('p', {className: 'meta'}, 'This imported path is preserved. Its geometry is editable in JSON.'));
-      if (path && standardPath) {
+      if (!vertical && path && !standardPath) fields.push(el('p', {className: 'meta'}, 'This imported path is preserved. Its geometry is editable in JSON.'));
+      if (!vertical && path && standardPath) {
         if (path.type === 'waypoints') {
           fields.push(...path.points.map((value, index) => el('div', {className: 'studio-actions'},
             pointFields('Point ' + (index + 1), value, next => changeAction(action => { action.params.path.points[index] = next; })),
@@ -701,10 +778,12 @@ function animationStudio({el, button, field, input, select, status, copyText, an
           }
         }
       }
-      if (mode === 'destination' || mode === 'displacement') {
+      if (!path) {
         fields.push(el('label', {className: 'studio-check'}, input('checkbox', '', {checked: Boolean(params.from),
           onchange: event => changeParam('from', event.target.checked ? origin : undefined)}), 'Use explicit start'));
         if (params.from) fields.push(pointFields('Start', params.from, value => changeParam('from', value)));
+      }
+      if (!vertical && (mode === 'destination' || mode === 'displacement')) {
         const target = params.to ?? params.displacement;
         const delta = mode === 'destination' ? target.map((value, index) => value - origin[index]) : target;
         const distance = Math.hypot(...delta);
@@ -719,16 +798,19 @@ function animationStudio({el, button, field, input, select, status, copyText, an
           number('Travel heading (°)', Number((Math.atan2(delta[1], delta[0]) * 180 / Math.PI).toFixed(2)),
             value => changeTravel(distance, value * Math.PI / 180), {step: .01}));
       }
-      if (!isJump) fields.push(choices('Facing', [['', 'Automatic'], ['fixed', 'Keep actor view']], params.autoFace === false ? 'fixed' : '',
-        value => changeParam('autoFace', value === 'fixed' ? false : undefined)));
-      if (isJump) fields.push(number('Jump height', params.height ?? 40, value => changeParam('height', value), {min: 0}),
-        number('Landing recovery (s)', params.landing?.duration ?? 0, value => changeAction(next => {
-          (next.params.landing ??= {}).duration = value;
-        }), {min: 0, step: .01}));
+      if (native || !isJump) fields.push(facingField(params));
+      if (isJump && legacyControls) fields.push(number('Jump height', params.height ?? 40, value => changeParam('height', value),
+        {min: 0}), number('Landing recovery (s)', params.landing?.duration, value => changeAction(next => {
+          const landing = next.params.landing ??= {};
+          assign(landing, 'duration', value);
+          if (!Object.keys(landing).length) delete next.params.landing;
+        }), {min: .01, step: .01, optional: true}));
       fields.push(choices('Easing', easing, params.easing ?? 'linear', value => changeParam('easing', value)));
     }
-    if (source?.rig && ['walk', 'run', 'jump', 'pose'].includes(action.type)) {
-      const tuning = (key, value) => changeAction(next => assign(next.params.rig ??= {}, key, value || undefined));
+    if (usesIndependent && native.configuration.includes('speed')) {
+      fields.push(number('Motion speed', params.rig?.speed ?? 1, value => tune('speed', value), {min: 0, step: 'any'}));
+    }
+    if (legacyControls && source?.rig && ['walk', 'run', 'jump', 'pose'].includes(action.type)) {
       if (action.type === 'walk' || action.type === 'run') {
         const variants = action.type === 'walk' ? ['walking', 'walking-in-place', 'walking-backward'] :
           ['running', 'running-in-place', 'sprinting'];
@@ -742,8 +824,8 @@ function animationStudio({el, button, field, input, select, status, copyText, an
             assign(next.params.rig ??= {}, 'armSwing', value)), {min: 0, max: 3.14, step: .01, optional: true}));
       }
       if (action.type === 'jump') fields.push(choices('Jump pose', [optionNone, 'jump-forward', 'jump-vertical', 'jump-backward'],
-        params.rig?.variant ?? '', value => tuning('variant', value)));
-      fields.push(number('Motion speed', params.rig?.speed ?? 1, value => tuning('speed', value), {min: .01, max: 100, step: .01}));
+        params.rig?.variant ?? '', value => tune('variant', value || undefined)));
+      fields.push(number('Motion speed', params.rig?.speed ?? 1, value => tune('speed', value), {min: .01, max: 100, step: .01}));
     }
     if (action.type === 'pose') {
       if (typeof params.to === 'string') fields.push(choices('Pose', characterPoseNames, params.to, value => changeParam('to', value)));
@@ -854,6 +936,40 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     ];
   }
 
+  function canEditTransition(action) {
+    const type = action?.type === 'pose' && action.params?.to === 'standing' ? 'stand' : action?.type;
+    return motionTransitionPresets.some(preset => preset.target === type);
+  }
+
+  function transitionFields(action) {
+    const config = action.params?.transition;
+    const enabled = config === true || Boolean(config && typeof config === 'object');
+    const metadata = validatedStory === get() ? currentPlan?.timeline?.getMotionTransitions()
+      .find(record => record.targetId === action.id) : undefined;
+    const update = (key, value) => changeAction(next => {
+      const params = next.params ??= {};
+      const options = {...params.transition};
+      assign(options, key, value);
+      params.transition = Object.keys(options).length ? options : true;
+    });
+    return wrap('Transition', [
+      el('label', {className: 'studio-check'}, input('checkbox', '', {checked: enabled,
+        onchange: event => changeParam('transition', event.target.checked ? true : undefined)}), 'Enable pose transition'),
+      enabled && el('section', {className: 'studio-provider meta', ariaLabel: 'Pose transition information', ariaLive: 'polite'},
+        el('p', {}, 'Destination ' + titleCase(action.id)),
+        metadata ? el('dl', {},
+          el('dt', {}, 'Source'), el('dd', {}, titleCase(metadata.sourceId)),
+          el('dt', {}, 'Preset'), el('dd', {}, titleCase(metadata.sourceType) + ' → ' +
+            titleCase(metadata.targetType) + ' · ' + metadata.preset.duration + ' s'),
+          el('dt', {}, 'Compatibility'), el('dd', {}, titleCase(metadata.compatibility))) :
+          el('p', {}, validatedStory === get() ? 'Transition unavailable. See the validation message.' : 'Checking transition…')),
+      enabled && number('Transition duration (s)', config?.duration ?? metadata?.duration,
+        value => update('duration', value), {min: 0, step: 'any', optional: true}),
+      enabled && choices('Transition easing', motionTransitionEasings, config?.easing ?? metadata?.easing ?? motionTransitionEasings[0],
+        value => update('easing', value))
+    ]);
+  }
+
   function actionInspector() {
     const entry = actionEntry(get());
     if (!entry) return el('p', {}, 'Select an action on the timeline.');
@@ -868,7 +984,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       el('p', {className: 'meta'}, titleCase(action.id) + ' · ' + titleCase(action.type)),
       parent ? el('p', {className: 'meta'}, 'Inside ' + titleCase(parent.id) + '. Start time is relative to its group.') : null,
       number('Start (s)', action.start, value => changeAction(next => assign(next, 'start', value)), {min: 0, step: .01, optional: true}),
-      !instant ? number('Duration (s)', action.duration, value => changeAction(next => assign(next, 'duration', value)),
+      !instant ? number(independentMotionRegistry.has(action.type) ? 'Clip duration (s)' : 'Duration (s)', action.duration, value => changeAction(next => assign(next, 'duration', value)),
         {min: .01, step: .01, optional: isGroup}) : null,
       action.actor ? choices('Actor', actorOptions(), action.actor, value => changeAction(next => { next.actor = value; })) : null,
       canRepeat ? number('Plays (blank repeats to project end)', action.repeat === 'infinite' || action.loop ? undefined : (action.repeat ?? 0) + 1,
@@ -916,6 +1032,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     } else if (positionTypes.includes(action.type) || ['pose', 'wave', 'sit', 'stand'].includes(action.type)) {
       fields.push(...motionFields(action, params));
     } else fields.push(el('p', {className: 'meta'}, 'This action’s imported parameters are preserved. Edit those parameters in JSON.'));
+    if (canEditTransition(action)) fields.push(transitionFields(action));
     if (action.type !== 'scene') fields.push(controls(
       button('Duplicate action', () => change(story => { actionId = studioDuplicateAction(story, action.id); })),
       button('Delete action', () => change(story => { studioRemoveActions(story, item => item.id === action.id); groupTarget = undefined; }))));
@@ -1133,12 +1250,14 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   const root = el('div', {className: 'animation-studio'},
     el('header', {className: 'studio-toolbar'}, el('h1', {}, 'Animation Studio'),
       controls(button('New project', () => replace(blank())), button('Load demo', () => replace(demo)),
+        motionDemo && button('Load motion demo', () => replace(motionDemo)),
+        transitionDemo && button('Load transition demo', () => replace(transitionDemo)),
         button('Import JSON', () => file.click()), undo, redo, button('Export', () => {
           exportBox.open = true;
           command.textContent = 'node generate.mjs stories/' + exportName() + '.json';
           exportBox.querySelector('summary').focus();
         }, 'primary'), file)),
-    el('div', {className: 'studio-transport'}, controls(...playControls.slice(0, 7)), field('Speed', speed),
+    el('div', {className: 'studio-transport'}, controls(...playControls.slice(0, 7)), field('Preview speed', speed),
       el('label', {className: 'studio-check'}, loop, 'Loop'), seek, timecode),
     notice,
     el('div', {className: 'studio-workspace'}, left, monitor, right),

@@ -271,6 +271,890 @@ const SVG_TEMPLATES={"objects/characterAccessory":function characterAccessory({k
   return frame+features;
 }};
 
+const embeddedMotion0 = (() => {
+function degToRad(degrees) {
+  return degrees * Math.PI / 180;
+}
+
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+return {degToRad, lerp, smoothstep, clamp};
+})();
+const embeddedMotion1 = (() => {
+const {degToRad} = embeddedMotion0;
+
+function calculateLeg({
+  hipAngle,
+  kneeBendAngle,
+  footAngle,
+  thighLength = 51,
+  shinLength = 51,
+  footLength = 17
+}) {
+  const h = degToRad(hipAngle);
+  const n = h - degToRad(kneeBendAngle);
+  const f = degToRad(footAngle);
+  const x = thighLength * Math.sin(h);
+  const y = thighLength * Math.cos(h);
+  const ax = x + shinLength * Math.sin(n);
+  const ay = y + shinLength * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + footLength * Math.cos(f),
+    ty: ay + footLength * Math.sin(f)
+  };
+}
+
+function calculateArm({
+  shoulderX,
+  shoulderY,
+  armAngle,
+  elbowOffset,
+  upperArmLength = 30,
+  forearmLength = 27
+}) {
+  const h = degToRad(armAngle);
+  const ex = shoulderX + upperArmLength * Math.sin(h);
+  const ey = shoulderY + upperArmLength * Math.cos(h);
+  const f = h + elbowOffset;
+
+  return {
+    shoulder: {x: shoulderX, y: shoulderY},
+    elbow: {x: ex, y: ey},
+    wrist: {
+      x: ex + forearmLength * Math.sin(f),
+      y: ey + forearmLength * Math.cos(f)
+    }
+  };
+}
+
+return {calculateLeg, calculateArm};
+})();
+const embeddedMotion2 = (() => {
+const {clamp, smoothstep} = embeddedMotion0;
+
+function createMirroredCycle(base) {
+  return base.concat(base.map(p => ({
+    ...p,
+    a: p.b,
+    b: p.a,
+    arm: -p.arm
+  })));
+}
+
+function sampleCyclicKeyframes(poses, time, cycleDuration, {wrapNegative = false, fixedIndex} = {}) {
+  const count = poses.length;
+  let index = fixedIndex;
+  let interpolation = 0;
+
+  if (index === undefined) {
+    let q = time * count / cycleDuration;
+    if (!Number.isFinite(q)) q = (time % cycleDuration) * count / cycleDuration;
+    index = Math.floor(q) % count;
+    let u = q % 1;
+    if (wrapNegative) {
+      index = (index + count) % count;
+      if (u < 0) u += 1;
+    }
+    interpolation = smoothstep(u);
+  }
+
+  const nextKeyframeIndex = (index + 1) % count;
+  return {index, nextKeyframeIndex, interpolation, a: poses[index], b: poses[nextKeyframeIndex]};
+}
+
+function sampleTimedKeyframes(poses, time, duration, {fixedIndex} = {}) {
+  const q = Math.min(time, duration);
+  let index = fixedIndex ?? 0;
+  if (fixedIndex === undefined) {
+    while (index < poses.length - 2 && q >= poses[index + 1].t) index++;
+  }
+
+  const nextKeyframeIndex = Math.min(index + 1, poses.length - 1);
+  const a = poses[index];
+  const b = poses[nextKeyframeIndex];
+  const interpolation = fixedIndex === undefined
+    ? smoothstep(clamp((q - a.t) / (b.t - a.t), 0, 1))
+    : 0;
+  return {time: q, index, nextKeyframeIndex, interpolation, a, b};
+}
+
+return {createMirroredCycle, sampleCyclicKeyframes, sampleTimedKeyframes};
+})();
+const embeddedMotion3 = (() => {
+function calculateHipY({groundY, legs, lift = 0, groundOffset = 4}) {
+  return groundY - groundOffset - Math.max(...legs.flatMap(l => [l.ay, l.ty])) - lift;
+}
+
+return {calculateHipY};
+})();
+const embeddedMotion4 = (() => {
+const {lerp} = embeddedMotion0;
+const {calculateArm, calculateLeg} = embeddedMotion1;
+const {createMirroredCycle, sampleCyclicKeyframes} = embeddedMotion2;
+const {calculateHipY} = embeddedMotion3;
+
+const WALK_CONFIG = Object.freeze({
+  cycleDuration: 1.4,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  torsoLength: 61,
+  headRadius: 15,
+  roadSpeed: 76,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+});
+
+const base = [
+  {a: [32, 4, -20], b: [-30, 5, 30], arm: 24},
+  {a: [24, 25, 0], b: [-35, 72, 65], arm: 18},
+  {a: [0, 3, 0], b: [18, 65, 35], arm: 0},
+  {a: [-22, 4, 45], b: [38, 48, 15], arm: -18},
+  {a: [-30, 5, 30], b: [32, 4, -20], arm: -24}
+];
+
+const poses = createMirroredCycle(base.slice(0, 4));
+const names = ['CONTACT', 'DOWN', 'PASS', 'UP'];
+
+function walkingFrame(time, {index: i, nextKeyframeIndex, interpolation: u, a, b}) {
+  const mix = (x, y) => lerp(x, y, u);
+  const angles = {
+    a: a.a.map((value, index) => mix(value, b.a[index])),
+    b: a.b.map((value, index) => mix(value, b.b[index])),
+    arm: mix(a.arm, b.arm)
+  };
+
+  function leg([hipAngle, kneeBendAngle, footAngle]) {
+    return calculateLeg({
+      hipAngle,
+      kneeBendAngle,
+      footAngle,
+      thighLength: WALK_CONFIG.thighLength,
+      shinLength: WALK_CONFIG.shinLength,
+      footLength: WALK_CONFIG.footLength
+    });
+  }
+
+  const legs = [leg(angles.b), leg(angles.a)];
+  const hx = WALK_CONFIG.characterX;
+  const hy = calculateHipY({groundY: WALK_CONFIG.groundY, legs});
+  const hip = {x: hx, y: hy};
+  const legPoints = legs.map(l => [[hx, hy], [hx + l.x, hy + l.y], [hx + l.ax, hy + l.ay], [hx + l.tx, hy + l.ty]]);
+
+  function arm(sign) {
+    const {shoulder, elbow, wrist} = calculateArm({
+      shoulderX: hx + 2,
+      shoulderY: hy - 49,
+      armAngle: angles.arm * sign,
+      elbowOffset: 0.22,
+      upperArmLength: WALK_CONFIG.upperArmLength,
+      forearmLength: WALK_CONFIG.forearmLength
+    });
+    return [[shoulder.x, shoulder.y], [elbow.x, elbow.y], [wrist.x, wrist.y]];
+  }
+
+  return {
+    time,
+    keyframeIndex: i,
+    nextKeyframeIndex,
+    interpolation: u,
+    poseLabel: names[i % 4],
+    angles,
+    hip,
+    legs: legPoints,
+    arms: [arm(1), arm(-1)],
+    torso: [[hx, hy], [hx + 2, hy - WALK_CONFIG.torsoLength]],
+    head: {x: hx + 3, y: hy - 79, radius: WALK_CONFIG.headRadius}
+  };
+}
+
+class WalkingEngine {
+  sample(timeInSeconds) {
+    if (!Number.isFinite(timeInSeconds)) throw new RangeError('Expected a finite timestamp in seconds');
+    const keyframe = sampleCyclicKeyframes(poses, timeInSeconds, WALK_CONFIG.cycleDuration, {wrapNegative: true});
+    return walkingFrame(timeInSeconds, keyframe);
+  }
+
+  getPose(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= poses.length) throw new RangeError('Expected a pose index from 0 to 7');
+    const time = index * WALK_CONFIG.cycleDuration / poses.length;
+    const keyframe = sampleCyclicKeyframes(poses, time, WALK_CONFIG.cycleDuration, {fixedIndex: index});
+    return walkingFrame(time, keyframe);
+  }
+
+  getCycleDuration() {
+    return WALK_CONFIG.cycleDuration;
+  }
+
+  getKeyframes() {
+    return poses.map(({a, b, arm}) => ({a: [...a], b: [...b], arm}));
+  }
+}
+
+return {WALK_CONFIG, WalkingEngine};
+})();
+const embeddedMotion5 = (() => {
+const {lerp} = embeddedMotion0;
+const {calculateArm, calculateLeg} = embeddedMotion1;
+const {createMirroredCycle, sampleCyclicKeyframes} = embeddedMotion2;
+const {calculateHipY} = embeddedMotion3;
+
+const RUN_CONFIG = Object.freeze({
+  cycleDuration: 0.88,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  headRadius: 15,
+  roadSpeed: 175,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+});
+
+const base = [
+  {a: [43, 12, -12], b: [-24, 100, 55], arm: 42, lift: 0},
+  {a: [20, 32, 0], b: [12, 108, 40], arm: 15, lift: 0},
+  {a: [-32, 12, 55], b: [65, 70, 10], arm: -24, lift: 0},
+  {a: [-38, 55, 55], b: [57, 22, -15], arm: -42, lift: 13}
+];
+
+const poses = createMirroredCycle(base);
+const names = ['CONTACT', 'COMPRESSION', 'PUSH-OFF', 'FLIGHT'];
+
+function runningFrame(time, {index: i, nextKeyframeIndex, interpolation: u, a, b}) {
+  const mix = (x, y) => lerp(x, y, u);
+  const angles = {
+    a: a.a.map((value, index) => mix(value, b.a[index])),
+    b: a.b.map((value, index) => mix(value, b.b[index])),
+    arm: mix(a.arm, b.arm)
+  };
+  const lift = mix(a.lift, b.lift);
+
+  function leg([hipAngle, kneeBendAngle, footAngle]) {
+    return calculateLeg({
+      hipAngle,
+      kneeBendAngle,
+      footAngle,
+      thighLength: RUN_CONFIG.thighLength,
+      shinLength: RUN_CONFIG.shinLength,
+      footLength: RUN_CONFIG.footLength
+    });
+  }
+
+  const legs = [leg(angles.b), leg(angles.a)];
+  const hx = RUN_CONFIG.characterX;
+  const hy = calculateHipY({groundY: RUN_CONFIG.groundY, legs, lift});
+
+  function arm(sign) {
+    const {shoulder, elbow, wrist} = calculateArm({
+      shoulderX: hx + 12,
+      shoulderY: hy - 48,
+      armAngle: angles.arm * sign - 12,
+      elbowOffset: 1.38,
+      upperArmLength: RUN_CONFIG.upperArmLength,
+      forearmLength: RUN_CONFIG.forearmLength
+    });
+    return [[shoulder.x, shoulder.y], [elbow.x, elbow.y], [wrist.x, wrist.y]];
+  }
+
+  return {
+    time,
+    keyframeIndex: i,
+    nextKeyframeIndex,
+    interpolation: u,
+    poseLabel: names[i % 4],
+    angles,
+    lift,
+    hip: {x: hx, y: hy},
+    legs: legs.map(l => [[hx, hy], [hx + l.x, hy + l.y], [hx + l.ax, hy + l.ay], [hx + l.tx, hy + l.ty]]),
+    arms: [arm(1), arm(-1)],
+    torso: [[hx, hy], [hx + 15, hy - 60]],
+    head: {x: hx + 19, y: hy - 77, radius: RUN_CONFIG.headRadius}
+  };
+}
+
+class RunningEngine {
+  sample(timeInSeconds) {
+    if (!Number.isFinite(timeInSeconds) || timeInSeconds < 0) throw new RangeError('Expected a nonnegative finite timestamp in seconds');
+    const keyframe = sampleCyclicKeyframes(poses, timeInSeconds, RUN_CONFIG.cycleDuration);
+    return runningFrame(timeInSeconds, keyframe);
+  }
+
+  getPose(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= poses.length) throw new RangeError('Expected a pose index from 0 to 7');
+    const time = index * RUN_CONFIG.cycleDuration / poses.length;
+    const keyframe = sampleCyclicKeyframes(poses, time, RUN_CONFIG.cycleDuration, {fixedIndex: index});
+    return runningFrame(time, keyframe);
+  }
+
+  getCycleDuration() {
+    return RUN_CONFIG.cycleDuration;
+  }
+
+  getKeyframes() {
+    return poses.map(({a, b, arm, lift}) => ({a: [...a], b: [...b], arm, lift}));
+  }
+}
+
+return {RUN_CONFIG, RunningEngine};
+})();
+const embeddedMotion6 = (() => {
+const {lerp} = embeddedMotion0;
+const {calculateArm, calculateLeg} = embeddedMotion1;
+const {createMirroredCycle, sampleCyclicKeyframes} = embeddedMotion2;
+const {calculateHipY} = embeddedMotion3;
+
+const SPRINT_CONFIG = Object.freeze({
+  cycleDuration: 0.64,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  headRadius: 15,
+  roadSpeed: 290,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+});
+
+const base = [
+  {a: [48, 18, -12], b: [-28, 118, 65], arm: 55, lift: 0},
+  {a: [18, 35, 0], b: [28, 115, 35], arm: 22, lift: 0},
+  {a: [-45, 8, 60], b: [78, 82, 5], arm: -35, lift: 0},
+  {a: [-48, 65, 65], b: [68, 25, -18], arm: -55, lift: 22}
+];
+
+const poses = createMirroredCycle(base);
+const names = ['CONTACT', 'DRIVE', 'PUSH-OFF', 'FLIGHT'];
+
+function sprintingFrame(time, {index: i, nextKeyframeIndex, interpolation: u, a, b}) {
+  const mix = (x, y) => lerp(x, y, u);
+  const angles = {
+    a: a.a.map((value, index) => mix(value, b.a[index])),
+    b: a.b.map((value, index) => mix(value, b.b[index])),
+    arm: mix(a.arm, b.arm)
+  };
+  const lift = mix(a.lift, b.lift);
+
+  function leg([hipAngle, kneeBendAngle, footAngle]) {
+    return calculateLeg({
+      hipAngle,
+      kneeBendAngle,
+      footAngle,
+      thighLength: SPRINT_CONFIG.thighLength,
+      shinLength: SPRINT_CONFIG.shinLength,
+      footLength: SPRINT_CONFIG.footLength
+    });
+  }
+
+  const legs = [leg(angles.b), leg(angles.a)];
+  const hx = SPRINT_CONFIG.characterX;
+  const hy = calculateHipY({groundY: SPRINT_CONFIG.groundY, legs, lift});
+
+  function arm(sign) {
+    const {shoulder, elbow, wrist} = calculateArm({
+      shoulderX: hx + 20,
+      shoulderY: hy - 45,
+      armAngle: angles.arm * sign - 20,
+      elbowOffset: 1.5,
+      upperArmLength: SPRINT_CONFIG.upperArmLength,
+      forearmLength: SPRINT_CONFIG.forearmLength
+    });
+    return [[shoulder.x, shoulder.y], [elbow.x, elbow.y], [wrist.x, wrist.y]];
+  }
+
+  return {
+    time,
+    keyframeIndex: i,
+    nextKeyframeIndex,
+    interpolation: u,
+    poseLabel: names[i % 4],
+    angles,
+    lift,
+    hip: {x: hx, y: hy},
+    legs: legs.map(l => [[hx, hy], [hx + l.x, hy + l.y], [hx + l.ax, hy + l.ay], [hx + l.tx, hy + l.ty]]),
+    arms: [arm(1), arm(-1)],
+    torso: [[hx, hy], [hx + 25, hy - 56]],
+    head: {x: hx + 32, y: hy - 73, radius: SPRINT_CONFIG.headRadius}
+  };
+}
+
+class SprintingEngine {
+  sample(timeInSeconds) {
+    if (!Number.isFinite(timeInSeconds) || timeInSeconds < 0) throw new RangeError('Expected a nonnegative finite timestamp in seconds');
+    const keyframe = sampleCyclicKeyframes(poses, timeInSeconds, SPRINT_CONFIG.cycleDuration);
+    return sprintingFrame(timeInSeconds, keyframe);
+  }
+
+  getPose(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= poses.length) throw new RangeError('Expected a pose index from 0 to 7');
+    const time = index * SPRINT_CONFIG.cycleDuration / poses.length;
+    const keyframe = sampleCyclicKeyframes(poses, time, SPRINT_CONFIG.cycleDuration, {fixedIndex: index});
+    return sprintingFrame(time, keyframe);
+  }
+
+  getCycleDuration() {
+    return SPRINT_CONFIG.cycleDuration;
+  }
+
+  getKeyframes() {
+    return poses.map(({a, b, arm, lift}) => ({a: [...a], b: [...b], arm, lift}));
+  }
+}
+
+return {SPRINT_CONFIG, SprintingEngine};
+})();
+const embeddedMotion7 = (() => {
+const {clamp} = embeddedMotion0;
+
+function calculateParabolicTrajectory({time, takeoffTime, airborneDuration, height, distance, centerX}) {
+  const flight = clamp((time - takeoffTime) / airborneDuration, 0, 1);
+  const lift = 4 * height * flight * (1 - flight);
+  const x = centerX - distance / 2 + distance * flight;
+  return {flight, lift, x};
+}
+
+return {calculateParabolicTrajectory};
+})();
+const embeddedMotion8 = (() => {
+const {degToRad, lerp} = embeddedMotion0;
+const {calculateArm, calculateLeg} = embeddedMotion1;
+const {sampleTimedKeyframes} = embeddedMotion2;
+const {calculateHipY} = embeddedMotion3;
+const {calculateParabolicTrajectory} = embeddedMotion7;
+
+const JUMP_CONFIG = Object.freeze({
+  duration: 2.2,
+  takeoffTime: 0.50,
+  landingTime: 1.40,
+  airborneDuration: 0.90,
+  jumpHeight: 65,
+  jumpDistance: 260,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  torsoLength: 61,
+  headRadius: 15,
+  groundY: 278,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 340,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+});
+
+const poses = [
+  {t: 0, a: [0, 0, 0], b: [-3, 0, 0], arm: 0, elbow: 0.22, lean: 0, name: 'STANDING'},
+  {t: 0.30, a: [38, 78, 0], b: [35, 72, 0], arm: -48, elbow: 0.25, lean: 20, name: 'PREPARATION'},
+  {t: 0.50, a: [-12, 3, 55], b: [-16, 5, 55], arm: 135, elbow: 0.25, lean: 12, name: 'TAKE-OFF'},
+  {t: 0.70, a: [40, 65, 20], b: [30, 55, 30], arm: 150, elbow: 0.4, lean: 10, name: 'ASCENDING'},
+  {t: 0.95, a: [65, 100, 5], b: [52, 85, 15], arm: 110, elbow: 0.65, lean: 15, name: 'PEAK'},
+  {t: 1.20, a: [25, 35, -10], b: [18, 30, 0], arm: 65, elbow: 0.5, lean: 10, name: 'DESCENDING'},
+  {t: 1.40, a: [35, 65, 0], b: [30, 60, 0], arm: 50, elbow: 0.45, lean: 18, name: 'LANDING'},
+  {t: 1.65, a: [12, 25, 0], b: [10, 22, 0], arm: 15, elbow: 0.25, lean: 5, name: 'RECOVERY'},
+  {t: 1.90, a: [0, 0, 0], b: [-3, 0, 0], arm: 0, elbow: 0.22, lean: 0, name: 'STANDING'}
+];
+
+function jumpingFrame({time: q, index: i, nextKeyframeIndex, interpolation: u, a, b}, height, distance) {
+  const mix = (x, y) => lerp(x, y, u);
+  const angles = {
+    a: a.a.map((value, index) => mix(value, b.a[index])),
+    b: a.b.map((value, index) => mix(value, b.b[index])),
+    arm: mix(a.arm, b.arm),
+    elbow: mix(a.elbow, b.elbow),
+    lean: mix(a.lean, b.lean)
+  };
+  const {flight, lift, x: hx} = calculateParabolicTrajectory({
+    time: q,
+    takeoffTime: JUMP_CONFIG.takeoffTime,
+    airborneDuration: JUMP_CONFIG.airborneDuration,
+    height,
+    distance,
+    centerX: JUMP_CONFIG.characterX
+  });
+  const startX = JUMP_CONFIG.characterX - distance / 2;
+
+  function leg([hipAngle, kneeBendAngle, footAngle]) {
+    return calculateLeg({
+      hipAngle,
+      kneeBendAngle,
+      footAngle,
+      thighLength: JUMP_CONFIG.thighLength,
+      shinLength: JUMP_CONFIG.shinLength,
+      footLength: JUMP_CONFIG.footLength
+    });
+  }
+
+  const legs = [leg(angles.b), leg(angles.a)];
+  const hy = calculateHipY({groundY: JUMP_CONFIG.groundY, legs, lift});
+  const lean = degToRad(angles.lean);
+  const sx = Math.sin(lean);
+  const sy = Math.cos(lean);
+
+  function arm(offset) {
+    const {shoulder, elbow, wrist} = calculateArm({
+      shoulderX: hx + 49 * sx,
+      shoulderY: hy - 49 * sy,
+      armAngle: angles.arm + offset,
+      elbowOffset: angles.elbow,
+      upperArmLength: JUMP_CONFIG.upperArmLength,
+      forearmLength: JUMP_CONFIG.forearmLength
+    });
+    return [[shoulder.x, shoulder.y], [elbow.x, elbow.y], [wrist.x, wrist.y]];
+  }
+
+  return {
+    time: q,
+    keyframeIndex: i,
+    nextKeyframeIndex,
+    interpolation: u,
+    poseLabel: q >= poses.at(-1).t ? poses.at(-1).name : a.name,
+    angles,
+    flight,
+    lift,
+    distance,
+    startX,
+    endX: JUMP_CONFIG.characterX + distance / 2,
+    hip: {x: hx, y: hy},
+    legs: legs.map(l => [[hx, hy], [hx + l.x, hy + l.y], [hx + l.ax, hy + l.ay], [hx + l.tx, hy + l.ty]]),
+    arms: [arm(-8), arm(0)],
+    torso: [[hx, hy], [hx + JUMP_CONFIG.torsoLength * sx, hy - JUMP_CONFIG.torsoLength * sy]],
+    head: {x: hx + 79 * sx, y: hy - 79 * sy, radius: JUMP_CONFIG.headRadius}
+  };
+}
+
+class JumpingEngine {
+  #height;
+  #distance;
+
+  constructor({mode = 'forward', jumpHeight = JUMP_CONFIG.jumpHeight, jumpDistance = JUMP_CONFIG.jumpDistance} = {}) {
+    if (mode !== 'forward' && mode !== 'vertical') throw new RangeError('Expected forward or vertical jump mode');
+    if (!Number.isFinite(4 * jumpHeight) || !Number.isFinite(jumpHeight) || jumpHeight < 0) {
+      throw new RangeError('Expected a nonnegative jump height with finite trajectory lift');
+    }
+    if (!Number.isFinite(jumpDistance) || jumpDistance < 0) throw new RangeError('Expected a nonnegative finite jump distance');
+    this.#height = jumpHeight;
+    this.#distance = mode === 'vertical' ? 0 : jumpDistance;
+  }
+
+  sample(timeInSeconds) {
+    if (!Number.isFinite(timeInSeconds) || timeInSeconds < 0) throw new RangeError('Expected a nonnegative finite timestamp in seconds');
+    const keyframe = sampleTimedKeyframes(poses, timeInSeconds, JUMP_CONFIG.duration);
+    return jumpingFrame(keyframe, this.#height, this.#distance);
+  }
+
+  getPose(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= poses.length) throw new RangeError('Expected a pose index from 0 to 8');
+    const keyframe = sampleTimedKeyframes(poses, poses[index].t, JUMP_CONFIG.duration, {fixedIndex: index});
+    return jumpingFrame(keyframe, this.#height, this.#distance);
+  }
+
+  getDuration() {
+    return JUMP_CONFIG.duration;
+  }
+
+  getKeyframes() {
+    return poses.map(({a, b, ...pose}) => ({...pose, a: [...a], b: [...b]}));
+  }
+}
+
+return {JUMP_CONFIG, JumpingEngine};
+})();
+const embeddedMotion9 = (() => {
+const {WalkingEngine, WALK_CONFIG} = embeddedMotion4;
+const {RunningEngine, RUN_CONFIG} = embeddedMotion5;
+const {SprintingEngine, SPRINT_CONFIG} = embeddedMotion6;
+const {JumpingEngine, JUMP_CONFIG} = embeddedMotion8;
+
+class MotionRegistry {
+  #providers = new Map();
+
+  register(name, factory, metadata = {}) {
+    if (typeof name !== 'string' || !/^[a-z][a-z0-9-]*$/.test(name)) throw new Error('Invalid motion provider name');
+    if (typeof factory !== 'function') throw new TypeError('Expected a motion provider factory');
+    if (this.has(name)) throw new Error('Motion provider already registered: ' + name);
+    const entry = Object.fromEntries(Object.entries(metadata).map(([key, value]) =>
+      [key, Array.isArray(value) ? Object.freeze([...value]) : value]));
+    this.#providers.set(name, Object.freeze({...entry, name, factory}));
+    return this;
+  }
+
+  has(name) {
+    return this.#providers.has(name);
+  }
+
+  get(name) {
+    return this.#providers.get(name);
+  }
+
+  create(name, options = {}) {
+    const entry = this.get(name);
+    if (!entry) throw new Error('Unknown motion provider: ' + name);
+    return entry.factory(options);
+  }
+
+  list() {
+    return [...this.#providers.values()];
+  }
+}
+
+const independentMotionRegistry = new MotionRegistry();
+const motionSideViews = ['left', 'right'];
+const motionAdapterCapabilities = ['side-view', 'joint-coordinates', 'limb-depth'];
+
+for (const [name, Engine, version, config] of [
+  ['walk', WalkingEngine, 'V09', WALK_CONFIG],
+  ['run', RunningEngine, 'V01', RUN_CONFIG],
+  ['sprint', SprintingEngine, 'V01', SPRINT_CONFIG]
+]) {
+  independentMotionRegistry.register(name, () => new Engine(), {
+    version, category: 'locomotion', cyclic: true, duration: config.cycleDuration,
+    configuration: ['speed'], views: motionSideViews, capabilities: motionAdapterCapabilities,
+    legLength: config.thighLength + config.shinLength
+  });
+}
+
+independentMotionRegistry.register('jump', ({mode, height, distance}) =>
+  new JumpingEngine({mode, jumpHeight: height, jumpDistance: distance}), {
+  version: 'V01', category: 'action', cyclic: false, duration: JUMP_CONFIG.duration,
+  configuration: ['mode', 'height', 'distance'], views: motionSideViews,
+  capabilities: [...motionAdapterCapabilities, 'flight', 'lift'],
+  legLength: JUMP_CONFIG.thighLength + JUMP_CONFIG.shinLength,
+  defaultHeight: JUMP_CONFIG.jumpHeight, defaultDistance: JUMP_CONFIG.jumpDistance
+});
+
+return {MotionRegistry, independentMotionRegistry};
+})();
+const embeddedMotion10 = (() => {
+const {lerp} = embeddedMotion0;
+
+// Use the hip as the horizontal origin and the lowest ankle or toe as the
+// support line. The provider's lift is retained only in the local pose.
+function adaptMotionPose(frame, {proportions, legLength}) {
+  const scale = (proportions.thigh + proportions.shin) / legLength;
+  const lift = frame.lift ?? 0;
+  const floor = Math.max(...frame.legs.flatMap(leg => [leg[2][1], leg[3][1]]));
+  const point = ([x, y]) => [(x - frame.hip.x) * scale, (y - floor - lift) * scale];
+
+  return {
+    hip: point([frame.hip.x, frame.hip.y]),
+    torso: point(frame.torso[1]),
+    head: point([frame.head.x, frame.head.y]),
+    legs: frame.legs.map(leg => leg.slice(1).map(point)),
+    arms: frame.arms.map(arm => arm.map(point)),
+    elevation: lift * scale,
+    keyframeIndex: frame.keyframeIndex,
+    nextKeyframeIndex: frame.nextKeyframeIndex,
+    interpolation: frame.interpolation,
+    phase: frame.poseLabel,
+    time: frame.time
+  };
+}
+
+function motionPairMix(a, b, t) {
+  return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+}
+
+function motionAxis(from, to, fallback = [0, 1]) {
+  const x = to[0] - from[0], y = to[1] - from[1];
+  const length = Math.hypot(x, y);
+  return length > 0 ? [x / length, y / length] : fallback;
+}
+
+// Reuse the rig packet's joint names, depth, visibility, and appearance
+// dimensions. The existing renderers consume these projected joints directly.
+function projectIndependentMotion(skeleton, motion) {
+  const {view, proportions} = skeleton;
+  if (view !== 'right' && view !== 'left') throw new Error('Independent motion requires the left or right character view');
+  const facing = view === 'right' ? 1 : -1;
+  const {hip, torso, head} = motion;
+  const neck = motionPairMix(torso, head, proportions.neck / (proportions.neck + proportions.head));
+  const joints = {};
+  const axes = {};
+  function set(id, point, direction) {
+    const joint = skeleton.joints[id];
+    const [dx, dy] = direction;
+    const x = facing * point[0], y = point[1];
+    axes[id] = {axisX: {x: 0, y: 0, depth: -facing},
+      axisY: {x: facing * dx, y: dy, depth: 0}};
+    joints[id] = {...joint, x, y, position: [joint.position[0], y, point[0]],
+      angle: Math.atan2(-facing * dx, dy)};
+  }
+
+  const down = motionAxis(torso, hip);
+  set('root', hip, down);
+  set('pelvis', hip, down);
+  set('spine', motionPairMix(hip, torso, proportions.spine / (proportions.spine + proportions.chest)), down);
+  set('chest', torso, down);
+  set('neck', neck, down);
+  set('head', head, motionAxis(head, neck));
+  joints.head.forward = {x: facing, y: 0, depth: 0};
+
+  for (const [index, side] of (facing === 1 ? ['right', 'left'] : ['left', 'right']).entries()) {
+    const [knee, ankle, toe] = motion.legs[index];
+    const [shoulder, elbow, wrist] = motion.arms[index];
+    const direction = motionAxis(elbow, wrist);
+    const hand = wrist.map((value, axis) => value + direction[axis] * proportions.hand);
+    set(side + 'Hip', hip, motionAxis(hip, knee));
+    set(side + 'Knee', knee, motionAxis(knee, ankle));
+    set(side + 'Ankle', ankle, motionAxis(ankle, toe));
+    set(side + 'Foot', toe, motionAxis(ankle, toe));
+    set(side + 'Shoulder', shoulder, motionAxis(shoulder, elbow));
+    set(side + 'Elbow', elbow, direction);
+    set(side + 'Wrist', wrist, direction);
+    set(side + 'Hand', hand, direction);
+  }
+
+  const anchors = Object.fromEntries(Object.entries(skeleton.anchors).map(([id, anchor]) => {
+    const {x, y, depth, angle} = joints[anchor.joint];
+    const {axisX, axisY} = axes[anchor.joint];
+    const backOffset = id === 'back' ? proportions.pelvis * .35 * facing : 0;
+    return [id, {...anchor, x: x - backOffset, y, depth, angle, axisX, axisY}];
+  }));
+  const contacts = ['leftFoot', 'rightFoot', 'leftAnkle', 'rightAnkle'];
+  return {...skeleton, joints, anchors,
+    groundContact: motion.elevation > 0 ? [] : contacts.filter(id => Math.abs(joints[id].y) < 1e-7)};
+}
+
+return {adaptMotionPose, projectIndependentMotion};
+})();
+const embeddedMotion11 = (() => {
+const {clamp, lerp, smoothstep} = embeddedMotion0;
+
+const motionTransitionPresets = Object.freeze([
+  ['stand', 'walk', .30], ['walk', 'run', .40], ['run', 'sprint', .30], ['sprint', 'run', .35],
+  ['run', 'walk', .45], ['walk', 'stand', .35], ['run', 'jump', .25], ['jump', 'walk', .35]
+].map(([source, target, duration]) => Object.freeze({source, target, duration, easing: 'smoothstep'})));
+
+const motionTransitionEasings = Object.freeze(['smoothstep', 'linear']);
+
+function configureMotionTransition(source, target, config, available) {
+  const preset = motionTransitionPresets.find(entry => entry.source === source && entry.target === target);
+  if (!preset) throw new Error('unsupported transition from ' + source + ' to ' + target);
+  const options = config === true ? {} : config;
+  if (!options || typeof options !== 'object' || Array.isArray(options) ||
+    Object.keys(options).some(key => key !== 'duration' && key !== 'easing')) {
+    throw new Error('expected true, false or a transition with duration and easing');
+  }
+  const {duration = preset.duration, easing = preset.easing} = options;
+  if (!Number.isFinite(duration) || duration < 0) throw new Error('transition duration must be finite and nonnegative');
+  if (duration > available) throw new Error('transition duration must fit within the destination clip');
+  if (!motionTransitionEasings.includes(easing)) throw new Error('transition easing must be linear or smoothstep');
+  return {preset, duration, easing};
+}
+
+function motionTransitionWeight(elapsed, duration, easing) {
+  if (duration === 0) return 1;
+  const progress = clamp(elapsed / duration, 0, 1);
+  return easing === 'smoothstep' ? smoothstep(progress) : progress;
+}
+
+function interpolateMotionAngle(source, target, weight) {
+  const delta = target - source;
+  return source + Math.atan2(Math.sin(delta), Math.cos(delta)) * weight;
+}
+
+// All independent gaits place the same contact leg in the same half-cycle.
+// Keep the source keyframe slot and fractional progress on the target cycle.
+function alignMotionTransitionPhase(pose, sourceCycle, targetCycle, keyframeCount) {
+  let cyclePosition = pose.time * keyframeCount / sourceCycle;
+  if (!Number.isFinite(cyclePosition)) cyclePosition = (pose.time % sourceCycle) * keyframeCount / sourceCycle;
+  return (pose.keyframeIndex + cyclePosition % 1) * targetCycle / keyframeCount;
+}
+
+function segment(from, to) {
+  const x = to[0] - from[0], y = to[1] - from[1];
+  return {length: Math.hypot(x, y), angle: Math.atan2(y, x)};
+}
+
+function endpoint(origin, length, angle) {
+  return [origin[0] + length * Math.cos(angle), origin[1] + length * Math.sin(angle)];
+}
+
+function reconstructMotionPose(source, target, segmentEnd, elevation) {
+  const hip = [0, 0];
+  function chain(origin, a, b) {
+    let from = source.hip, to = target.hip, point = origin;
+    return a.map((joint, index) => {
+      point = segmentEnd(point, segment(from, joint), segment(to, b[index]));
+      from = joint;
+      to = b[index];
+      return point;
+    });
+  }
+  const [torso, head] = chain(hip, [source.torso, source.head], [target.torso, target.head]);
+  const legs = source.legs.map((leg, i) => chain(hip, leg, target.legs[i]));
+  const arms = source.arms.map((arm, i) => chain(hip, arm, target.arms[i]));
+  const floor = Math.max(...legs.flatMap(leg => [leg[1][1], leg[2][1]]));
+  for (const point of [hip, torso, head, ...legs.flat(), ...arms.flat()]) point[1] -= floor + elevation;
+  return {...target, hip, torso, head, legs, arms, elevation};
+}
+
+function blendMotionTransition(source, target, elapsed, {duration, easing}) {
+  const weight = motionTransitionWeight(elapsed, duration, easing);
+  if (weight === 0) return source;
+  if (weight === 1) return target;
+  const elevation = lerp(source.elevation, target.elevation, weight);
+  return reconstructMotionPose(source, target, (origin, a, b) => endpoint(origin,
+    lerp(a.length, b.length, weight), interpolateMotionAngle(a.angle, b.angle, weight)), elevation);
+}
+
+// Use the neutral rig's orientations and the participating walking provider's
+// segment lengths so the opt-in standing clips share the locomotion geometry.
+function createMotionTransitionNeutral(skeleton, reference) {
+  const point = id => [skeleton.joints[id].x, skeleton.joints[id].y];
+  const chains = names => ['right', 'left'].map(side => names.map(name => point(side + name)));
+  const neutral = {hip: point('pelvis'), torso: point('chest'), head: point('head'),
+    legs: chains(['Knee', 'Ankle', 'Foot']), arms: chains(['Shoulder', 'Elbow', 'Wrist'])};
+  const pose = reconstructMotionPose(neutral, reference, (origin, a, b) => endpoint(origin, b.length, a.angle), 0);
+  return {...pose, phase: 'STANDING', time: 0, keyframeIndex: 0, nextKeyframeIndex: 0, interpolation: 0};
+}
+
+return {motionTransitionPresets, motionTransitionEasings, configureMotionTransition, motionTransitionWeight, interpolateMotionAngle, alignMotionTransitionPhase, blendMotionTransition, createMotionTransitionNeutral};
+})();
+const {independentMotionRegistry} = embeddedMotion9;
+const {adaptMotionPose, projectIndependentMotion} = embeddedMotion10;
+const {motionTransitionPresets, motionTransitionEasings, configureMotionTransition, alignMotionTransitionPhase, blendMotionTransition, createMotionTransitionNeutral} = embeddedMotion11;
 const characterAverage = {
   pelvis: 18, spine: 13, chest: 12, neck: 6, head: 10, shoulderWidth: 29, hipWidth: 18,
   upperArm: 17, forearm: 16, hand: 6, thigh: 23, shin: 22, foot: 11
@@ -697,14 +1581,17 @@ const characterPoseNames = Object.freeze([
 ]);
 const characterGestureNames = Object.freeze(['none', 'wave', 'stop']);
 
+const characterTuningLimits = {speed: [0, 100], strideLength: [0, 10000], armSwing: [0, Math.PI],
+  kneeBend: [0, 2.6], elbowBend: [0, 2.65], bodyLean: [-1.4, 1.4], cycleDuration: [0, 3600]};
+
+const isCharacterTuningOption = key => key === 'variant' || Object.hasOwn(characterTuningLimits, key);
+
 function validateCharacterTuning(options = {}) {
-  const limits = {speed: [0, 100], strideLength: [0, 10000], armSwing: [0, Math.PI],
-    kneeBend: [0, 2.6], elbowBend: [0, 2.65], bodyLean: [-1.4, 1.4], cycleDuration: [0, 3600]};
   if (!options || typeof options !== 'object' || Array.isArray(options)) throw Error('expected rig motion options');
   for (const [key, value] of Object.entries(options)) {
     if (key === 'variant' && characterPoseNames.includes(value)) continue;
-    const range = limits[key];
-    if (!Object.hasOwn(limits, key) || !Number.isFinite(value) || value < range[0] || value > range[1] ||
+    const range = characterTuningLimits[key];
+    if (!Object.hasOwn(characterTuningLimits, key) || !Number.isFinite(value) || value < range[0] || value > range[1] ||
       (['speed', 'cycleDuration'].includes(key) && value === 0)) throw Error('invalid rig motion option ' + key);
   }
   return {...options};
@@ -753,6 +1640,12 @@ function composeCharacterPose(base, body, arms, head) {
   return characterPose(joints, posture.grounded, posture.support);
 }
 
+function characterMotionChannel(name) {
+  if (Object.hasOwn(characterGestures, name)) return 'rigArms';
+  if (Object.hasOwn(characterHeadActions, name)) return 'rigHead';
+  return 'rigBody';
+}
+
 function createCharacterMotion(type, {variant, to, seed, takeoffPose, landingPose, proportions, travel, ...tuning}) {
   const defaults = {walk: 'walking', run: 'running', jump: 'jump-vertical', wave: 'waving',
     sit: 'sitting', stand: 'standing-up', pose: to};
@@ -776,8 +1669,8 @@ function createCharacterMotion(type, {variant, to, seed, takeoffPose, landingPos
       jump: characterJumpStyles};
     if (!allowed[type]?.includes(variant)) throw Error('rig variant ' + variant + ' is unavailable for ' + type);
   }
-  const arm = Object.hasOwn(characterGestures, name), head = Object.hasOwn(characterHeadActions, name);
-  const channel = arm ? 'rigArms' : head ? 'rigHead' : 'rigBody';
+  const channel = characterMotionChannel(name);
+  const arm = channel === 'rigArms', head = channel === 'rigHead';
   const source = seed[channel] ?? (arm || head ? characterPose() :
     sampleCharacterPose(seed.pose ?? (type === 'pose' && name === 'standing-up' ? 'sitting' : 'standing')));
   const fixed = Object.hasOwn(characterStatic, name) && name !== 'standing' || name === 'pointing';
@@ -1559,19 +2452,26 @@ function createActorEngine(configs = [], {registry, drawAsset, characterRenderer
   function evaluateRig(actor, overrides, time = 0) {
     const {state, parts, rig} = actor;
     if (!rig) return;
-    const base = sampleCharacterPose(overrides?.pose ?? state.pose ?? 'standing');
-    const gesture = state.appearance.gesture;
-    const restArms = gesture === 'wave' || gesture === 'stop'
-      ? sampleCharacterPose(gesture === 'wave' ? 'waving' : 'pointing') : undefined;
-    const pose = composeCharacterPose(base, overrides?.rigBody, overrides?.rigArms ?? restArms, overrides?.rigHead);
-    if (overrides?.elevation > 0) {
-      pose.grounded = false;
-      pose.normalizeGround = true;
+    const independentPose = overrides?.rigBody?.motionPose;
+    let skeleton;
+    if (independentPose) {
+      actor.independentReference ??= rig.evaluate({}, state.view);
+      skeleton = projectIndependentMotion(actor.independentReference, independentPose);
+    } else {
+      const base = sampleCharacterPose(overrides?.pose ?? state.pose ?? 'standing');
+      const gesture = state.appearance.gesture;
+      const restArms = gesture === 'wave' || gesture === 'stop'
+        ? sampleCharacterPose(gesture === 'wave' ? 'waving' : 'pointing') : undefined;
+      const pose = composeCharacterPose(base, overrides?.rigBody, overrides?.rigArms ?? restArms, overrides?.rigHead);
+      if (overrides?.elevation > 0) {
+        pose.grounded = false;
+        pose.normalizeGround = true;
+      }
+      for (const [id, axes] of Object.entries(state.rig.joints ?? {})) {
+        pose.joints[id] = {...pose.joints[id], ...axes};
+      }
+      skeleton = rig.evaluate(pose, state.view);
     }
-    for (const [id, axes] of Object.entries(state.rig.joints ?? {})) {
-      pose.joints[id] = {...pose.joints[id], ...axes};
-    }
-    const skeleton = rig.evaluate(pose, state.view);
     const attachments = parts.flatMap(part => {
       if (!part.anchor) return [{...part, depth: 0}];
       const anchor = skeleton.anchors[part.anchor];
@@ -1647,7 +2547,9 @@ function createActorEngine(configs = [], {registry, drawAsset, characterRenderer
           [...new Set([...available.values()].flatMap(art => art.asset.properties?.gesture?.values ?? []))],
         category: rig ? 'characters' : registry.get(state.asset).category,
         topOrientation: available.get('top')?.asset?.orientation,
-        ...(rig && {rig: rig.proportions, evaluatePose: rig.evaluate})
+        ...(rig && {rig: rig.proportions, evaluatePose: rig.evaluate,
+          supportsIndependentPose: ['stick', 'rounded', 'diagnostic'].includes(state.rig.renderer ?? defaultCharacterRenderer) &&
+            !Object.keys(state.rig.joints ?? {}).length && !Object.keys(state.rig.limits ?? {}).length})
       };
     },
     evaluateRig: (id, overrides, time) => evaluateRig(renderVariant(requireActor(id), overrides), overrides, time),
@@ -1684,7 +2586,7 @@ function brakingY(start, s, brakeAt, stoppedAt, speed = SPEED) {
 }
 
 
-const motionPositionTypes = ['move', 'walk', 'run', 'jump', 'drive', 'accelerate',
+const motionPositionTypes = ['move', 'walk', 'run', 'sprint', 'jump', 'drive', 'accelerate',
   'decelerate', 'brake', 'reverse', 'turn', 'stop', 'path'];
 const motionTypes = Object.freeze([...motionPositionTypes, 'rotate', 'scale', 'flip', 'fade', 'appear',
   'disappear', 'sit', 'stand', 'wave', 'dance', 'pose']);
@@ -1697,6 +2599,7 @@ const directionalArtwork = ['back', 'back-right', 'right', 'front-right', 'front
 const motionStepAngle = Math.PI / 4;
 const motionUnit = value => Math.max(0, Math.min(1, value));
 const motionMix = (a, b, t) => a * (1 - t) + b * t;
+const independentJumpVisual = Object.freeze({x: 0, y: 0, scaleX: 1, scaleY: 1});
 const copyMotionValue = value => value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
 const motionPointMix = (a, b, t) => [motionMix(a[0], b[0], t), motionMix(a[1], b[1], t)];
 const motionDelta = (a, b) => [b[0] - a[0], b[1] - a[1]];
@@ -1936,19 +2839,35 @@ function applyJump(patch, jump, flight, local, spritePose) {
 function motionPatch(clip, time) {
   const cycle = motionCycle(clip, time);
   const {local, complete, sign} = cycle;
+  const independent = clip.character?.independent;
+  const native = independent ? clip.character.sample(cycle.progress, clip.duration, clip.phaseOffset) : undefined;
   const flight = clip.jump ? motionUnit(local / clip.jump.flightFraction) : local;
-  const progress = clip.jump ? (sign < 0 ? 1 - flight : flight) : cycle.progress;
+  const progress = native?.flight ?? (clip.jump ? (sign < 0 ? 1 - flight : flight) : cycle.progress);
   const eased = clip.ease(progress);
   const t = motionUnit(eased);
+  const stateProgress = native?.flight === undefined ? t : motionUnit(clip.ease(cycle.progress));
   const patch = {...clip.initial};
   if (clip.path) [patch.x, patch.y] = clip.path.point(t);
-  for (const [key, frames] of clip.tracks) patch[key] = motionTrack(frames, t, motionNumeric.includes(key));
+  for (const [key, frames] of clip.tracks) {
+    patch[key] = motionTrack(frames, key === 'x' || key === 'y' ? t : stateProgress, motionNumeric.includes(key));
+  }
   if (clip.overshoot) {
     const frames = clip.tracks.get(clip.overshoot);
     patch[clip.overshoot] = motionMix(frames[0].value, frames[1].value, eased);
   }
   if (clip.jump) applyJump(patch, clip.jump, flight, local, !clip.profile.rig);
-  if (clip.character) {
+  const localPose = independent ?
+    adaptMotionPose(native, {proportions: clip.profile.rig, legLength: independent.legLength}) : clip.neutralPose;
+  if (localPose) {
+    const incoming = clip.incoming;
+    const motionPose = incoming && time < clip.start + incoming.duration ?
+      blendMotionTransition(incoming.sourcePose, localPose, time - clip.start, incoming) : localPose;
+    patch.rigBody = {joints: {}, grounded: motionPose.elevation === 0, motionPose};
+    if (independent && !independent.cyclic) {
+      patch.elevation = motionPose.elevation;
+      patch.visual = independentJumpVisual;
+    }
+  } else if (clip.character) {
     const elapsed = local * clip.duration;
     const recovery = clip.jump && clip.jump.flightFraction < 1 ?
       Math.max(0, (local - clip.jump.flightFraction) / (1 - clip.jump.flightFraction)) : 0;
@@ -1983,7 +2902,9 @@ function motionPatch(clip, time) {
   if (clip.wave && !clip.tracks.has('gesture')) patch.gesture = complete ? clip.restGesture : 'wave';
   // Authored keyframe channels can override derived facing or gesture channels.
   for (const key of ['view', 'facingDirection', 'rotation']) {
-    if (clip.autoFace && clip.tracks.has(key)) patch[key] = motionTrack(clip.tracks.get(key), t, motionNumeric.includes(key));
+    if (clip.autoFace && clip.tracks.has(key)) {
+      patch[key] = motionTrack(clip.tracks.get(key), stateProgress, motionNumeric.includes(key));
+    }
   }
   if (complete) Object.assign(patch, clip.final);
   if (time === clip.start && !clip.timeline?.reverse) Object.assign(patch, clip.initial);
@@ -2030,13 +2951,105 @@ function compileJump(spec, at, profile, view, height) {
     flightFraction: (spec.duration - recovery) / spec.duration, squash, stretch};
 }
 
-function compileMotion(spec, at, duration, profile, seed, base) {
+function resolveMotionProvider(spec, options, at, profile, view, headings, layeredPose) {
+  const {type} = spec;
+  const requestedProvider = spec.rig?.provider ?? 'auto';
+  const provider = independentMotionRegistry.get(type);
+  if (!provider) {
+    if (requestedProvider === 'independent') motionError(at + '.rig.provider', 'no independent provider for ' + type);
+    return;
+  }
+
+  const incompatibleOption = Object.keys(options).find(key => !provider.configuration.includes(key));
+  if (requestedProvider === 'auto' && incompatibleOption && !isCharacterTuningOption(incompatibleOption)) {
+    motionError(at + '.rig.' + incompatibleOption, 'unknown motion option');
+  }
+
+  let limitation;
+  if (requestedProvider !== 'legacy') {
+    const views = [['initial.view', view], ['final.view', spec.final?.view],
+      ...(spec.keyframes ?? []).map(({state}, i) => ['keyframes[' + i + '].state.view', state.view])];
+    const unsupportedView = views.find(([, selected]) => selected !== undefined && !provider.views.includes(selected));
+    const directional = spec.autoFace ?? (provider.cyclic || options.mode !== 'vertical');
+    const legacyJumpOption = ['takeoffPose', 'landingPose', 'landing'].find(key => spec[key] !== undefined);
+
+    if (!profile.supportsIndependentPose) {
+      limitation = ['rig.provider', 'independent motion requires a Stick, Rounded or diagnostic rig without custom joint rotations or limits'];
+    } else if (unsupportedView) {
+      limitation = [unsupportedView[0], 'independent motion requires the left or right character view'];
+    } else if (directional === 'top' || directional && headings.some(index => !provider.views.includes(directionalArtwork[index]))) {
+      limitation = ['autoFace', 'independent motion requires left or right facing; select a side view for this path'];
+    } else if (layeredPose) {
+      limitation = ['rig.provider', 'independent motion cannot layer the legacy arm or head action ' + layeredPose];
+    } else if (incompatibleOption) {
+      limitation = ['rig.' + incompatibleOption, 'option is unsupported by the independent provider'];
+    } else if (spec.rate !== undefined) {
+      limitation = ['rate', 'use rig.speed with an independent locomotion provider'];
+    } else if (!provider.cyclic && legacyJumpOption) {
+      limitation = [legacyJumpOption, 'the independent jump supplies its own pose and recovery'];
+    } else if (!provider.cyclic && spec.projection !== undefined && spec.projection !== 'side') {
+      limitation = ['projection', 'independent jumping requires side projection'];
+    }
+
+    if (!limitation) {
+      return {provider, metadata: {type, requestedProvider, resolvedProvider: 'independent',
+        engineVersion: provider.version, nativeDuration: provider.duration, category: provider.category,
+        views: provider.views, compatibility: 'compatible'}};
+    }
+    if (requestedProvider === 'independent') motionError(at + '.' + limitation[0], limitation[1]);
+  }
+
+  if (type === 'sprint') {
+    motionError(at + '.rig.provider', limitation ? 'no compatible provider for sprint: ' + limitation[1] :
+      'sprint has no legacy provider');
+  }
+  const unsupportedLegacyOption = Object.keys(options).find(key => !profile.rig || !isCharacterTuningOption(key));
+  if (unsupportedLegacyOption) {
+    motionError(at + '.rig.' + unsupportedLegacyOption, 'option is unsupported by the legacy provider' +
+      (limitation ? '; ' + limitation[1] : ''));
+  }
+  return {metadata: {type, requestedProvider, resolvedProvider: 'legacy', engineVersion: null, nativeDuration: null,
+    compatibility: limitation ? 'fallback' : 'compatible', ...(limitation && {fallbackReason: limitation[1]})}};
+}
+
+function compileIndependentSettings(spec, rig, at, profile, provider) {
+  if (provider.cyclic) {
+    const speed = rig.speed === undefined ? 1 : motionNumber(rig.speed, at + '.rig.speed');
+    if (speed <= 0 || !Number.isFinite(speed * spec.duration)) {
+      motionError(at + '.rig.speed', 'must be positive and keep the sample time finite');
+    }
+    return {provider, speed};
+  }
+  const mode = rig.mode === undefined ? 'forward' : rig.mode;
+  if (mode !== 'forward' && mode !== 'vertical') motionError(at + '.rig.mode', 'expected forward or vertical');
+  if (rig.height !== undefined && spec.height !== undefined) motionError(at + '.rig.height', 'choose one height field');
+  const height = motionNumber(rig.height === undefined ?
+    (spec.height === undefined ? provider.defaultHeight : spec.height) : rig.height, at + '.rig.height');
+  const distance = motionNumber(rig.distance === undefined ? provider.defaultDistance : rig.distance, at + '.rig.distance');
+  if (height < 0 || !Number.isFinite(4 * height) ||
+    !Number.isFinite(height * ((profile.rig.thigh + profile.rig.shin) / provider.legLength))) {
+    motionError(at + '.rig.height', 'must be nonnegative with finite trajectory lift');
+  }
+  if (distance < 0) motionError(at + '.rig.distance', 'must be nonnegative');
+  return {provider, mode, height, distance};
+}
+
+function compileMotion(spec, at, duration, profile, seed, base, layeredPose) {
   const jumpFields = ['displacement', 'projection', 'takeoffPose', 'landingPose', 'landing'];
   motionObject(spec, at, ['id', 'actor', 'type', 'start', 'duration', 'from', 'to', 'initial', 'final',
-    'keyframes', 'path', 'easing', 'repeat', 'loop', 'pingPong', 'autoFace', 'axis', 'height', 'rate', 'rig', ...jumpFields]);
+    'keyframes', 'path', 'easing', 'repeat', 'loop', 'pingPong', 'autoFace', 'axis', 'height', 'rate', 'rig', 'transition', ...jumpFields]);
   const {type, start, path, initial = {}, final = {}, keyframes = []} = spec;
   if (!motionTypes.includes(type)) motionError(at + '.type', 'unknown motion type ' + type);
-  if (!profile.rig && (type === 'pose' || spec.rig !== undefined)) motionError(at + '.rig', 'requires a rig actor');
+  if (spec.rig !== undefined) motionObject(spec.rig, at + '.rig');
+  if (spec.rig?.provider !== undefined && !['auto', 'independent', 'legacy'].includes(spec.rig.provider)) {
+    motionError(at + '.rig.provider', 'expected auto, independent or legacy');
+  }
+  const {provider: _provider, ...rigOptions} = spec.rig ?? {};
+  if (!profile.rig && type === 'pose') motionError(at + '.rig', 'requires a rig actor');
+  if (!Number.isFinite(start) || start < 0 || start >= duration) motionError(at + '.start', 'must be within the story');
+  if (!Number.isFinite(spec.duration) || spec.duration <= 0 || start + spec.duration <= start) {
+    motionError(at + '.duration', 'must be positive and advance playback time');
+  }
   if (type === 'pose' && typeof spec.to !== 'string') {
     const name = at + '.to';
     motionObject(spec.to, name, ['joints', 'support']);
@@ -2046,10 +3059,6 @@ function compileMotion(spec, at, duration, profile, seed, base) {
       motionError(name + '.support', 'expected knees or body');
     }
     try { profile.evaluatePose(spec.to); } catch (error) { motionError(name, error.message); }
-  }
-  if (!Number.isFinite(start) || start < 0 || start >= duration) motionError(at + '.start', 'must be within the story');
-  if (!Number.isFinite(spec.duration) || spec.duration <= 0 || start + spec.duration <= start) {
-    motionError(at + '.duration', 'must be positive and advance playback time');
   }
   for (const key of ['loop', 'pingPong']) {
     if (spec[key] !== undefined && typeof spec[key] !== 'boolean') motionError(at + '.' + key, 'expected a boolean');
@@ -2111,6 +3120,7 @@ function compileMotion(spec, at, duration, profile, seed, base) {
   }
   if (type === 'flip') last[scalar] ??= !(first[scalar] ?? initial[scalar] ?? seed[scalar]);
   const keyChannels = keyframes.flatMap(frame => Object.keys(frame.state));
+  const view = initial.view ?? seed.view;
   if (spec.displacement !== undefined) {
     const name = at + '.displacement';
     const [dx, dy] = motionPoint(spec.displacement, name);
@@ -2120,6 +3130,8 @@ function compileMotion(spec, at, duration, profile, seed, base) {
     last.x = motionNumber((first.x ?? initial.x ?? seed.x) + dx, name + '[0]');
     last.y = motionNumber((first.y ?? initial.y ?? seed.y) + dy, name + '[1]');
   }
+  const authoredPosition = path !== undefined || spec.to !== undefined || spec.displacement !== undefined ||
+    keyChannels.some(key => key === 'x' || key === 'y');
   if (type === 'stop' && path === undefined) {
     last.x ??= first.x ?? seed.x;
     last.y ??= first.y ?? seed.y;
@@ -2137,11 +3149,6 @@ function compileMotion(spec, at, duration, profile, seed, base) {
   }
   if (['rotate', 'scale', 'fade', 'turn'].includes(type) && scalar &&
     !Object.hasOwn(last, scalar) && !keyChannels.includes(scalar)) motionError(at + '.to', 'expected a target or keyframe');
-  if (positionType && !scalar && !['jump', 'stop'].includes(type) && path === undefined &&
-    !(profile.rig && ['walk', 'run'].includes(type)) &&
-    !['x', 'y'].some(key => Object.hasOwn(last, key) || keyChannels.includes(key))) {
-    motionError(at + '.to', 'expected a position target, path or position keyframe');
-  }
   const tracks = new Map();
   for (const key of new Set([...Object.keys(first), ...Object.keys(last), ...keyChannels])) {
     const startValue = Object.hasOwn(first, key) ? first[key] : Object.hasOwn(initial, key) ? initial[key] : seed[key];
@@ -2164,23 +3171,53 @@ function compileMotion(spec, at, duration, profile, seed, base) {
     const next = times.slice(1).findIndex(end => t < end || (t === end && sign < 0));
     return vectors[next < 0 ? vectors.length - 1 : next].map(value => value * sign);
   }
-  const hasTravel = compiledPath || vectors.some(vector => vector.some(Boolean));
-  const defaultFacing = ['walk', 'run', 'drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'turn', 'stop'].includes(type);
-  const face = spec.autoFace ?? (defaultFacing && spec.rig?.variant !== 'walking-backward');
-  const autoFace = face && hasTravel ? (face === true ? (seed.view === 'top' ? 'top' : 'directional') : face) : false;
   const headings = compiledPath?.headings ?? vectors.filter(vector => vector.some(Boolean)).map(motionHeading);
+  const resolution = resolveMotionProvider(spec, rigOptions, at, profile, view, headings, layeredPose);
+  if (!profile.rig && !resolution && spec.rig !== undefined) motionError(at + '.rig', 'requires a rig actor');
+  if (positionType && !scalar && !['jump', 'stop'].includes(type) && path === undefined &&
+    !(profile.rig && ['walk', 'run', 'sprint'].includes(type)) &&
+    !['x', 'y'].some(key => Object.hasOwn(last, key) || keyChannels.includes(key))) {
+    motionError(at + '.to', 'expected a position target, path or position keyframe');
+  }
+  const independent = resolution?.provider && compileIndependentSettings(spec, rigOptions, at, profile, resolution.provider);
+  if (independent?.mode === 'forward' && !authoredPosition && independent.distance > 0) {
+    const origin = positionAt(0)[0];
+    const signedDistance = view === 'left' ? -independent.distance : independent.distance;
+    const target = motionNumber(origin + signedDistance, at + '.rig.distance');
+    tracks.set('x', [{at: 0, value: origin}, {at: 1, value: target}]);
+    vectors[0] = [target - origin, 0];
+    if (target !== origin) headings.push(motionHeading(vectors[0]));
+  }
+  const hasTravel = compiledPath || vectors.some(vector => vector.some(Boolean));
+  if (independent?.mode === 'vertical' && hasTravel) {
+    motionError(at + '.rig.mode', 'a vertical jump requires stationary position tracks');
+  }
+  const defaultFacing = ['walk', 'run', 'sprint', 'drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'turn', 'stop'].includes(type) ||
+    independent?.mode === 'forward';
+  const face = spec.autoFace ?? (defaultFacing && spec.rig?.variant !== 'walking-backward');
+  const facingView = independent ? view : seed.view;
+  const autoFace = face && hasTravel ? (face === true ? (facingView === 'top' ? 'top' : 'directional') : face) : false;
   const headingOffset = compass.indexOf(profile.topOrientation);
   const easing = spec.easing === undefined ? ({accelerate: 'ease-in', decelerate: 'ease-out', brake: 'ease-out',
     stop: 'ease-out'}[type] ?? 'linear') : spec.easing;
   const cycles = repeat === 'infinite' ? Infinity : repeat + 1;
   const poseCycle = !profile.rig && ['walk', 'run', 'dance'].includes(type);
-  const jump = type === 'jump' ? compileJump(spec, at, profile, autoFace === 'top' && profile.views.includes('top') ?
+  const jump = type === 'jump' && !independent ? compileJump(spec, at, profile, autoFace === 'top' && profile.views.includes('top') ?
     'top' : initial.view ?? seed.view, height) : undefined;
   let character;
-  if (profile.rig) {
+  if (independent) {
+    const {provider, speed, mode, height} = independent;
+    // World ground travel is sampled by the existing tracks using flight
+    // progress. The provider's preview-space x never leaves the adapter.
+    const instance = independentMotionRegistry.create(type, {mode, height, distance: 0});
+    character = {channel: 'rigBody', independent: provider, getKeyframes: () => instance.getKeyframes(),
+      sample(progress, duration, phaseOffset = 0) {
+        const time = provider.cyclic ? progress * duration * speed : progress * provider.duration;
+        return instance.sample(phaseOffset ? time + phaseOffset : time);
+      }};
+  } else if (profile.rig) {
     try {
-      const tuning = validateCharacterTuning(spec.rig);
-      const view = initial.view ?? seed.view;
+      const tuning = validateCharacterTuning(rigOptions);
       const facing = directionalArtwork.includes(view) ? directionalArtwork.indexOf(view) : compass.indexOf(seed.facingDirection);
       const angle = facing * motionStepAngle;
       const [dx, dy] = compiledPath ? motionDelta(compiledPath.point(0), compiledPath.point(1)) :
@@ -2199,11 +3236,12 @@ function compileMotion(spec, at, duration, profile, seed, base) {
   }
   return {
     start, duration: spec.duration, type, seed, profile, tracks, initial: copyMotionValue(initial),
+    neutral: type === 'stand' || type === 'pose' && spec.to === 'standing',
     final: copyMotionValue(final), path: compiledPath, positionTangent,
     cycles, pingPong: spec.pingPong ?? false, autoFace, headings,
     headingOffset: headingOffset >= 0 && profile.category !== 'characters' ? headingOffset * motionStepAngle : undefined,
     ease: motionEase(easing, at + '.easing'), easing, rate,
-    jump, character,
+    jump, character, providerMetadata: resolution?.metadata,
     overshoot: ['rotate', 'scale', 'fade'].includes(type) && tracks.get(scalar)?.length === 2 &&
       tracks.get(scalar)[1].at === 1 ? scalar : undefined,
     strides: poseCycle ? ['stride-left', 'stride-right'].filter(pose => profile.poses.includes(pose)) : [],
@@ -2213,7 +3251,7 @@ function compileMotion(spec, at, duration, profile, seed, base) {
   };
 }
 
-function applyMotionClips(clips, time, scheduled = false) {
+function applyMotionClips(clips, time, scheduled, baseScale) {
   const patch = {};
   const winners = scheduled ? new Map() : undefined;
   for (const clip of clips) {
@@ -2237,6 +3275,11 @@ function applyMotionClips(clips, time, scheduled = false) {
       patch[key] = value;
     }
   }
+  if (patch.visual === independentJumpVisual) {
+    // Elevation describes the rendered lift after composing actor scale tracks.
+    patch.elevation *= patch.scale ?? baseScale;
+    patch.visual = {...patch.visual};
+  }
   return patch;
 }
 
@@ -2248,6 +3291,10 @@ function scheduledMotionChannels(clip) {
     if (!clip.profile.rig && (clip.jump.takeoffPose !== undefined || clip.jump.landingPose !== undefined)) keys.add('pose');
   }
   if (clip.character) keys.add(clip.character.channel);
+  if (clip.character?.independent) {
+    keys.add('rigArms').add('rigHead');
+    if (!clip.character.independent.cyclic) keys.add('visual').add('elevation');
+  }
   if (clip.strides.length) keys.add('pose');
   if (clip.wave) keys.add('gesture');
   if (clip.type === 'dance') keys.add('rotation');
@@ -2258,6 +3305,115 @@ function scheduledMotionChannels(clip) {
   return keys;
 }
 
+function motionActiveEnd(spec, duration, timing) {
+  if (timing) return timing.end;
+  const repeat = spec.repeat ?? (spec.loop ? 'infinite' : 0);
+  return repeat === 'infinite' ? duration : Math.min(duration, spec.start + spec.duration * (repeat + 1));
+}
+
+function transitionBodyAction(spec) {
+  return ['walk', 'run', 'sprint', 'jump', 'stand', 'sit', 'wave'].includes(spec.type) || spec.type === 'pose';
+}
+
+function freezeTransitionPose(value) {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    for (const part of Object.values(value)) freezeTransitionPose(part);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function compileIncomingTransition(clip, config, group, context) {
+  const {at, records, instanceCounts} = context;
+  const path = at + '.transition';
+  const source = group.clips.findLast(candidate =>
+    candidate.neutral || candidate.character?.channel === 'rigBody' || transitionBodyAction(candidate.spec) &&
+    ['walk', 'run', 'sprint', 'jump', 'sit'].includes(candidate.type));
+  if (!source || Math.abs(source.end - clip.start) > 1e-9) {
+    motionError(path, 'requires an adjacent outgoing body motion for the same actor');
+  }
+  const sourceType = source.neutral ? 'stand' : source.type;
+  const targetType = clip.neutral ? 'stand' : clip.type;
+  let settings;
+  try {
+    settings = configureMotionTransition(sourceType, targetType, config, Math.min(clip.duration, clip.end - clip.start + 1e-12));
+  } catch (error) {
+    motionError(path, error.message);
+  }
+
+  for (const participant of [source, clip]) {
+    if (!participant.profile.supportsIndependentPose || !participant.neutral && !participant.character?.independent) {
+      motionError(path, 'requires compatible independent providers or a neutral standing rig');
+    }
+    if (participant.pingPong || participant.timeline?.reverse || participant.cycles !== 1 ||
+      (participant.timeline && instanceCounts.get(participant.timeline.id) !== 1)) {
+      motionError(path, 'repeat, reverse and ping-pong are unsupported on transitioning clips');
+    }
+  }
+
+  const conflicting = records.find(other => other.spec !== source.spec && other.spec !== clip.spec &&
+    other.spec.start < clip.start + settings.duration && other.end >= clip.start &&
+    (transitionBodyAction(other.spec) || other.spec.type === 'flip' || other.spec.autoFace ||
+      [other.spec.initial, other.spec.final, ...(Array.isArray(other.spec.keyframes) ?
+        other.spec.keyframes.map(frame => frame?.state) : [])].some(state =>
+        state && ['view', 'flipX', 'flipY'].some(key => Object.hasOwn(state, key)))));
+  if (conflicting) motionError(path, 'overlaps another pose or facing action ' + conflicting.spec.id);
+
+  const sourcePatch = motionPatch(source, clip.start);
+  const targetPatch = motionPatch(clip, clip.start);
+  const view = sourcePatch.view ?? source.seed.view;
+  if (!['left', 'right'].includes(view) || (targetPatch.view ?? clip.seed.view) !== view ||
+    ['flipX', 'flipY'].some(key => (sourcePatch[key] ?? source.seed[key]) !== (targetPatch[key] ?? clip.seed[key]))) {
+    motionError(path, 'requires the same side view and mirroring on both clips');
+  }
+  for (const participant of [source, clip]) {
+    const authored = [participant.initial, participant.final, ...(participant.spec.keyframes ?? []).map(frame => frame.state)];
+    const changingView = authored.some(state => state.view !== undefined && state.view !== view);
+    const flips = authored.some(state => ['flipX', 'flipY'].some(key =>
+      state[key] !== undefined && state[key] !== (sourcePatch[key] ?? source.seed[key])));
+    const changingHeading = participant.autoFace === 'top' || participant.autoFace === 'directional' &&
+      (participant.headings.some(index => directionalArtwork[index] !== view) ||
+      ['bounce', 'elastic'].includes(participant.easing));
+    if (changingView || changingHeading || flips) motionError(path, 'transitioning clips must keep their side view and mirroring');
+  }
+
+  if (targetType === 'jump') {
+    const takeoff = clip.character.getKeyframes().find(frame => frame.name === 'TAKE-OFF');
+    const preparation = takeoff.t * clip.duration / clip.character.independent.duration;
+    if (settings.duration > preparation) motionError(path, 'transition must end by jump takeoff (' + preparation.toFixed(3) + ' s)');
+  }
+  let sourcePose = sourcePatch.rigBody?.motionPose;
+  if (sourceType === 'jump' && (!sourcePose || sourcePose.elevation > 1e-9 ||
+    !['LANDING', 'RECOVERY', 'STANDING'].includes(sourcePose.phase))) {
+    motionError(path, 'walking can blend only from a grounded jump landing or recovery');
+  }
+
+  if (source.neutral || clip.neutral) {
+    const referenceClip = source.neutral ? clip : source;
+    const neutralRig = clip.profile.evaluatePose(sampleCharacterPose('standing'), 'right');
+    const reference = adaptMotionPose(referenceClip.character.sample(0, referenceClip.duration),
+      {proportions: clip.profile.rig, legLength: referenceClip.character.independent.legLength});
+    const pose = freezeTransitionPose(createMotionTransitionNeutral(neutralRig, reference));
+    if (source.neutral) {
+      source.neutralPose = pose;
+      sourcePose = pose;
+    } else {
+      clip.neutralPose = pose;
+    }
+  }
+
+  const cycle = clip.character?.independent;
+  const sourceCycle = source.character?.independent;
+  if (cycle?.cyclic && sourceCycle?.cyclic) {
+    clip.phaseOffset = alignMotionTransitionPhase(sourcePose, sourceCycle.duration, cycle.duration,
+      clip.character.getKeyframes().length);
+  }
+  clip.incoming = {...settings, sourcePose: freezeTransitionPose(sourcePose)};
+  return Object.freeze({...settings, sourceType, targetType, actor: clip.spec.actor, start: clip.start,
+    sourceId: source.timeline?.id ?? source.spec.id, targetId: clip.timeline?.id ?? clip.spec.id,
+    instance: clip.spec.id, phaseOffset: clip.phaseOffset ?? 0, compatibility: 'compatible'});
+}
+
 function createMotionEngine(configs, {duration, actors, schedule} = {}) {
   if (!Array.isArray(configs)) motionError('motions', 'expected an array');
   if (!Number.isFinite(duration) || duration <= 0) motionError('duration', 'expected positive story duration');
@@ -2265,6 +3421,12 @@ function createMotionEngine(configs, {duration, actors, schedule} = {}) {
   const records = configs.map((spec, index) => ({spec, index}));
   const ids = new Set();
   const groups = new Map();
+  const motionProviders = [];
+  const motionTransitions = [];
+  const hasTransitions = records.some(({spec}) => spec?.transition !== undefined && spec.transition !== false);
+  const actorRecords = new Map();
+  const instanceCounts = new Map();
+  const poseLayers = new Map();
   for (const {spec, index} of records) {
     const at = 'motions[' + index + ']';
     motionObject(spec, at);
@@ -2272,8 +3434,22 @@ function createMotionEngine(configs, {duration, actors, schedule} = {}) {
       motionError(at + '.id', 'expected a unique lowercase motion ID');
     }
     ids.add(spec.id);
-    if (typeof spec.actor !== 'string' || !actors.getActor(spec.actor)) motionError(at + '.actor', 'unknown actor ' + spec.actor);
+    const actor = typeof spec.actor === 'string' && actors.getActor(spec.actor);
+    if (!actor) motionError(at + '.actor', 'unknown actor ' + spec.actor);
     if (!Number.isFinite(spec.start)) motionError(at + '.start', 'expected finite seconds');
+    if (hasTransitions) {
+      const timing = schedule?.get(spec.id);
+      if (timing) instanceCounts.set(timing.id, (instanceCounts.get(timing.id) ?? 0) + 1);
+      if (!actorRecords.has(spec.actor)) actorRecords.set(spec.actor, []);
+      actorRecords.get(spec.actor).push({spec, end: motionActiveEnd(spec, duration, timing)});
+    }
+    const pose = spec.type === 'wave' ? 'waving' : spec.type === 'pose' ? spec.to : undefined;
+    if (actor.rig && typeof pose === 'string' && characterMotionChannel(pose) !== 'rigBody') {
+      if (!poseLayers.has(spec.actor)) poseLayers.set(spec.actor, []);
+      const timing = schedule?.get(spec.id);
+      poseLayers.get(spec.actor).push({id: timing?.id ?? spec.id, start: spec.start,
+        end: motionActiveEnd(spec, duration, timing)});
+    }
   }
   for (const {spec, index} of records.sort((a, b) => a.spec.start - b.spec.start || a.index - b.index)) {
     let group = groups.get(spec.actor);
@@ -2285,11 +3461,23 @@ function createMotionEngine(configs, {duration, actors, schedule} = {}) {
     }
     const timing = schedule?.get(spec.id);
     const seed = group.seeds.get(timing?.id) ??
-      {...group.base, ...applyMotionClips(group.clips, spec.start, Boolean(schedule))};
-    const clip = compileMotion(spec, timing ? 'action ' + timing.id + '.params' : 'motions[' + index + ']',
-      duration, group.profile, seed, group.base);
+      {...group.base, ...applyMotionClips(group.clips, spec.start, Boolean(schedule), group.base.scale)};
+    const end = motionActiveEnd(spec, duration, timing);
+    const layer = poseLayers.get(spec.actor)?.find(entry => entry.start < end && entry.end > spec.start);
+    const at = timing ? 'action ' + timing.id + '.params' : 'motions[' + index + ']';
+    const clip = compileMotion(spec, at, duration, group.profile, seed, group.base, layer?.id);
+    clip.spec = spec;
+    clip.end = end;
+    clip.timeline = timing;
+    if (spec.transition !== undefined && spec.transition !== false) {
+      motionTransitions.push(compileIncomingTransition(clip, spec.transition, group,
+        {at, records: actorRecords.get(spec.actor), instanceCounts}));
+    }
+    if (clip.providerMetadata) {
+      motionProviders.push(Object.freeze({id: spec.id, actor: spec.actor,
+        ...(timing && {actionId: timing.id}), ...clip.providerMetadata}));
+    }
     if (timing) {
-      clip.timeline = timing;
       if (spec.type === 'wave' && !clip.wave && !clip.character) motionError(timing.id, 'actor artwork has no wave gesture');
       if (!group.profile.rig && ['walk', 'run'].includes(spec.type) && clip.strides.length < 2) {
         motionError(timing.id, 'actor artwork needs both stride poses');
@@ -2358,12 +3546,14 @@ function createMotionEngine(configs, {duration, actors, schedule} = {}) {
     duration,
     evaluate(time) {
       time = Math.min(duration, Math.max(0, motionNumber(time, 'time')));
-      return new Map(Array.from(groups, ([id, {clips}]) => {
-        const patch = applyMotionClips(clips, time, Boolean(schedule));
+      return new Map(Array.from(groups, ([id, {clips, base}]) => {
+        const patch = applyMotionClips(clips, time, Boolean(schedule), base.scale);
         if (Object.hasOwn(patch, 'expression')) patch.expression = copyMotionValue(patch.expression);
         return [id, patch];
       }));
     },
+    getMotionProviders: () => [...motionProviders],
+    getMotionTransitions: () => [...motionTransitions],
     getAssetRequirements(actorIds = actorAssets.keys()) {
       const ids = new Set(), selections = new Map();
       for (const actorId of actorIds) {

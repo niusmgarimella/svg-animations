@@ -1,0 +1,836 @@
+{
+  "template": "scene-engine",
+  "title": "Only Planning, No Action",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "playback": {
+    "frameRate": 30
+  },
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male",
+    "rate": 0.85
+  },
+  "narration": [
+    [1.58,7.35,"Two people had the same dream, the same opportunity and the same destination."],
+    [11.24,18.72,"One wanted to create the perfect plan. The other made a simple plan and took the first step."],
+    [21.19,28.73,"While one was trying to predict every problem, the other was learning by facing them."],
+    [31.1,38.3,"Every mistake became a lesson. Every lesson helped him move forward."],
+    [41.55,48.3,"Eventually, one reached his destination. The other was still preparing to begin."],
+    [52.7,58.65,"An imperfect action is more valuable than a perfect plan that never begins."]
+  ],
+  "subtitles": [
+    [1.58,4.12,"Two people had the same dream,"],
+    [4.12,7.35,"the same opportunity and the same destination."],
+    [11.24,14.32,"One wanted to create the perfect plan."],
+    [14.32,18.72,"The other made a simple plan and took the first step."],
+    [21.19,24.67,"While one was trying to predict every problem,"],
+    [24.67,28.73,"the other was learning by facing them."],
+    [31.1,33.85,"Every mistake became a lesson."],
+    [33.85,38.3,"Every lesson helped him move forward."],
+    [41.55,44.78,"Eventually, one reached his destination."],
+    [44.78,48.3,"The other was still preparing to begin."],
+    [52.7,55.47,"An imperfect action is more valuable"],
+    [55.47,58.65,"than a perfect plan that never begins."]
+  ],
+  "camera": {
+    "minZoom": 0.88,
+    "maxZoom": 1.22,
+    "keyframes": [
+      {"at":0,"x":926,"y":512,"zoom":1.06},
+      {"at":9.9,"x":926,"y":512,"zoom":1.06},
+      {"at":20,"x":939,"y":519,"zoom":1.09,"easing":"ease-in-out"},
+      {"at":30,"x":963,"y":534,"zoom":1.1,"easing":"ease-in-out"},
+      {"at":40,"x":993,"y":620,"zoom":1.12,"easing":"ease-in-out"},
+      {"at":46,"x":1036,"y":659,"zoom":1.17,"easing":"ease-in-out"},
+      {"at":50,"x":1036,"y":659,"zoom":1.17},
+      {"at":56.8,"x":963,"y":585,"zoom":0.92,"easing":"ease-in-out"}
+    ]
+  },
+  "assets": {
+    "road": {
+      "id": "display-panel",
+      "config": {
+        "color": "#D9C6A4",
+        "trim": "#D9C6A4",
+        "panelWidth": 960,
+        "panelHeight": 440,
+        "panelRows": 1
+      }
+    },
+    "verge": {
+      "id": "display-panel",
+      "config": {
+        "color": "#AAC398",
+        "trim": "#AAC398",
+        "panelWidth": 980,
+        "panelHeight": 970,
+        "panelRows": 1
+      }
+    },
+    "sky": {
+      "id": "display-panel",
+      "config": {
+        "color": "#DCEDEC",
+        "trim": "#DCEDEC",
+        "panelWidth": 980,
+        "panelHeight": 680,
+        "panelRows": 1
+      }
+    },
+    "distant-hills": {
+      "id": "farm-mountain-ridge",
+      "config": {
+        "color": "#B6CCBF",
+        "trim": "#9BB79E"
+      }
+    },
+    "sun": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#F9EBC2",
+        "trim": "#F9EBC2"
+      }
+    },
+    "tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#86AB79",
+        "trim": "#678E65"
+      }
+    },
+    "shrub": {
+      "id": "bush",
+      "config": {
+        "color": "#90AE80",
+        "trim": "#779E72"
+      }
+    },
+    "light-shrub": {
+      "id": "bush",
+      "config": {
+        "color": "#AEC394",
+        "trim": "#91AC7C"
+      }
+    },
+    "road-marker": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F2E2BF",
+        "trim": "#F2E2BF",
+        "panelWidth": 130,
+        "panelHeight": 80,
+        "panelRows": 1
+      }
+    },
+    "start-marker": {
+      "id": "display-panel",
+      "config": {
+        "color": "#ECE4C9",
+        "trim": "#ECE4C9",
+        "panelWidth": 640,
+        "panelHeight": 80,
+        "panelRows": 1
+      }
+    },
+    "finish-marker": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F4E9C6",
+        "trim": "#F4E9C6",
+        "panelWidth": 660,
+        "panelHeight": 80,
+        "panelRows": 1
+      }
+    },
+    "desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#B38D6B",
+        "trim": "#674D45"
+      }
+    },
+    "paperwork": {
+      "id": "office-document",
+      "config": {
+        "color": "#C49C63",
+        "trim": "#9A7E63"
+      }
+    },
+    "revised-paperwork": {
+      "id": "office-document",
+      "config": {
+        "color": "#A77D76",
+        "trim": "#8E6B60"
+      }
+    },
+    "cone": "traffic-cone",
+    "flag": "destination-flag"
+  },
+  "actors": [
+    {"id":"planner","x":470,"y":546,"scale":1.82,"view":"right","facingDirection":"right","pose":"standing","expression":"neutral","rig":{"renderer":"rounded","preset":"adult-man","build":"average","height":110},"appearance":{"skin":"#C68F6E","hair":"#342B28","hairStyle":"short","clothing":"#C34B43","clothingStyle":"shirt","trousers":"#4A3B42","shoes":"#342F33","outlineColor":"#322D33","shading":true}},
+    {"id":"walker","x":943,"y":463,"scale":1.48,"view":"right","facingDirection":"right","pose":"standing","expression":"neutral","rig":{"renderer":"rounded","preset":"adult-man","build":"average","height":110},"appearance":{"skin":"#B7805D","hair":"#342B28","hairStyle":"curly","clothing":"#286CB1","clothingStyle":"shirt","trousers":"#36455D","shoes":"#342F33","outlineColor":"#322D33","shading":true}},
+    {"id":"chair","asset":"office-chair","x":612,"y":464,"scale":2,"appearance":{"color":"#68817A","trim":"#3F5A54"}},
+    {"id":"working-plan","asset":"office-document","x":687,"y":464,"scale":0.56,"rotation":-0.16,"appearance":{"color":"#C9A36C","trim":"#95785E"}},
+    {"id":"first-revision","asset":"office-document","x":689,"y":463,"scale":0.61,"rotation":0.13,"opacity":0,"appearance":{"color":"#BA8A71","trim":"#8E6B60"}},
+    {"id":"second-revision","asset":"office-document","x":721,"y":455,"scale":0.49,"rotation":-0.19,"opacity":0,"appearance":{"color":"#BA8A71","trim":"#8E6B60"}},
+    {"id":"third-revision","asset":"office-document","x":568,"y":471,"scale":0.56,"rotation":-0.19,"opacity":0,"appearance":{"color":"#BA8A71","trim":"#8E6B60"}},
+    {"id":"final-revision","asset":"office-document","x":651,"y":463,"scale":0.59,"rotation":0.17,"opacity":0,"appearance":{"color":"#BA8A71","trim":"#8E6B60"}},
+    {"id":"discarded-plan","asset":"office-document","x":711,"y":548,"scale":0.52,"rotation":0.52,"opacity":0,"appearance":{"color":"#BA8A71","trim":"#8E6B60"}}
+  ],
+  "scenes": [
+    {
+      "id": "same-goal",
+      "start": 0,
+      "end": 10,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"cone","x":1053,"y":592,"scale":1.64},
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88},
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning-vs-action",
+      "start": 10,
+      "end": 20,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"cone","x":1053,"y":592,"scale":1.64},
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88},
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facing-obstacles",
+      "start": 20,
+      "end": 30,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"cone","x":1053,"y":592,"scale":1.64},
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88},
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-through-action",
+      "start": 30,
+      "end": 40,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12},
+            {"asset":"cone","x":1053,"y":592,"scale":1.64}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88},
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-result",
+      "start": 40,
+      "end": 50,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12},
+            {"asset":"cone","x":1053,"y":592,"scale":1.64},
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final-message",
+      "start": 50,
+      "end": 60,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#DCEDEC"
+          ],
+          [
+            0.37,
+            "#DCEDEC"
+          ],
+          [
+            0.371,
+            "#AAC398"
+          ],
+          [
+            1,
+            "#AAC398"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"road","x":1020,"y":843,"scale":2},
+            {"asset":"verge","x":-197,"y":152,"scale":2.25,"rotation":0.5404},
+            {"asset":"verge","x":2217,"y":0,"scale":2.25,"rotation":-0.7103},
+            {"asset":"sky","x":960,"y":-279,"scale":2},
+            {"asset":"sun","x":1456,"y":174,"scale":0.57},
+            {"asset":"distant-hills","x":460,"y":409,"scale":1.62},
+            {"asset":"distant-hills","x":1484,"y":409,"scale":1.55},
+            {"asset":"road-marker","x":1033,"y":431,"scale":0.075,"rotation":1.25},
+            {"asset":"road-marker","x":1040,"y":499,"scale":0.095,"rotation":1.25},
+            {"asset":"road-marker","x":1055,"y":567,"scale":0.12,"rotation":1.25},
+            {"asset":"road-marker","x":1082,"y":643,"scale":0.15,"rotation":1.25},
+            {"asset":"road-marker","x":1110,"y":724,"scale":0.19,"rotation":1.25},
+            {"asset":"road-marker","x":1143,"y":810,"scale":0.22,"rotation":1.25},
+            {"asset":"road-marker","x":1180,"y":1018,"scale":0.33,"rotation":1.25},
+            {"asset":"start-marker","x":949,"y":449,"scale":0.24},
+            {"asset":"finish-marker","x":1405,"y":898,"scale":0.52},
+            {"asset":"shrub","x":815,"y":428,"scale":0.77},
+            {"asset":"shrub","x":1193,"y":444,"scale":1.04},
+            {"asset":"tree","x":254,"y":471,"scale":2.82},
+            {"asset":"tree","x":1602,"y":452,"scale":2.6},
+            {"asset":"light-shrub","x":361,"y":558,"scale":2.1},
+            {"asset":"shrub","x":1518,"y":521,"scale":1.28},
+            {"asset":"light-shrub","x":681,"y":629,"scale":1.37},
+            {"asset":"shrub","x":467,"y":737,"scale":2.09},
+            {"asset":"tree","x":1750,"y":687,"scale":3.65},
+            {"asset":"light-shrub","x":1693,"y":750,"scale":1.87},
+            {"asset":"shrub","x":317,"y":991,"scale":3.6}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"chair","x":0,"y":0},
+            {"asset":"flag","x":1552,"y":902,"scale":1.12},
+            {"asset":"cone","x":1053,"y":592,"scale":1.64},
+            {"asset":"cone","x":1230,"y":749,"scale":2.25},
+            {"asset":"cone","x":1283,"y":743,"scale":1.88}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"planner","x":0,"y":0},
+            {"actor":"walker","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"desk","x":635,"y":492,"scale":2.27},
+            {"asset":"paperwork","x":660,"y":474,"scale":0.53,"rotation":0.15},
+            {"asset":"revised-paperwork","x":674,"y":478,"scale":0.46,"rotation":-0.15},
+            {"actor":"working-plan","x":0,"y":0},
+            {"actor":"first-revision","x":0,"y":0},
+            {"actor":"second-revision","x":0,"y":0},
+            {"actor":"third-revision","x":0,"y":0},
+            {"actor":"final-revision","x":0,"y":0},
+            {"actor":"discarded-plan","x":0,"y":0}
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {"id":"title","type":"text","start":0.25,"duration":8.5,"params":{"text":"Only Planning, No Action","x":960,"y":130,"size":78,"color":"#233D42"}},
+      {"id":"destination-label","type":"text","start":0.25,"duration":59.75,"params":{"text":"DESTINATION","x":1617,"y":783,"size":31,"color":"#FCF4D9","background":"#254E43","space":"world"}},
+      {"id":"start-line","type":"text","start":0.4,"duration":13.65,"params":{"text":"START","x":937,"y":492,"size":25,"color":"#4F5142","space":"world"}},
+      {"id":"shared-goal","type":"text","start":1.35,"duration":8,"params":{"text":"Same goal: Reach the flag","x":960,"y":220,"size":40,"color":"#2E524D"}},
+      {"id":"deep-in-thought","type":"pose","actor":"planner","start":2.1,"duration":5.65,"params":{"to":"thinking","initial":{"expression":"worried"}}},
+      {"id":"consider-the-route","type":"pose","actor":"walker","start":3.35,"duration":1.6,"params":{"to":"thinking"}},
+      {"id":"decide-to-go","type":"pose","actor":"walker","start":5.52,"duration":0.86,"params":{"to":"nodding","initial":{"expression":"happy"}}},
+      {"id":"planner-straightens-up","type":"pose","actor":"planner","start":7.76,"duration":0.69,"params":{"to":"standing"}},
+      {"id":"approach-the-desk","type":"walk","actor":"planner","start":8.45,"duration":1.55,"params":{"to":[613,549],"autoFace":false,"easing":"ease-in-out","rig":{"speed":1.08},"transition":{"duration":0.2}}},
+      {"id":"planner-stops-at-the-chair","type":"pose","actor":"planner","start":10,"duration":0.36,"params":{"to":"standing","transition":{"duration":0.25}}},
+      {"id":"take-a-seat","type":"sit","actor":"planner","start":10.36,"duration":0.72,"params":{}},
+      {"id":"draft-the-plan","type":"pose","actor":"planner","start":11.11,"duration":1.2,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.24},"rightShoulder":{"pitch":0.96,"roll":-0.19},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}},"initial":{"expression":"neutral"}}},
+      {"id":"ready-to-set-off","type":"pose","actor":"walker","start":13.95,"duration":0.5,"params":{"to":"standing"}},
+      {"id":"fill-in-more-details","type":"pose","actor":"planner","start":14.25,"duration":1.05,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.29},"rightShoulder":{"pitch":0.96,"roll":-0.38},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}}}},
+      {"id":"walk-to-the-first-cone","type":"walk","actor":"walker","start":14.45,"duration":7.2,"params":{"to":[1051,573],"autoFace":false,"easing":"linear","rig":{"speed":0.33},"transition":{"duration":0.26},"keyframes":[{"at":0.61,"state":{"x":1025,"y":535}}]}},
+      {"id":"walk-to-the-first-cone-perspective","type":"scale","actor":"walker","start":14.45,"duration":7.2,"params":{"to":1.91,"keyframes":[{"at":0.61,"state":{"scale":1.76}}]}},
+      {"id":"study-the-first-draft","type":"pose","actor":"planner","start":17.6,"duration":1.05,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.14,"roll":0.13},"rightShoulder":{"pitch":0.83,"roll":-0.34},"rightElbow":{"pitch":2.11,"roll":0.36},"leftShoulder":{"pitch":0.65,"roll":0.2},"leftElbow":{"pitch":0.7,"roll":-0.16}}},"initial":{"expression":"worried"}}},
+      {"id":"reach-for-the-working-plan","type":"pose","actor":"planner","start":19.25,"duration":0.8,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.24},"rightShoulder":{"pitch":0.96,"roll":-0.19},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}}}},
+      {"id":"hold-up-the-plan","type":"interaction","actor":"planner","start":20.2,"duration":0,"params":{"kind":"attach","target":"working-plan","sourceAnchor":"right-hand"}},
+      {"id":"lift-the-working-plan","type":"pose","actor":"planner","start":20.38,"duration":0.85,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.14,"roll":0.13},"rightShoulder":{"pitch":0.83,"roll":-0.34},"rightElbow":{"pitch":2.11,"roll":0.36},"leftShoulder":{"pitch":0.65,"roll":0.2},"leftElbow":{"pitch":0.7,"roll":-0.16}}}}},
+      {"id":"stop-before-the-first-cone","type":"pose","actor":"walker","start":21.65,"duration":0.59,"params":{"to":"standing","transition":{"duration":0.32},"initial":{"expression":"surprised"}}},
+      {"id":"look-down-at-the-first-cone","type":"pose","actor":"walker","start":22.3,"duration":0.85,"params":{"to":"nodding","final":{"expression":"neutral"}}},
+      {"id":"mark-a-revision","type":"pose","actor":"planner","start":22.65,"duration":1.25,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.28},"rightShoulder":{"pitch":0.96,"roll":-0.32},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}}}},
+      {"id":"ready-to-pass-the-cone","type":"pose","actor":"walker","start":23.19,"duration":0.26,"params":{"to":"standing"}},
+      {"id":"walk-around-the-first-cone","type":"walk","actor":"walker","start":23.45,"duration":6.32,"params":{"to":[1189,674],"autoFace":false,"easing":"linear","rig":{"speed":0.42},"transition":{"duration":0.26},"keyframes":[{"at":0.43,"state":{"x":1125,"y":607}},{"at":0.69,"state":{"x":1158,"y":636}}]}},
+      {"id":"walk-around-the-first-cone-perspective","type":"scale","actor":"walker","start":23.45,"duration":6.32,"params":{"to":2.3,"keyframes":[{"at":0.43,"state":{"scale":2.04}},{"at":0.69,"state":{"scale":2.15}}]}},
+      {"id":"add-first-revision","type":"fade","actor":"first-revision","start":24.3,"duration":0.36,"params":{"to":1}},
+      {"id":"review-the-revisions","type":"pose","actor":"planner","start":25.55,"duration":1.3,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.14,"roll":0.13},"rightShoulder":{"pitch":0.83,"roll":-0.34},"rightElbow":{"pitch":2.11,"roll":0.36},"leftShoulder":{"pitch":0.65,"roll":0.2},"leftElbow":{"pitch":0.7,"roll":-0.16}}},"initial":{"expression":"confused"}}},
+      {"id":"add-second-revision","type":"fade","actor":"second-revision","start":27.25,"duration":0.36,"params":{"to":1}},
+      {"id":"rewrite-the-plan","type":"pose","actor":"planner","start":28.15,"duration":1.08,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.35},"rightShoulder":{"pitch":0.96,"roll":-0.23},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}}}},
+      {"id":"check-the-next-obstacle","type":"pose","actor":"walker","start":29.77,"duration":1.88,"params":{"to":"standing","transition":{"duration":0.32},"initial":{"expression":"worried"}}},
+      {"id":"lose-patience","type":"pose","actor":"planner","start":30.25,"duration":0.75,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.22,"roll":-0.12},"rightShoulder":{"pitch":0.82,"roll":-0.64},"rightElbow":{"pitch":1.62,"roll":0.22},"leftShoulder":{"pitch":0.64,"roll":0.53},"leftElbow":{"pitch":1.38,"roll":-0.23}}},"initial":{"expression":"angry"}}},
+      {"id":"spot-the-gap","type":"pose","actor":"walker","start":30.41,"duration":0.9,"params":{"to":"nodding"}},
+      {"id":"shake-head-over-the-plan","type":"pose","actor":"planner","start":31,"duration":1.55,"params":{"to":"shaking-head"}},
+      {"id":"walk-around-the-second-obstacle","type":"walk","actor":"walker","start":31.65,"duration":8.01,"params":{"to":[1378,834],"initial":{"expression":"happy"},"autoFace":false,"easing":"linear","rig":{"speed":0.32},"transition":{"duration":0.26},"keyframes":[{"at":0.23,"state":{"x":1235,"y":711}},{"at":0.51,"state":{"x":1340,"y":736}},{"at":0.76,"state":{"x":1361,"y":787}}]}},
+      {"id":"walk-around-the-second-obstacle-perspective","type":"scale","actor":"walker","start":31.65,"duration":8.01,"params":{"to":2.93,"keyframes":[{"at":0.23,"state":{"scale":2.44}},{"at":0.51,"state":{"scale":2.62}},{"at":0.76,"state":{"scale":2.77}}]}},
+      {"id":"add-third-revision","type":"fade","actor":"third-revision","start":32.6,"duration":0.36,"params":{"to":1}},
+      {"id":"start-another-plan","type":"pose","actor":"planner","start":33.12,"duration":1,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.29},"rightShoulder":{"pitch":0.96,"roll":-0.29},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}},"initial":{"expression":"worried"}}},
+      {"id":"work-through-the-details-again","type":"pose","actor":"planner","start":36.21,"duration":1.12,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.37},"rightShoulder":{"pitch":0.96,"roll":-0.41},"rightElbow":{"pitch":0.93,"roll":0.14},"leftShoulder":{"pitch":0.61,"roll":0.2},"leftElbow":{"pitch":0.65,"roll":-0.13}}}}},
+      {"id":"add-final-revision","type":"fade","actor":"final-revision","start":37.35,"duration":0.36,"params":{"to":1}},
+      {"id":"check-the-finish-marker","type":"pose","actor":"walker","start":39.66,"duration":0.64,"params":{"to":"standing","transition":{"duration":0.28}}},
+      {"id":"cross-the-finish-marker","type":"walk","actor":"walker","start":40.3,"duration":2.94,"params":{"to":[1463,901],"autoFace":false,"easing":"linear","rig":{"speed":0.39},"transition":{"duration":0.26}}},
+      {"id":"cross-the-finish-marker-perspective","type":"scale","actor":"walker","start":40.3,"duration":2.94,"params":{"to":3.19}},
+      {"id":"see-that-he-has-not-left","type":"pose","actor":"planner","start":40.65,"duration":1.08,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.1},"head":{"pitch":0.14,"roll":0.13},"rightShoulder":{"pitch":0.83,"roll":-0.34},"rightElbow":{"pitch":2.11,"roll":0.36},"leftShoulder":{"pitch":0.65,"roll":0.2},"leftElbow":{"pitch":0.7,"roll":-0.16}}},"initial":{"expression":"sad"}}},
+      {"id":"lower-the-plan","type":"pose","actor":"planner","start":42.12,"duration":1.1,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.27},"head":{"pitch":0.29,"roll":-0.16},"rightShoulder":{"pitch":0.62,"roll":-0.27},"rightElbow":{"pitch":0.8,"roll":0.13},"leftShoulder":{"pitch":0.35,"roll":0.18},"leftElbow":{"pitch":0.62,"roll":-0.08}}}}},
+      {"id":"add-discarded-plan","type":"fade","actor":"discarded-plan","start":42.25,"duration":0.36,"params":{"to":1}},
+      {"id":"stop-at-the-destination","type":"pose","actor":"walker","start":43.24,"duration":0.59,"params":{"to":"standing","transition":{"duration":0.35},"initial":{"expression":"happy"}}},
+      {"id":"raise-both-hands","type":"pose","actor":"walker","start":43.86,"duration":0.85,"params":{"to":{"joints":{"rightShoulder":{"pitch":2.47,"roll":-0.31},"rightElbow":{"pitch":0.36},"leftShoulder":{"pitch":2.05,"roll":0.32},"leftElbow":{"pitch":0.37},"head":{"pitch":-0.1}}},"initial":{"expression":"happy"}}},
+      {"id":"sag-in-the-chair","type":"pose","actor":"planner","start":47.15,"duration":1.5,"params":{"to":{"joints":{"leftHip":{"pitch":1.55},"rightHip":{"pitch":1.55},"leftKnee":{"pitch":-1.55},"rightKnee":{"pitch":-1.55},"spine":{"pitch":-0.34},"head":{"pitch":0.34,"roll":-0.17},"rightShoulder":{"pitch":0.54,"roll":-0.24},"rightElbow":{"pitch":0.73,"roll":0.11},"leftShoulder":{"pitch":0.28,"roll":0.18},"leftElbow":{"pitch":0.42,"roll":-0.08}}}}},
+      {"id":"relax-at-the-flag","type":"pose","actor":"walker","start":48.5,"duration":1,"params":{"to":"standing"}},
+      {"id":"closing-first-line","type":"text","start":51.15,"duration":8.85,"params":{"text":"Planning gives you direction.","x":960,"y":144,"size":58,"color":"#FEFAEF","background":"#25413F"}},
+      {"id":"closing-second-line","type":"text","start":52.4,"duration":7.6,"params":{"text":"Action takes you to your destination.","x":960,"y":235,"size":64,"color":"#292E29","background":"#F5D481"}}
+    ]
+  }
+}

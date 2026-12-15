@@ -1,0 +1,465 @@
+# Phase 3 — Independent Sprinting Engine V01
+
+## 1. Objective
+
+Implement an independent Sprinting Engine based on the existing Sprinting V01 visual prototype.
+
+Preserve the exact joint angles, animation timing, character proportions, forward lean, airborne displacement and interpolation.
+
+Follow the architectural approach established by Walking Engine V09 and Running Engine V01.
+
+Do not redesign or automatically correct the sprinting movement.
+
+## 2. Project context
+
+Read only the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/core/motion-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+
+Use the Walking and Running Engines as architectural references.
+
+Do not modify their implementations.
+
+## 3. Create files
+
+```text
+engine/motions/sprinting-engine.js
+previews/sprinting-engine-preview.html
+tests/sprinting-engine.test.mjs
+```
+
+Follow the existing independent motion engine conventions wherever applicable.
+
+The Sprinting Engine must be independent, reusable, deterministic and executable offline.
+
+The preview must consume the actual Sprinting Engine implementation rather than duplicating the animation algorithm.
+
+## 4. Exact animation configuration
+
+```javascript
+const SPRINT_CONFIG = {
+  cycleDuration: 0.64,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  headRadius: 15,
+  roadSpeed: 290,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+};
+```
+
+All dimensions are based on the original prototype coordinate system.
+
+## 5. Exact keyframes
+
+Use the following values without modification:
+
+```javascript
+const base = [
+  {
+    a: [48, 18, -12],
+    b: [-28, 118, 65],
+    arm: 55,
+    lift: 0
+  },
+  {
+    a: [18, 35, 0],
+    b: [28, 115, 35],
+    arm: 22,
+    lift: 0
+  },
+  {
+    a: [-45, 8, 60],
+    b: [78, 82, 5],
+    arm: -35,
+    lift: 0
+  },
+  {
+    a: [-48, 65, 65],
+    b: [68, 25, -18],
+    arm: -55,
+    lift: 22
+  }
+];
+```
+
+Each leg array represents:
+
+```javascript
+[
+  hipAngle,
+  kneeBendAngle,
+  footAngle
+]
+```
+
+All joint angles are expressed in degrees.
+
+Generate the complete eight-keyframe sprinting cycle exactly as follows:
+
+```javascript
+const poses = base.concat(
+  base.map(p => ({
+    a: p.b,
+    b: p.a,
+    arm: -p.arm,
+    lift: p.lift
+  }))
+);
+```
+
+Pose names:
+
+```javascript
+const names = [
+  'CONTACT',
+  'DRIVE',
+  'PUSH-OFF',
+  'FLIGHT'
+];
+```
+
+Do not introduce additional keyframes or modify existing values.
+
+## 6. Exact timing and interpolation
+
+```javascript
+const T = 0.64;
+
+const q = time * 8 / T;
+
+const i = Math.floor(q) % 8;
+
+let u = q % 1;
+
+u = u * u * (3 - 2 * u);
+
+const a = poses[i];
+const b = poses[(i + 1) % 8];
+
+const mix = (x, y) =>
+  x + (y - x) * u;
+
+const rad = x =>
+  x * Math.PI / 180;
+```
+
+Requirements:
+
+- Preserve the 0.64-second sprinting cycle.
+- Preserve smoothstep interpolation.
+- Preserve the original keyframe sequence.
+- Interpolate joint angles and airborne displacement.
+- Support deterministic sampling at any nonnegative finite timestamp.
+- Preserve continuous cycle looping.
+
+Do not replace smoothstep with another interpolation algorithm.
+
+## 7. Exact leg calculation
+
+Use forward kinematics:
+
+```javascript
+const L = 51;
+
+function leg(k) {
+  const h = rad(
+    mix(a[k][0], b[k][0])
+  );
+
+  const n = h - rad(
+    mix(a[k][1], b[k][1])
+  );
+
+  const f = rad(
+    mix(a[k][2], b[k][2])
+  );
+
+  const x = L * Math.sin(h);
+  const y = L * Math.cos(h);
+
+  const ax = x + L * Math.sin(n);
+  const ay = y + L * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + 17 * Math.cos(f),
+    ty: ay + 17 * Math.sin(f)
+  };
+}
+```
+
+Preserve the original angle conventions and coordinate system.
+
+Do not introduce inverse kinematics, anatomical constraints or automatic knee corrections.
+
+## 8. Exact hip positioning and airborne phase
+
+```javascript
+const legs = [
+  leg('b'),
+  leg('a')
+];
+
+const hx = 350;
+const G = 253;
+
+const hy =
+  G - 4 -
+  Math.max(
+    ...legs.flatMap(l => [
+      l.ay,
+      l.ty
+    ])
+  ) -
+  mix(a.lift, b.lift);
+```
+
+Preserve the maximum flight-pose lift of 22 units.
+
+Do not introduce:
+
+- Gravity simulation.
+- Physics-based airborne movement.
+- Fixed hip positioning.
+- Additional vertical bouncing.
+- World-space foot locking.
+- Automatic ground-contact corrections.
+
+## 9. Exact leg rendering
+
+```javascript
+function drawLeg(l, color) {
+  line([
+    [hx, hy],
+    [hx + l.x, hy + l.y],
+    [hx + l.ax, hy + l.ay],
+    [hx + l.tx, hy + l.ty]
+  ], color, 7);
+}
+```
+
+Render the background leg before the foreground leg.
+
+## 10. Exact arm calculation
+
+```javascript
+function drawArm(sign, color) {
+  const h = rad(
+    mix(a.arm, b.arm) * sign - 20
+  );
+
+  const x = hx + 20;
+  const y = hy - 45;
+
+  const ex = x + 30 * Math.sin(h);
+  const ey = y + 30 * Math.cos(h);
+
+  const f = h + 1.5;
+
+  line([
+    [x, y],
+    [ex, ey],
+    [
+      ex + 27 * Math.sin(f),
+      ey + 27 * Math.cos(f)
+    ]
+  ], color, 6);
+}
+```
+
+Preserve:
+
+- Arm swing values.
+- Shoulder position.
+- Upper-arm length.
+- Forearm length.
+- Arm angle offset of minus 20 degrees.
+- Elbow offset of 1.5 radians.
+
+## 11. Exact character rendering
+
+Use the following rendering order:
+
+```javascript
+drawArm(1, '#9caaba');
+
+drawLeg(legs[0], '#9caaba');
+
+line([
+  [hx, hy],
+  [hx + 25, hy - 56]
+], '#2563eb', 8);
+
+ctx.beginPath();
+
+ctx.arc(
+  hx + 32,
+  hy - 73,
+  15,
+  0,
+  Math.PI * 2
+);
+
+ctx.strokeStyle = '#2563eb';
+ctx.lineWidth = 5;
+ctx.stroke();
+
+drawLeg(legs[1], '#2563eb');
+
+drawArm(-1, '#2563eb');
+```
+
+Use the following line-rendering helper:
+
+```javascript
+function line(points, color, width) {
+  ctx.beginPath();
+
+  ctx.moveTo(...points[0]);
+
+  points.slice(1).forEach(point => {
+    ctx.lineTo(...point);
+  });
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  ctx.stroke();
+}
+```
+
+Preserve:
+
+- Approximately 24-degree forward torso lean.
+- Circular head.
+- Blue foreground limbs.
+- Grey background limbs.
+- Side-view character.
+- Original limb proportions.
+- Original line thickness.
+- Original shoulder and head offsets.
+
+Do not add facial expressions, additional joints or decorative elements.
+
+## 12. Road and background
+
+Use the exact prototype background rendering:
+
+```javascript
+ctx.fillStyle = '#edf5fc';
+ctx.fillRect(0, 0, 700, 320);
+
+ctx.fillStyle = '#818892';
+ctx.fillRect(0, 253, 700, 67);
+
+for (let j = -1; j < 15; j++) {
+  ctx.fillStyle = '#ffffff';
+
+  ctx.fillRect(
+    j * 60 - (time * 290) % 60,
+    286,
+    30,
+    3
+  );
+}
+```
+
+The character remains horizontally centered while the road moves toward the left.
+
+Display the current keyframe segment:
+
+```javascript
+ctx.fillStyle = '#334155';
+ctx.font = 'bold 16px system-ui';
+
+ctx.fillText(
+  'SPRINT → ' + names[i % 4],
+  18,
+  28
+);
+```
+
+Do not synchronize road movement with foot trajectories in this phase.
+
+## 13. Independent Sprinting Engine API
+
+Expose an API consistent with the Walking and Running Engines.
+
+Suggested interface:
+
+```javascript
+export class SprintingEngine {
+  constructor(options = {}) {}
+
+  sample(timeInSeconds) {}
+
+  getPose(index) {}
+
+  getCycleDuration() {}
+
+  getKeyframes() {}
+}
+```
+
+The sample method should return:
+
+- Current keyframe index.
+- Current pose name.
+- Interpolation progress.
+- Hip position.
+- Foreground leg joint positions.
+- Background leg joint positions.
+- Foreground arm joint positions.
+- Background arm joint positions.
+- Torso coordinates.
+- Head coordinates.
+- Airborne displacement.
+
+Separate pose calculation from rendering.
+
+The engine must not depend on:
+
+- DOM.
+- Canvas.
+- Browser APIs.
+- Walking Engine runtime.
+- Running Engine runtime.
+- External libraries.
+- AI APIs.
+
+Preserve all original default calculations.
+
+## 14. Interactive HTML preview
+
+Create:
+
+```text
+previews/sprinting-engine-preview.html
+```
+
+Canvas dimensions:
+
+```text
+700

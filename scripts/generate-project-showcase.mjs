@@ -3,11 +3,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {embeddedSvgSources, loadAssetRegistry} from '../engine/asset-registry.mjs';
 import {motionTypes} from '../engine/core/motion-engine.js';
+import {bundleIndependentMotion} from './bundle-independent-motion.mjs';
 import {characterPresets} from '../engine/characters/character-presets.js';
 import {characterAppearancePresets} from '../engine/characters/character-appearance-presets.js';
 import {characterViews} from '../engine/characters/character-rig.js';
 import {interactionSources, storyOutputInfo, validate} from '../generate.mjs';
 import {interactionTypes} from '../engine/interactions/interaction-registry.js';
+import {readAnalytics} from './analytics/story-session-manager.mjs';
+import {buildTokenAnalytics} from './analytics/token-usage-model.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -16,32 +19,32 @@ const files = (directory, extension) => fs.readdirSync(path.join(root, directory
 const inline = file => read(file).replace(/^import .*\n/gm, '').replace(/^export /gm, '');
 const json = value => JSON.stringify(value).replaceAll('<', '\\u003c');
 const enginesInfo = {
-  scene: {number: 1, description: 'Compose ordered Canvas layers into scenes and transitions.',
+  scene: {number: 1, reference: 'docs/SCENE-REFERENCE.md', description: 'Compose ordered Canvas layers into scenes and transitions.',
     capabilities: ['Layers and backgrounds', 'Cuts, fades, crossfades, and slides', 'World and screen spaces'],
     demo: 'scene-engine-demo', example: {resolution: {width: 960, height: 540},
       scenes: [{id: 'opening', start: 0, end: 4, background: {type: 'solid', color: '#243f4a'}, layers: []}]}},
-  actor: {number: 2, description: 'Place reusable people, vehicles, and props with independent state.',
+  actor: {number: 2, reference: 'docs/CHARACTER-REFERENCE.md#actor-engine', description: 'Place reusable people, vehicles, and props with independent state.',
     capabilities: ['Appearance and expressions', 'Views and mirroring', 'Joint and sprite attachments'],
     demo: 'rounded-character-demo', example: {actors: [{id: 'runner', rig: {renderer: 'rounded', appearancePreset: 'runner'},
       view: 'front-right'}]}},
-  motion: {number: 3, description: 'Sample paths, movement, transformations, and rig poses from time.',
+  motion: {number: 3, reference: 'docs/MOTION-REFERENCE.md', description: 'Sample paths, movement, transformations, and rig poses from time.',
     capabilities: ['Paths and easing', 'Actor and vehicle motion', 'Jump elevation and landing'],
     demo: 'motion-engine-demo', example: {id: 'walk', type: 'walk', actor: 'runner', start: 0, duration: 3, to: [560, 320]}},
-  timeline: {number: 4, description: 'Schedule playback, dependent actions, transitions, and timed cues.',
+  timeline: {number: 4, reference: 'docs/TIMELINE-REFERENCE.md', description: 'Schedule playback, dependent actions, transitions, and timed cues.',
     capabilities: ['Sequential and parallel groups', 'Repeat, reverse, and ping-pong', 'Action and completion events'],
     demo: 'timeline-engine-demo', example: {id: 'second-shot', type: 'text', dependsOn: ['first-shot'], delay: .25,
       duration: 2, params: {text: 'Next', x: 480, y: 260}}},
-  camera: {number: 5, description: 'Move the view while leaving screen overlays fixed.',
+  camera: {number: 5, reference: 'docs/CAMERA-REFERENCE.md', description: 'Move the view while leaving screen overlays fixed.',
     capabilities: ['Pan, zoom, and rotation', 'Tracking and multi-actor framing', 'Shake, cuts, reset, and bounds'],
     demo: 'camera-engine-demo', example: {id: 'follow', type: 'camera', duration: 3, params: {mode: 'follow', target: 'runner'}}},
-  animation: {number: 6, description: 'Validate complete stories and coordinate assets, playback, rendering, and capture.',
+  animation: {number: 6, reference: 'docs/ANIMATION-REFERENCE.md', description: 'Validate complete stories and coordinate assets, playback, rendering, and capture.',
     capabilities: ['Readiness and lifecycle', 'Shared clock and audio cues', 'Deterministic evaluation and frame capture'],
     demo: 'animation-engine-demo', example: {template: 'scene-engine', playback: {frameRate: 30, volume: .8, muted: false}}}
 };
 
 const motionCategories = {
   'Transforms': ['move', 'rotate', 'scale', 'flip', 'fade', 'appear', 'disappear'],
-  'Character movements': ['walk', 'run', 'jump', 'sit', 'stand', 'wave', 'dance'],
+  'Character movements': ['walk', 'run', 'sprint', 'jump', 'sit', 'stand', 'wave', 'dance'],
   'Vehicle movements': ['drive', 'accelerate', 'decelerate', 'brake', 'reverse', 'turn', 'stop'],
   'Paths': ['path'],
   'Poses': ['pose']
@@ -49,11 +52,21 @@ const motionCategories = {
 const docs = [
   {title: 'Project README', path: 'README.md'},
   {title: 'Authoring instructions', path: 'AGENTS.md'},
-  {title: 'Engine reference', path: 'ENGINE-CONTEXT.md'},
+  {title: 'Engine index', path: 'ENGINE-CONTEXT.md'},
+  ...[
+    ['Story authoring', 'STORY-AUTHORING'], ['Story schema', 'STORY-SCHEMA'],
+    ['Scene layout', 'SCENE-REFERENCE'], ['Characters and rigs', 'CHARACTER-REFERENCE'],
+    ['Motion providers', 'MOTION-REFERENCE'], ['Motion transitions', 'TRANSITION-REFERENCE'],
+    ['Timeline actions', 'TIMELINE-REFERENCE'], ['Camera', 'CAMERA-REFERENCE'],
+    ['Playback and capture', 'ANIMATION-REFERENCE'], ['Interactions', 'INTERACTION-REFERENCE'],
+    ['Animation Studio', 'STUDIO-REFERENCE'], ['Assets', 'ASSET-REFERENCE'],
+    ['Fixed templates', 'LEGACY-TEMPLATES'], ['Validation', 'VALIDATION-REFERENCE']
+  ].map(([title, file]) => ({title, path: 'docs/' + file + '.md'})),
+  {title: 'Token Analytics workflow', path: 'analytics/README.md'},
   {title: 'MCP server README', path: 'mcp-server/README.md'}
 ];
 
-export function showcaseInventory() {
+export function showcaseInventory({analyticsRoot = root} = {}) {
   const registry = loadAssetRegistry();
   const exports = files('exports', '.html');
   const exportNames = new Map(exports.map(file => [path.basename(file, '.html').toLowerCase(), file]));
@@ -93,8 +106,11 @@ export function showcaseInventory() {
   const fxSource = read('engine/shared/sound-effects.js');
   const soundEffects = [...fxSource.slice(fxSource.indexOf('const fx=')).matchAll(/(?:\{|,)\s*([a-z]+)\(\)\s*\{/g)]
     .map(match => match[1]);
+  const analytics = readAnalytics(analyticsRoot, {optional: true});
+  const tokenAnalytics = analytics ? buildTokenAnalytics(analytics)
+    : buildTokenAnalytics({activatedAt: null, stories: [], operations: [], records: []});
   return {
-    data: {engines, shared, renderers, characterPresets, characterAppearancePresets, characterViews, motions, interactionTypes,
+    data: {tokenAnalytics, engines, shared, renderers, characterPresets, characterAppearancePresets, characterViews, motions, interactionTypes,
       assets, stories, exports, soundEffects, docs, stats: {
         'Core engines': engines.length, 'Shared modules': shared.length, 'Character styles': renderers.length,
         'Character presets': characterPresets.length + characterAppearancePresets.length, 'Motion actions': motions.length,
@@ -105,8 +121,8 @@ export function showcaseInventory() {
   };
 }
 
-export function generateProjectShowcase(output = path.join(root, 'index.html')) {
-  const {data, vectors} = showcaseInventory();
+export function generateProjectShowcase(output = path.join(root, 'index.html'), options) {
+  const {data, vectors} = showcaseInventory(options);
   const modules = [
     'engine/characters/character-presets.js', 'engine/characters/character-appearance-presets.js',
     'engine/characters/character-rig.js', 'engine/characters/character-poses.js',
@@ -121,10 +137,10 @@ export function generateProjectShowcase(output = path.join(root, 'index.html')) 
   const narration = inline('engine/shared/narration.js').split('\n').filter(line => !line.startsWith('const VO=')).join('\n');
   const studio = ['scripts/showcase/studio-model.js', 'scripts/showcase/studio.js'];
   const source = '\nconst SHOWCASE = ' + json(data) + ';\n' + embeddedSvgSources(vectors) +
-    modules.map(inline).join('\n') + '\n' + audio + '\n' + narration + '\n' + studio.map(inline).join('\n') +
-    '\n' + read('scripts/showcase/dashboard.js');
+    bundleIndependentMotion() + modules.map(inline).join('\n') + '\n' + audio + '\n' + narration + '\n' + studio.map(inline).join('\n') +
+    '\n' + inline('scripts/showcase/token-dashboard.js') + '\n' + read('scripts/showcase/dashboard.js');
   const html = read('scripts/showcase/dashboard.html')
-    .replace('/* SHOWCASE_STYLE */', () => read('scripts/showcase/dashboard.css') + '\n' + read('scripts/showcase/studio.css'))
+    .replace('/* SHOWCASE_STYLE */', () => read('scripts/showcase/dashboard.css') + '\n' + read('scripts/showcase/studio.css') + '\n' + read('scripts/showcase/token-dashboard.css'))
     .replace('/* SHOWCASE_SCRIPT */', () => source);
   fs.writeFileSync(output, html);
   return output;

@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {embeddedSvgSources, loadAssetRegistry, svgProperties} from './engine/asset-registry.mjs';
 import {compileAnimationStory} from './engine/core/animation-engine.js';
+import {bundleIndependentMotion} from './scripts/bundle-independent-motion.mjs';
 
 export const interactionSources = [
  'interactions/interaction-registry.js','interactions/interaction-anchors.js','interactions/interaction-constraints.js',
@@ -247,7 +248,8 @@ export function generate(file,out){
    (s.actors.some(actor=>actor.rig?.renderer==='stick')?inline('characters/renderers/stick.js'):'')+
    (s.actors.some(actor=>actor.rig&&[undefined,'rounded'].includes(actor.rig.renderer))?
     inline('characters/renderers/rounded.js'):''):'';
- const motionCore=camera||timeline||motion?sharedSource('braking')+inline('core/motion-engine.js'):'';
+ const motionCore=camera||timeline||motion?sharedSource('braking')+
+  bundleIndependentMotion()+inline('core/motion-engine.js'):'';
  const cameraCore=camera?inline('core/camera-engine.js'):'';
  const interactionCore=interaction?interactionSources.map(inline).join('\n'):'';
  fs.mkdirSync(path.dirname(out),{recursive:true});

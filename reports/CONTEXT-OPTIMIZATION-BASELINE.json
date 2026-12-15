@@ -1,0 +1,226 @@
+{
+  "documents": {
+    "AGENTS.md": {
+      "characters": 10822,
+      "bytes": 10824
+    },
+    "README.md": {
+      "characters": 19244,
+      "bytes": 19254
+    },
+    "ENGINE-CONTEXT.md": {
+      "characters": 90626,
+      "bytes": 90676
+    },
+    "mcp-server/README.md": {
+      "characters": 12084,
+      "bytes": 12092
+    }
+  },
+  "integrity": {
+    "assets/character-preview.html": "ff22035575b86580f2e6ffabcad191106747e85924cb1c170773caad09142e38",
+    "engine/asset-loader.js": "7218e19999e20c86931c1178c3eb23db282a36d25813593f25107c5806d9d422",
+    "engine/asset-registry.mjs": "cfbef501d9642a7bbb88a991147e6873428ffe0f343feb3cefcfceade155e431",
+    "engine/asset-renderer.js": "519048272fee910630a18f94bb28b11925806d5f9cfd39a8f9db8d22305d8c96",
+    "engine/characters/character-appearance-presets.js": "b8f47cab26fc034ef86905353e858f15a2c54bd9ecdc609d154e5a32d0f860fa",
+    "engine/characters/character-poses.js": "d99d5b2940a171caafdf32d9949d8f8856c6da91e9ed57913dc1a6f9ab9b1e4e",
+    "engine/characters/character-presets.js": "a45a87b1da4b43ca9954790f41cef08aa4ced713bbdeaafd4f18a21276f69012",
+    "engine/characters/character-renderer.js": "4ff8d4491c131fd980288a3e2dfc54d94dcc0060789433ac3807f0936cff4e9f",
+    "engine/characters/character-rig.js": "4ffc5c4dbd6c1b282963c10f054592498034240042815cfdde326989e2b0e7a4",
+    "engine/characters/renderers/rounded.js": "dae22c0606066d66c5ee6b43cd9893d41aefe347aa9ab1ae4824a3abccdfe926",
+    "engine/characters/renderers/stick.js": "42d635592e9fab255dcb9b92645f8dc4315e94aaf3ee1f00c672b04a26026ce0",
+    "engine/core/actor-engine.js": "8d493c72ddd62d13167468a3e3e574a840df4ffac992e0375608bb6eb955266a",
+    "engine/core/animation-engine.js": "58f3b5ea4bfd1322ed9397fdead9b104cc57094e4e7db730f6520131c65da92a",
+    "engine/core/camera-engine.js": "9d41a742ee185015a09bae43609e6f0f76284d790a785a89578208a67b66cc81",
+    "engine/core/motion-engine.js": "a137b4fd39de207bee5eea3ae817da5075e0a714be934fb0cca33b6a04956dd9",
+    "engine/core/scene-engine.js": "bc40e00c94a5d8f8fd5c01569a46b703fc4b4005711e57fa1a6939934d4513c7",
+    "engine/core/timeline-engine.js": "ad5a2c9068b340ae86b32f2631d510d22c7ef6acdae954b5ddba784f5f164429",
+    "engine/extensions/interaction-engine.js": "2ab0d730864b19492db7029d5ce4373c4cc17e2d8a87211271e85c4f3009a557",
+    "engine/free-left.js": "2044b50f91b4939d38149dc7202cf77c4b3775d61e0bfcebe762e9b08e940124",
+    "engine/friendship.html": "d75b988e7285341a74e450c67a5b5205618694356e105636460b7b6c8427db86",
+    "engine/friendship.js": "69ae88dac3bdf97bcc6f7667c68c979c99a164c70f28508f986592ff3e03d4b7",
+    "engine/interactions/interaction-anchors.js": "9a36f0d79e2933885bbb20a47b1989ff1d59e4179a9ca61d05282558d23587b1",
+    "engine/interactions/interaction-constraints.js": "dc53f62cc2328854370194577c2d7214574c3d52f11d1c9e2b1cdf9be074f5c2",
+    "engine/interactions/interaction-handlers.js": "dba5b6cc1897ac005265fa5c2f6ba40b13b6a1a25133c6d3b7d372c51b029619",
+    "engine/interactions/interaction-registry.js": "f6904e07db19593d46b6e7a1e811979c90923e781ab1e374595bc82c41ac4315",
+    "engine/machiavelli-appearance-vs-reality.js": "8beb89c6ba40ffe243f8042173d47d567d5533dcbf6a89fd97d7d3582d088195",
+    "engine/motions/jumping-engine.js": "78be213d37ba67fba9eba48d3df074da3049259006ce3c8b6be4b2c776d44853",
+    "engine/motions/motion-adapter.js": "df226f3624eef38f6ea062ae8ccfa58dcadfc703d55dfc3afdcf0b45ca4a8e94",
+    "engine/motions/motion-registry.js": "77560a5077e9175f8c6038997d6d3b6c5d922d2335e639e19afdf5f48143047f",
+    "engine/motions/motion-transition-engine.js": "ea51996fb530edb13443779076dafc520c114f2e20d3c86d4e6d20b71b4fa628",
+    "engine/motions/running-engine.js": "0c3421e34e2659ac070a0ae5e90c87576725726edea9c3adf3c7bd5704800815",
+    "engine/motions/shared/motion-ground.js": "1559a71c135e032e68c487ac51416b40497fe0c690755c4b98c66c4eb51f4ecb",
+    "engine/motions/shared/motion-keyframes.js": "5f89cfeaa3437291716f58fd58043aa5dade6d0f53e29a99f8885d2e83ab137b",
+    "engine/motions/shared/motion-kinematics.js": "6bccae5021b3b920b3aa84f5241a6d2250c94d0c5398c0c9782794944aef9196",
+    "engine/motions/shared/motion-math.js": "162648803c6a93d8a658f20bf8a2b08b26e3b06b5d41bc88a5510d0093f5dfbf",
+    "engine/motions/shared/motion-trajectory.js": "9859900ae1865f97ebdc165a19b9a25cb78ef333a0a3f25f9f3522aa94b32935",
+    "engine/motions/sprinting-engine.js": "787512f2689110c7267f88d59fb2c5d24d3eccc05617e3ad3f33cfced6d91057",
+    "engine/motions/walking-engine.js": "1ebafe4e634812dca840646d1ac45f86aeda4a017dd92f5f2c2da28083733fcc",
+    "engine/red-light-violation.js": "6a84769ed5547602a76723191956b4656ae2288cd4b18803b349881d0ec631c9",
+    "engine/reduce-pollution.html": "b7413aa9bd4902132333fd1093132b33102f480ff50c675ea7b4665315aab68f",
+    "engine/reduce-pollution.js": "529750b9232e2432c2f4e52e72c0732e76631c2a1560958f09a2918c8be6cb29",
+    "engine/roadside-pickup.js": "5cbcf6f4f8787555c0d3bf86ba457c5c9bafb09dc8a94f6e3290e231c2f84a1c",
+    "engine/running-track.js": "04c0bb0117be38c8abcc8197249187a7efb2e3bc05e5a802105a6f086a260fb3",
+    "engine/save-money.html": "4dd2537527d4449946f289f463a2c7470ff5a7549b0a3b8bfa6bab2bf57a5353",
+    "engine/save-money.js": "58a691a942d559802aeb98f316d52a8fcbb92d5d328e3af262d1d26ebe733087",
+    "engine/scene-player.js": "85cee43497c671252a8794ae71b1158b4944e47e14a0f8d0e10dba04faa53126",
+    "engine/shared/awareness-card.js": "f23f37af4ca6ea59a9c8630c46965a06d5eeeeda870c49d44dabd60d61c6efce",
+    "engine/shared/braking.js": "ef299127e307161f6225504aec018cc9880d46bdc92bb41b453a436f834bc6de",
+    "engine/shared/classic-audio.js": "e5ed8ce48a13cf9dddf91ed73d781e1ae295a18162634a1329edc82a1bce2345",
+    "engine/shared/classic-end-card.js": "132f819d91c83d5540ffb025da607bea313b8aa5ae789fdd830b68370e12fe27",
+    "engine/shared/classic-player.js": "9384770c78db8f1c2f41c45aacf0094e57eb655dee20fe66340096145becce5e",
+    "engine/shared/narration.js": "6c34987c952eb7c5e3669785bbbba95afa8019134cf596e4a1d03e8e1a07233e",
+    "engine/shared/player-controls.js": "16151d2534f4d0736c2a3e51ce2ffe5bf187c94b29e7bff9d6144e96612e78ab",
+    "engine/shared/rewind-overlay.js": "f7390bd5e290d7810105fdec31d5121e4ae5e5376b6244104cd4300245f8a83c",
+    "engine/shared/scene-audio.js": "b50f3c9150a7d99776bfb6c5f2db9428027624fffcef492dacd0680c4aef879c",
+    "engine/shared/sound-effects.js": "950d2481ba2ab46a7ab08720cff65a64cff9f1c598a706c82f89514a572790c5",
+    "engine/shared/streets.js": "3c4871bbb504884ed8f57d41a0c6feac35b295e070f54818f18d4471da409c15",
+    "engine/shared/timeline-audio.js": "890c938ab7a489264fb5c8e6f83b6b2e18d7069a0b15ef4775f26836a3029ec2",
+    "engine/shared/typography.js": "0efa5b1a8f69727642df5de1d3b93597a2d9cc1b2a81cc9c5a8b11106bcff621",
+    "engine/shared/vehicle-sprites.js": "4f68f321a2aae1217f496229be576ea473f4481fff994f4dd4298d4af295ad6d",
+    "engine/shared/vehicles.js": "941656cfeda458ffd11ed2dafd54ff501b52303011d482ad6b228ffb45790975",
+    "engine/wrong-way.js": "ff3029f6d61cfbb5f954e5483b064c7775c2da2e5ba13ef220967f59a66d7606",
+    "exports/Faster-Is-Slower-Paradox.html": "5a5a1b4a94bcb533b85d9aac1a83cfe3ea8c39757682247bb5cc707804e483b3",
+    "exports/Just-One-More-Paradox-Passion.html": "f675f59682b8b7f3d2c762358fe4f6e9fa05e7021df077ca23e736871139652c",
+    "exports/Just-One-More-Paradox.html": "f8987feb5687be6307ebd5bf4359390e99d30f495a0f756c5bb3d2e170b22f8b",
+    "exports/Machiavelli-Appearance-vs-Reality.html": "c692802cf43bb42bdcb04320e132ea196e8ec54c6885d81d53effbfcdd5a9007",
+    "exports/Paradox-of-Choice.html": "b1b53bf313076ce0587ed28c119e95dc4645b0e85d5dcc15892ee4afee128574",
+    "exports/Reduce-Pollution.html": "bc3124ff9858820443d5f02baeda42d6ea42a0c7ab8baf4b3b3494b3676d0ee0",
+    "exports/Save-Money-By-Spending-It.html": "0ac0af1445aee87b969cc521a29486111b148d6e7dde84702bd672ed99c0ac54",
+    "exports/animation-engine-demo.html": "d42401b21161362d9deae8b026454505d55e17bd73d885721cc1527f31a595d7",
+    "exports/animation-studio-demo.html": "f10ede752e79915f250efc4858f1a736278159a315aa1df33982fc3c0619d80f",
+    "exports/camera-engine-demo.html": "68a3be5707829439a5a35359d1d0f47753ee8baec7674571dfbe67c5e1c16ab9",
+    "exports/consistency-beats-hard-work.html": "3c4cf59045be94b13606d4933660881b172c5ef2207abb16c24a6846fd9bd941",
+    "exports/consistency-wins-stick.html": "efcaaf64bc432cf130d4e0ebc899e385c1f738e9f6f2e06104f0d1ab5c816c35",
+    "exports/default-motion-provider-demo.html": "4a9f1ea562495f5ca0171d19541ca7e8c3bbc4f35226b778421cfef30905169a",
+    "exports/final-regression-demo.html": "8ec35951dee3eedf669ec4dca07c788a8babfbce1a9e42295c9d0d3848152cb3",
+    "exports/free-left.html": "059e2d700a4306c1fd100486fd0b943d4966cf4b43c778744d5dbc64c96a9331",
+    "exports/friendship.html": "947192128eddc1546c40d9e4d656176d73288147325e0f642e3f4536223041a5",
+    "exports/independent-motion-integration-demo.html": "0d24051a103046faea8d6b9508b44909e306a63edc16a15c530de4c0822be7a9",
+    "exports/interaction-engine-demo.html": "d0e02e5e07386710f6149341016f2e4e202fde4249966a0fb24c9786f88e840b",
+    "exports/jump-motion-demo.html": "9a8623c5499a3bf123f456fb489e058b89832a53ec1c49dac74aad15a0e177a7",
+    "exports/motion-engine-demo.html": "3a4bed0b2dffce1131e31ac772709f5642bb68c6cb3ad1402c5d4a5b4e27c767",
+    "exports/motion-transition-demo.html": "b5c864cbe60d23f9fa53f1a575917f26c8bcef57d8492669718bfce69a0b2a66",
+    "exports/red-light-violation.html": "8723ef60569e8ce404459cc30688a1036c5e83981540149115fea7f1ff1191fc",
+    "exports/roadside-pickup-svg.html": "ba076a16af7ee6c0f7740f59edf082fc66a953f9afa074f13159551ee3afff53",
+    "exports/roadside-pickup-vehicles.html": "c2417c9a6ef59804694a920ce82231e22059d9887d6292c79d67703483527362",
+    "exports/roadside-pickup.html": "3617df67967b80bba1046d2f75e44801689cdc04e0e88f7ef5083145c8bc69c6",
+    "exports/rounded-character-demo.html": "238f2fc8a9ef45d5bebec5579bd3d2e239b6efeb2386b168e8da53881b70af2e",
+    "exports/scene-engine-demo.html": "d8297301bc5fb8cacf7bab21b303a7202410cfc7853b64528eed1faa17e15676",
+    "exports/ship-of-theseus.html": "c4a31b02d09f08e1281131b0056a8e0b22e5603a07b7ebe609a983a758e09ac2",
+    "exports/stick-character-demo.html": "42d8f414b57bba8fe3f1781b089997ab879cd0b43efefdc8ed21251e9f4e0a6a",
+    "exports/studio-motion-integration-demo.html": "bf555b8da9b004910477c3669137fcf5763166365418abb5fb89787c38328200",
+    "exports/timeline-engine-demo.html": "1ac4fb7f72ac705122c0dc6a8b8ce809e992737f6c2af9303d368ab4485d96e1",
+    "exports/wrong-way.html": "8b861fb9cb283cb4789062647d70b63e666ad4ab889e5257ed54f3a94abc08c6",
+    "generate.mjs": "ffda7c222410c9d6a8c15a0cfbf73dcb970d3c5c43c081d8875fbb381119d51f",
+    "previews/build-jumping-preview.mjs": "708398b635e2ea163502216f1c33394e55174549269a7dd3285460402f2b5367",
+    "previews/build-running-preview.mjs": "f73b94cb63027f4eb3ca32dc4b22c7db0a678b416350b4f746d6f69d6c4d870e",
+    "previews/build-sprinting-preview.mjs": "8b57f1d1357e720c86e31f5def4b2b616044254912e61a1a20ca75cdb153bbbc",
+    "previews/build-walking-preview.mjs": "3b08d87d5393ace1e54459aa0c619aa1f117987fbce7365bd74be334783125e5",
+    "previews/bundle-motion-engine.mjs": "d3c193370dc46b4dbc131d29a0f8a88963c5704bb340ea7dd01bc44777c0fc28",
+    "previews/jumping-engine-preview.html": "76add7a242be5295db654681f29ad5a63f5380f51fba1e7edd0d20460500f75d",
+    "previews/running-engine-preview.html": "0d6c9b6a07fd417682b88baf06b8181503569abd8f6477a7b968a3ce5cb13f61",
+    "previews/sprinting-engine-preview.html": "3b8fea0f2e1ff1dee80bb3b5176f320a0faae1f098e46a9193768121cd03a51c",
+    "previews/walking-engine-preview.html": "3c970b7b15868cdc484f2412359e6440a7a0bd5de5d8af4ee5bafe7e536051a4",
+    "stories/Faster-Is-Slower-Paradox.json": "28d60311c820830fce9012bcfc11b8d98c9b9ece53288ffc94b9faadc0f14ced",
+    "stories/Just-One-More-Paradox-Passion.json": "f106429ed8478c3c40f6c303a8c6233fd724c7d5c0d1eea7c98e20decb687865",
+    "stories/Just-One-More-Paradox.json": "7dd6155d781cc3b5a97b0268f71b71d59e55818a848a6bb213bb5103f6600b39",
+    "stories/Machiavelli-Appearance-vs-Reality.json": "dd5736909f0e7cd4bd5e22e609c8cd45a07a331bb303c60024f246e2414dd51d",
+    "stories/Save-Money-By-Spending-It.json": "4687cbe7abd41e80e631b58a8882eb8de929a6dc3a8cf61d1322469161adad6c",
+    "stories/animation-engine-demo.json": "89ff280556f5348ceaea1386d8dda81beb5ea1ca41c0ea8395abeca59b74ca22",
+    "stories/animation-studio-demo.json": "6f34a18838a1794e9d98877e138957bde668472733b43bc537835b0a3c3c9047",
+    "stories/camera-engine-demo.json": "12fa8ec825b876803fc7aaf85c0677abb36a95e78aec43f3be8dc34504ff6415",
+    "stories/consistency-beats-hard-work.json": "c741246cc4fda41636dbc1bad651eef15776ca177a40cca32c473855a2e4bb7b",
+    "stories/consistency-wins-stick.json": "20c542878765bf9947bc2431d6e012ec79bf33ac1d67ea2c8e8a62a9ca9237ca",
+    "stories/default-motion-provider-demo.json": "f2499560521e9700d6d8ba4829710cdd3d4a2cb5edbd38e0909f11c22faa3283",
+    "stories/final-regression-demo.json": "cd70d128b73d6b62c6e526a63424303de29c9887e4e947c67f5324b8858566a2",
+    "stories/free-left.json": "4ffba68ca4fd2098b2b32ba8f3291c725dfe01f11518a611000da20ba244ca26",
+    "stories/friendship.json": "158c725ecfce119bf914112c5463b070391ac17b612c4b68c2a7cad0243e6d9d",
+    "stories/independent-motion-integration-demo.json": "bf372b5b3f45b1dc6c892c9d9f7dcfa46d437fab7cf87ae476065c9907d8d12a",
+    "stories/interaction-engine-demo.json": "e5cf6abeb169c5e3ecbf8efaa192686ee3a837ca43293398f3ce3bbb498483fc",
+    "stories/jump-motion-demo.json": "106a1a33e291ead3b86d0c58da74e1b50b2c272d6d7a9760a3e0c0f09634a794",
+    "stories/motion-engine-demo.json": "1756689774aba920655881aa89f0639f0d360f9febd0c251f7773eb6693681b2",
+    "stories/motion-transition-demo.json": "18126ee7b1a4047c85b13b7fa8c29fcbd98439140f791239f4c862b1f221a4bc",
+    "stories/paradox-of-choice.json": "9253e17e39227154d9fd739ee139ec2661c5e06a939553dcef486a8cd12e01d0",
+    "stories/red-light-violation.json": "e05b23984e87f08d0a18248ed718cd76f7655878edddd3ab789423b95dd510cc",
+    "stories/reduce-pollution.json": "f1b3a30c955d0fd6583fd67de26d0eda4d5734ca6c91da49943b5726f1d334a7",
+    "stories/roadside-pickup-svg.json": "18bdd07c803515aa4c671b24d2696b25525fa554b878861cacea939a0c30d316",
+    "stories/roadside-pickup-vehicles.json": "ceff6d1033ee65f9faa6d6ccab0af90965874ded951c4664c6a35c2056589b23",
+    "stories/roadside-pickup.json": "90a022a4c4411e16774501a922bd498dfa71d9a82a8d488f338a9ba684120f79",
+    "stories/rounded-character-demo.json": "8e766d73ab0d748f04e5e1b66d3fd81c04e747483674fe15392fdb86353a3a55",
+    "stories/scene-engine-demo.json": "da90432afd841bc3bdee35245c93a7ce6dfabdb3c4bc1656905edd99ea64c28b",
+    "stories/ship-of-theseus.json": "c8ec45c1b21f735d358ef74b3258688869015c80a27014f1fa1ece3e090bd794",
+    "stories/stick-character-demo.json": "600e7e3a979e5aa6d7adb8e1a88f9d1a858586031868eacddb22778acb5c9399",
+    "stories/studio-motion-integration-demo.json": "87377a0820f5f99b3cd6b30eef52ca66189fbbdc87038ad0078df2fea08262b3",
+    "stories/timeline-engine-demo.json": "ab1dd6a93eb3506e3e08ba07998e1bbafd5bdf112bc7c7defdc0e8ef20e6b198",
+    "stories/wrong-way.json": "b5cbd9cc6a7d99dc50741c4ddfd9495370dfe712c12fb210cc51f9a90a6e5350"
+  },
+  "mcpDefault": {
+    "characters": 30543,
+    "bytes": 30555
+  },
+  "targetedBefore": [
+    {
+      "AGENTS.md": {
+        "characters": 10822,
+        "bytes": 10824
+      },
+      "ENGINE-CONTEXT.md#json-schema": {
+        "characters": 4573,
+        "bytes": 4573
+      },
+      "ENGINE-CONTEXT.md#independent-motion-providers": {
+        "characters": 4483,
+        "bytes": 4483
+      }
+    },
+    {
+      "AGENTS.md": {
+        "characters": 10822,
+        "bytes": 10824
+      },
+      "ENGINE-CONTEXT.md#json-schema": {
+        "characters": 4573,
+        "bytes": 4573
+      },
+      "ENGINE-CONTEXT.md#independent-motion-providers": {
+        "characters": 4483,
+        "bytes": 4483
+      },
+      "ENGINE-CONTEXT.md#actions-and-scheduling": {
+        "characters": 5909,
+        "bytes": 5913
+      }
+    },
+    {
+      "AGENTS.md": {
+        "characters": 10822,
+        "bytes": 10824
+      },
+      "ENGINE-CONTEXT.md#json-schema": {
+        "characters": 4573,
+        "bytes": 4573
+      },
+      "ENGINE-CONTEXT.md#independent-motion-providers": {
+        "characters": 4483,
+        "bytes": 4483
+      },
+      "ENGINE-CONTEXT.md#actions-and-scheduling": {
+        "characters": 5909,
+        "bytes": 5913
+      },
+      "ENGINE-CONTEXT.md#motion-transitions": {
+        "characters": 2639,
+        "bytes": 2655
+      },
+      "ENGINE-CONTEXT.md#settings-and-actions": {
+        "characters": 3961,
+        "bytes": 3965
+      },
+      "ENGINE-CONTEXT.md#interaction-engine": {
+        "characters": 8385,
+        "bytes": 8389
+      }
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+# Phase 4 — Independent Jumping Engine V01
+
+## 1. Objective
+
+Implement an independent Jumping Engine based on the existing Jumping V01 visual prototype.
+
+Preserve the original:
+
+- Joint angles.
+- Keyframe sequence.
+- Character proportions.
+- Jump trajectory.
+- Arm movements.
+- Body posture.
+- Landing movement.
+- Recovery movement.
+- Animation timing.
+- Visual appearance.
+
+Follow the architectural approach established by Walking V09, Running V01 and Sprinting V01.
+
+Do not redesign or automatically correct the jumping movement.
+
+## 2. Project context
+
+Read only the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/motions/sprinting-engine.js
+- engine/core/motion-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+
+Use the existing independent motion engines as architectural references.
+
+Do not modify their implementations.
+
+## 3. Create files
+
+```text
+engine/motions/jumping-engine.js
+previews/jumping-engine-preview.html
+tests/jumping-engine.test.mjs
+```
+
+Follow existing independent motion engine conventions wherever applicable.
+
+The Jumping Engine must be:
+
+- Independent.
+- Reusable.
+- Deterministic.
+- Configurable.
+- Executable offline.
+- Free from external dependencies.
+
+The HTML preview must consume the actual Jumping Engine implementation rather than duplicating the animation algorithm.
+
+## 4. Exact animation configuration
+
+```javascript
+const JUMP_CONFIG = {
+  duration: 2.2,
+  takeoffTime: 0.50,
+  landingTime: 1.40,
+  airborneDuration: 0.90,
+
+  jumpHeight: 65,
+  jumpDistance: 260,
+
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+
+  upperArmLength: 30,
+  forearmLength: 27,
+
+  torsoLength: 61,
+  headRadius: 15,
+
+  groundY: 278,
+  characterX: 350,
+
+  canvasWidth: 700,
+  canvasHeight: 340,
+
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+};
+```
+
+All dimensions are based on the original prototype coordinate system.
+
+## 5. Exact keyframes
+
+Use the following nine keyframes without modification.
+
+```javascript
+const poses = [
+  {
+    t: 0,
+    a: [0, 0, 0],
+    b: [-3, 0, 0],
+    arm: 0,
+    elbow: 0.22,
+    lean: 0,
+    name: 'STANDING'
+  },
+  {
+    t: 0.30,
+    a: [38, 78, 0],
+    b: [35, 72, 0],
+    arm: -48,
+    elbow: 0.25,
+    lean: 20,
+    name: 'PREPARATION'
+  },
+  {
+    t: 0.50,
+    a: [-12, 3, 55],
+    b: [-16, 5, 55],
+    arm: 135,
+    elbow: 0.25,
+    lean: 12,
+    name: 'TAKE-OFF'
+  },
+  {
+    t: 0.70,
+    a: [40, 65, 20],
+    b: [30, 55, 30],
+    arm: 150,
+    elbow: 0.4,
+    lean: 10,
+    name: 'ASCENDING'
+  },
+  {
+    t: 0.95,
+    a: [65, 100, 5],
+    b: [52, 85, 15],
+    arm: 110,
+    elbow: 0.65,
+    lean: 15,
+    name: 'PEAK'
+  },
+  {
+    t: 1.20,
+    a: [25, 35, -10],
+    b: [18, 30, 0],
+    arm: 65,
+    elbow: 0.5,
+    lean: 10,
+    name: 'DESCENDING'
+  },
+  {
+    t: 1.40,
+    a: [35, 65, 0],
+    b: [30, 60, 0],
+    arm: 50,
+    elbow: 0.45,
+    lean: 18,
+    name: 'LANDING'
+  },
+  {
+    t: 1.65,
+    a: [12, 25, 0],
+    b: [10, 22, 0],
+    arm: 15,
+    elbow: 0.25,
+    lean: 5,
+    name: 'RECOVERY'
+  },
+  {
+    t: 1.90,
+    a: [0, 0, 0],
+    b: [-3, 0, 0],
+    arm: 0,
+    elbow: 0.22,
+    lean: 0,
+    name: 'STANDING'
+  }
+];
+```
+
+Each leg array represents:
+
+```javascript
+[
+  hipAngle,
+  kneeBendAngle,
+  footAngle
+]
+```
+
+Angle conventions:
+
+- Hip angle: degrees.
+- Knee bend: degrees.
+- Foot angle: degrees.
+- Arm angle: degrees.
+- Body lean: degrees.
+- Elbow offset: radians.
+
+Unlike Walking, Running and Sprinting, do not generate mirrored keyframes.
+
+Jumping is a complete action sequence rather than an alternating locomotion cycle.
+
+## 6. Exact animation timing
+
+Preserve the original timeline:
+
+| Phase | Timestamp |
+|---|---:|
+| Standing | 0.00 sec |
+| Preparation | 0.30 sec |
+| Take-off | 0.50 sec |
+| Ascending | 0.70 sec |
+| Peak | 0.95 sec |
+| Descending | 1.20 sec |
+| Landing | 1.40 sec |
+| Recovery | 1.65 sec |
+| Standing | 1.90 sec |
+| Action completion | 2.20 sec |
+
+The character remains standing between 1.90 and 2.20 seconds.
+
+## 7. Exact interpolation algorithm
+
+```javascript
+const T = 2.2;
+
+const q = Math.min(time, T);
+
+let i = 0;
+
+while (
+  i < poses.length - 2 &&
+  q >= poses[i + 1].t
+) {
+  i++;
+}
+
+const a = poses[i];
+const b = poses[i + 1];
+
+let u = Math.max(
+  0,
+  Math.min(
+    1,
+    (q - a.t) / (b.t - a.t)
+  )
+);
+
+u = u * u * (3 - 2 * u);
+
+const mix = (x, y) =>
+  x + (y - x) * u;
+
+const rad = x =>
+  x * Math.PI / 180;
+```
+
+Requirements:
+
+- Preserve smoothstep interpolation.
+- Preserve nonuniform keyframe timestamps.
+- Preserve the original action duration.
+- Interpolate all joint angles.
+- Interpolate body lean.
+- Interpolate elbow offsets.
+- Support deterministic sampling at any nonnegative finite timestamp.
+- Hold the final standing pose after action completion.
+
+Do not introduce alternative interpolation algorithms.
+
+## 8. Exact jump trajectory
+
+Use the original parabolic trajectory.
+
+```javascript
+const flight = Math.max(
+  0,
+  Math.min(
+    1,
+    (q - 0.50) / 0.90
+  )
+);
+
+const lift =
+  4 * height * flight * (1 - flight);
+
+const hx =
+  350 - distance / 2 +
+  distance * flight;
+```
+
+Default values:
+
+```javascript
+const height = 65;
+const distance = 260;
+```
+
+Expected default trajectory:
+
+- Starting X: 220.
+- Peak X: 350.
+- Landing X: 480.
+- Maximum trajectory lift: 65.
+- Airborne duration: 0.90 seconds.
+
+Horizontal displacement must occur only during the airborne interval.
+
+Do not introduce gravity simulation, acceleration models or physics libraries.
+
+## 9. Jumping modes
+
+Support two independent jumping modes.
+
+### Vertical jump
+
+```javascript
+const distance = 0;
+```
+
+The character jumps upward and returns to the same horizontal position.
+
+### Forward jump
+
+```javascript
+const distance = configuredDistance;
+```
+
+The character moves horizontally during the airborne phase.
+
+Use the same joint-angle keyframes for both modes.
+
+Default mode:
+
+```javascript
+mode: 'forward'
+```
+
+## 10. Exact leg calculation
+
+Use forward kinematics.
+
+```javascript
+const L = 51;
+
+function leg(k) {
+  const h = rad(
+    mix(a[k][0], b[k][0])
+  );
+
+  const n = h - rad(
+    mix(a[k][1], b[k][1])
+  );
+
+  const f = rad(
+    mix(a[k][2], b[k][2])
+  );
+
+  const x = L * Math.sin(h);
+  const y = L * Math.cos(h);
+
+  const ax = x + L * Math.sin(n);
+  const ay = y + L * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + 17 * Math.cos(f),
+    ty: ay + 17 * Math.sin(f)
+  };
+}
+```
+
+Preserve the original angle conventions and coordinate system.
+
+Do not introduce inverse kinematics or automatic joint corrections.
+
+## 11. Exact hip positioning
+
+```javascript
+const legs = [
+  leg('b'),
+  leg('a')
+];
+
+const G = 278;
+
+const hy =
+  G - 4 -
+  Math.max(
+    ...legs.flatMap(l => [
+      l.ay,
+      l.ty
+    ])
+  ) -
+  lift;
+```
+
+Preserve the original endpoint-based ground alignment.
+
+The trajectory lift is applied after calculating the hip position from the lowest leg endpoint.
+
+Do not replace this with:
+
+- Fixed hip positioning.
+- World-space foot locking.
+- Collision-based landing.
+- Automatic ground-contact corrections.
+- Physics-based impact absorption.
+
+## 12. Exact body lean calculation
+
+```javascript
+const lean = rad(
+  mix(a.lean, b.lean)
+);
+
+const sx = Math.sin(lean);
+const sy = Math.cos(lean);
+```
+
+Torso endpoint:
+
+```javascript
+const torso = {
+  x: hx + 61 * sx,
+  y: hy - 61 * sy
+};
+```
+
+Head center:
+
+```javascript
+const head = {
+  x: hx + 79 * sx,
+  y: hy - 79 * sy,
+  radius: 15
+};
+```
+
+Shoulder position:
+
+```javascript
+const shoulder = {
+  x: hx + 49 * sx,
+  y: hy - 49 * sy
+};
+```
+
+Preserve the original dynamic torso lean.
+
+## 13. Exact arm calculation
+
+```javascript
+function drawArm(color, offset) {
+  const h = rad(
+    mix(a.arm, b.arm) + offset
+  );
+
+  const x = hx + 49 * sx;
+  const y = hy - 49 * sy;
+
+  const ex = x + 30 * Math.sin(h);
+  const ey = y + 30 * Math.cos(h);
+
+  const f =
+    h + mix(a.elbow, b.elbow);
+
+  line([
+    [x, y],
+    [ex, ey],
+    [
+      ex + 27 * Math.sin(f),
+      ey + 27 * Math.cos(f)
+    ]
+  ], color, 6);
+}
+```
+
+Arm offsets:
+
+```javascript
+backgroundArmOffset: -8
+foregroundArmOffset: 0
+```
+
+Both arms must follow the original coordinated jumping movement.
+
+Do not use the alternating arm-swing approach from the locomotion engines.
+
+## 14. Exact leg rendering
+
+```javascript
+function drawLeg(l, color) {
+  line([
+    [hx, hy],
+    [hx + l.x, hy + l.y],
+    [hx + l.ax, hy + l.ay],
+    [hx + l.tx, hy + l.ty]
+  ], color, 7);
+}
+```
+
+## 15. Exact character rendering
+
+Preserve the following rendering order:
+
+```javascript
+drawArm('#9caaba', -8);
+
+drawLeg(legs[0], '#9caaba');
+
+line([
+  [hx, hy],
+  [hx + 61 * sx, hy - 61 * sy]
+], '#2563eb', 8);
+
+ctx.beginPath();
+
+ctx.arc(
+  hx + 79 * sx,
+  hy - 79 * sy,
+  15,
+  0,
+  Math.PI * 2
+);
+
+ctx.strokeStyle = '#2563eb';
+ctx.lineWidth = 5;
+ctx.stroke();
+
+drawLeg(legs[1], '#2563eb');
+
+drawArm('#2563eb', 0);
+```
+
+Line-rendering helper:
+
+```javascript
+function line(points, color, width) {
+  ctx.beginPath();
+
+  ctx.moveTo(...points[0]);
+
+  points.slice(1).forEach(point => {
+    ctx.lineTo(...point);
+  });
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  ctx.stroke();
+}
+```
+
+Preserve:
+
+- Circular head.
+- Blue foreground limbs.
+- Grey background limbs.
+- Side-view appearance.
+- Original limb proportions.
+- Original line thickness.
+- Dynamic torso lean.
+
+Do not add decorative elements or additional character joints.
+
+## 16. Background and ground rendering
+
+```javascript
+ctx.fillStyle = '#edf5fc';
+ctx.fillRect(0, 0, 700, 340);
+
+ctx.fillStyle = '#818892';
+ctx.fillRect(0, 278, 700, 62);
+```
+
+Unlike the previous locomotion previews, the ground must remain stationary.
+
+The character moves across the scene during a forward jump.
+
+## 17. Exact shadow rendering
+
+```javascript
+ctx.fillStyle = 'rgba(0,0,0,.15)';
+
+ctx.beginPath();
+
+ctx.ellipse(
+  hx,
+  G + 2,
+  Math.max(12, 32 - lift * 0.16),
+  5,
+  0,
+  0,
+  Math.PI * 2
+);
+
+ctx.fill();
+```
+
+The shadow must remain on the ground and follow the horizontal character position.
+
+Preserve the original shadow size calculation.
+
+## 18. Jump distance markers
+
+For forward jumps, render the starting and ending positions.
+
+```javascript
+if (distance) {
+  ctx.setLineDash([4, 4]);
+
+  line([
+    [350 - distance / 2, G + 18],
+    [350 + distance / 2, G + 18]
+  ], '#e2e8f0', 1.5);
+
+  ctx.setLineDash([]);
+
+  for (const x of [
+    350 - distance / 2,
+    350 + distance / 2
+  ]) {
+    line([
+      [x, G + 10],
+      [x, G + 26]
+    ], '#ffffff', 2);
+  }
+}
+```
+
+Do not display distance markers for vertical jumps.
+
+## 19. Status and progress rendering
+
+Display the current jumping phase:
+
+```javascript
+ctx.fillStyle = '#334155';
+ctx.font = 'bold 16px system-ui';
+
+ctx.fillText(
+  'JUMP → ' +
+  (
+    fixedPose >= 0
+      ? poses[fixedPose].name
+      : q >= 1.9
+        ? 'STANDING'
+        : a.name
+  ),
+  18,
+  28
+);
+```
+
+Display the current trajectory lift:
+
+```javascript
+ctx.font = '12px system-ui';
+
+ctx.fillText(
+  'Height: ' + Math.round(lift) + ' units',
+  18,
+  47
+);
+```
+
+Display the action progress bar:
+
+```javascript
+ctx.fillStyle = '#d4e2ef';
+ctx

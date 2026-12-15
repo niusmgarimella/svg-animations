@@ -1,0 +1,3942 @@
+{
+  "template": "scene-engine",
+  "title": "The Paradox of Time Saving",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "voice": {
+    "lang": "en-GB",
+    "gender": "male",
+    "name": "Daniel",
+    "rate": 0.91
+  },
+  "narrationAudio": "paradox-of-time-saving.wav",
+  "narration": [
+    [
+      0.65,
+      6.465,
+      "Two friends had the same twenty-four hours, but very different ideas about saving time."
+    ],
+    [
+      8.63,
+      12.751,
+      "One walked to work. The other bought a car to save valuable time."
+    ],
+    [
+      18.55,
+      25.728,
+      "He used technology to finish his work faster. But every minute he saved became an opportunity to do more work."
+    ],
+    [
+      30.65,
+      36.419,
+      "When the working day ended, one went home. The other was still trying to become more productive."
+    ],
+    [
+      47.05,
+      50.322,
+      "I saved so much time. Where did it all go?"
+    ]
+  ],
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.9
+  },
+  "camera": {
+    "minZoom": 1,
+    "maxZoom": 1.15
+  },
+  "assets": {
+    "blue-house": {
+      "id": "house-front",
+      "config": {
+        "color": "#C2DCE6",
+        "trim": "#4C7892"
+      }
+    },
+    "orange-house": {
+      "id": "house-front",
+      "config": {
+        "color": "#E9C5A0",
+        "trim": "#A46A50"
+      }
+    },
+    "office": {
+      "id": "office-building",
+      "config": {
+        "color": "#B0D4DB",
+        "trim": "#436581"
+      }
+    },
+    "tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#88B29A",
+        "trim": "#557D71"
+      }
+    },
+    "bush": "bush",
+    "cloud": {
+      "id": "bush",
+      "config": {
+        "color": "#FEF0D7",
+        "trim": "#FEF0D7"
+      }
+    },
+    "sun": {
+      "id": "garden-sun",
+      "config": {
+        "color": "#FFCF77"
+      }
+    },
+    "street": "walking-road",
+    "car": "car-red",
+    "watch": {
+      "id": "wrist-watch",
+      "config": {
+        "color": "#383C50"
+      }
+    },
+    "desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#BD947A",
+        "trim": "#644E53"
+      }
+    },
+    "night-desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#806D79",
+        "trim": "#473D55"
+      }
+    },
+    "chair": {
+      "id": "office-chair",
+      "config": {
+        "color": "#7795A8",
+        "trim": "#455468"
+      }
+    },
+    "screen": {
+      "id": "desktop-computer",
+      "config": {
+        "color": "#547C9A",
+        "trim": "#34495D"
+      }
+    },
+    "auto-screen": {
+      "id": "desktop-computer",
+      "config": {
+        "color": "#358D7D",
+        "trim": "#34495D"
+      }
+    },
+    "dark-screen": {
+      "id": "desktop-computer",
+      "config": {
+        "color": "#223346",
+        "trim": "#34495D"
+      }
+    },
+    "document": "office-document",
+    "book": {
+      "id": "character-book",
+      "config": {
+        "color": "#B95A53"
+      }
+    },
+    "door": {
+      "id": "shop-door",
+      "config": {
+        "color": "#94B8C8",
+        "trim": "#558095"
+      }
+    },
+    "couch": {
+      "id": "bench",
+      "config": {
+        "color": "#DB9872",
+        "trim": "#945957"
+      }
+    },
+    "plant": "garden-bloom",
+    "office-wall": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 966,
+        "panelHeight": 545,
+        "color": "#DBE7E9",
+        "trim": "#C3D6DD",
+        "panelRows": 1
+      }
+    },
+    "window": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 460,
+        "panelHeight": 265,
+        "color": "#ABD4E3",
+        "trim": "#7D9DB3",
+        "panelRows": 2
+      }
+    },
+    "sunset-window": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 460,
+        "panelHeight": 265,
+        "color": "#E3A793",
+        "trim": "#A78293",
+        "panelRows": 2
+      }
+    },
+    "clock-face": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 350,
+        "panelHeight": 130,
+        "color": "#263E54",
+        "trim": "#263E54",
+        "panelRows": 1
+      }
+    },
+    "home-room": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 845,
+        "panelHeight": 687,
+        "color": "#F6D6AA",
+        "trim": "#E7BA91",
+        "panelRows": 1
+      }
+    },
+    "night-room": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 845,
+        "panelHeight": 687,
+        "color": "#263851",
+        "trim": "#3D536F",
+        "panelRows": 1
+      }
+    },
+    "lamp-glow": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 630,
+        "panelHeight": 425,
+        "color": "#FFE5BA",
+        "trim": "#FADCAC",
+        "panelRows": 1
+      }
+    },
+    "night-window": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 331,
+        "panelHeight": 272,
+        "color": "#1B2C46",
+        "trim": "#4E607B",
+        "panelRows": 2
+      }
+    },
+    "closing-frame": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 946,
+        "panelHeight": 513,
+        "color": "#162838",
+        "trim": "#2C4455",
+        "panelRows": 1
+      }
+    },
+    "closing-rule": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 320,
+        "panelHeight": 75,
+        "color": "#F7C774",
+        "trim": "#F7C774",
+        "panelRows": 1
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "blue",
+      "x": 315,
+      "y": 790,
+      "scale": 2.42,
+      "view": "right",
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#216EB8",
+        "headColor": "#F1CDAB",
+        "lineWidth": 4,
+        "hairStyle": "short",
+        "hair": "#243249",
+        "showJoints": true,
+        "jointColor": "#216EB8",
+        "face": "happy"
+      }
+    },
+    {
+      "id": "orange",
+      "x": 815,
+      "y": 790,
+      "scale": 2.42,
+      "view": "right",
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#AD4F25",
+        "headColor": "#EDB893",
+        "lineWidth": 4,
+        "hairStyle": "short",
+        "hair": "#243249",
+        "showJoints": true,
+        "jointColor": "#AD4F25",
+        "face": "happy"
+      },
+      "attachments": [
+        {
+          "id": "watch",
+          "asset": "wrist-watch",
+          "anchor": "right-hand",
+          "scale": 0.61,
+          "x": -1,
+          "y": -5
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "x": 624,
+      "y": 733,
+      "scale": 2.32,
+      "view": "left",
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-woman",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#813F59",
+        "headColor": "#E7AD86",
+        "hairStyle": "bun",
+        "hair": "#392D3C",
+        "face": "happy",
+        "lineWidth": 4
+      }
+    },
+    {
+      "id": "child",
+      "x": 507,
+      "y": 755,
+      "scale": 1.57,
+      "view": "left",
+      "rig": {
+        "renderer": "stick",
+        "preset": "boy",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#815698",
+        "headColor": "#F1C6A1",
+        "lineWidth": 4,
+        "hairStyle": "short",
+        "hair": "#243249",
+        "showJoints": true,
+        "jointColor": "#815698",
+        "face": "happy"
+      },
+      "attachments": [
+        {
+          "id": "book",
+          "asset": "character-book",
+          "anchor": "right-hand",
+          "scale": 0.85,
+          "y": -5
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "asset": "car-red",
+      "x": 1048,
+      "y": 813,
+      "scale": 2.44,
+      "rotation": 1.5707963267948966
+    },
+    {
+      "id": "blue-monitor",
+      "asset": "desktop-computer",
+      "appearance": {
+        "color": "#547C9A",
+        "trim": "#34495D"
+      },
+      "x": 704,
+      "y": 642,
+      "scale": 2.23
+    },
+    {
+      "id": "orange-monitor",
+      "asset": "desktop-computer",
+      "appearance": {
+        "color": "#547C9A",
+        "trim": "#34495D"
+      },
+      "x": 1523,
+      "y": 642,
+      "scale": 2.23
+    },
+    {
+      "id": "automation-monitor",
+      "asset": "desktop-computer",
+      "appearance": {
+        "color": "#358D7D",
+        "trim": "#34495D"
+      },
+      "x": 1523,
+      "y": 642,
+      "scale": 2.23,
+      "opacity": 0
+    },
+    {
+      "id": "blue-monitor-off",
+      "asset": "desktop-computer",
+      "appearance": {
+        "color": "#223346",
+        "trim": "#34495D"
+      },
+      "x": 704,
+      "y": 642,
+      "scale": 2.23,
+      "opacity": 0
+    },
+    {
+      "id": "sunset",
+      "asset": "display-panel",
+      "appearance": {
+        "panelWidth": 460,
+        "panelHeight": 265,
+        "color": "#E3A793",
+        "trim": "#A78293",
+        "panelRows": 2
+      },
+      "x": 1005,
+      "y": 375,
+      "scale": 1.33,
+      "opacity": 0
+    },
+    {
+      "id": "task-1",
+      "asset": "office-document",
+      "x": 1600,
+      "y": 735,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": -0.27
+    },
+    {
+      "id": "task-2",
+      "asset": "office-document",
+      "x": 1637,
+      "y": 730,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": 0.15
+    },
+    {
+      "id": "task-3",
+      "asset": "office-document",
+      "x": 1665,
+      "y": 713,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": -0.09
+    },
+    {
+      "id": "task-4",
+      "asset": "office-document",
+      "x": 1590,
+      "y": 681,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": -0.13
+    },
+    {
+      "id": "task-5",
+      "asset": "office-document",
+      "x": 1636,
+      "y": 670,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": 0.22
+    },
+    {
+      "id": "task-6",
+      "asset": "office-document",
+      "x": 1680,
+      "y": 656,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": -0.22
+    },
+    {
+      "id": "task-7",
+      "asset": "office-document",
+      "x": 1586,
+      "y": 639,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": 0.11
+    },
+    {
+      "id": "task-8",
+      "asset": "office-document",
+      "x": 1650,
+      "y": 618,
+      "scale": 0.65,
+      "visible": false,
+      "rotation": 0.2
+    }
+  ],
+  "scenes": [
+    {
+      "id": "morning",
+      "start": 0,
+      "end": 8,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#96C9DD"
+          ],
+          [
+            0.58,
+            "#F9E5BC"
+          ],
+          [
+            0.64,
+            "#D6DCAF"
+          ],
+          [
+            0.645,
+            "#A9BB8C"
+          ],
+          [
+            1,
+            "#8DA77C"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "cloud",
+              "x": 365,
+              "y": 145,
+              "scale": 3.9,
+              "opacity": 0.65
+            },
+            {
+              "asset": "cloud",
+              "x": 1115,
+              "y": 105,
+              "scale": 5,
+              "opacity": 0.56
+            },
+            {
+              "asset": "sun",
+              "x": 1507,
+              "y": 244,
+              "scale": 1.95
+            },
+            {
+              "asset": "tree",
+              "x": 143,
+              "y": 530,
+              "scale": 5
+            },
+            {
+              "asset": "tree",
+              "x": 1305,
+              "y": 510,
+              "scale": 6.6
+            },
+            {
+              "asset": "tree",
+              "x": 1730,
+              "y": 565,
+              "scale": 5.2
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "blue-house",
+              "x": 321,
+              "y": 565,
+              "scale": 4.8
+            },
+            {
+              "asset": "orange-house",
+              "x": 835,
+              "y": 565,
+              "scale": 4.8
+            },
+            {
+              "asset": "bush",
+              "x": 573,
+              "y": 675,
+              "scale": 3.1
+            },
+            {
+              "asset": "bush",
+              "x": 1145,
+              "y": 675,
+              "scale": 2.9
+            },
+            {
+              "asset": "street",
+              "x": 960,
+              "y": 778,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "car",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "orange",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 960,
+            "y": 540,
+            "zoom": 1
+          },
+          {
+            "at": 8,
+            "x": 1025,
+            "y": 553,
+            "zoom": 1.07,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrivals",
+      "start": 8,
+      "end": 18,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#94BCD5"
+          ],
+          [
+            0.61,
+            "#DDEBED"
+          ],
+          [
+            0.65,
+            "#B9CCA4"
+          ],
+          [
+            1,
+            "#8DA88B"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "cloud",
+              "x": 682,
+              "y": 173,
+              "scale": 5.6,
+              "opacity": 0.6
+            },
+            {
+              "asset": "tree",
+              "x": 209,
+              "y": 538,
+              "scale": 7
+            },
+            {
+              "asset": "tree",
+              "x": 1790,
+              "y": 567,
+              "scale": 5.9
+            },
+            {
+              "asset": "office",
+              "x": 1445,
+              "y": 492,
+              "scale": 5.27
+            },
+            {
+              "asset": "bush",
+              "x": 872,
+              "y": 675,
+              "scale": 4
+            },
+            {
+              "asset": "street",
+              "x": 960,
+              "y": 836,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "car",
+              "x": -880,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": -720,
+              "y": 0
+            },
+            {
+              "actor": "orange",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.55
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 997,
+            "y": 550,
+            "zoom": 1.04
+          },
+          {
+            "at": 10,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "productivity",
+      "start": 18,
+      "end": 30,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#D6E6EB"
+          ],
+          [
+            0.75,
+            "#C0D3DC"
+          ],
+          [
+            0.755,
+            "#A6BFC7"
+          ],
+          [
+            1,
+            "#91AEB8"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "office-wall",
+              "x": 960,
+              "y": 446,
+              "scale": 1.82
+            },
+            {
+              "asset": "door",
+              "x": 198,
+              "y": 612,
+              "scale": 0.9
+            },
+            {
+              "asset": "window",
+              "x": 1005,
+              "y": 375,
+              "scale": 1.33
+            },
+            {
+              "actor": "sunset",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "clock-face",
+              "x": 960,
+              "y": 155,
+              "scale": 0.58
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 468,
+              "y": 718,
+              "scale": 2.9
+            },
+            {
+              "asset": "chair",
+              "x": 1287,
+              "y": 718,
+              "scale": 2.9
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "blue",
+              "x": -1630,
+              "y": 7
+            },
+            {
+              "actor": "orange",
+              "x": -37,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 618,
+              "y": 729,
+              "scale": 3.07
+            },
+            {
+              "asset": "desk",
+              "x": 1437,
+              "y": 729,
+              "scale": 3.07
+            },
+            {
+              "asset": "document",
+              "x": 593,
+              "y": 718,
+              "scale": 0.68,
+              "rotation": -0.24
+            },
+            {
+              "actor": "blue-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-monitor-off",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "orange-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "automation-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-1",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-3",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-4",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-5",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-6",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-7",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-8",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.6
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 960,
+            "y": 540,
+            "zoom": 1
+          },
+          {
+            "at": 12,
+            "x": 988,
+            "y": 539,
+            "zoom": 1.035,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "overtime",
+      "start": 30,
+      "end": 39,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#D6E6EB"
+          ],
+          [
+            0.75,
+            "#C0D3DC"
+          ],
+          [
+            0.755,
+            "#A6BFC7"
+          ],
+          [
+            1,
+            "#91AEB8"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "office-wall",
+              "x": 960,
+              "y": 446,
+              "scale": 1.82
+            },
+            {
+              "asset": "door",
+              "x": 198,
+              "y": 612,
+              "scale": 0.9
+            },
+            {
+              "asset": "window",
+              "x": 1005,
+              "y": 375,
+              "scale": 1.33
+            },
+            {
+              "actor": "sunset",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "clock-face",
+              "x": 960,
+              "y": 155,
+              "scale": 0.58
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 468,
+              "y": 718,
+              "scale": 2.9
+            },
+            {
+              "asset": "chair",
+              "x": 1287,
+              "y": 718,
+              "scale": 2.9
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "blue",
+              "x": -1630,
+              "y": 7
+            },
+            {
+              "actor": "orange",
+              "x": -37,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 618,
+              "y": 729,
+              "scale": 3.07
+            },
+            {
+              "asset": "desk",
+              "x": 1437,
+              "y": 729,
+              "scale": 3.07
+            },
+            {
+              "asset": "document",
+              "x": 593,
+              "y": 718,
+              "scale": 0.68,
+              "rotation": -0.24
+            },
+            {
+              "actor": "blue-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-monitor-off",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "orange-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "automation-monitor",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-1",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-3",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-4",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-5",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-6",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-7",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "task-8",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 988,
+            "y": 539,
+            "zoom": 1.035
+          },
+          {
+            "at": 9,
+            "x": 1030,
+            "y": 545,
+            "zoom": 1.079,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arriving-home",
+      "start": 39,
+      "end": 42,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#647492"
+          ],
+          [
+            0.75,
+            "#B6A3A2"
+          ],
+          [
+            0.755,
+            "#839499"
+          ],
+          [
+            1,
+            "#546B78"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "home-room",
+              "x": 482,
+              "y": 529,
+              "scale": 0.99
+            },
+            {
+              "asset": "night-room",
+              "x": 1438,
+              "y": 529,
+              "scale": 0.99
+            },
+            {
+              "asset": "blue-house",
+              "x": 448,
+              "y": 541,
+              "scale": 4.55
+            },
+            {
+              "asset": "bush",
+              "x": 124,
+              "y": 708,
+              "scale": 3.6
+            },
+            {
+              "asset": "night-window",
+              "x": 1305,
+              "y": 443,
+              "scale": 1.19
+            },
+            {
+              "asset": "clock-face",
+              "x": 1545,
+              "y": 438,
+              "scale": 0.72
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 1287,
+              "y": 718,
+              "scale": 2.9
+            },
+            {
+              "actor": "blue",
+              "x": -1000,
+              "y": -57
+            },
+            {
+              "actor": "orange",
+              "x": -37,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "asset": "night-desk",
+              "x": 1410,
+              "y": 733,
+              "scale": 3.07
+            },
+            {
+              "asset": "auto-screen",
+              "x": 1490,
+              "y": 647,
+              "scale": 2.25
+            },
+            {
+              "actor": "task-1",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-2",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-3",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-4",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-5",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-6",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-7",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-8",
+              "x": -17,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.74
+      }
+    },
+    {
+      "id": "home-and-office",
+      "start": 42,
+      "end": 52,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#182638"
+          ],
+          [
+            1,
+            "#14202E"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "home-room",
+              "x": 482,
+              "y": 529,
+              "scale": 0.99
+            },
+            {
+              "asset": "night-room",
+              "x": 1438,
+              "y": 529,
+              "scale": 0.99
+            },
+            {
+              "asset": "lamp-glow",
+              "x": 449,
+              "y": 501,
+              "scale": 1.05
+            },
+            {
+              "asset": "night-window",
+              "x": 1305,
+              "y": 443,
+              "scale": 1.19
+            },
+            {
+              "asset": "clock-face",
+              "x": 1545,
+              "y": 438,
+              "scale": 0.72
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "couch",
+              "x": 512,
+              "y": 694,
+              "scale": 12
+            },
+            {
+              "asset": "plant",
+              "x": 164,
+              "y": 707,
+              "scale": 1.3
+            },
+            {
+              "asset": "chair",
+              "x": 1287,
+              "y": 718,
+              "scale": 2.9
+            },
+            {
+              "actor": "blue",
+              "x": -1130,
+              "y": -55
+            },
+            {
+              "actor": "partner",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "child",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "orange",
+              "x": -37,
+              "y": 4
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "asset": "night-desk",
+              "x": 1410,
+              "y": 733,
+              "scale": 3.07
+            },
+            {
+              "asset": "auto-screen",
+              "x": 1490,
+              "y": 647,
+              "scale": 2.25
+            },
+            {
+              "actor": "task-1",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-2",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-3",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-4",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-5",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-6",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-7",
+              "x": -17,
+              "y": 0
+            },
+            {
+              "actor": "task-8",
+              "x": -17,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "closing",
+      "start": 52,
+      "end": 60,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#213849"
+          ],
+          [
+            1,
+            "#101A27"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "closing-frame",
+              "x": 960,
+              "y": 543,
+              "scale": 1.64
+            },
+            {
+              "asset": "closing-rule",
+              "x": 960,
+              "y": 391,
+              "scale": 0.35
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 1.25
+      }
+    }
+  ],
+  "interaction": {
+    "anchors": {
+      "car": {
+        "exit-side": [
+          105,
+          -32
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {
+        "id": "morning-label",
+        "type": "text",
+        "start": 0,
+        "duration": 7.99,
+        "params": {
+          "text": "MORNING",
+          "x": 960,
+          "y": 114,
+          "size": 35,
+          "color": "#233B50",
+          "background": "#F5EAD6"
+        }
+      },
+      {
+        "id": "blue-leaves-home",
+        "type": "walk",
+        "actor": "blue",
+        "start": 0.42,
+        "duration": 7.28,
+        "params": {
+          "to": [
+            980,
+            790
+          ],
+          "rig": {
+            "speed": 0.77
+          }
+        }
+      },
+      {
+        "id": "orange-leaves-home",
+        "type": "walk",
+        "actor": "orange",
+        "start": 0.48,
+        "duration": 1.19,
+        "params": {
+          "to": [
+            900,
+            790
+          ],
+          "rig": {
+            "speed": 0.83
+          }
+        }
+      },
+      {
+        "id": "orange-checks-watch",
+        "type": "pose",
+        "actor": "orange",
+        "start": 1.67,
+        "duration": 0.56,
+        "params": {
+          "to": {
+            "joints": {
+              "head": {
+                "pitch": 0.27
+              },
+              "rightShoulder": {
+                "pitch": 0.67
+              },
+              "rightElbow": {
+                "pitch": 1.38
+              },
+              "leftShoulder": {
+                "pitch": 0.26
+              },
+              "leftElbow": {
+                "pitch": 0.35
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "enter-car",
+        "type": "interaction",
+        "actor": "orange",
+        "start": 2.65,
+        "duration": 1.35,
+        "params": {
+          "kind": "enter-vehicle",
+          "target": "car"
+        }
+      },
+      {
+        "id": "commute-by-car",
+        "type": "drive",
+        "actor": "car",
+        "start": 4,
+        "duration": 5.08,
+        "params": {
+          "to": [
+            2090,
+            813
+          ],
+          "autoFace": false,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-arrives-at-office",
+        "type": "walk",
+        "actor": "blue",
+        "start": 8.02,
+        "duration": 8.13,
+        "params": {
+          "to": [
+            2090,
+            790
+          ],
+          "rig": {
+            "speed": 0.95
+          }
+        }
+      },
+      {
+        "id": "office-label",
+        "type": "text",
+        "start": 8.58,
+        "duration": 9.409999999999998,
+        "params": {
+          "text": "THE OFFICE",
+          "x": 1446,
+          "y": 162,
+          "size": 32,
+          "color": "#FFF6DF",
+          "background": "#304B65"
+        }
+      },
+      {
+        "id": "exit-car",
+        "type": "interaction",
+        "actor": "orange",
+        "start": 9.16,
+        "duration": 1.36,
+        "params": {
+          "kind": "exit-vehicle",
+          "target": "car",
+          "distance": [
+            -45,
+            -26
+          ]
+        }
+      },
+      {
+        "id": "orange-checks-time-at-office",
+        "type": "pose",
+        "actor": "orange",
+        "start": 10.61,
+        "duration": 0.62,
+        "params": {
+          "to": {
+            "joints": {
+              "head": {
+                "pitch": 0.27
+              },
+              "rightShoulder": {
+                "pitch": 0.67
+              },
+              "rightElbow": {
+                "pitch": 1.38
+              },
+              "leftShoulder": {
+                "pitch": 0.26
+              },
+              "leftElbow": {
+                "pitch": 0.35
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "thirty-minutes",
+        "type": "text",
+        "start": 10.92,
+        "duration": 3.3499999999999996,
+        "params": {
+          "text": "30 minutes saved!",
+          "x": 1195,
+          "y": 341,
+          "size": 54,
+          "color": "#613522",
+          "background": "#FFE0A2"
+        }
+      },
+      {
+        "id": "orange-lowers-watch",
+        "type": "stand",
+        "actor": "orange",
+        "start": 13.85,
+        "duration": 0.66,
+        "params": {}
+      },
+      {
+        "id": "blue-relaxed-arrival",
+        "type": "stand",
+        "actor": "blue",
+        "start": 16.15,
+        "duration": 0.4,
+        "params": {
+          "final": {
+            "expression": "relaxed"
+          }
+        }
+      },
+      {
+        "id": "blue-sits-at-work",
+        "type": "pose",
+        "actor": "blue",
+        "start": 18.04,
+        "duration": 0.56,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.67
+              },
+              "leftShoulder": {
+                "pitch": 0.85
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-sits-at-work",
+        "type": "pose",
+        "actor": "orange",
+        "start": 18.04,
+        "duration": 0.55,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.88
+              },
+              "leftShoulder": {
+                "pitch": 0.54
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "workday-clock",
+        "type": "text",
+        "start": 18.62,
+        "duration": 11.369999999999997,
+        "params": {
+          "text": "2:30 PM",
+          "x": 960,
+          "y": 152,
+          "size": 24,
+          "color": "#FFF6DF",
+          "space": "world"
+        }
+      },
+      {
+        "id": "orange-types-1",
+        "type": "pose",
+        "actor": "orange",
+        "start": 19,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-types-1",
+        "type": "pose",
+        "actor": "blue",
+        "start": 19.15,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.66
+              },
+              "leftShoulder": {
+                "pitch": 0.85
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-2",
+        "type": "pose",
+        "actor": "orange",
+        "start": 19.7,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-3",
+        "type": "pose",
+        "actor": "orange",
+        "start": 20.4,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-types-2",
+        "type": "pose",
+        "actor": "blue",
+        "start": 20.43,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.8
+              },
+              "leftShoulder": {
+                "pitch": 0.7
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "automation-starts",
+        "type": "fade",
+        "actor": "automation-monitor",
+        "start": 21.05,
+        "duration": 0.5,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "orange-types-4",
+        "type": "pose",
+        "actor": "orange",
+        "start": 21.1,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "automation-label",
+        "type": "text",
+        "start": 21.4,
+        "duration": 2.5,
+        "params": {
+          "text": "AUTOMATION COMPLETE",
+          "x": 1440,
+          "y": 545,
+          "size": 24,
+          "color": "#143F38",
+          "background": "#BCEDDA"
+        }
+      },
+      {
+        "id": "blue-types-3",
+        "type": "pose",
+        "actor": "blue",
+        "start": 21.71,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.66
+              },
+              "leftShoulder": {
+                "pitch": 0.85
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-5",
+        "type": "pose",
+        "actor": "orange",
+        "start": 21.8,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-6",
+        "type": "pose",
+        "actor": "orange",
+        "start": 22.5,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-types-4",
+        "type": "pose",
+        "actor": "blue",
+        "start": 22.99,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.8
+              },
+              "leftShoulder": {
+                "pitch": 0.7
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-7",
+        "type": "pose",
+        "actor": "orange",
+        "start": 23.2,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-8",
+        "type": "pose",
+        "actor": "orange",
+        "start": 23.9,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sixty-minutes",
+        "type": "text",
+        "start": 23.96,
+        "duration": 3.289999999999999,
+        "params": {
+          "text": "60 minutes saved!",
+          "x": 1440,
+          "y": 341,
+          "size": 54,
+          "color": "#613522",
+          "background": "#FFE0A2"
+        }
+      },
+      {
+        "id": "blue-types-5",
+        "type": "pose",
+        "actor": "blue",
+        "start": 24.27,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.66
+              },
+              "leftShoulder": {
+                "pitch": 0.85
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-types-6",
+        "type": "pose",
+        "actor": "blue",
+        "start": 25.55,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.8
+              },
+              "leftShoulder": {
+                "pitch": 0.7
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "task-arrives-1",
+        "type": "appear",
+        "actor": "task-1",
+        "start": 26.2,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "orange-accepts-more-work",
+        "type": "pose",
+        "actor": "orange",
+        "start": 26.35,
+        "duration": 0.67,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.04
+              },
+              "head": {
+                "pitch": -0.12
+              },
+              "rightShoulder": {
+                "pitch": 1.04
+              },
+              "rightElbow": {
+                "pitch": 0.86
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-types-7",
+        "type": "pose",
+        "actor": "blue",
+        "start": 26.83,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.66
+              },
+              "leftShoulder": {
+                "pitch": 0.85
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "task-arrives-2",
+        "type": "appear",
+        "actor": "task-2",
+        "start": 27.2,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "new-assignments",
+        "type": "text",
+        "start": 27.35,
+        "duration": 2.639999999999997,
+        "params": {
+          "text": "New assignments",
+          "x": 1440,
+          "y": 341,
+          "size": 44,
+          "color": "#FFF6DF",
+          "background": "#304B65"
+        }
+      },
+      {
+        "id": "blue-types-8",
+        "type": "pose",
+        "actor": "blue",
+        "start": 28.11,
+        "duration": 0.46,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.8
+              },
+              "leftShoulder": {
+                "pitch": 0.7
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-9",
+        "type": "pose",
+        "actor": "orange",
+        "start": 29,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "task-arrives-3",
+        "type": "appear",
+        "actor": "task-3",
+        "start": 29.15,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "clock-before-six",
+        "type": "text",
+        "start": 30,
+        "duration": 1,
+        "params": {
+          "text": "5:59 PM",
+          "x": 960,
+          "y": 152,
+          "size": 26,
+          "color": "#FFF6DF",
+          "space": "world"
+        }
+      },
+      {
+        "id": "orange-types-10",
+        "type": "pose",
+        "actor": "orange",
+        "start": 30.7,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "clock-six",
+        "type": "text",
+        "start": 31,
+        "duration": 5.5,
+        "params": {
+          "text": "6:00 PM",
+          "x": 960,
+          "y": 152,
+          "size": 26,
+          "color": "#FFF6DF",
+          "space": "world"
+        }
+      },
+      {
+        "id": "daylight-dims",
+        "type": "effect",
+        "start": 31,
+        "duration": 8,
+        "params": {
+          "color": "#1A294C",
+          "opacity": 0.6
+        },
+        "direction": "reverse"
+      },
+      {
+        "id": "blue-shuts-down",
+        "type": "fade",
+        "actor": "blue-monitor-off",
+        "start": 31.2,
+        "duration": 0.4,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "light-changes-in-window",
+        "type": "fade",
+        "actor": "sunset",
+        "start": 31.3,
+        "duration": 8.7,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "blue-stands-up",
+        "type": "stand",
+        "actor": "blue",
+        "start": 31.82,
+        "duration": 0.78,
+        "params": {}
+      },
+      {
+        "id": "task-arrives-4",
+        "type": "appear",
+        "actor": "task-4",
+        "start": 32.1,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-heads-home",
+        "type": "walk",
+        "actor": "blue",
+        "start": 32.6,
+        "duration": 5.68,
+        "params": {
+          "to": [
+            1149,
+            790
+          ],
+          "rig": {
+            "speed": 1.04
+          },
+          "initial": {
+            "view": "left"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "orange-types-11",
+        "type": "pose",
+        "actor": "orange",
+        "start": 33.3,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "task-arrives-5",
+        "type": "appear",
+        "actor": "task-5",
+        "start": 34.45,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "orange-types-12",
+        "type": "pose",
+        "actor": "orange",
+        "start": 34.5,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-13",
+        "type": "pose",
+        "actor": "orange",
+        "start": 35.7,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "clock-late",
+        "type": "text",
+        "start": 36.5,
+        "duration": 2.5,
+        "params": {
+          "text": "8:43 PM",
+          "x": 960,
+          "y": 152,
+          "size": 26,
+          "color": "#FFF6DF",
+          "space": "world"
+        }
+      },
+      {
+        "id": "task-arrives-6",
+        "type": "appear",
+        "actor": "task-6",
+        "start": 36.8,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "orange-types-14",
+        "type": "pose",
+        "actor": "orange",
+        "start": 36.9,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-exits-office",
+        "type": "fade",
+        "actor": "blue",
+        "start": 37.45,
+        "duration": 0.75,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "orange-types-15",
+        "type": "pose",
+        "actor": "orange",
+        "start": 38.1,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-reappears-outside",
+        "type": "fade",
+        "actor": "blue",
+        "start": 39,
+        "duration": 0.43,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "blue-arrives-home",
+        "type": "walk",
+        "actor": "blue",
+        "start": 39.05,
+        "duration": 2.62,
+        "params": {
+          "to": [
+            1591,
+            790
+          ],
+          "rig": {
+            "speed": 0.97
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "task-arrives-7",
+        "type": "appear",
+        "actor": "task-7",
+        "start": 39.1,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "orange-types-16",
+        "type": "pose",
+        "actor": "orange",
+        "start": 39.3,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "late-clock",
+        "type": "text",
+        "start": 39.66,
+        "duration": 2.3400000000000034,
+        "params": {
+          "text": "8:43 PM",
+          "x": 1545,
+          "y": 435,
+          "size": 30,
+          "color": "#A9DDFB"
+        }
+      },
+      {
+        "id": "return-home-label",
+        "type": "text",
+        "start": 39.66,
+        "duration": 2.3400000000000034,
+        "params": {
+          "text": "HEADING HOME",
+          "x": 480,
+          "y": 136,
+          "size": 31,
+          "color": "#FFE5BA"
+        }
+      },
+      {
+        "id": "still-at-work-label",
+        "type": "text",
+        "start": 39.66,
+        "duration": 2.3400000000000034,
+        "params": {
+          "text": "STILL AT WORK",
+          "x": 1440,
+          "y": 136,
+          "size": 31,
+          "color": "#A9DDFB"
+        }
+      },
+      {
+        "id": "orange-types-17",
+        "type": "pose",
+        "actor": "orange",
+        "start": 40.5,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "task-arrives-8",
+        "type": "appear",
+        "actor": "task-8",
+        "start": 41.15,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-reaches-the-door",
+        "type": "stand",
+        "actor": "blue",
+        "start": 41.67,
+        "duration": 0.33,
+        "params": {}
+      },
+      {
+        "id": "blue-sits-with-family",
+        "type": "pose",
+        "actor": "blue",
+        "start": 42,
+        "duration": 1.05,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.02
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.46
+              },
+              "leftShoulder": {
+                "pitch": 0.55
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-visible-at-home",
+        "type": "fade",
+        "actor": "blue",
+        "start": 42,
+        "duration": 0.67,
+        "params": {
+          "to": 1,
+          "initial": {
+            "view": "right"
+          }
+        }
+      },
+      {
+        "id": "family-settles",
+        "type": "pose",
+        "actor": "partner",
+        "start": 42,
+        "duration": 0.85,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": -0.04
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.5
+              },
+              "leftShoulder": {
+                "pitch": 0.88
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-18",
+        "type": "pose",
+        "actor": "orange",
+        "start": 42.6,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "contrast-office-label",
+        "type": "text",
+        "start": 42.78,
+        "duration": 9.219999999999999,
+        "params": {
+          "text": "AT THE OFFICE",
+          "x": 1440,
+          "y": 136,
+          "size": 31,
+          "color": "#A9DDFB"
+        }
+      },
+      {
+        "id": "home-label",
+        "type": "text",
+        "start": 42.78,
+        "duration": 9.219999999999999,
+        "params": {
+          "text": "AT HOME",
+          "x": 480,
+          "y": 136,
+          "size": 31,
+          "color": "#FFE5BA"
+        }
+      },
+      {
+        "id": "ten-pm",
+        "type": "text",
+        "start": 42.78,
+        "duration": 9.219999999999999,
+        "params": {
+          "text": "10:00 PM",
+          "x": 1545,
+          "y": 435,
+          "size": 30,
+          "color": "#A9DDFB"
+        }
+      },
+      {
+        "id": "child-shows-blue-something",
+        "type": "pose",
+        "actor": "child",
+        "start": 43.15,
+        "duration": 0.78,
+        "params": {
+          "to": {
+            "joints": {
+              "rightShoulder": {
+                "pitch": 1.05
+              },
+              "rightElbow": {
+                "pitch": 0.9
+              },
+              "head": {
+                "pitch": -0.14
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-19",
+        "type": "pose",
+        "actor": "orange",
+        "start": 43.8,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-responds-to-child",
+        "type": "pose",
+        "actor": "blue",
+        "start": 44.45,
+        "duration": 0.66,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.9
+              },
+              "rightElbow": {
+                "pitch": 0.92
+              },
+              "head": {
+                "pitch": -0.12
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-20",
+        "type": "pose",
+        "actor": "orange",
+        "start": 45,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "leftShoulder": {
+                "pitch": 0.5
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "partner-laughs",
+        "type": "pose",
+        "actor": "partner",
+        "start": 45.28,
+        "duration": 0.65,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": -0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.9
+              },
+              "rightElbow": {
+                "pitch": 1.5
+              },
+              "head": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-types-21",
+        "type": "pose",
+        "actor": "orange",
+        "start": 46.2,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.31
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.78
+              },
+              "leftShoulder": {
+                "pitch": 0.64
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftElbow": {
+                "pitch": 0.9
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "orange-notices-the-time",
+        "type": "pose",
+        "actor": "orange",
+        "start": 46.88,
+        "duration": 0.8,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.16
+              },
+              "head": {
+                "pitch": -0.54
+              },
+              "leftShoulder": {
+                "pitch": 0.56
+              },
+              "leftElbow": {
+                "pitch": 0.88
+              },
+              "rightShoulder": {
+                "pitch": 0.44
+              },
+              "rightElbow": {
+                "pitch": 0.67
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "sad"
+          }
+        }
+      },
+      {
+        "id": "orange-slumps",
+        "type": "pose",
+        "actor": "orange",
+        "start": 50.66,
+        "duration": 1.12,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.5
+              },
+              "leftHip": {
+                "pitch": 1.45
+              },
+              "rightKnee": {
+                "pitch": -1.48
+              },
+              "leftKnee": {
+                "pitch": -1.44
+              },
+              "spine": {
+                "pitch": 0.44
+              },
+              "head": {
+                "pitch": 0.42
+              },
+              "rightShoulder": {
+                "pitch": 0.75
+              },
+              "rightElbow": {
+                "pitch": 0.84
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "closing-title",
+        "type": "text",
+        "start": 52.97,
+        "duration": 7.030000000000001,
+        "params": {
+          "text": "THE PARADOX OF TIME SAVING",
+          "x": 960,
+          "y": 470,
+          "size": 72,
+          "color": "#F3F6FA"
+        }
+      },
+      {
+        "id": "closing-thesis",
+        "type": "text",
+        "start": 54.35,
+        "duration": 5.649999999999999,
+        "params": {
+          "text": "The more time we try to save, the less time we seem to have.",
+          "x": 960,
+          "y": 567,
+          "size": 42,
+          "color": "#D3E2EB",
+          "maxWidth": 1430
+        }
+      },
+      {
+        "id": "closing-message",
+        "type": "text",
+        "start": 57.15,
+        "duration": 2.8500000000000014,
+        "params": {
+          "text": "Saving time is meaningless if you never make time to live.",
+          "x": 960,
+          "y": 704,
+          "size": 45,
+          "color": "#1B2B38",
+          "background": "#FFD074",
+          "maxWidth": 1450
+        }
+      }
+    ]
+  },
+  "subtitles": [
+    [
+      0.65,
+      3.386,
+      "Two friends had the same twenty-four hours,"
+    ],
+    [
+      3.457,
+      6.465,
+      "but very different ideas about saving time."
+    ],
+    [
+      8.63,
+      9.897,
+      "One walked to work."
+    ],
+    [
+      9.968,
+      12.751,
+      "The other bought a car to save valuable time."
+    ],
+    [
+      18.55,
+      21.542,
+      "He used technology to finish his work faster."
+    ],
+    [
+      21.614,
+      23.194,
+      "But every minute he saved"
+    ],
+    [
+      23.266,
+      25.728,
+      "became an opportunity to do more work."
+    ],
+    [
+      30.65,
+      33.496,
+      "When the working day ended, one went home."
+    ],
+    [
+      33.567,
+      36.419,
+      "The other was still trying to become more productive."
+    ],
+    [
+      47.05,
+      48.803,
+      "I saved so much time."
+    ],
+    [
+      48.875,
+      50.322,
+      "Where did it all go?"
+    ]
+  ]
+}

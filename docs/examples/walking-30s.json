@@ -1,0 +1,17 @@
+{
+  "template": "scene-engine",
+  "title": "A 30-second walk",
+  "resolution": {"width": 1080, "height": 1920},
+  "actors": [{"id": "walker", "x": 140, "y": 1250, "view": "right", "rig": {}}],
+  "scenes": [{
+    "id": "path",
+    "start": 0,
+    "end": 30,
+    "background": {"type": "solid", "color": "#b4d4dc"},
+    "layers": [{"zIndex": 0, "elements": [{"actor": "walker", "x": 0, "y": 0}]}]
+  }],
+  "motions": [
+    {"id": "walk", "type": "walk", "actor": "walker", "start": 0, "duration": 28, "to": [900, 1250]},
+    {"id": "arrive", "type": "stand", "actor": "walker", "start": 28, "duration": 2}
+  ]
+}

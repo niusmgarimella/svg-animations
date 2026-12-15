@@ -1,0 +1,908 @@
+# Phase 11 — Token Usage Analytics Dashboard
+
+## 1. Objective
+
+Implement a local Token Usage Analytics Dashboard for the existing Animation Project.
+
+Track actual AI token consumption associated with newly generated animation stories.
+
+Integrate the dashboard into the existing root showcase.
+
+Support automatic usage collection from available local Codex usage records, with manual JSON import as a fallback.
+
+Do not introduce any dependency on AI services during animation generation or playback.
+
+## 2. Historical story protection
+
+Start tracking only from the activation of Phase 11.
+
+Do not recover historical token consumption.
+
+Do not modify previously created story JSON files.
+
+Do not regenerate previously completed HTML exports.
+
+Do not assign zero token consumption to historical stories.
+
+Historical stories must be excluded from tracked-story analytics.
+
+Record the existing story inventory at activation so that subsequent modifications to historical stories do not accidentally register them as newly created stories.
+
+Store the tracking activation timestamp and historical exclusion inventory separately from story JSON.
+
+## 3. Preflight analysis
+
+Inspect the current versions of:
+
+- AGENTS.md
+- README.md
+- ENGINE-CONTEXT.md
+- Relevant Phase 10 documentation
+- package.json
+- generate.mjs
+- scripts/generate-project-showcase.mjs
+- scripts/showcase/
+- Existing reports and analytics directories
+- MCP server tool definitions
+- Existing project tests
+
+Verify whether Phase 10 has been implemented.
+
+Inspect the existing showcase navigation, data model, rendering approach and bundling process.
+
+Do not create a separate dashboard application when the existing showcase can be extended.
+
+Capture baseline test results before modifying files.
+
+## 4. Proposed file structure
+
+Create or adapt the following files:
+
+- analytics/config.json
+- analytics/token-usage.json
+- analytics/story-sessions.json
+- analytics/README.md
+- scripts/analytics/token-usage-model.mjs
+- scripts/analytics/codex-usage-adapter.mjs
+- scripts/analytics/story-session-manager.mjs
+- scripts/collect-token-usage.mjs
+- scripts/import-token-usage.mjs
+- scripts/generate-token-report.mjs
+- scripts/showcase/token-dashboard.js
+- scripts/showcase/token-dashboard.css
+- tests/token-usage-model.test.mjs
+- tests/token-usage-collector.test.mjs
+- tests/token-usage-dashboard.test.mjs
+
+Adapt filenames to existing project conventions where appropriate.
+
+Keep analytics collection, normalization, persistence and visualization as separate responsibilities.
+
+Do not place analytics logic inside motion or rendering engines.
+
+## 5. Tracking activation
+
+Create an explicit analytics initialization process.
+
+The initialization process must:
+
+- Record the activation timestamp.
+- Record the existing story inventory.
+- Create an empty usage database.
+- Create an empty story-session mapping.
+- Record the analytics schema version.
+- Preserve existing files.
+- Be safe to execute more than once.
+
+Repeated initialization must not erase collected records or reset the historical exclusion inventory.
+
+Do not populate production analytics with fabricated sample data.
+
+## 6. Story identity
+
+Assign each newly tracked story a stable analytics identifier.
+
+Associate the identifier with:
+
+- Story JSON relative path.
+- Story title.
+- Creation timestamp.
+- Animation duration.
+- Export path when available.
+
+Store identifiers in analytics metadata rather than modifying the story schema.
+
+Do not depend exclusively on the story title because different stories may share a title.
+
+Support explicit reconciliation when a tracked story is renamed or moved.
+
+Do not silently merge unrelated stories.
+
+## 7. Story generation lifecycle
+
+Define a lightweight tracking workflow for new stories.
+
+Before starting AI-assisted story creation:
+
+- Register the intended new story.
+- Create a tracking operation ID.
+- Record the operation start time.
+- Associate the current Codex session when reliably available.
+- Capture an appropriate usage baseline.
+
+During story creation:
+
+- Generate the story using existing engines.
+- Validate the story JSON.
+- Generate the standalone HTML using the existing exporter.
+
+After story creation:
+
+- Collect available usage records.
+- Associate usage with the tracking operation.
+- Persist the normalized usage.
+- Update analytics summaries.
+- Refresh the dashboard.
+
+Support pending operations when final usage records have not yet been written.
+
+Do not lose usage from failed or abandoned generation attempts.
+
+## 8. Automatic Codex usage discovery
+
+Inspect the installed Codex client's supported usage reporting mechanisms.
+
+Determine whether actual usage records are available through:
+
+- Supported client interfaces.
+- Local session usage records.
+- Structured usage events.
+- Supported execution output.
+- Explicitly supplied usage JSON.
+
+Do not assume a particular local log path or event schema.
+
+Verify the actual installed client and available record format.
+
+Use a dedicated adapter for each supported record format.
+
+Do not modify Codex's own files.
+
+Do not access unrelated personal sessions.
+
+Do not collect conversation text, prompts, source code or credentials into analytics.
+
+Only extract the minimum metadata required for token accounting.
+
+If automatic collection is unavailable, report the reason and activate the JSON import fallback.
+
+## 9. Session association
+
+Reliably associate each usage record with a tracked story.
+
+Use an explicit operation ID and Codex session identifier where available.
+
+Support:
+
+- One story created in one session.
+- One story created across multiple sessions.
+- Subsequent revisions in different sessions.
+- Multiple tracked operations in the same session when reliable usage boundaries exist.
+
+Prefer dedicated sessions for individual story creation tasks.
+
+Do not assign the entire lifetime usage of a shared Codex session to one story.
+
+Do not infer ownership from timestamps alone when multiple tasks overlap.
+
+If attribution is ambiguous, retain the usage as unassigned until the user explicitly associates it.
+
+## 10. Token usage fields
+
+Support the following normalized fields when provided by the usage source:
+
+- input_tokens
+- cached_input_tokens
+- cache_write_input_tokens
+- output_tokens
+- reasoning_output_tokens
+- total_tokens
+
+Also capture:
+
+- Usage record ID.
+- Story ID.
+- Operation ID.
+- Session ID or privacy-preserving local identifier.
+- Model name.
+- Collection timestamp.
+- Operation type.
+- Usage source.
+- Attribution status.
+- Record completeness.
+
+Operation types should include:
+
+- creation
+- revision
+- engine-development
+- unassigned
+
+Story analytics must exclude unrelated engine-development usage.
+
+Do not assume every provider reports every token field.
+
+Use null for unavailable values rather than inventing zero values.
+
+## 11. Token accounting rules
+
+Implement source-specific normalization.
+
+For usage formats where cached input is included in input tokens:
+
+uncached_input_tokens = input_tokens - cached_input_tokens
+
+For usage formats where reasoning output is included in output tokens:
+
+Do not add reasoning output again when calculating total consumption.
+
+For usage formats where total tokens equal input plus output:
+
+total_tokens = input_tokens + output_tokens
+
+Preserve the provider-reported total when available.
+
+Do not assume cache-write tokens are always additional to input tokens.
+
+Document the accounting semantics of every supported adapter.
+
+Calculate cache hit rate only when the required fields are available:
+
+cache_hit_rate = cached_input_tokens / input_tokens × 100
+
+Handle zero input safely.
+
+Do not combine incompatible accounting formats without explicit normalization.
+
+## 12. Usage record schema
+
+Use a versioned analytics schema.
+
+Illustrative normalized record:
+
+```json
+{
+  "schemaVersion": 1,
+  "recordId": "usage-unique-id",
+  "storyId": "story-unique-id",
+  "operationId": "operation-unique-id",
+  "sessionId": "session-reference",
+  "operationType": "creation",
+  "model": "reported-model-name",
+  "recordedAt": "ISO-8601-timestamp",
+  "source": "codex-local",
+  "attributionStatus": "confirmed",
+  "completeness": "final",
+  "usage": {
+    "input_tokens": 42000,
+    "cached_input_tokens": 32000,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3200,
+    "reasoning_output_tokens": 800,
+    "total_tokens": 45200
+  }
+}
+```
+
+The values above are test examples only.
+
+Do not insert this record into the production analytics database.
+
+Validate the final schema against actual supported usage formats.
+
+## 13. Cumulative usage and incremental usage
+
+Determine whether the source reports:
+
+- Per-request usage.
+- Per-turn usage.
+- Cumulative session usage.
+- Final operation totals.
+
+Normalize cumulative counters into non-overlapping increments where reliable boundaries are available.
+
+Prevent duplicate counting when a source reports both incremental and cumulative usage.
+
+Handle:
+
+- Session restarts.
+- Counter resets.
+- Resumed sessions.
+- Repeated collection.
+- Incomplete records.
+- Late-arriving usage events.
+
+Do not silently calculate negative token increments.
+
+Flag inconsistent records for review.
+
+## 14. Deduplication
+
+Create stable record identities using available source identifiers and operation boundaries.
+
+Repeated execution of the collector must not increase totals for previously collected usage.
+
+Importing the same usage JSON multiple times must not create duplicate records.
+
+Automatic collection and manual import must not double-count the same underlying usage.
+
+If two records cannot be reliably reconciled, flag the conflict instead of merging or counting both automatically.
+
+Test idempotency explicitly.
+
+## 15. JSON import fallback
+
+Implement manual JSON import.
+
+Support usage data in a format similar to:
+
+```json
+{
+  "input_tokens": 673820,
+  "cached_input_tokens": 626688,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 16563,
+  "reasoning_output_tokens": 1486,
+  "total_tokens": 690383
+}
+```
+
+These values are examples of the supported input format, not records to import automatically.
+
+Require the user to associate imported usage with:
+
+- A tracked story or operation.
+- Operation type.
+- Model, when known.
+- Session or source reference, when available.
+- Usage scope.
+
+Validate numeric fields and accounting consistency.
+
+Reject malformed JSON and negative token values.
+
+Preserve unavailable values as unknown.
+
+Display an import preview before confirming persistence.
+
+Support importing through a local command-line utility.
+
+If browser-based import is implemented, provide a validated downloadable analytics update or import file.
+
+Do not assume a browser opened from file:// can write directly to project files.
+
+## 16. Analytics persistence
+
+Store normalized records locally.
+
+Use JSON persistence unless an existing suitable storage mechanism is available.
+
+Requirements:
+
+- Versioned schema.
+- Atomic file writes.
+- Protection against concurrent update loss.
+- Corruption detection.
+- Deterministic record ordering.
+- Duplicate prevention.
+- Clear validation errors.
+- Safe recovery instructions.
+
+Do not silently overwrite a corrupt database.
+
+Keep analytics separate from story JSON and animation exports.
+
+Do not store raw Codex transcripts.
+
+Do not introduce a database server solely for this feature.
+
+## 17. Story-level aggregation
+
+Aggregate all confirmed usage records belonging to a tracked story.
+
+Calculate:
+
+- Initial creation tokens.
+- Revision tokens.
+- Lifetime tracked tokens.
+- Input tokens.
+- Cached input tokens.
+- Uncached input tokens.
+- Output tokens.
+- Reasoning tokens when available.
+- Session count.
+- Operation count.
+- Cache hit rate.
+- Tokens per second of animation.
+
+Use the validated animation duration.
+
+Calculate tokens per second as:
+
+total_story_tokens / animation_duration_seconds
+
+Handle missing or zero duration safely.
+
+Distinguish the original creation duration from the current story duration when revisions change it.
+
+Do not treat partially collected totals as complete lifetime totals.
+
+## 18. Dashboard navigation
+
+Add a new root showcase section:
+
+Token Analytics
+
+Use the existing showcase design system, navigation and layout.
+
+Suggested navigation:
+
+Overview | Engines | Characters | Studio | Stories | Token Analytics | Documentation
+
+Preserve all existing sections.
+
+Do not redesign the entire showcase.
+
+Provide a direct section link such as index.html#token-analytics, following existing navigation conventions.
+
+## 19. Dashboard summary cards
+
+Display:
+
+- Number of tracked stories.
+- Total recorded tokens.
+- Average tokens per tracked story.
+- Total input tokens.
+- Total cached input tokens.
+- Total uncached input tokens.
+- Total output tokens.
+- Aggregate cache hit rate.
+- Pending collection count.
+- Unassigned usage count.
+
+Distinguish measured values from unknown or incomplete values.
+
+Compute aggregate cache hit rate from total cached input divided by total input.
+
+Do not calculate it by averaging individual story percentages.
+
+## 20. Story usage table
+
+Provide a searchable and sortable table containing:
+
+- Story title.
+- Creation date.
+- Animation duration.
+- Model or models.
+- Initial creation tokens.
+- Revision tokens.
+- Total tokens.
+- Cache hit rate.
+- Tokens per animation second.
+- Session count.
+- Collection status.
+
+Support sorting by token consumption, creation date, cache rate and animation duration.
+
+Support filtering by story, date range, model, operation type and collection status.
+
+Historical untracked stories must not appear as zero-token records.
+
+## 21. Individual story details
+
+Allow selecting a tracked story to inspect:
+
+- Story metadata.
+- Creation operation.
+- Revision operations.
+- Associated sessions.
+- Input and output breakdown.
+- Cached and uncached input.
+- Reasoning usage.
+- Total consumption.
+- Collection source.
+- Pending or incomplete records.
+- Usage history.
+
+Link to the corresponding story JSON and HTML export where available.
+
+Do not display raw conversation content.
+
+## 22. Charts
+
+Implement lightweight local visualizations using existing project technologies.
+
+Include:
+
+- Total tokens by story.
+- Cached versus uncached input.
+- Input versus output.
+- Creation versus revision consumption.
+- Daily and monthly token consumption.
+- Tokens per second of animation.
+- Model-wise usage when available.
+
+Use Canvas, SVG or existing dashboard components.
+
+Do not introduce external chart libraries or CDN dependencies unless explicitly approved.
+
+Handle empty datasets correctly.
+
+## 23. Cost information
+
+Token consumption is the primary metric.
+
+Do not represent token usage as actual ChatGPT subscription charges.
+
+Optional API-equivalent cost estimates may be supported only if the user supplies an explicit model pricing configuration.
+
+Keep estimated costs separate from actual usage.
+
+Do not fetch pricing automatically.
+
+Do not invent model prices.
+
+Display unavailable costs as unknown.
+
+## 24. Local command-line workflow
+
+Provide convenient commands for:
+
+- Initializing analytics.
+- Starting a story tracking operation.
+- Completing a story tracking operation.
+- Collecting available usage.
+- Importing usage JSON.
+- Reviewing unassigned usage.
+- Generating analytics reports.
+- Refreshing the dashboard.
+
+Integrate commands into package.json where appropriate.
+
+Use clear help messages.
+
+Document the actual implemented command syntax.
+
+Do not require the user to manually edit analytics JSON for normal operation.
+
+## 25. Automatic collection timing
+
+Account for the possibility that Codex writes final usage only after completing a response or ending a session.
+
+Do not claim final token totals before the source has recorded them.
+
+Support:
+
+- Collection during generation when reliable.
+- Collection after generation.
+- Collection after session completion.
+- Retrying pending operations.
+- Manual refresh.
+
+Use a separate local collector rather than introducing a background process unless necessary.
+
+Do not recursively consume AI tokens merely to collect token statistics.
+
+## 26. Story-authoring integration
+
+Update the compact story-authoring instructions introduced in Phase 10.
+
+For newly generated stories:
+
+1. Register the story tracking operation.
+2. Create the story JSON.
+3. Validate and generate the standalone HTML.
+4. Collect available token usage.
+5. Mark incomplete usage as pending.
+6. Refresh the dashboard.
+
+Keep these instructions concise.
+
+Do not add the full analytics documentation to AGENTS.md.
+
+Link to the dedicated analytics reference.
+
+Do not force story generation to fail because usage collection is unavailable.
+
+## 27. Engine development isolation
+
+Separate story creation from engine-development usage.
+
+When a story requires a reusable engine enhancement:
+
+- Record story-specific usage separately when reliable boundaries exist.
+- Record reusable engine-development usage separately.
+- Do not arbitrarily allocate engine-development tokens to a story.
+- Mark mixed usage as unassigned when accurate separation is impossible.
+
+Exclude engine-development records from normal story averages.
+
+## 28. Offline dashboard support
+
+The dashboard must work when the root showcase is opened locally.
+
+Use the existing showcase generation mechanism to embed or otherwise safely load normalized analytics data.
+
+Do not depend on fetch requests that fail under file:// restrictions.
+
+Do not expose the complete Codex session database in index.html.
+
+Embed only sanitized analytics records needed for visualization.
+
+No network requests or AI API calls should be required to view the dashboard.
+
+## 29. MCP integration
+
+Ensure the new analytics files and reports are available through existing safe project-root MCP access.
+
+Verify:
+
+- Folder listing.
+- File reading.
+- Search when available.
+- Metadata when available.
+
+Do not expose raw Codex session logs through MCP.
+
+Do not expand MCP access outside the project root.
+
+Do not modify tunnel configuration or credentials.
+
+Only sanitized analytics records should be shared.
+
+## 30. Privacy and security
+
+Collect the minimum required usage metadata.
+
+Do not collect or expose:
+
+- API keys.
+- Authentication tokens.
+- Tunnel credentials.
+- Personal conversation content.
+- Unrelated project sessions.
+- Raw prompts.
+- Private environment variables.
+- Full machine paths unnecessarily.
+
+Use explicit, scoped access to supported usage sources.
+
+Do not upload analytics to external services.
+
+All analytics must remain local unless the user explicitly exports or shares them.
+
+## 31. Report export
+
+Support exporting sanitized analytics as:
+
+- JSON.
+- CSV.
+- Markdown summary.
+
+Include story-level totals and operation-level details.
+
+Include collection completeness and attribution status.
+
+Prevent spreadsheet formula injection in exported CSV text fields.
+
+Suggested report path:
+
+reports/TOKEN-USAGE-REPORT.md
+
+Do not include unrelated historical story usage.
+
+## 32. Unit testing
+
+Test:
+
+- Token normalization.
+- Missing fields.
+- Invalid values.
+- Cached input accounting.
+- Reasoning output accounting.
+- Cache-write semantics.
+- Cumulative counter handling.
+- Incremental usage.
+- Duplicate prevention.
+- Story identity.
+- Session association.
+- Historical story exclusion.
+- Creation and revision aggregation.
+- Cache hit rate.
+- Tokens per second.
+- Pending and unassigned usage.
+- Corrupt database handling.
+- Atomic persistence.
+
+Use synthetic fixtures in the test suite only.
+
+Do not pollute production analytics.
+
+## 33. Integration testing
+
+Verify:
+
+- Analytics initialization.
+- New story registration.
+- Automatic usage collection using a supported source or controlled fixture.
+- JSON import fallback.
+- Repeated collection without duplicate counting.
+- Multiple sessions for one story.
+- Multiple stories with separate usage.
+- Revision tracking.
+- Ambiguous session handling.
+- Report generation.
+- Root showcase regeneration.
+- Offline dashboard rendering.
+
+If live Codex usage is unavailable during tests, clearly distinguish fixture-based verification from live collection verification.
+
+## 34. Dashboard testing
+
+Verify:
+
+- Empty initial dashboard.
+- Summary calculations.
+- Story filtering.
+- Table sorting.
+- Story details.
+- Chart rendering.
+- Pending status.
+- Unknown values.
+- JSON import workflow.
+- Report export.
+- Responsive layout.
+- Offline operation.
+- Existing showcase navigation.
+
+Do not claim browser tests passed if a browser was unavailable.
+
+## 35. Regression protection
+
+Record hashes of existing:
+
+- Story JSON files.
+- Completed HTML exports.
+- Core animation engines.
+- Independent motion providers.
+- Shared motion utilities.
+- Character rigs and renderers.
+- Independent motion previews.
+
+Run all relevant existing test suites.
+
+Expected commands include:
+
+npm test
+
+node --test tests/*.test.mjs
+
+npm --prefix mcp-server test
+
+Verify actual project commands before execution.
+
+All protected files must remain unchanged.
+
+Regenerating the root showcase is permitted.
+
+Regenerating historical animation exports is prohibited.
+
+## 36. Performance requirements
+
+Analytics must not execute during animation frame evaluation.
+
+Do not add token collection to rendering loops.
+
+Do not scan the entire Codex history on every dashboard refresh.
+
+Use incremental collection when the supported source permits it.
+
+Keep dashboard data compact.
+
+Avoid unnecessary parsing of large session files.
+
+Measure collection time and dashboard generation time where practical.
+
+Report actual measurements rather than invented performance claims.
+
+## 37. Documentation
+
+Create concise analytics documentation covering:
+
+- Tracking activation.
+- Supported Codex usage sources.
+- Automatic collection workflow.
+- Manual JSON import.
+- Token accounting semantics.
+- Story-session association.
+- Pending and unassigned records.
+- Dashboard navigation.
+- Report export.
+- Privacy safeguards.
+- Known limitations.
+
+Update README.md and the relevant Phase 10 documentation index.
+
+Do not significantly increase mandatory Codex context.
+
+## 38. Strict restrictions
+
+Do not:
+
+- Recover historical story usage.
+- Modify old story JSON.
+- Regenerate old animation exports.
+- Modify approved animation algorithms.
+- Change engine rendering behavior.
+- Introduce AI runtime dependencies.
+- Invent token consumption.
+- Count cached or reasoning tokens twice.
+- Assign ambiguous session usage automatically.
+- Expose raw Codex logs through MCP.
+- Introduce paid API calls.
+- Modify tunnel credentials.
+- Automatically commit changes.
+
+## 39. Acceptance criteria
+
+Phase 11 is complete when:
+
+- Analytics starts with an empty production usage database.
+- Historical stories are excluded.
+- Newly generated stories can be registered.
+- Automatic collection works for verified supported usage sources, or its unavailability is explicitly reported.
+- JSON import fallback works.
+- Story-level attribution is reliable.
+- Duplicate records do not inflate totals.
+- Creation and revision usage are distinguishable.
+- Dashboard calculations are correct.
+- Pending and unknown values are clearly displayed.
+- The root showcase contains the analytics dashboard.
+- Dashboard viewing works offline.
+- Existing protected files remain unchanged.
+- All relevant tests pass.
+- Documentation is available.
+
+Do not claim live automatic collection is verified solely because synthetic fixture tests pass.
+
+## 40. Completion report
+
+Create:
+
+reports/TOKEN-ANALYTICS-IMPLEMENTATION-REPORT.md
+
+Include:
+
+- Created and modified files.
+- Tracking activation policy.
+- Supported usage sources.
+- Actual automatic collection capability.
+- Token normalization rules.
+- Story association strategy.
+- Deduplication strategy.
+- Dashboard features.
+- CLI commands.
+- JSON import instructions.
+- Test results.
+- Live versus fixture-based verification.
+- Protected file integrity results.
+- Performance measurements.
+- Privacy safeguards.
+- Known limitations.
+- Git diff summary.
+
+Leave the production analytics database empty until the first real tracked story is generated.
+
+Stop after implementation and verification.
+
+Wait for my approval.

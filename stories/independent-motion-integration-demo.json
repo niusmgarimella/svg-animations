@@ -1,0 +1,77 @@
+{
+  "template": "scene-engine",
+  "title": "Independent motion engine demo",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "playback": {
+    "frameRate": 30,
+    "muted": true
+  },
+  "assets": {
+    "tree": "tree-large",
+    "cone": "traffic-cone"
+  },
+  "actors": [
+    {"id": "walking", "view": "right", "x": 140, "y": 423, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}, "appearance": {"clothing": "#356e78", "trousers": "#283847"}},
+    {"id": "running", "view": "left", "x": 790, "y": 423, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}, "appearance": {"clothing": "#356e78", "trousers": "#283847"}},
+    {"id": "sprinting", "view": "right", "x": 115, "y": 423, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}, "appearance": {"clothing": "#356e78", "trousers": "#283847"}},
+    {"id": "forward-jump", "view": "right", "x": 320, "y": 423, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}, "appearance": {"clothing": "#356e78", "trousers": "#283847"}},
+    {"id": "vertical-jump", "view": "right", "x": 480, "y": 423, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}, "appearance": {"clothing": "#356e78", "trousers": "#283847"}}
+  ],
+  "scenes": [
+    {
+      "id": "walking", "start": 0, "end": 5,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf2"], [0.56, "#eef5ed"], [0.56, "#bfd3b6"], [0.68, "#bfd3b6"], [0.68, "#56636c"], [0.775, "#56636c"], [0.775, "#ece7d1"], [0.785, "#ece7d1"], [0.785, "#56636c"], [1, "#46535e"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 93, "y": 265, "scale": 2.15, "opacity": 0.65}, {"asset": "tree", "x": 817, "y": 275, "scale": 2.6, "opacity": 0.75}, {"asset": "cone", "x": 66, "y": 463, "scale": 1.1}, {"asset": "cone", "x": 899, "y": 463, "scale": 1.1}]},
+        {"zIndex": 1, "elements": [{"actor": "walking", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "running", "start": 5, "end": 10,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf2"], [0.56, "#eef5ed"], [0.56, "#bfd3b6"], [0.68, "#bfd3b6"], [0.68, "#56636c"], [0.775, "#56636c"], [0.775, "#ece7d1"], [0.785, "#ece7d1"], [0.785, "#56636c"], [1, "#46535e"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 93, "y": 265, "scale": 2.15, "opacity": 0.65}, {"asset": "tree", "x": 817, "y": 275, "scale": 2.6, "opacity": 0.75}, {"asset": "cone", "x": 66, "y": 463, "scale": 1.1}, {"asset": "cone", "x": 899, "y": 463, "scale": 1.1}]},
+        {"zIndex": 1, "elements": [{"actor": "running", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "sprinting", "start": 10, "end": 15,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf2"], [0.56, "#eef5ed"], [0.56, "#bfd3b6"], [0.68, "#bfd3b6"], [0.68, "#56636c"], [0.775, "#56636c"], [0.775, "#ece7d1"], [0.785, "#ece7d1"], [0.785, "#56636c"], [1, "#46535e"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 93, "y": 265, "scale": 2.15, "opacity": 0.65}, {"asset": "tree", "x": 817, "y": 275, "scale": 2.6, "opacity": 0.75}, {"asset": "cone", "x": 66, "y": 463, "scale": 1.1}, {"asset": "cone", "x": 899, "y": 463, "scale": 1.1}]},
+        {"zIndex": 1, "elements": [{"actor": "sprinting", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "forward-jump", "start": 15, "end": 19,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf2"], [0.56, "#eef5ed"], [0.56, "#bfd3b6"], [0.68, "#bfd3b6"], [0.68, "#56636c"], [0.775, "#56636c"], [0.775, "#ece7d1"], [0.785, "#ece7d1"], [0.785, "#56636c"], [1, "#46535e"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 93, "y": 265, "scale": 2.15, "opacity": 0.65}, {"asset": "tree", "x": 817, "y": 275, "scale": 2.6, "opacity": 0.75}, {"asset": "cone", "x": 66, "y": 463, "scale": 1.1}, {"asset": "cone", "x": 899, "y": 463, "scale": 1.1}]},
+        {"zIndex": 1, "elements": [{"actor": "forward-jump", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "vertical-jump", "start": 19, "end": 24,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf2"], [0.56, "#eef5ed"], [0.56, "#bfd3b6"], [0.68, "#bfd3b6"], [0.68, "#56636c"], [0.775, "#56636c"], [0.775, "#ece7d1"], [0.785, "#ece7d1"], [0.785, "#56636c"], [1, "#46535e"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 93, "y": 265, "scale": 2.15, "opacity": 0.65}, {"asset": "tree", "x": 817, "y": 275, "scale": 2.6, "opacity": 0.75}, {"asset": "cone", "x": 66, "y": 463, "scale": 1.1}, {"asset": "cone", "x": 899, "y": 463, "scale": 1.1}]},
+        {"zIndex": 1, "elements": [{"actor": "vertical-jump", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "timeline": {"duration": 24, "actions": [
+    {"id": "walking-title", "type": "text", "start": 0, "duration": 5, "params": {"space": "screen", "text": "Walking · V09", "x": 480, "y": 68, "size": 38, "color": "#233947"}},
+    {"id": "walking-motion", "type": "walk", "actor": "walking", "start": 0, "duration": 5, "params": {"rig": {"provider": "independent"}, "to": [670, 423]}},
+    {"id": "running-title", "type": "text", "start": 5, "duration": 5, "params": {"space": "screen", "text": "Running · V01", "x": 480, "y": 68, "size": 38, "color": "#233947"}},
+    {"id": "running-motion", "type": "run", "actor": "running", "start": 5, "duration": 5, "params": {"rig": {"provider": "independent"}, "to": [180, 423]}},
+    {"id": "sprinting-title", "type": "text", "start": 10, "duration": 5, "params": {"space": "screen", "text": "Sprinting · V01", "x": 480, "y": 68, "size": 38, "color": "#233947"}},
+    {"id": "sprinting-motion", "type": "sprint", "actor": "sprinting", "start": 10, "duration": 5, "params": {"rig": {"provider": "independent"}, "to": [845, 423]}},
+    {"id": "forward-jump-title", "type": "text", "start": 15, "duration": 4, "params": {"space": "screen", "text": "Forward jump · V01", "x": 480, "y": 68, "size": 38, "color": "#233947"}},
+    {"id": "forward-jump-motion", "type": "jump", "actor": "forward-jump", "start": 15.15, "duration": 3.35, "params": {"rig": {"provider": "independent", "mode": "forward", "height": 65, "distance": 260}}},
+    {"id": "vertical-jump-title", "type": "text", "start": 19, "duration": 5, "params": {"space": "screen", "text": "Vertical jump · V01", "x": 480, "y": 68, "size": 38, "color": "#233947"}},
+    {"id": "vertical-jump-motion", "type": "jump", "actor": "vertical-jump", "start": 19.15, "duration": 4.35, "params": {"rig": {"provider": "independent", "mode": "vertical", "height": 65, "distance": 0}}}
+  ]}
+}

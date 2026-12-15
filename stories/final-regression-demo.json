@@ -1,0 +1,97 @@
+{
+  "template": "scene-engine",
+  "title": "Final animation regression",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "playback": {
+    "frameRate": 30,
+    "muted": true
+  },
+  "assets": {
+    "tree": "tree-large",
+    "cone": "traffic-cone"
+  },
+  "actors": [
+    {"id": "blended", "x": 120, "y": 300, "scale": 1.18, "view": "right", "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 108}, "appearance": {"clothing": "#237978", "trousers": "#29394a"}},
+    {"id": "cuts", "x": 120, "y": 465, "scale": 1.18, "view": "right", "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 108}, "appearance": {"bodyColor": "#9f483b", "clothing": "#9f483b", "trousers": "#29394a"}},
+    {"id": "vertical", "view": "right", "x": 175, "y": 408, "scale": 1.13, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 103}, "appearance": {"clothing": "#496785", "trousers": "#29394a"}},
+    {"id": "legacy", "view": "left", "x": 845, "y": 414, "scale": 1.13, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 103}, "appearance": {"clothing": "#86423e", "trousers": "#29394a"}},
+    {"id": "courier", "view": "right", "x": 250, "y": 382, "scale": 1.13, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 103}, "appearance": {"clothing": "#217a70", "trousers": "#29394a"}},
+    {"id": "partner", "view": "front", "x": 485, "y": 382, "scale": 1.13, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 103}, "appearance": {"clothing": "#765268", "trousers": "#29394a"}}
+  ],
+  "scenes": [
+    {
+      "id": "practice-track", "start": 0, "end": 40,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#dcecf0"], [0.27, "#e8efda"], [0.27, "#afc3a3"], [0.36, "#afc3a3"], [0.36, "#ece6d5"], [1, "#d9d1bc"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 70, "y": 123, "scale": 1.5, "opacity": 0.7}, {"asset": "cone", "x": 240, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 410, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 580, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "tree", "x": 750, "y": 123, "scale": 1.5, "opacity": 0.7}, {"asset": "cone", "x": 920, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 1090, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 1260, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "tree", "x": 1430, "y": 123, "scale": 1.5, "opacity": 0.7}, {"asset": "cone", "x": 1600, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 1770, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "cone", "x": 1940, "y": 505, "scale": 0.7, "opacity": 0.7}, {"asset": "tree", "x": 2110, "y": 123, "scale": 1.5, "opacity": 0.7}]},
+        {"zIndex": 1, "elements": [{"actor": "blended", "x": 0, "y": 0}, {"actor": "cuts", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "meeting", "start": 40, "end": 60,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#e5eff1"], [0.54, "#dcebbf"], [0.54, "#c6d5af"], [0.64, "#c6d5af"], [0.64, "#e7dfca"], [1, "#d6c8ae"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 92, "y": 275, "scale": 1.9}, {"asset": "tree", "x": 845, "y": 265, "scale": 2.1}, {"asset": "cone", "x": 64, "y": 454, "scale": 0.9}, {"asset": "cone", "x": 902, "y": 454, "scale": 0.9}]},
+        {"zIndex": 1, "elements": [{"actor": "vertical", "x": 0, "y": 0}, {"actor": "legacy", "x": 0, "y": 0}, {"actor": "courier", "x": 0, "y": 0}, {"actor": "partner", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "timeline": {"duration": 60, "actions": [
+    {"id": "blended-0", "type": "stand", "actor": "blended", "start": 0, "duration": 3, "params": {}},
+    {"id": "cuts-0", "type": "stand", "actor": "cuts", "start": 0, "duration": 3, "params": {}},
+    {"id": "motion-label-0", "type": "text", "start": 0, "duration": 3, "params": {"text": "Standing", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-1", "type": "walk", "actor": "blended", "start": 3, "duration": 5, "params": {"to": [320, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-1", "type": "walk", "actor": "cuts", "start": 3, "duration": 5, "params": {"to": [320, 465], "autoFace": false}},
+    {"id": "blend-label-1", "type": "text", "start": 3, "duration": 0.3, "params": {"text": "stand → walk blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-1", "type": "text", "start": 3.3, "duration": 4.7, "params": {"text": "Walking", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-2", "type": "run", "actor": "blended", "start": 8, "duration": 5, "params": {"to": [600, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-2", "type": "run", "actor": "cuts", "start": 8, "duration": 5, "params": {"to": [600, 465], "autoFace": false}},
+    {"id": "blend-label-2", "type": "text", "start": 8, "duration": 0.4, "params": {"text": "walk → run blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-2", "type": "text", "start": 8.4, "duration": 4.6, "params": {"text": "Running", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-3", "type": "sprint", "actor": "blended", "start": 13, "duration": 5, "params": {"to": [960, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-3", "type": "sprint", "actor": "cuts", "start": 13, "duration": 5, "params": {"to": [960, 465], "autoFace": false}},
+    {"id": "blend-label-3", "type": "text", "start": 13, "duration": 0.3, "params": {"text": "run → sprint blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-3", "type": "text", "start": 13.3, "duration": 4.7, "params": {"text": "Sprinting", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-4", "type": "run", "actor": "blended", "start": 18, "duration": 4, "params": {"to": [1210, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-4", "type": "run", "actor": "cuts", "start": 18, "duration": 4, "params": {"to": [1210, 465], "autoFace": false}},
+    {"id": "blend-label-4", "type": "text", "start": 18, "duration": 0.35, "params": {"text": "sprint → run blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-4", "type": "text", "start": 18.35, "duration": 3.65, "params": {"text": "Running", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-5", "type": "walk", "actor": "blended", "start": 22, "duration": 4, "params": {"to": [1380, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-5", "type": "walk", "actor": "cuts", "start": 22, "duration": 4, "params": {"to": [1380, 465], "autoFace": false}},
+    {"id": "blend-label-5", "type": "text", "start": 22, "duration": 0.45, "params": {"text": "run → walk blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-5", "type": "text", "start": 22.45, "duration": 3.55, "params": {"text": "Walking", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-6", "type": "stand", "actor": "blended", "start": 26, "duration": 3, "params": {"transition": true}},
+    {"id": "cuts-6", "type": "stand", "actor": "cuts", "start": 26, "duration": 3, "params": {}},
+    {"id": "blend-label-6", "type": "text", "start": 26, "duration": 0.35, "params": {"text": "walk → stand blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-6", "type": "text", "start": 26.35, "duration": 2.65, "params": {"text": "Standing", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-7", "type": "run", "actor": "blended", "start": 29, "duration": 4, "params": {"to": [1590, 300], "autoFace": false}},
+    {"id": "cuts-7", "type": "run", "actor": "cuts", "start": 29, "duration": 4, "params": {"to": [1590, 465], "autoFace": false}},
+    {"id": "motion-label-7", "type": "text", "start": 29, "duration": 4, "params": {"text": "Running", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-8", "type": "jump", "actor": "blended", "start": 33, "duration": 3, "params": {"to": [1850, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-8", "type": "jump", "actor": "cuts", "start": 33, "duration": 3, "params": {"to": [1850, 465], "autoFace": false}},
+    {"id": "blend-label-8", "type": "text", "start": 33, "duration": 0.25, "params": {"text": "run → jump blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-8", "type": "text", "start": 33.25, "duration": 2.75, "params": {"text": "Forward jump", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blended-9", "type": "walk", "actor": "blended", "start": 36, "duration": 4, "params": {"to": [2030, 300], "autoFace": false, "transition": true}},
+    {"id": "cuts-9", "type": "walk", "actor": "cuts", "start": 36, "duration": 4, "params": {"to": [2030, 465], "autoFace": false}},
+    {"id": "blend-label-9", "type": "text", "start": 36, "duration": 0.35, "params": {"text": "jump → walk blend", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "motion-label-9", "type": "text", "start": 36.35, "duration": 3.65, "params": {"text": "Walking", "x": 480, "y": 57, "size": 38, "color": "#223949", "space": "screen"}},
+    {"id": "blend-lane", "type": "text", "start": 0, "duration": 40, "params": {"text": "Pose transitions", "x": 131, "y": 164, "size": 22, "color": "#223949", "space": "screen"}},
+    {"id": "cut-lane", "type": "text", "start": 0, "duration": 40, "params": {"text": "Cuts", "x": 70, "y": 330, "size": 22, "color": "#223949", "space": "screen"}},
+    {"id": "track-camera", "type": "camera", "start": 0, "duration": 40, "params": {"mode": "follow", "target": "blended", "offset": [200,-30]}},
+    {"id": "views-title", "type": "text", "start": 40, "duration": 7, "params": {"text": "Vertical jump · Legacy and Auto fallback", "x": 480, "y": 62, "size": 34, "color": "#213647", "space": "screen"}},
+    {"id": "meet-title", "type": "text", "start": 47, "duration": 7, "params": {"text": "Walk, then greet", "x": 480, "y": 62, "size": 34, "color": "#213647", "space": "screen"}},
+    {"id": "contact-title", "type": "text", "start": 54, "duration": 6, "params": {"text": "Handshake · Actor anchors", "x": 480, "y": 62, "size": 34, "color": "#213647", "space": "screen"}},
+    {"id": "vertical-jump", "type": "jump", "actor": "vertical", "start": 41, "duration": 4.5, "params": {"rig": {"mode": "vertical", "height": 78}}},
+    {"id": "legacy-walk", "type": "walk", "actor": "legacy", "start": 41.6, "duration": 5.2, "params": {"to": [650, 414], "rig": {"provider": "legacy"}}},
+    {"id": "front-fallback", "type": "walk", "actor": "partner", "start": 42, "duration": 4.2, "params": {"to": [485, 382], "rig": {"provider": "auto"}}},
+    {"id": "courier-arrives", "type": "walk", "actor": "courier", "start": 47, "duration": 3, "params": {"to": [390, 382]}},
+    {"id": "courier-greets", "type": "interaction", "actor": "courier", "start": 50.5, "duration": 3, "params": {"kind": "greet", "target": "partner"}},
+    {"id": "face-handshake", "type": "move", "actor": "partner", "start": 53.8, "duration": 0.2, "params": {"to": [485, 382], "autoFace": false, "initial": {"view": "left"}}},
+    {"id": "courier-handshake", "type": "interaction", "actor": "courier", "start": 54, "duration": 2.6, "params": {"kind": "handshake", "target": "partner"}},
+    {"id": "meeting-camera", "type": "camera", "start": 40, "duration": 0, "params": {"mode": "cut", "x": 480, "y": 270, "zoom": 1}},
+    {"id": "meet-camera-zoom", "type": "camera", "start": 48, "duration": 2, "params": {"mode": "zoom", "to": 1.08}}
+  ]}
+}

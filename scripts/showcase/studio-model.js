@@ -1,3 +1,6 @@
+import {isCharacterTuningOption} from '../../engine/characters/character-poses.js';
+import {independentMotionRegistry} from '../../engine/motions/motion-registry.js';
+
 export function createStudioHistory(story, limit = 50) {
   let current = structuredClone(story);
   const past = [], future = [];
@@ -180,4 +183,68 @@ export function studioParseStory(source, validate) {
   if (story?.template !== 'scene-engine') throw Error('Import a scene-engine story JSON file.');
   validate(story);
   return story;
+}
+
+// These helpers author standard Timeline motion parameters. The compiled
+// Timeline remains responsible for selecting and running the actual provider.
+export function studioCharacterMotion(option, actor, previous) {
+  const backward = option === 'backward';
+  const type = backward ? 'walk' : option;
+  const provider = independentMotionRegistry.get(type);
+  if (!provider) throw Error('Unknown character motion ' + type + '.');
+  if (backward && !actor.rig) throw Error('Select an articulated character for backward walking.');
+  if (!provider.cyclic) return {type, duration: provider.duration, params: {}};
+
+  const x = previous?.x ?? actor.x ?? 0, y = previous?.y ?? actor.y ?? 0;
+  const left = ['left', 'front-left', 'back-left'].includes(previous?.view ?? actor.view);
+  const direction = left ? -1 : 1;
+  const params = backward ? {to: [x - direction * 130, y], autoFace: false,
+    initial: {view: left ? 'left' : 'right'}, rig: {provider: 'legacy', variant: 'walking-backward'}} :
+    {to: [x + direction * 160, y]};
+  return {type, duration: 2, params};
+}
+
+export function studioSetMotionProvider(action, provider, hasRig) {
+  const params = action.params ??= {};
+  const rig = {...params.rig};
+  const native = independentMotionRegistry.get(action.type);
+  if (provider === (rig.provider ?? 'auto')) return;
+  if (provider === 'independent') {
+    for (const key of Object.keys(rig)) {
+      if (!native.configuration.includes(key)) delete rig[key];
+    }
+    delete params.rate;
+    if (!native.cyclic) {
+      for (const key of ['takeoffPose', 'landingPose', 'landing']) delete params[key];
+      if (params.projection !== 'side') delete params.projection;
+    }
+  } else if (provider === 'legacy') {
+    for (const key of Object.keys(rig)) {
+      if (!hasRig || !isCharacterTuningOption(key)) delete rig[key];
+    }
+  }
+  if (provider === 'auto') delete rig.provider;
+  else rig.provider = provider;
+  if (Object.keys(rig).length) params.rig = rig;
+  else delete params.rig;
+}
+
+export function studioClearTravel(params) {
+  for (const key of ['to', 'displacement', 'path']) delete params[key];
+  const states = [params.final, ...(params.keyframes ?? []).map(frame => frame.state)];
+  for (const state of states) {
+    if (!state) continue;
+    delete state.x;
+    delete state.y;
+  }
+  if (params.keyframes) params.keyframes = params.keyframes.filter(frame => Object.keys(frame.state).length);
+}
+
+export function studioSetJumpMode(action, mode, origin) {
+  const params = action.params ??= {};
+  if (mode === 'vertical') {
+    if (params.path) params.from ??= params.path.from ?? params.path.points?.[0] ?? origin;
+    studioClearTravel(params);
+  }
+  (params.rig ??= {}).mode = mode;
 }

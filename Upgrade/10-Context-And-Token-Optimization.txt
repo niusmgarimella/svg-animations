@@ -1,0 +1,645 @@
+# Phase 10 — Context and Token Optimization
+
+## 1. Objective
+
+Optimize the Animation Project for minimum unnecessary AI context consumption and maximum reuse of existing local engines.
+
+All core animation engines, independent motion providers, transitions, Animation Studio and Phase 9 regression testing are already implemented.
+
+Do not develop new animation functionality during this phase.
+
+The primary workflow must become:
+
+Story idea → Story JSON → Existing local engines → Standalone HTML.
+
+AI should primarily author story configuration instead of repeatedly analyzing or generating animation engine code.
+
+## 2. Preflight analysis
+
+Inspect the current versions of:
+
+- AGENTS.md
+- README.md
+- ENGINE-CONTEXT.md
+- mcp-server/README.md
+- reports/FINAL-REGRESSION-REPORT.md
+- package.json
+- generate.mjs
+- scripts/generate-project-showcase.mjs
+- MCP server tool definitions
+- MCP project context implementation
+
+Previous MCP inspection measured:
+
+| File | Characters |
+|---|---:|
+| AGENTS.md | 10,822 |
+| README.md | 19,244 |
+| ENGINE-CONTEXT.md | 90,626 |
+| mcp-server/README.md | 12,084 |
+| Total | 132,776 |
+
+Measure the actual current versions again.
+
+Identify:
+
+- Repeated instructions.
+- Repeated schemas.
+- Repeated architecture descriptions.
+- Outdated legacy motion recommendations.
+- Unnecessary implementation details in story-authoring instructions.
+- Large automatically loaded context.
+- Existing targeted-reading guidance.
+- MCP tools returning excessive information.
+- Documentation dependencies in the root showcase.
+
+Record the baseline before making changes.
+
+## 3. Preserve existing project behavior
+
+Record SHA-256 hashes for:
+
+- Existing story JSON files.
+- Completed HTML exports.
+- Independent motion engine sources.
+- Shared motion utilities.
+- Core animation engines.
+- Character rigs and renderers.
+- Independent motion previews.
+
+Verify these hashes after implementation.
+
+Do not modify approved animation behavior.
+
+## 4. Documentation hierarchy
+
+Organize documentation into three levels.
+
+### Level 1 — Mandatory instructions
+
+AGENTS.md
+
+Short instructions that apply to every Codex task.
+
+### Level 2 — Task-specific references
+
+Compact story-authoring guidance, schemas, engine references and examples.
+
+Load only the documents required by the current task.
+
+### Level 3 — Detailed implementation references
+
+Engine source code, regression reports, historical documentation and advanced implementation details.
+
+Read only when debugging or developing engine functionality.
+
+## 5. Optimize AGENTS.md
+
+Reduce AGENTS.md to essential project instructions.
+
+Suggested target: 3,000–5,000 characters, provided essential instructions remain intact.
+
+Include:
+
+- Project purpose.
+- JSON-first story creation.
+- Existing engine reuse.
+- Context-loading policy.
+- Independent motion provider defaults.
+- Existing animation protection.
+- Build and validation commands.
+- Asset reuse policy.
+- Offline execution requirements.
+- Reporting requirements.
+- Links to task-specific documentation.
+
+Remove detailed schemas and implementation explanations from AGENTS.md after relocating them to appropriate reference files.
+
+Preserve established narration, visual quality and safety requirements in the appropriate references.
+
+Do not require Codex to read the complete ENGINE-CONTEXT.md for every story.
+
+## 6. Correct outdated motion guidance
+
+Current AGENTS.md contains guidance involving legacy strideLength, cycleDuration and rate settings.
+
+Update the primary workflow to reflect the implemented independent providers:
+
+- Walking V09.
+- Running V01.
+- Sprinting V01.
+- Jumping V01.
+
+Use automatic provider resolution by default.
+
+Document actual supported configuration:
+
+- params.rig.provider
+- params.rig.speed for compatible cyclic independent providers
+- params.rig.mode for jumping
+- params.rig.height
+- params.rig.distance
+- params.transition
+
+Verify each field against the current production implementation.
+
+Preserve legacy settings in clearly identified legacy reference sections.
+
+Do not recommend legacy tuning for new compatible independent motions.
+
+## 7. Optimize ENGINE-CONTEXT.md
+
+Convert ENGINE-CONTEXT.md into a compact engine navigation index.
+
+Suggested target: 4,000–8,000 characters.
+
+Include:
+
+- Engine inventory.
+- Engine responsibilities.
+- Production data flow.
+- Supported capabilities.
+- Reference document links.
+- Relevant example story links.
+- Common validation commands.
+
+Move detailed schemas, API descriptions, examples and limitations into modular reference documents.
+
+Do not lose supported functionality or documented limitations.
+
+Update all affected internal links and heading anchors.
+
+## 8. Modular reference documentation
+
+Create a docs/ directory if one does not exist.
+
+Organize references into suitable files:
+
+- docs/STORY-AUTHORING.md
+- docs/STORY-SCHEMA.md
+- docs/SCENE-REFERENCE.md
+- docs/CHARACTER-REFERENCE.md
+- docs/MOTION-REFERENCE.md
+- docs/TRANSITION-REFERENCE.md
+- docs/TIMELINE-REFERENCE.md
+- docs/CAMERA-REFERENCE.md
+- docs/ANIMATION-REFERENCE.md
+- docs/INTERACTION-REFERENCE.md
+- docs/STUDIO-REFERENCE.md
+- docs/ASSET-REFERENCE.md
+- docs/LEGACY-TEMPLATES.md
+- docs/VALIDATION-REFERENCE.md
+
+Adapt filenames or merge closely related references if the actual documentation structure benefits from it.
+
+Avoid duplicating the same schema across multiple documents.
+
+Each reference should contain:
+
+- Purpose.
+- Supported capabilities.
+- Actual configuration fields.
+- Required constraints.
+- Minimal valid examples.
+- Known limitations.
+- Relevant source paths.
+- Relevant test paths.
+
+Use cross-references instead of repeated explanations.
+
+## 9. Optimize README.md
+
+Make README.md primarily a human-readable project overview.
+
+Include:
+
+- Project purpose.
+- Installation.
+- Quick start.
+- Animation Studio.
+- Story generation.
+- Engine inventory.
+- Testing.
+- Documentation navigation.
+- MCP setup reference.
+
+Move detailed engine schemas to the modular references.
+
+Avoid duplicating AGENTS.md and ENGINE-CONTEXT.md.
+
+Preserve accurate Node.js requirements, offline behavior and browser voice limitations.
+
+## 10. Story-authoring quick reference
+
+Create a compact story-authoring guide.
+
+It should explain:
+
+1. Select an existing template or scene-engine.
+2. Define the story duration and resolution.
+3. Select existing characters and assets.
+4. Define scenes.
+5. Define timeline actions.
+6. Configure motion providers only when necessary.
+7. Add transitions where appropriate.
+8. Add camera movement.
+9. Add narration, captions and audio.
+10. Validate the story.
+11. Generate the standalone HTML.
+
+Include minimal valid JSON examples derived from the actual schema.
+
+Do not invent configuration fields.
+
+Prefer existing reusable behavior over new engine code.
+
+## 11. Story-authoring examples
+
+Provide small, focused reference examples for:
+
+- One walking character.
+- One running character.
+- One sprinting character.
+- Forward jumping.
+- Vertical jumping.
+- Sequential locomotion transitions.
+- Two-character interaction.
+- Camera follow.
+- Multiple scenes.
+- Narration and captions.
+
+Reuse existing validated examples where possible.
+
+If new examples are necessary, keep them in a dedicated documentation examples directory.
+
+Validate executable JSON examples using the production compiler.
+
+Do not regenerate historical stories.
+
+## 12. Context routing policy
+
+Define a clear context selection policy.
+
+For a simple story:
+
+- Read AGENTS.md.
+- Read the relevant story schema or template reference.
+- Read one matching example if required.
+- Look up selected asset IDs.
+- Generate and validate the story.
+
+For a locomotion story:
+
+- Read the motion reference.
+- Read the transition reference only when transitions are needed.
+
+For a camera story:
+
+- Read the camera reference only when camera behavior requires it.
+
+For an interaction story:
+
+- Read the interaction reference and relevant character or asset anchor information.
+
+For engine development:
+
+- Read the relevant source files, tests and implementation references.
+
+Do not load unrelated engine documentation.
+
+## 13. Suggested context budgets
+
+Use the following initial documentation budgets:
+
+- Simple story: approximately 5,000 characters.
+- Normal story: approximately 12,000 characters.
+- Complex story: approximately 25,000 characters.
+
+These are optimization targets, not hard limits.
+
+Correctness takes precedence.
+
+Do not truncate required schemas or omit constraints merely to meet a budget.
+
+Measure actual selected documentation sizes for representative tasks.
+
+Do not claim these budgets represent total Codex token consumption.
+
+## 14. Asset context optimization
+
+Use existing asset registries and manifests.
+
+Return only relevant asset information:
+
+- Asset ID.
+- Category.
+- Orientation.
+- Supported views.
+- Dimensions when needed.
+- Available anchors when needed.
+- Relevant limitations.
+
+Do not load:
+
+- Entire PNG files.
+- Embedded Base64 content.
+- Complete SVG source.
+- Unrelated asset definitions.
+- Entire generated HTML exports.
+
+Read raw asset implementations only when necessary to diagnose or extend an asset.
+
+## 15. MCP context optimization
+
+Inspect the current get_project_context implementation.
+
+Ensure it does not automatically return every documentation file or engine source.
+
+Prefer a compact default response containing:
+
+- Project overview.
+- Mandatory instructions.
+- Engine inventory.
+- Documentation index.
+- Relevant workflow commands.
+
+Preserve backward-compatible tool behavior where required.
+
+If introducing task-specific context options, make them optional and document their schemas.
+
+Do not change authentication, tunnel credentials or security boundaries.
+
+## 16. MCP search and metadata tools
+
+Verify whether the following tools are implemented on the server:
+
+- search_project_files
+- get_file_metadata
+
+The current ChatGPT connection has not discovered these tools, although expanded directory access is working.
+
+Use local MCP tools/list discovery to distinguish:
+
+- Missing server implementation.
+- Stale server build.
+- Stale client tool discovery.
+
+Do not create duplicate tools if they already exist.
+
+Ensure search results and metadata responses remain compact.
+
+Preserve pagination and secure project-root access.
+
+Do not expose sensitive files.
+
+## 17. Context measurement utility
+
+Create a lightweight local utility, suggested path:
+
+scripts/analyze-context.mjs
+
+The utility should report:
+
+- Documentation file count.
+- Characters per document.
+- UTF-8 bytes per document.
+- Estimated token counts.
+- Mandatory instruction size.
+- Documentation selected for representative tasks.
+- Before-and-after comparison.
+
+Use a clearly documented token estimation method.
+
+If an actual tokenizer is already available, optionally use it and identify the tokenizer.
+
+Do not introduce paid API calls or unnecessary dependencies.
+
+Do not present estimated tokens as actual billed usage.
+
+## 18. Codex usage measurement
+
+Document how to capture actual Codex usage when the client exposes it.
+
+Track available metrics such as:
+
+- Input tokens.
+- Cached input tokens.
+- Output tokens.
+- Reasoning tokens.
+- Total tokens.
+
+Respect the client's definitions of these metrics.
+
+Do not double-count cached input or reasoning tokens if they are already included in parent totals.
+
+Do not read unrelated personal session logs or credentials.
+
+Do not automatically upload usage data.
+
+If actual usage metrics are unavailable, report that limitation.
+
+## 19. Representative workflow benchmarks
+
+Compare context requirements before and after optimization for:
+
+### Scenario A
+
+A 30-second animation with one walking character.
+
+### Scenario B
+
+A 40-second race with walking, running and sprinting characters.
+
+### Scenario C
+
+A 60-second story with character interactions, jumping, motion transitions and camera movement.
+
+Record:
+
+- Documentation files required.
+- Documentation characters loaded.
+- Estimated documentation tokens.
+- Relevant source files required.
+- Story JSON size.
+- Whether new engine code is necessary.
+- Validation results.
+
+If actual Codex usage is measured, keep the model, reasoning configuration and task requirements comparable.
+
+Separate cold-context and cached-context measurements where possible.
+
+Do not fabricate token savings.
+
+## 20. JSON-first generation workflow
+
+Make the normal story workflow require only:
+
+- A story concept.
+- Existing engine capabilities.
+- Relevant asset IDs.
+- Story JSON.
+- Local generation.
+- Validation.
+
+Avoid creating new JavaScript for stories that existing engines can express.
+
+Do not rewrite the production exporter.
+
+Do not introduce an AI dependency into generated animations.
+
+Local playback must continue working without an AI API.
+
+## 21. Short Codex execution instructions
+
+Document a standard instruction for new stories:
+
+Read AGENTS.md and the story idea file.
+
+Load only the references needed for this story.
+
+Create a new validated story JSON using existing engines and assets.
+
+Generate its standalone HTML.
+
+Do not modify existing engines or completed animations.
+
+Report the output path and validation results.
+
+Keep story-specific requirements in the idea file.
+
+Do not repeatedly copy the entire engine documentation into story prompts.
+
+## 22. Root showcase integration
+
+Inspect how the root showcase reads documentation.
+
+Update documentation links and navigation to reflect the new modular structure.
+
+Preserve:
+
+- Animation Studio.
+- JSON Playground.
+- Engine previews.
+- Character previews.
+- Asset inventory.
+- Story inventory.
+- Existing playback behavior.
+
+Regenerate the root showcase if required.
+
+Do not regenerate previously completed story exports.
+
+## 23. Documentation integrity
+
+Verify that:
+
+- Internal links resolve.
+- Heading anchors remain valid.
+- Existing documented capabilities are preserved.
+- Examples match the production schema.
+- Independent motion defaults are documented accurately.
+- Legacy guidance remains available.
+- Transition limitations remain documented.
+- Offline and audio limitations remain documented.
+- MCP security restrictions remain documented.
+
+Use automated link and example validation where practical.
+
+Do not remove useful documentation merely to reduce file sizes.
+
+## 24. Regression testing
+
+Run all existing relevant suites:
+
+npm test
+
+node --test tests/*.test.mjs
+
+npm --prefix mcp-server test
+
+Run additional documentation and context-routing tests as appropriate.
+
+Verify the root showcase after documentation restructuring.
+
+Confirm that all protected source, story and export hashes remain unchanged.
+
+Do not weaken existing tests.
+
+## 25. Optimization report
+
+Create:
+
+reports/CONTEXT-OPTIMIZATION-REPORT.md
+
+Include:
+
+- Previous documentation inventory.
+- New documentation inventory.
+- Before-and-after character counts.
+- Estimated token counts.
+- Mandatory context reduction.
+- Representative task context reduction.
+- Duplicate content removed.
+- Documentation relocated.
+- Actual token measurements, if available.
+- MCP tool discovery results.
+- Validation results.
+- Protected file integrity results.
+- Known limitations.
+
+Distinguish total documentation size from the amount normally loaded per task.
+
+Total documentation size may remain similar if detailed information is preserved in modular references.
+
+The primary success metric is reduced unnecessary context loading.
+
+## 26. Strict restrictions
+
+Do not:
+
+- Modify approved motion algorithms.
+- Modify core animation engine behavior.
+- Modify existing story JSON files.
+- Regenerate completed animation exports.
+- Remove legacy support.
+- Remove important documented constraints.
+- Introduce runtime AI dependencies.
+- Introduce paid API calls.
+- Expose credentials.
+- Expand MCP access beyond existing safe project boundaries.
+- Perform unrelated refactoring.
+- Automatically commit changes.
+
+## 27. Acceptance criteria
+
+Phase 10 is complete when:
+
+- Mandatory Codex instructions are compact.
+- Engine documentation is modular and discoverable.
+- New story authoring uses targeted references.
+- Current independent motion provider behavior is documented accurately.
+- Existing detailed documentation remains available.
+- MCP default context is appropriately scoped.
+- Representative context requirements are measured.
+- All relevant regression tests pass.
+- Existing protected files remain unchanged.
+- Documentation links and examples are valid.
+- The optimization report is available.
+
+## 28. Completion report
+
+Provide:
+
+- Created files.
+- Modified files.
+- Previous and current documentation sizes.
+- Mandatory context reduction.
+- Representative task context reduction.
+- Estimated and measured token results, clearly separated.
+- MCP improvements.
+- Test results.
+- File integrity verification.
+- Remaining limitations.
+- Git diff summary.
+
+Stop after Phase 10 and wait for approval.

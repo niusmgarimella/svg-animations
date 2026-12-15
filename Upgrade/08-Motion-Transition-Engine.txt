@@ -1,0 +1,713 @@
+# Phase 8 — Motion Transition Engine
+
+## 1. Objective
+
+Implement a reusable Motion Transition Engine that produces gradual, deterministic transitions between compatible character motions.
+
+Reuse the existing independent motion providers:
+
+- Walking Engine V09.
+- Running Engine V01.
+- Sprinting Engine V01.
+- Jumping Engine V01.
+
+Preserve their approved algorithms, keyframes, native durations and standalone behavior.
+
+The Transition Engine must be an additional reusable layer, not a replacement for the existing Central Motion Engine.
+
+## 2. Pre-implementation verification
+
+Inspect the relevant existing implementation and documentation:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/core/motion-engine.js
+- engine/core/timeline-engine.js
+- engine/core/actor-engine.js
+- engine/motions/motion-registry.js
+- engine/motions/motion-adapter.js
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/motions/sprinting-engine.js
+- engine/motions/jumping-engine.js
+- engine/motions/shared/
+- engine/characters/character-rig.js
+- engine/characters/character-renderer.js
+- engine/characters/character-poses.js
+- engine/scene-player.js
+- scripts/showcase/studio.js
+- scripts/showcase/studio-model.js
+- scripts/bundle-independent-motion.mjs
+- generate.mjs
+
+Verify that Phase 6.1 and Phase 7 are correctly implemented.
+
+Run baseline tests before making changes.
+
+If required dependencies are missing or baseline tests fail, report the blocker and stop.
+
+Do not automatically repeat previous implementation phases.
+
+## 3. Existing stories policy
+
+Previously completed story JSON files and exported HTML animations must remain untouched.
+
+Do not migrate, modify, regenerate or upgrade existing stories.
+
+Apply the new transition functionality to upcoming stories through explicit transition configuration.
+
+Do not automatically introduce transitions into previously authored configurations.
+
+## 4. Proposed files
+
+Create:
+
+```text
+engine/motions/motion-transition-engine.js
+tests/motion-transition-engine.test.mjs
+tests/motion-transition-integration.test.mjs
+stories/motion-transition-demo.json
+exports/motion-transition-demo.html
+```
+
+Additional focused shared utility files may be created only if justified by the existing architecture.
+
+Reuse existing shared motion utilities wherever possible.
+
+## 5. Supported transition types
+
+Implement:
+
+1. Standing to Walking.
+2. Walking to Running.
+3. Running to Sprinting.
+4. Sprinting to Running.
+5. Running to Walking.
+6. Walking to Standing.
+7. Running to Jump preparation.
+8. Landing to Walking.
+
+Standing should reuse a compatible neutral pose from the existing character rig.
+
+Do not create an unnecessary independent Standing Engine.
+
+## 6. Transition registry
+
+Define reusable transition presets.
+
+Suggested durations in seconds:
+
+| Source | Target | Duration |
+|---|---|---|
+| stand | walk | 0.30 |
+| walk | run | 0.40 |
+| run | sprint | 0.30 |
+| sprint | run | 0.35 |
+| run | walk | 0.45 |
+| walk | stand | 0.35 |
+| run | jump | 0.25 |
+| jump | walk | 0.35 |
+
+Treat these as configurable defaults.
+
+Keep transition presets in one authoritative location.
+
+Do not duplicate preset values inside Animation Studio.
+
+## 7. Transition Engine responsibilities
+
+The Transition Engine must:
+
+- Receive compatible source and target pose samples.
+- Calculate normalized transition progress.
+- Apply the selected interpolation function.
+- Blend compatible pose channels.
+- Preserve character proportions.
+- Preserve valid joint geometry.
+- Return a deterministic transition pose.
+- Support arbitrary timeline seeking.
+
+The engine must remain independent of the DOM, Canvas, browser timers and AI services.
+
+## 8. Transition interpolation
+
+Use normalized transition progress:
+
+```javascript
+progress = clamp(elapsed / duration, 0, 1);
+```
+
+Default easing:
+
+```javascript
+weight = progress * progress * (3 - 2 * progress);
+```
+
+For compatible scalar channels:
+
+```javascript
+value = source + (target - source) * weight;
+```
+
+Reuse the existing shared motion math utilities.
+
+Support linear and smoothstep interpolation initially.
+
+Handle zero-duration transitions as immediate cuts.
+
+Reject negative or nonfinite durations.
+
+Guarantee exact source and target pose values at the corresponding endpoints.
+
+## 9. Joint blending
+
+Do not blindly interpolate Cartesian joint coordinates.
+
+This can shorten or stretch limbs during transitions.
+
+Prefer blending compatible joint angles or segment orientations followed by forward kinematic reconstruction using the existing rig proportions.
+
+Use shortest-angle interpolation where appropriate.
+
+Preserve:
+
+- Thigh length.
+- Shin length.
+- Upper arm length.
+- Forearm length.
+- Torso proportions.
+- Foot geometry.
+- Character scale.
+
+Inspect the actual provider and adapter pose representations before selecting the blending boundary.
+
+If necessary, derive segment orientations from the existing normalized pose representation.
+
+Do not modify independent motion keyframes to simplify blending.
+
+Do not introduce inverse kinematics.
+
+## 10. Motion phase alignment
+
+Walking, running and sprinting have different native cycle durations.
+
+Do not assume that identical elapsed seconds correspond to equivalent gait phases.
+
+Use normalized gait phase and existing provider keyframe metadata.
+
+Align compatible contact, support and flight phases where practical.
+
+Select target phase deterministically at transition compilation.
+
+Do not randomly choose gait phases.
+
+Do not reset provider time on every rendered frame.
+
+Avoid unnecessary reversal of limb movement.
+
+Preserve the selected target phase when the transition completes.
+
+Do not claim perfect foot locking or physically accurate gait alignment.
+
+## 11. Timeline integration
+
+Use the existing Timeline Engine and Central Motion Engine.
+
+Transitions must be associated with adjacent compatible actions belonging to the same actor.
+
+For the initial implementation, use an incoming transition window inside the destination action's existing duration.
+
+Do not silently extend the story duration.
+
+Do not shift unrelated actions.
+
+Capture the outgoing source pose at the boundary.
+
+Sample the incoming provider deterministically using the selected target phase and destination-local time.
+
+Blend from the outgoing pose into the incoming pose during the transition window.
+
+After the transition window, continue the incoming provider without resetting its phase.
+
+Do not require overlapping authored motion clips.
+
+Reject ambiguous overlapping transitions or unsupported timeline configurations with meaningful validation errors.
+
+## 12. Transition configuration
+
+Add a minimal transition configuration to compatible incoming motion actions.
+
+Illustrative example:
+
+```json
+{
+  "id": "run-1",
+  "type": "run",
+  "actor": "character-1",
+  "start": 4,
+  "duration": 5,
+  "params": {
+    "to": [700, 400],
+    "transition": {
+      "duration": 0.4,
+      "easing": "smoothstep"
+    }
+  }
+}
+```
+
+Verify the actual timeline and motion schemas before implementing this contract.
+
+Support:
+
+- Transition disabled.
+- Automatic selection of a compatible transition preset when explicitly enabled.
+- Custom transition duration.
+- Linear easing.
+- Smoothstep easing.
+
+Omitted transition configuration must preserve existing non-transition behavior.
+
+Do not introduce a second competing timeline schema.
+
+## 13. Standing to Walking
+
+Blend from the existing neutral standing pose into a compatible walking phase.
+
+Avoid immediate full arm swing or sudden knee rotation.
+
+Maintain character proportions and facing direction.
+
+Do not introduce unintended world-space movement.
+
+## 14. Walking to Running
+
+Blend the outgoing walking pose into a compatible running phase.
+
+Gradually introduce:
+
+- Running torso lean.
+- Increased arm swing.
+- Running leg configuration.
+- Running flight pose where appropriate.
+
+Do not implement running by modifying Walking Engine V09.
+
+## 15. Running to Sprinting
+
+Blend into Sprinting Engine V01.
+
+Gradually introduce:
+
+- Forward torso lean.
+- Increased arm movement.
+- Sprinting leg configuration.
+
+Do not change the approved sprinting algorithm.
+
+## 16. Deceleration transitions
+
+Support:
+
+- Sprinting to Running.
+- Running to Walking.
+- Walking to Standing.
+
+Blend body posture and limb orientations gradually.
+
+Keep world-space travel controlled by the Central Motion Engine.
+
+Pose blending must not automatically change authored travel distance or world-space velocity.
+
+Document that smooth velocity changes require compatible authored travel easing or motion paths.
+
+## 17. Running to Jumping
+
+Preserve Jumping Engine V01's existing phases:
+
+- Preparation.
+- Takeoff.
+- Ascending.
+- Peak.
+- Descending.
+- Landing.
+- Recovery.
+
+Blend only into a compatible preparation interval.
+
+Do not skip takeoff or landing phases.
+
+Account for the jump action's authored duration when calculating the preparation interval.
+
+Clamp or reject a transition that would overlap the airborne phase.
+
+Do not blend away the jump trajectory.
+
+Do not introduce duplicate jump displacement or elevation.
+
+## 18. Landing to Walking
+
+Transition from a completed compatible landing or recovery pose into walking.
+
+Do not start the walking transition while the actor remains airborne.
+
+Validate the source jump phase.
+
+Preserve the existing jump landing and recovery algorithm.
+
+## 19. Ground and elevation handling
+
+Preserve the existing coordinate ownership:
+
+- Central Motion Engine controls world-space position.
+- Independent providers supply local character poses.
+- Motion Adapter handles skeleton adaptation.
+- Transition Engine blends compatible local pose channels.
+
+Preserve the existing ground reference and elevation representation.
+
+Do not independently apply jump lift, world-space movement or actor scaling.
+
+Recalculate compatible local ground alignment after pose reconstruction where required by the existing rig contract.
+
+Do not force airborne poses onto the ground.
+
+Do not introduce foot locking, collision physics or new trajectory algorithms.
+
+## 20. Provider compatibility
+
+Initially support transitions between compatible independent providers and the existing neutral standing pose.
+
+Support Stick and Rounded characters with compatible side views.
+
+Validate:
+
+- Actor identity.
+- Rig compatibility.
+- Joint topology.
+- Facing direction.
+- Provider compatibility.
+- Source and destination motion types.
+- Timeline adjacency.
+- Transition duration.
+- Jump phase restrictions.
+
+Do not blend incompatible left-facing and right-facing coordinate systems directly.
+
+Do not silently substitute legacy motions.
+
+For unsupported legacy or mixed-provider transitions, report an explicit compatibility error or clearly documented non-transition behavior.
+
+Do not implement a second provider resolver.
+
+## 21. Central Motion Engine integration
+
+Integrate the Transition Engine at the appropriate existing pose-evaluation boundary.
+
+Reuse Motion Registry and Motion Adapter.
+
+Do not duplicate provider creation or sampling logic.
+
+Ensure:
+
+- One authoritative world-space position.
+- One authoritative elevation representation.
+- One authoritative character pose.
+- No duplicate mirroring.
+- No duplicate scaling.
+- No duplicate playback speed adjustment.
+
+Preserve existing behavior when transitions are disabled.
+
+## 22. Deterministic evaluation
+
+The transition result must depend only on:
+
+- Compiled action configuration.
+- Source pose.
+- Target pose.
+- Selected gait phase.
+- Timeline time.
+- Transition duration.
+- Easing.
+
+Support:
+
+- Forward playback.
+- Pause and resume.
+- Restart.
+- Arbitrary seeking.
+- Repeated evaluation at identical timestamps.
+- Multiple independent actors.
+
+Validate repeat, reverse and ping-pong behavior against the actual timeline contract.
+
+Reject unsupported combinations rather than producing inconsistent poses.
+
+Do not depend on previously rendered frames or wall-clock time.
+
+## 23. Animation Studio integration
+
+Extend the existing motion inspector with a Transition section.
+
+Expose:
+
+- Enable transition.
+- Source motion information.
+- Destination motion information.
+- Transition preset.
+- Transition duration.
+- Easing.
+- Compatibility status.
+- Validation feedback.
+
+Use production transition metadata and validation.
+
+Do not duplicate transition algorithms in the Studio.
+
+Preserve existing undo, redo, timeline editing, preview and export features.
+
+Only display transition controls where applicable.
+
+## 24. Transition demonstration
+
+Create a new 40-second demonstration:
+
+```text
+stories/motion-transition-demo.json
+```
+
+Suggested timeline:
+
+| Time | Action |
+|---|---|
+| 0–3 seconds | Standing |
+| 3–8 seconds | Walking |
+| 8–13 seconds | Running |
+| 13–18 seconds | Sprinting |
+| 18–22 seconds | Running |
+| 22–26 seconds | Walking |
+| 26–29 seconds | Standing |
+| 29–33 seconds | Running |
+| 33–36 seconds | Forward jumping |
+| 36–40 seconds | Walking after landing |
+
+Enable appropriate transitions between compatible adjacent actions.
+
+Adapt the timing to actual provider and timeline constraints.
+
+Use a stationary ground reference.
+
+Display the current motion and transition status.
+
+Include an additional comparison between enabled and disabled transitions if practical.
+
+Generate:
+
+```text
+exports/motion-transition-demo.html
+```
+
+Do not modify existing demonstration files.
+
+## 25. Root showcase integration
+
+Expose the new transition demonstration and enhanced Studio controls through the existing root showcase.
+
+Use:
+
+```bash
+npm run showcase
+```
+
+Reuse the existing showcase generator and independent motion bundler.
+
+Do not regenerate previously completed story exports.
+
+## 26. Offline functionality
+
+The Transition Engine must work entirely offline.
+
+Do not introduce:
+
+- AI API calls.
+- Runtime LLM usage.
+- CDN dependencies.
+- External runtime services.
+- New framework dependencies.
+- Internet requirements.
+
+Use existing JavaScript modules and standalone HTML bundling.
+
+## 27. Performance
+
+Keep transition evaluation lightweight.
+
+Avoid:
+
+- Creating provider instances every frame.
+- Recompiling the timeline every frame.
+- Repeated registry lookups where compilation can resolve them.
+- Unnecessary deep cloning.
+- Additional animation loops.
+- Unbounded pose caches.
+
+Prefer deterministic calculations with constant per-transition work for the existing fixed-size character rig.
+
+Measure performance using the existing test or profiling infrastructure.
+
+Do not invent performance results.
+
+## 28. Unit testing
+
+Test:
+
+- Transition progress calculation.
+- Linear interpolation.
+- Smoothstep interpolation.
+- Exact source endpoint.
+- Exact target endpoint.
+- Zero-duration transition.
+- Invalid durations.
+- Joint angle wrapping.
+- Segment length preservation.
+- Deterministic phase selection.
+- Compatible pose reconstruction.
+- Unsupported transition validation.
+
+## 29. Integration testing
+
+Test all eight supported transition types.
+
+Verify:
+
+- Continuous local pose at transition boundaries.
+- Target provider phase continuity.
+- Character proportion preservation.
+- No unintended world-space position changes.
+- No duplicate jump elevation.
+- No duplicate jump displacement.
+- Jump preparation preservation.
+- Landing and recovery preservation.
+- Multiple actors.
+- Deterministic timeline seeking.
+- Studio configuration and preview.
+- JSON import and export.
+- Standalone HTML playback.
+
+Use numerical tolerances appropriate to the existing rig representation.
+
+Distinguish pose continuity from world-space velocity continuity.
+
+## 30. Regression testing
+
+Run the existing test suites, including:
+
+```bash
+npm test
+node --test tests/*.test.mjs
+```
+
+Verify actual test locations and available scripts first.
+
+Run independent motion parity tests.
+
+Confirm that:
+
+- Walking V09 is unchanged.
+- Running V01 is unchanged.
+- Sprinting V01 is unchanged.
+- Jumping V01 is unchanged.
+- Provider selection behavior is unchanged.
+- Non-transition configurations preserve baseline behavior.
+- Legacy motion support remains available.
+- Existing Studio features remain functional.
+
+Do not weaken existing test assertions.
+
+## 31. Documentation
+
+Update relevant sections of:
+
+- README.md
+- ENGINE-CONTEXT.md
+- AGENTS.md, only if necessary.
+
+Document:
+
+- Transition architecture.
+- Supported transition types.
+- Default durations.
+- Configuration schema.
+- Pose blending strategy.
+- Phase alignment.
+- Timeline semantics.
+- Compatibility rules.
+- Studio controls.
+- Known limitations.
+
+Keep documentation concise.
+
+Do not duplicate implementation details unnecessarily.
+
+## 32. Strict restrictions
+
+Do not:
+
+- Rewrite the Central Motion Engine.
+- Rewrite Animation Studio.
+- Modify approved motion keyframes.
+- Modify native cycle durations.
+- Change independent motion algorithms.
+- Modify previously completed stories.
+- Regenerate previously completed exports.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Introduce AI runtime dependencies.
+- Perform unrelated refactoring.
+- Automatically commit changes.
+
+## 33. Acceptance criteria
+
+Phase 8 is complete when:
+
+- All eight supported transitions are implemented.
+- Compatible poses blend without abrupt boundary changes.
+- Character limb lengths remain consistent.
+- Target motion phase continues after blending.
+- Jump takeoff and landing phases remain intact.
+- Timeline evaluation is deterministic.
+- Studio transition controls work.
+- Multiple actors can transition independently.
+- Existing non-transition behavior is preserved.
+- Standalone HTML works offline.
+- Existing and new tests pass.
+- Previously completed stories and exports remain untouched.
+
+## 34. Completion report
+
+Provide:
+
+- Created files.
+- Modified files.
+- Actual transition architecture.
+- Actual configuration schema.
+- Supported transition presets.
+- Pose blending algorithm.
+- Phase alignment strategy.
+- Timeline integration details.
+- Studio controls.
+- Test results.
+- Performance measurements, if available.
+- Demonstration story and export locations.
+- Offline verification.
+- Known limitations.
+- Git diff summary.
+
+Confirm that existing story JSON files and completed HTML exports were not modified.
+
+Stop after Phase 8.
+
+Wait for approval before implementing Phase 9 — Final Regression Testing.

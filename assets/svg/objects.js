@@ -178,3 +178,78 @@ export function paintingStudioProp({kind, color, trim, weathering}, {rect, path,
         '#a49490', '#756d76', 2) + line('M 31 19 Q 26 62 30 88 M 54 18 L 54 87 M 79 17 Q 91 55 86 87', '#bcafa4', 2);
   }
 }
+
+export function farmWaterSource({kind, color, trim}, {path, line, ellipse, rect}) {
+  if (kind === 'bucket') {
+    return path('M 32 57 Q 32 26 60 26 Q 88 26 88 57', 'none', trim, 5) +
+      path('M 27 58 L 36 101 Q 60 108 84 101 L 93 58 Z', color, trim, 3) +
+      ellipse(60, 58, 33, 9, trim) + ellipse(60, 59, 27, 5, '#96D6E4') +
+      line('M 35 80 Q 60 87 85 80 M 39 94 Q 60 100 81 94', trim, 2);
+  }
+  return ellipse(60, 107, 52, 8, '#51484240') +
+    path('M 14 72 V 100 Q 60 120 106 100 V 72 Z', color, trim, 2) +
+    line('M 15 87 Q 60 106 105 87 M 34 79 V 93 M 75 85 V 100 M 51 99 V 108', trim, 2) +
+    ellipse(60, 72, 46, 16, color, trim, 2) + ellipse(60, 72, 36, 10, '#2C5362') +
+    ellipse(61, 76, 24, 4, '#76BBC9') +
+    rect(17, 29, 6, 48, 2, trim) + rect(97, 29, 6, 48, 2, trim) +
+    path('M 7 36 L 18 28 L 59 6 L 111 31 L 114 38 Z', '#915239', '#644334', 2) +
+    line('M 23 28 L 61 12 L 98 30 M 60 36 V 67', '#C79B72', 2);
+}
+
+export function gardenObject({kind, color, trim}, {ellipse, line, path, rect}) {
+  const stem = '#396744';
+  const leaf = (outline) => path(outline, color, stem, 2);
+  const bloom = (x, y) => ellipse(x, y - 9, 7, 10, '#fff1b5') +
+    ellipse(x - 9, y - 1, 9, 6, '#fee298') + ellipse(x + 9, y - 1, 9, 6, '#ffd074') +
+    ellipse(x, y + 7, 7, 8, '#ffdc89') + ellipse(x, y, 5, 5, '#ac7025');
+
+  switch (kind) {
+    case 'pot':
+      return path('M 19 37 L 28 89 Q 60 101 92 89 L 101 37 Z', color, '#894c3d', 2) +
+        path('M 80 43 L 98 38 L 90 87 Q 79 94 67 94 Z', '#723d36', 'none') +
+        ellipse(60, 34, 44, 12, trim, '#894c3d', 2) +
+        ellipse(60, 33, 36, 8, '#4c342a') +
+        path('M 37 33 Q 45 29 53 33 M 68 31 L 77 33 M 46 36 H 52', 'none', '#9f7151', 1.5);
+    case 'seed':
+      return ellipse(60, 60, 32, 23, color, '#5e3624', 5) +
+        path('M 41 68 Q 57 54 76 52', 'none', '#fada9e', 5);
+    case 'can':
+      return path('M 42 51 C 28 29 42 18 63 24 Q 76 28 78 46', 'none', trim, 8) +
+        path('M 51 60 L 25 58 L 9 43 L 4 51 L 22 76 L 50 82', color, trim, 3) +
+        rect(4, 42, 12, 12, 3, '#c4d1a3', trim, 2) +
+        path('M 40 46 H 90 L 96 88 Q 95 99 84 99 H 44 Q 34 97 35 87 Z', color, trim, 3) +
+        ellipse(64, 47, 23, 5, '#c9d9a8', trim, 2) +
+        path('M 49 60 L 45 82', 'none', '#edf1d2', 4);
+    case 'stream':
+      return path('M 60 7 C 64 29 51 44 55 63 M 67 14 Q 71 36 65 56', 'none', color, 5) +
+        ellipse(53, 77, 4, 6, color) + ellipse(63, 86, 3, 5, color) +
+        ellipse(58, 99, 3, 5, color) + ellipse(72, 71, 3, 5, color);
+    case 'sprout':
+      return line('M 60 106 Q 57 91 64 74', stem, 3) +
+        leaf('M 62 89 Q 43 91 41 76 Q 57 74 62 89 Z') +
+        leaf('M 62 83 Q 63 67 81 67 Q 79 82 62 83 Z');
+    case 'young':
+    case 'bloom':
+      return line('M 60 106 Q 57 73 65 38 M 61 68 L 44 55 M 60 82 Q 77 75 84 62', stem, 4) +
+        leaf('M 57 70 Q 30 70 31 49 Q 48 47 57 70 Z') +
+        leaf('M 64 79 Q 73 59 94 58 Q 92 78 64 79 Z') +
+        leaf('M 63 51 Q 49 45 51 32 Q 66 33 63 51 Z') +
+        (kind === 'bloom' ? bloom(67, 29) + bloom(88, 53) :
+          leaf('M 65 45 Q 63 27 77 22 Q 84 37 65 45 Z'));
+    case 'broken':
+      return line('M 60 106 Q 58 96 64 83 L 59 78 L 66 74', stem, 4) +
+        leaf('M 61 92 Q 48 91 42 80 Q 57 77 61 92 Z');
+    case 'stem-tip':
+      return line('M 60 106 Q 54 85 63 63 L 73 41', stem, 4) +
+        leaf('M 63 71 Q 37 72 37 54 Q 55 51 63 71 Z') +
+        leaf('M 67 62 Q 68 44 88 43 Q 85 61 67 62 Z');
+    case 'wilt':
+      return line('M 60 106 Q 52 80 64 73 Q 75 66 83 82', '#76553c', 4) +
+        leaf('M 62 90 Q 40 79 41 102 Q 52 107 62 90 Z') +
+        leaf('M 80 75 Q 98 75 95 98 Q 84 96 80 75 Z');
+    case 'sun':
+      return ellipse(60, 60, 52, 52, '#ffe5a1', 'none') + ellipse(60, 60, 39, 39, color, '#e7a94d', 2);
+    default:
+      return '';
+  }
+}

@@ -1,1 +1,1 @@
-{"name":"road-safety-engine","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node test.mjs","showcase":"node scripts/generate-project-showcase.mjs"}}
+{"name":"road-safety-engine","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node test.mjs","showcase":"node scripts/generate-project-showcase.mjs","analytics":"node scripts/token-analytics.mjs"}}

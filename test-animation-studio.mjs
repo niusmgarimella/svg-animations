@@ -9,7 +9,7 @@ import {sampleCharacterPose} from './engine/characters/character-poses.js';
 import {createSceneEngine} from './engine/core/scene-engine.js';
 import {generate} from './generate.mjs';
 import {createStudioHistory, studioAddScene, studioDuplicateAction, studioFitDuration, studioParseStory,
-  studioPlace, studioRemoveActions, studioRemoveScene} from './scripts/showcase/studio-model.js';
+  studioCharacterMotion, studioPlace, studioRemoveActions, studioRemoveScene, studioSetJumpMode, studioSetMotionProvider} from './scripts/showcase/studio-model.js';
 
 const readStory = name => JSON.parse(fs.readFileSync('stories/' + name + '.json', 'utf8'));
 
@@ -106,6 +106,122 @@ export async function testAnimationStudio(work) {
   const html = fs.readFileSync(generate(input, output), 'utf8');
   assert.match(html, /Animation Studio Practice/);
   assert.match(html, /waving-both/);
+  assert.doesNotMatch(html, /<(?:script|link)\b[^>]+(?:src|href)=/i);
+  assert.doesNotThrow(() => new vm.Script(html.match(/<script>([\s\S]*)<\/script>/)[1]));
+  await testStudioMotion(work, registry);
+}
+
+async function testStudioMotion(work, registry) {
+  const compile = story => compileAnimationStory(story, {registry});
+  const demo = readStory('studio-motion-integration-demo');
+  const actor = demo.actors.find(({id}) => id === 'walker');
+  const left = demo.actors.find(({id}) => id === 'runner');
+  for (const type of ['walk', 'run', 'sprint']) {
+    assert.deepEqual(studioCharacterMotion(type, actor), {
+      type, duration: 2, params: {to: [actor.x + 160, actor.y]}
+    });
+    assert.deepEqual(studioCharacterMotion(type, left).params.to, [left.x - 160, left.y]);
+  }
+  assert.deepEqual(studioCharacterMotion('jump', actor), {type: 'jump', duration: 2.2, params: {}});
+  assert.deepEqual(studioCharacterMotion('backward', left), {
+    type: 'walk', duration: 2, params: {to: [left.x + 130, left.y], autoFace: false,
+      initial: {view: 'left'}, rig: {provider: 'legacy', variant: 'walking-backward'}}
+  });
+
+  const plan = compile(demo);
+  const getProviders = compiled => Object.fromEntries(compiled.timeline.getMotionProviders().map(record => [record.actor, record]));
+  const providers = getProviders(plan);
+  for (const [id, version, timing] of [
+    ['walker', 'V09', 1.4], ['runner', 'V01', .88], ['sprinter', 'V01', .64],
+    ['forward-jumper', 'V01', 2.2], ['vertical-jumper', 'V01', 2.2]
+  ]) {
+    assert.equal(providers[id].requestedProvider, 'auto');
+    assert.equal(providers[id].resolvedProvider, 'independent');
+    assert.equal(providers[id].engineVersion, version);
+    assert.equal(providers[id].nativeDuration, timing);
+  }
+  assert.equal(providers['legacy-walker'].requestedProvider, 'legacy');
+  assert.equal(providers['front-walker'].compatibility, 'fallback');
+  assert.match(providers['front-walker'].fallbackReason, /left or right/);
+  assert.equal(plan.evaluate(2).rigs.get('runner').view, 'left');
+  assert.equal(plan.evaluate(2).rigs.get('sprinter').view, 'right');
+  const peakTime = 6.55 + 4.35 * .95 / 2.2;
+  const peak = plan.evaluate(peakTime).actors.get('forward-jumper');
+  assert.ok(Math.abs(peak.x - (225 + 260 / 2)) < 1e-9);
+  assert.ok(peak.elevation > 0);
+  assert.equal(peak.visual.y, 0, 'lift is already represented in the local pose');
+  assert.equal(plan.evaluate(peakTime).actors.get('vertical-jumper').x, undefined);
+  assert.equal(plan.evaluate(11.5).actors.get('forward-jumper').x, 225 + 260);
+
+  const select = (story, id) => story.timeline.actions.find(action => action.id === id + '-motion');
+  const history = createStudioHistory(demo);
+  history.change(story => {
+    const run = select(story, 'runner');
+    studioSetMotionProvider(run, 'independent', true);
+    run.params.rig.speed = 1.5;
+  });
+  assert.equal(getProviders(compile(history.story)).runner.requestedProvider, 'independent');
+  assert.deepEqual(compile(history.story).evaluate(2.5).actors.get('walker'), plan.evaluate(2.5).actors.get('walker'));
+  assert.notDeepEqual(compile(history.story).evaluate(2.5).rigs.get('runner'), plan.evaluate(2.5).rigs.get('runner'));
+  history.undo();
+  assert.deepEqual(history.story, demo);
+  history.redo();
+  const authored = studioParseStory(JSON.stringify(history.story), compile);
+  assert.deepEqual(authored, history.story);
+
+  const prior = readStory('animation-studio-demo');
+  assert.deepEqual(studioParseStory(JSON.stringify(prior), compile), prior);
+  const legacy = {type: 'jump', params: {from: [20, 300], to: [250, 300], rate: 1, landing: {duration: .2},
+    landingPose: 'crouching', projection: 'top', rig: {variant: 'jump-forward', speed: 1}}};
+  studioSetMotionProvider(legacy, 'independent', true);
+  assert.deepEqual(legacy.params, {from: [20, 300], to: [250, 300], rig: {provider: 'independent'}});
+  legacy.params.keyframes = [{at: .4, state: {x: 180, y: 300, opacity: .8}}];
+  legacy.params.final = {x: 250, y: 300, scale: 1.1};
+  legacy.params.rig.distance = 120;
+  studioSetJumpMode(legacy, 'vertical');
+  assert.deepEqual(legacy.params, {from: [20, 300], keyframes: [{at: .4, state: {opacity: .8}}],
+    final: {scale: 1.1}, rig: {provider: 'independent', distance: 120, mode: 'vertical'}});
+  studioSetMotionProvider(legacy, 'legacy', true);
+  assert.deepEqual(legacy.params.rig, {provider: 'legacy'});
+
+  for (const [id, rig, message] of [
+    ['sprinter', {provider: 'legacy'}, /sprint has no legacy provider/],
+    ['sprinter', {speed: 0}, /rig.speed/],
+    ['sprinter', {provider: 'automatic'}, /expected auto/],
+    ['forward-jumper', {height: -1}, /rig.height/],
+    ['forward-jumper', {distance: -1}, /rig.distance/],
+    ['front-walker', {provider: 'independent'}, /left or right/]
+  ]) {
+    const invalid = structuredClone(demo);
+    select(invalid, id).params.rig = rig;
+    assert.throws(() => studioParseStory(JSON.stringify(invalid), compile), message);
+  }
+
+  let nextFrame = 0;
+  const pending = new Set();
+  const engine = createAnimationEngine(demo, {registry, drawAsset() {},
+    requestFrame() { const id = ++nextFrame; pending.add(id); return id; },
+    cancelFrame(id) { pending.delete(id); }});
+  await engine.initialize();
+  engine.seek(peakTime);
+  assert.deepEqual(engine.evaluate(), plan.evaluate(peakTime));
+  engine.play();
+  engine.play();
+  assert.equal(pending.size, 1);
+  engine.pause();
+  assert.equal(pending.size, 0);
+  engine.replay();
+  assert.equal(engine.getCurrentTime(), 0);
+  assert.equal(pending.size, 1);
+  await engine.loadStory(authored);
+  assert.equal(pending.size, 0);
+  engine.seek(peakTime);
+  assert.deepEqual(engine.evaluate(), compile(authored).evaluate(peakTime));
+  engine.destroy();
+
+  const input = path.join(work, 'studio-motion-authored.json');
+  fs.writeFileSync(input, JSON.stringify(authored));
+  const html = fs.readFileSync(generate(input, path.join(work, 'studio-motion-authored.html')), 'utf8');
   assert.doesNotMatch(html, /<(?:script|link)\b[^>]+(?:src|href)=/i);
   assert.doesNotThrow(() => new vm.Script(html.match(/<script>([\s\S]*)<\/script>/)[1]));
 }

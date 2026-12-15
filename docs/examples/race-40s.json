@@ -1,0 +1,35 @@
+{
+  "template": "scene-engine",
+  "title": "Three lanes, three paces",
+  "resolution": {"width": 1920, "height": 1080},
+  "actors": [
+    {"id": "walker", "x": 160, "y": 405, "view": "right", "rig": {}},
+    {"id": "runner", "x": 160, "y": 620, "view": "right", "rig": {"renderer": "stick"}},
+    {"id": "sprinter", "x": 160, "y": 835, "view": "right", "rig": {"appearancePreset": "runner"}}
+  ],
+  "scenes": [{
+    "id": "track",
+    "start": 0,
+    "end": 40,
+    "background": {"type": "solid", "color": "#b8916c"},
+    "layers": [{"zIndex": 0, "elements": [
+      {"actor": "walker", "x": 0, "y": 0},
+      {"actor": "runner", "x": 0, "y": 0},
+      {"actor": "sprinter", "x": 0, "y": 0}
+    ]}]
+  }],
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {"id": "walk", "type": "walk", "actor": "walker", "start": 0, "duration": 39,
+        "params": {"to": [1710, 405]}},
+      {"id": "run", "type": "run", "actor": "runner", "start": 0, "duration": 29,
+        "params": {"to": [1710, 620]}},
+      {"id": "sprint", "type": "sprint", "actor": "sprinter", "start": 0, "duration": 20,
+        "params": {"to": [1710, 835]}},
+      {"id": "walker-finish", "type": "stand", "actor": "walker", "dependsOn": ["walk"], "duration": 1},
+      {"id": "runner-finish", "type": "stand", "actor": "runner", "dependsOn": ["run"], "duration": 11},
+      {"id": "sprinter-finish", "type": "stand", "actor": "sprinter", "dependsOn": ["sprint"], "duration": 20}
+    ]
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "template": "scene-engine",
+  "title": "Less Price, Less Quality, More Peace",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "assets": {
+    "shop": {
+      "id": "office-building"
+    },
+    "premium": {
+      "id": "suv"
+    },
+    "basic": {
+      "id": "car-blue"
+    },
+    "desk": {
+      "id": "office-desk"
+    },
+    "chair": {
+      "id": "office-chair"
+    },
+    "tree": {
+      "id": "tree-large"
+    },
+    "seat": {
+      "id": "bench"
+    },
+    "sun": {
+      "id": "garden-sun"
+    }
+  },
+  "actors": [
+    {
+      "id": "red",
+      "x": 250,
+      "y": 1350,
+      "scale": 3,
+      "view": "right",
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man"
+      },
+      "appearance": {
+        "bodyColor": "#C94040"
+      }
+    },
+    {
+      "id": "green",
+      "x": 620,
+      "y": 1350,
+      "scale": 3,
+      "view": "right",
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man"
+      },
+      "appearance": {
+        "bodyColor": "#27834B"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "showroom",
+      "start": 0,
+      "end": 5,
+      "background": {
+        "type": "solid",
+        "color": "#E7EFF3"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "shop",
+              "x": 780,
+              "y": 850,
+              "scale": 3
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            },
+            {
+              "actor": "green",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "premium-choice",
+      "start": 5,
+      "end": 10,
+      "background": {
+        "type": "solid",
+        "color": "#F4E8DF"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "premium",
+              "x": 540,
+              "y": 950,
+              "scale": 2.8
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-choice",
+      "start": 10,
+      "end": 15,
+      "background": {
+        "type": "solid",
+        "color": "#E5F1E4"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "basic",
+              "x": 540,
+              "y": 950,
+              "scale": 2.8
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "green",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-destination",
+      "start": 15,
+      "end": 20,
+      "background": {
+        "type": "solid",
+        "color": "#E8EEF2"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "premium",
+              "x": 300,
+              "y": 1050,
+              "scale": 2
+            },
+            {
+              "asset": "basic",
+              "x": 780,
+              "y": 1050,
+              "scale": 2
+            },
+            {
+              "asset": "shop",
+              "x": 540,
+              "y": 580,
+              "scale": 2
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": []
+        }
+      ]
+    },
+    {
+      "id": "financial-pressure",
+      "start": 20,
+      "end": 27,
+      "background": {
+        "type": "solid",
+        "color": "#E9DADB"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 390,
+              "y": 1360,
+              "scale": 2
+            },
+            {
+              "asset": "desk",
+              "x": 650,
+              "y": 1400,
+              "scale": 2.5
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peaceful-park",
+      "start": 27,
+      "end": 34,
+      "background": {
+        "type": "solid",
+        "color": "#E4EDCF"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "sun",
+              "x": 840,
+              "y": 500,
+              "scale": 2
+            },
+            {
+              "asset": "tree",
+              "x": 220,
+              "y": 1000,
+              "scale": 3
+            },
+            {
+              "asset": "seat",
+              "x": 760,
+              "y": 1380,
+              "scale": 2.4
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "green",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "start": 34,
+      "end": 40,
+      "background": {
+        "type": "solid",
+        "color": "#E1EBD9"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "tree",
+              "x": 170,
+              "y": 1150,
+              "scale": 2.5
+            },
+            {
+              "asset": "seat",
+              "x": 760,
+              "y": 1380,
+              "scale": 2.4
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            },
+            {
+              "actor": "green",
+              "x": 0,
+              "y": 0,
+              "scale": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "narration": [
+    [
+      0.2,
+      4.8,
+      "Two friends wanted to buy a car."
+    ],
+    [
+      5.2,
+      9.8,
+      "One wanted premium quality and luxury."
+    ],
+    [
+      10.2,
+      14.8,
+      "The other was satisfied with something simple."
+    ],
+    [
+      15.2,
+      19.8,
+      "Both cars served the same purpose and reached the same destination."
+    ],
+    [
+      20.2,
+      26.8,
+      "But expensive monthly payments brought financial pressure and late nights."
+    ],
+    [
+      27.2,
+      33.8,
+      "A simpler choice gave the other more financial freedom and peace of mind."
+    ],
+    [
+      34.2,
+      39.8,
+      "Sometimes, having less allows you to live more."
+    ]
+  ],
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male",
+    "rate": 0.95
+  },
+  "playback": {
+    "frameRate": 30
+  },
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {
+        "id": "red-walk",
+        "type": "walk",
+        "actor": "red",
+        "start": 0,
+        "duration": 4,
+        "params": {
+          "to": [
+            390,
+            1350
+          ],
+          "rig": {
+            "speed": 0.8
+          }
+        }
+      },
+      {
+        "id": "green-walk",
+        "type": "walk",
+        "actor": "green",
+        "start": 0,
+        "duration": 4,
+        "params": {
+          "to": [
+            760,
+            1350
+          ],
+          "rig": {
+            "speed": 0.8
+          }
+        }
+      },
+      {
+        "id": "intro",
+        "type": "text",
+        "start": 0,
+        "duration": 5,
+        "params": {
+          "text": "Two friends. Two choices.",
+          "x": 540,
+          "y": 320,
+          "size": 54,
+          "color": "#25352E"
+        }
+      },
+      {
+        "id": "premium-label",
+        "type": "text",
+        "start": 5,
+        "duration": 5,
+        "params": {
+          "text": "Premium car",
+          "x": 540,
+          "y": 320,
+          "size": 54,
+          "color": "#25352E"
+        }
+      },
+      {
+        "id": "premium-price",
+        "type": "text",
+        "start": 5,
+        "duration": 5,
+        "params": {
+          "text": "₹25,00,000",
+          "x": 540,
+          "y": 440,
+          "size": 54,
+          "color": "#A32F35"
+        }
+      },
+      {
+        "id": "basic-label",
+        "type": "text",
+        "start": 10,
+        "duration": 5,
+        "params": {
+          "text": "Basic car",
+          "x": 540,
+          "y": 320,
+          "size": 54,
+          "color": "#25352E"
+        }
+      },
+      {
+        "id": "basic-price",
+        "type": "text",
+        "start": 10,
+        "duration": 5,
+        "params": {
+          "text": "₹5,00,000",
+          "x": 540,
+          "y": 440,
+          "size": 54,
+          "color": "#26733F"
+        }
+      },
+      {
+        "id": "destination",
+        "type": "text",
+        "start": 15,
+        "duration": 5,
+        "params": {
+          "text": "Same destination",
+          "x": 540,
+          "y": 320,
+          "size": 54,
+          "color": "#25352E"
+        }
+      },
+      {
+        "id": "pressure",
+        "type": "text",
+        "start": 20,
+        "duration": 7,
+        "params": {
+          "text": "High EMI. More pressure.",
+          "x": 540,
+          "y": 320,
+          "size": 54,
+          "color": "#9B3038"
+        }
+      },
+      {
+        "id": "red-sit",
+        "type": "sit",
+        "actor": "red",
+        "start": 20,
+        "duration": 1,
+        "params": {}
+      },
+      {
+        "id": "green-park-walk",
+        "type": "walk",
+        "actor": "green",
+        "start": 27,
+        "duration": 3,
+        "params": {
+          "to": [
+            760,
+            1350
+          ],
+          "rig": {
+            "speed": 0.65
+          }
+        }
+      },
+      {
+        "id": "green-sit",
+        "type": "sit",
+        "actor": "green",
+        "start": 30,
+        "duration": 1,
+        "params": {}
+      },
+      {
+        "id": "peace",
+        "type": "text",
+        "start": 27,
+        "duration": 7,
+        "params": {
+          "text": "Less pressure. More freedom.",
+          "x": 540,
+          "y": 320,
+          "size": 48,
+          "color": "#27633D"
+        }
+      },
+      {
+        "id": "final-0",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "text": "Less Price.",
+          "x": 540,
+          "y": 350,
+          "size": 76,
+          "color": "#24583A"
+        }
+      },
+      {
+        "id": "final-1",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "text": "Less Luxury.",
+          "x": 540,
+          "y": 460,
+          "size": 76,
+          "color": "#24583A"
+        }
+      },
+      {
+        "id": "final-2",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "text": "More Peace.",
+          "x": 540,
+          "y": 570,
+          "size": 76,
+          "color": "#24583A"
+        }
+      },
+      {
+        "id": "moral",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "text": "Choose what you can afford.",
+          "x": 540,
+          "y": 790,
+          "size": 48,
+          "color": "#25352E"
+        }
+      }
+    ]
+  }
+}

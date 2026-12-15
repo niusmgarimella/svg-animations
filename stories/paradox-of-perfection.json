@@ -1,0 +1,2988 @@
+{
+  "template": "scene-engine",
+  "title": "Paradox of Perfection",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.92
+  },
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male",
+    "name": "Rishi",
+    "rate": 1.03
+  },
+  "narration": [
+    [
+      0.45,
+      2.9,
+      "Two friends started with the same goal."
+    ],
+    [
+      3,
+      4.53,
+      "One wanted perfection."
+    ],
+    [
+      4.62,
+      6.62,
+      "The other wanted progress."
+    ],
+    [
+      7.34,
+      9.99,
+      "The first kept searching for the perfect soil,"
+    ],
+    [
+      10.08,
+      11.45,
+      "the perfect pot"
+    ],
+    [
+      11.55,
+      13.55,
+      "and the perfect time."
+    ],
+    [
+      15.24,
+      17.97,
+      "The second simply planted his seed,"
+    ],
+    [
+      18.06,
+      20.39,
+      "learned from his mistakes"
+    ],
+    [
+      20.5,
+      22.97,
+      "and improved every day."
+    ],
+    [
+      24.26,
+      25.44,
+      "Days passed."
+    ],
+    [
+      25.58,
+      28.04,
+      "One was still preparing to begin."
+    ],
+    [
+      28.18,
+      31.45,
+      "The other was already enjoying the results."
+    ],
+    [
+      33.2,
+      36.4,
+      "Perfection can become the enemy of progress."
+    ],
+    [
+      36.53,
+      37.87,
+      "Start imperfectly."
+    ],
+    [
+      37.99,
+      39.97,
+      "Improve along the way."
+    ]
+  ],
+  "assets": {
+    "clay-wall": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 440,
+        "panelHeight": 961,
+        "color": "#F2DBCC",
+        "trim": "#D4AF9A"
+      }
+    },
+    "teal-wall": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 440,
+        "panelHeight": 961,
+        "color": "#DDE9DC",
+        "trim": "#A6BAA5"
+      }
+    },
+    "window-blue": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 320,
+        "panelHeight": 270,
+        "color": "#C4DDE3",
+        "trim": "#A8BFC1"
+      }
+    },
+    "window-gold": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 320,
+        "panelHeight": 270,
+        "color": "#F3DCAC",
+        "trim": "#DFC28D"
+      }
+    },
+    "end-panel": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 836,
+        "panelHeight": 800,
+        "color": "#203F3A",
+        "trim": "#42635A"
+      }
+    },
+    "end-rule": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 310,
+        "panelHeight": 75,
+        "color": "#F6CA75",
+        "trim": "#F6CA75"
+      }
+    },
+    "desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#C49774",
+        "trim": "#795B4B"
+      }
+    },
+    "pot": {
+      "id": "garden-pot",
+      "config": {
+        "color": "#C07C5B",
+        "trim": "#E1A480"
+      }
+    },
+    "seed": {
+      "id": "garden-seed",
+      "config": {
+        "color": "#E9AC65"
+      }
+    },
+    "can": {
+      "id": "garden-watering-can",
+      "config": {
+        "color": "#729A85",
+        "trim": "#3B655E"
+      }
+    },
+    "stream": {
+      "id": "garden-water-stream",
+      "config": {
+        "color": "#75BDD2"
+      }
+    },
+    "spill": {
+      "id": "water-puddle",
+      "config": {
+        "color": "#93C7D1"
+      }
+    },
+    "sprout": {
+      "id": "garden-sprout",
+      "config": {
+        "color": "#83AA58"
+      }
+    },
+    "young": {
+      "id": "garden-young-plant",
+      "config": {
+        "color": "#72A158"
+      }
+    },
+    "bloom": {
+      "id": "garden-bloom",
+      "config": {
+        "color": "#70A360"
+      }
+    },
+    "sun": "garden-sun",
+    "cloud": {
+      "id": "bush",
+      "config": {
+        "color": "#FFF1D9",
+        "trim": "#FFF1D9",
+        "size": 1
+      }
+    },
+    "calendar": {
+      "id": "wall-calendar",
+      "config": {
+        "color": "#C88D68",
+        "trim": "#73544C"
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "perfectionist",
+      "x": 185,
+      "y": 1248,
+      "view": "right",
+      "scale": 3.12,
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#9B4935",
+        "headColor": "#E8B897",
+        "hairStyle": "sweep",
+        "hair": "#352E2D",
+        "face": "neutral",
+        "lineWidth": 4.2,
+        "showJoints": true,
+        "jointColor": "#9B4935"
+      }
+    },
+    {
+      "id": "gardener",
+      "x": 895,
+      "y": 1248,
+      "view": "left",
+      "scale": 3.12,
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#1E665C",
+        "headColor": "#EFCBA4",
+        "hairStyle": "short",
+        "hair": "#352E2D",
+        "face": "neutral",
+        "lineWidth": 4.2,
+        "showJoints": true,
+        "jointColor": "#1E665C"
+      }
+    },
+    {
+      "id": "left-pot",
+      "asset": "garden-pot",
+      "x": 384,
+      "y": 1058,
+      "scale": 1.42,
+      "appearance": {
+        "color": "#C07C5B",
+        "trim": "#E1A480"
+      }
+    },
+    {
+      "id": "right-pot",
+      "asset": "garden-pot",
+      "x": 696,
+      "y": 1058,
+      "scale": 1.42,
+      "appearance": {
+        "color": "#C07C5B",
+        "trim": "#E1A480"
+      }
+    },
+    {
+      "id": "left-seed",
+      "asset": "garden-seed",
+      "x": 382,
+      "y": 1042,
+      "scale": 1.02,
+      "appearance": {
+        "color": "#E9AC65"
+      }
+    },
+    {
+      "id": "right-seed",
+      "asset": "garden-seed",
+      "x": 696,
+      "y": 1042,
+      "scale": 1.02,
+      "appearance": {
+        "color": "#E9AC65"
+      }
+    },
+    {
+      "id": "watering-can",
+      "asset": "garden-watering-can",
+      "x": 746,
+      "y": 1062,
+      "scale": 1.1,
+      "appearance": {
+        "color": "#729A85",
+        "trim": "#3B655E"
+      }
+    },
+    {
+      "id": "water-first",
+      "asset": "garden-water-stream",
+      "x": 632.55,
+      "y": 994.44,
+      "scale": 1.28,
+      "appearance": {
+        "color": "#75BDD2"
+      },
+      "visible": false
+    },
+    {
+      "id": "water-second",
+      "asset": "garden-water-stream",
+      "x": 688.85,
+      "y": 1003.79,
+      "scale": 0.57,
+      "appearance": {
+        "color": "#75BDD2"
+      },
+      "visible": false
+    },
+    {
+      "id": "spill",
+      "asset": "water-puddle",
+      "x": 609,
+      "y": 1123,
+      "scale": 0.73,
+      "appearance": {
+        "color": "#93C7D1"
+      },
+      "opacity": 0
+    },
+    {
+      "id": "shoot",
+      "asset": "garden-sprout",
+      "x": 696,
+      "y": 1053,
+      "scale": 1,
+      "appearance": {
+        "color": "#83AA58"
+      },
+      "opacity": 0
+    },
+    {
+      "id": "young-plant",
+      "asset": "garden-young-plant",
+      "x": 696,
+      "y": 1053,
+      "scale": 1.23,
+      "appearance": {
+        "color": "#72A158"
+      },
+      "opacity": 0
+    },
+    {
+      "id": "flowering-plant",
+      "asset": "garden-bloom",
+      "x": 696,
+      "y": 1053,
+      "scale": 1.35,
+      "appearance": {
+        "color": "#70A360"
+      },
+      "opacity": 0
+    },
+    {
+      "id": "sun",
+      "asset": "garden-sun",
+      "x": 339,
+      "y": 630,
+      "scale": 0.8
+    },
+    {
+      "id": "warm-window",
+      "asset": "display-panel",
+      "x": 792,
+      "y": 659,
+      "scale": 1,
+      "appearance": {
+        "panelWidth": 320,
+        "panelHeight": 270,
+        "color": "#F3DCAC",
+        "trim": "#DFC28D"
+      },
+      "opacity": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "same-start",
+      "start": 0,
+      "end": 7,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ECE2CD"
+          ],
+          [
+            0.48,
+            "#F7EED9"
+          ],
+          [
+            0.67,
+            "#E6D7BC"
+          ],
+          [
+            0.675,
+            "#CCC1A4"
+          ],
+          [
+            1,
+            "#D3C7AF"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "clay-wall",
+              "x": 267,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "teal-wall",
+              "x": 813,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 267,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 813,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "actor": "warm-window",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "cloud",
+              "x": 224,
+              "y": 623,
+              "scale": 2
+            },
+            {
+              "asset": "cloud",
+              "x": 785,
+              "y": 634,
+              "scale": 1.8
+            },
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "calendar",
+              "x": 543,
+              "y": 699,
+              "scale": 0.85
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 376,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "asset": "desk",
+              "x": 704,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "shoot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "young-plant",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "flowering-plant",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "perfectionist",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gardener",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "watering-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-first",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-second",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 7,
+            "x": 540,
+            "y": 947,
+            "zoom": 1.035,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "waiting-for-perfect",
+      "start": 7,
+      "end": 15,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ECE2CD"
+          ],
+          [
+            0.48,
+            "#F7EED9"
+          ],
+          [
+            0.67,
+            "#E6D7BC"
+          ],
+          [
+            0.675,
+            "#CCC1A4"
+          ],
+          [
+            1,
+            "#D3C7AF"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "clay-wall",
+              "x": 267,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "teal-wall",
+              "x": 813,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 267,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 813,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "actor": "warm-window",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "cloud",
+              "x": 224,
+              "y": 623,
+              "scale": 2
+            },
+            {
+              "asset": "cloud",
+              "x": 785,
+              "y": 634,
+              "scale": 1.8
+            },
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "calendar",
+              "x": 543,
+              "y": 699,
+              "scale": 0.85
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 376,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "asset": "desk",
+              "x": 704,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "shoot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "young-plant",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "flowering-plant",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "perfectionist",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gardener",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "watering-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-first",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-second",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 540,
+            "y": 947,
+            "zoom": 1.035,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 8,
+            "x": 516,
+            "y": 946,
+            "zoom": 1.095,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plant-and-adjust",
+      "start": 15,
+      "end": 24,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#ECE2CD"
+          ],
+          [
+            0.48,
+            "#F7EED9"
+          ],
+          [
+            0.67,
+            "#E6D7BC"
+          ],
+          [
+            0.675,
+            "#CCC1A4"
+          ],
+          [
+            1,
+            "#D3C7AF"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "clay-wall",
+              "x": 267,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "teal-wall",
+              "x": 813,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 267,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 813,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "actor": "warm-window",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "cloud",
+              "x": 224,
+              "y": 623,
+              "scale": 2
+            },
+            {
+              "asset": "cloud",
+              "x": 785,
+              "y": 634,
+              "scale": 1.8
+            },
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "calendar",
+              "x": 543,
+              "y": 699,
+              "scale": 0.85
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 376,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "asset": "desk",
+              "x": 704,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "shoot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "young-plant",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "flowering-plant",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "perfectionist",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gardener",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "watering-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-first",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-second",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 516,
+            "y": 946,
+            "zoom": 1.095,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 4,
+            "x": 563,
+            "y": 948,
+            "zoom": 1.07,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 9,
+            "x": 562,
+            "y": 944,
+            "zoom": 1.06,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "results",
+      "start": 24,
+      "end": 33,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#D9DEC4"
+          ],
+          [
+            0.46,
+            "#F0E9D3"
+          ],
+          [
+            0.67,
+            "#E6D7BC"
+          ],
+          [
+            0.675,
+            "#CCC1A4"
+          ],
+          [
+            1,
+            "#D2C4A7"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "clay-wall",
+              "x": 267,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "teal-wall",
+              "x": 813,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 267,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 813,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "actor": "warm-window",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "cloud",
+              "x": 224,
+              "y": 623,
+              "scale": 2
+            },
+            {
+              "asset": "cloud",
+              "x": 785,
+              "y": 634,
+              "scale": 1.8
+            },
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "calendar",
+              "x": 543,
+              "y": 699,
+              "scale": 0.85
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 376,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "asset": "desk",
+              "x": 704,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "shoot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "young-plant",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "flowering-plant",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "perfectionist",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gardener",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "watering-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-first",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-second",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 562,
+            "y": 944,
+            "zoom": 1.06,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 9,
+            "x": 540,
+            "y": 960,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          }
+        ]
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.55
+      }
+    },
+    {
+      "id": "finally-begins",
+      "start": 33,
+      "end": 36.86,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#D9DEC4"
+          ],
+          [
+            0.46,
+            "#F0E9D3"
+          ],
+          [
+            0.67,
+            "#E6D7BC"
+          ],
+          [
+            0.675,
+            "#CCC1A4"
+          ],
+          [
+            1,
+            "#D2C4A7"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "clay-wall",
+              "x": 267,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "teal-wall",
+              "x": 813,
+              "y": 958,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 267,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "asset": "window-blue",
+              "x": 813,
+              "y": 659,
+              "scale": 1
+            },
+            {
+              "actor": "warm-window",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "cloud",
+              "x": 224,
+              "y": 623,
+              "scale": 2
+            },
+            {
+              "asset": "cloud",
+              "x": 785,
+              "y": 634,
+              "scale": 1.8
+            },
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "calendar",
+              "x": 543,
+              "y": 699,
+              "scale": 0.85
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 376,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "asset": "desk",
+              "x": 704,
+              "y": 1138,
+              "scale": 2.43
+            },
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "shoot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "young-plant",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "flowering-plant",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "perfectionist",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gardener",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "left-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "right-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "watering-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-first",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "water-second",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 540,
+            "y": 960,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 3.86,
+            "x": 540,
+            "y": 952,
+            "zoom": 1.045,
+            "easing": "ease-in-out"
+          }
+        ]
+      }
+    },
+    {
+      "id": "progress-over-perfection",
+      "start": 36.86,
+      "end": 40,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#244640"
+          ],
+          [
+            0.61,
+            "#1B3734"
+          ],
+          [
+            1,
+            "#112A2A"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "end-panel",
+              "x": 540,
+              "y": 950,
+              "scale": 1.01
+            },
+            {
+              "asset": "bloom",
+              "x": 540,
+              "y": 817,
+              "scale": 2.95
+            },
+            {
+              "asset": "end-rule",
+              "x": 540,
+              "y": 885,
+              "scale": 0.45
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.56
+      }
+    }
+  ],
+  "camera": {
+    "minZoom": 1,
+    "maxZoom": 1.12
+  },
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {
+        "id": "left-walk-to-workbench",
+        "type": "walk",
+        "actor": "perfectionist",
+        "start": 0.24,
+        "duration": 1.72,
+        "params": {
+          "to": [
+            251,
+            1248
+          ],
+          "autoFace": false,
+          "rig": {
+            "speed": 0.72
+          }
+        }
+      },
+      {
+        "id": "right-walk-to-workbench",
+        "type": "walk",
+        "actor": "gardener",
+        "start": 0.24,
+        "duration": 1.72,
+        "params": {
+          "to": [
+            829,
+            1248
+          ],
+          "autoFace": false,
+          "rig": {
+            "speed": 0.72
+          }
+        }
+      },
+      {
+        "id": "title-line-one",
+        "type": "text",
+        "start": 0.25,
+        "duration": 6.67,
+        "params": {
+          "text": "Paradox of",
+          "x": 540,
+          "y": 326,
+          "size": 91,
+          "color": "#263934"
+        }
+      },
+      {
+        "id": "left-present-matching-pot",
+        "type": "move",
+        "actor": "left-pot",
+        "start": 0.28,
+        "duration": 1.23,
+        "params": {
+          "from": [
+            424,
+            1058
+          ],
+          "to": [
+            384,
+            1058
+          ],
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "left-present-matching-seed",
+        "type": "move",
+        "actor": "left-seed",
+        "start": 0.28,
+        "duration": 1.23,
+        "params": {
+          "from": [
+            422,
+            1042
+          ],
+          "to": [
+            382,
+            1042
+          ],
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "right-present-matching-pot",
+        "type": "move",
+        "actor": "right-pot",
+        "start": 0.28,
+        "duration": 1.23,
+        "params": {
+          "from": [
+            656,
+            1058
+          ],
+          "to": [
+            696,
+            1058
+          ],
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "right-present-matching-seed",
+        "type": "move",
+        "actor": "right-seed",
+        "start": 0.28,
+        "duration": 1.23,
+        "params": {
+          "from": [
+            656,
+            1042
+          ],
+          "to": [
+            696,
+            1042
+          ],
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "title-line-two",
+        "type": "text",
+        "start": 0.55,
+        "duration": 6.37,
+        "params": {
+          "text": "Perfection",
+          "x": 540,
+          "y": 427,
+          "size": 107,
+          "color": "#9B4935"
+        }
+      },
+      {
+        "id": "left-reach-for-seed",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 2.06,
+        "duration": 0.79,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 1.2
+              },
+              "rightElbow": {
+                "pitch": 0.35
+              },
+              "leftShoulder": {
+                "pitch": 0.38
+              },
+              "leftElbow": {
+                "pitch": 0.57
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "right-reach-for-seed",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 2.06,
+        "duration": 0.79,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 1.2
+              },
+              "rightElbow": {
+                "pitch": 0.35
+              },
+              "leftShoulder": {
+                "pitch": 0.38
+              },
+              "leftElbow": {
+                "pitch": 0.57
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "left-pick-up-seed",
+        "type": "interaction",
+        "actor": "perfectionist",
+        "start": 2.83,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "left-seed",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08
+          }
+        }
+      },
+      {
+        "id": "right-pick-up-seed",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 2.83,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "right-seed",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08
+          }
+        }
+      },
+      {
+        "id": "left-shows-matching-seed",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 2.92,
+        "duration": 0.76,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 1.34
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "right-shows-matching-seed",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 2.92,
+        "duration": 0.76,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 1.34
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sun-shifts-across-the-window",
+        "type": "move",
+        "actor": "sun",
+        "start": 6.95,
+        "duration": 14.1,
+        "params": {
+          "to": [
+            835,
+            602
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "inspect-the-soil",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 7.28,
+        "duration": 0.82,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.43
+              },
+              "head": {
+                "pitch": 0.39
+              },
+              "rightShoulder": {
+                "pitch": 0.39
+              },
+              "rightElbow": {
+                "pitch": 1.51
+              },
+              "leftShoulder": {
+                "pitch": 0.78
+              },
+              "leftElbow": {
+                "pitch": 0.43
+              },
+              "rightHip": {
+                "pitch": 0.26
+              },
+              "leftHip": {
+                "pitch": 0.31
+              },
+              "rightKnee": {
+                "pitch": -0.55
+              },
+              "leftKnee": {
+                "pitch": -0.51
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "waiting-for-conditions",
+        "type": "text",
+        "start": 7.4,
+        "duration": 7.52,
+        "params": {
+          "text": "Waiting for perfect",
+          "x": 540,
+          "y": 430,
+          "size": 62,
+          "color": "#9B4935"
+        }
+      },
+      {
+        "id": "gardener-examines-his-kit",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 8.12,
+        "duration": 0.8,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.19
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 1.34
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "lift-the-seed-for-inspection",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 8.65,
+        "duration": 0.72,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.24
+              },
+              "rightShoulder": {
+                "pitch": 1.03
+              },
+              "rightElbow": {
+                "pitch": 1.38
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "feel-the-pot-rim",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 10.04,
+        "duration": 0.68,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.28
+              },
+              "head": {
+                "pitch": 0.29
+              },
+              "rightShoulder": {
+                "pitch": 0.39
+              },
+              "rightElbow": {
+                "pitch": 1.51
+              },
+              "leftShoulder": {
+                "pitch": 1.14
+              },
+              "leftElbow": {
+                "pitch": 0.6
+              },
+              "rightHip": {
+                "pitch": 0.26
+              },
+              "leftHip": {
+                "pitch": 0.31
+              },
+              "rightKnee": {
+                "pitch": -0.55
+              },
+              "leftKnee": {
+                "pitch": -0.51
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "turn-pot-for-inspection",
+        "type": "move",
+        "actor": "left-pot",
+        "start": 10.69,
+        "duration": 0.54,
+        "params": {
+          "to": [
+            367,
+            1058
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "set-pot-back",
+        "type": "move",
+        "actor": "left-pot",
+        "start": 11.54,
+        "duration": 0.62,
+        "params": {
+          "to": [
+            384,
+            1058
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "look-at-the-light",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 12.3,
+        "duration": 0.73,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.12
+              },
+              "head": {
+                "pitch": -0.35
+              },
+              "rightShoulder": {
+                "pitch": 0.43
+              },
+              "rightElbow": {
+                "pitch": 0.93
+              },
+              "leftShoulder": {
+                "pitch": 0.19
+              },
+              "leftElbow": {
+                "pitch": 0.6
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gardener-decides-to-begin",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 13.31,
+        "duration": 0.78,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.04
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 1.34
+              },
+              "leftShoulder": {
+                "pitch": 0.91
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "still-checking-the-seed",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 14.03,
+        "duration": 0.65,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.24
+              },
+              "rightShoulder": {
+                "pitch": 1.03
+              },
+              "rightElbow": {
+                "pitch": 1.38
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gardener-plants-reaches-into-pot",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 15.26,
+        "duration": 0.82,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 1.2
+              },
+              "rightElbow": {
+                "pitch": 0.35
+              },
+              "leftShoulder": {
+                "pitch": 0.38
+              },
+              "leftElbow": {
+                "pitch": 0.57
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "getting-started",
+        "type": "text",
+        "start": 15.34,
+        "duration": 5.6,
+        "params": {
+          "text": "Start, then adjust",
+          "x": 540,
+          "y": 430,
+          "size": 64,
+          "color": "#1E665C"
+        }
+      },
+      {
+        "id": "gardener-plants-releases-seed",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 16.1,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "right-seed"
+        }
+      },
+      {
+        "id": "gardener-plants-seed-falls",
+        "type": "move",
+        "actor": "right-seed",
+        "start": 16.1,
+        "duration": 0.31,
+        "params": {
+          "to": [
+            694.12,
+            1066.14
+          ],
+          "easing": "ease-in"
+        }
+      },
+      {
+        "id": "gardener-plants-covers-seed",
+        "type": "fade",
+        "actor": "right-seed",
+        "start": 16.33,
+        "duration": 0.14,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "gardener-plants-straightens",
+        "type": "stand",
+        "actor": "gardener",
+        "start": 16.61,
+        "duration": 0.52,
+        "params": {}
+      },
+      {
+        "id": "afternoon-window-light",
+        "type": "fade",
+        "actor": "warm-window",
+        "start": 16.95,
+        "duration": 4.14,
+        "params": {
+          "to": 0.7
+        }
+      },
+      {
+        "id": "take-watering-can",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 17.18,
+        "duration": 0.49,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.25
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 0.2
+              },
+              "rightElbow": {
+                "pitch": 1.65
+              },
+              "leftShoulder": {
+                "pitch": 0.43
+              },
+              "leftElbow": {
+                "pitch": 0.8
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "grip-watering-can",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 17.68,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "watering-can",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08
+          }
+        }
+      },
+      {
+        "id": "angle-first-pour",
+        "actor": "gardener",
+        "type": "pose",
+        "start": 17.69,
+        "duration": 0.41,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.18
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 1.6
+              },
+              "rightElbow": {
+                "pitch": 0.55
+              },
+              "leftShoulder": {
+                "pitch": 0.43
+              },
+              "leftElbow": {
+                "pitch": 0.8
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-tilts-too-far-left",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 18.105,
+        "duration": 0,
+        "params": {
+          "kind": "change-anchor",
+          "target": "watering-can",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08,
+            "rotation": 0.24
+          }
+        }
+      },
+      {
+        "id": "first-pour-starts",
+        "type": "appear",
+        "actor": "water-first",
+        "start": 18.15,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "water-spills-on-the-bench",
+        "type": "fade",
+        "actor": "spill",
+        "start": 18.26,
+        "duration": 0.42,
+        "params": {
+          "to": 0.85
+        }
+      },
+      {
+        "id": "first-pour-ends",
+        "type": "disappear",
+        "actor": "water-first",
+        "start": 18.69,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "level-can-to-correct",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 18.73,
+        "duration": 0,
+        "params": {
+          "kind": "change-anchor",
+          "target": "watering-can",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08,
+            "rotation": -0.24
+          }
+        }
+      },
+      {
+        "id": "steady-can-over-soil",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 18.86,
+        "duration": 0.7,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.02
+              },
+              "head": {
+                "pitch": 0.28
+              },
+              "rightShoulder": {
+                "pitch": 0.7
+              },
+              "rightElbow": {
+                "pitch": 1.75
+              },
+              "leftShoulder": {
+                "pitch": 0.73
+              },
+              "leftElbow": {
+                "pitch": 0.74
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "tilt-can-carefully",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 19.63,
+        "duration": 0,
+        "params": {
+          "kind": "change-anchor",
+          "target": "watering-can",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08,
+            "rotation": 0.18
+          }
+        }
+      },
+      {
+        "id": "second-pour-reaches-soil",
+        "type": "appear",
+        "actor": "water-second",
+        "start": 19.69,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "second-pour-ends",
+        "type": "disappear",
+        "actor": "water-second",
+        "start": 20.46,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "level-can-after-watering",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 20.51,
+        "duration": 0,
+        "params": {
+          "kind": "change-anchor",
+          "target": "watering-can",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.08,
+            "rotation": -0.18
+          }
+        }
+      },
+      {
+        "id": "can-returns-to-bench",
+        "type": "move",
+        "actor": "watering-can",
+        "start": 20.87,
+        "duration": 0.48,
+        "params": {
+          "to": [
+            806.95,
+            1134.77
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "set-down-watering-can",
+        "type": "interaction",
+        "actor": "gardener",
+        "start": 20.87,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "watering-can"
+        }
+      },
+      {
+        "id": "first-day-dissolves",
+        "type": "effect",
+        "start": 21.09,
+        "duration": 0.49,
+        "params": {
+          "color": "#FFF0CE",
+          "opacity": 0.55
+        }
+      },
+      {
+        "id": "gardener-watches-seedling",
+        "type": "stand",
+        "actor": "gardener",
+        "start": 21.36,
+        "duration": 0.62,
+        "params": {
+          "final": {
+            "expression": "happy"
+          }
+        }
+      },
+      {
+        "id": "bench-dries-over-time",
+        "type": "fade",
+        "actor": "spill",
+        "start": 21.42,
+        "duration": 1.42,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "shoot-emerges",
+        "type": "fade",
+        "actor": "shoot",
+        "start": 21.45,
+        "duration": 0.64,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "shoot-grows",
+        "type": "scale",
+        "actor": "shoot",
+        "start": 21.47,
+        "duration": 1.49,
+        "params": {
+          "to": 1.72,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "day-two",
+        "type": "text",
+        "start": 21.51,
+        "duration": 1.57,
+        "params": {
+          "text": "DAY 2",
+          "x": 540,
+          "y": 423,
+          "size": 42,
+          "color": "#263934",
+          "background": "#F7E9CC"
+        }
+      },
+      {
+        "id": "sun-rises-on-the-next-day",
+        "type": "move",
+        "actor": "sun",
+        "start": 22.94,
+        "duration": 1.55,
+        "params": {
+          "to": [
+            699,
+            600
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "day-three",
+        "type": "text",
+        "start": 23.22,
+        "duration": 1.6,
+        "params": {
+          "text": "DAY 3",
+          "x": 540,
+          "y": 423,
+          "size": 42,
+          "color": "#263934",
+          "background": "#F7E9CC"
+        }
+      },
+      {
+        "id": "plant-gains-leaves",
+        "type": "scale",
+        "actor": "young-plant",
+        "start": 23.22,
+        "duration": 1.98,
+        "params": {
+          "to": 2,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "young-plant-appears",
+        "type": "fade",
+        "actor": "young-plant",
+        "start": 23.22,
+        "duration": 0.92,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "shoot-gives-way-to-leaves",
+        "type": "fade",
+        "actor": "shoot",
+        "start": 23.25,
+        "duration": 0.79,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "passing-days-dissolve",
+        "type": "effect",
+        "start": 24.08,
+        "duration": 0.62,
+        "params": {
+          "color": "#FFF1D1",
+          "opacity": 0.5
+        }
+      },
+      {
+        "id": "perfectionist-still-holds-seed",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 25.08,
+        "duration": 0.77,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.31
+              },
+              "rightShoulder": {
+                "pitch": 1.03
+              },
+              "rightElbow": {
+                "pitch": 1.38
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "worried"
+          }
+        }
+      },
+      {
+        "id": "flowers-open",
+        "type": "fade",
+        "actor": "flowering-plant",
+        "start": 25.1,
+        "duration": 1.12,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "days-later",
+        "type": "text",
+        "start": 25.12,
+        "duration": 5.51,
+        "params": {
+          "text": "DAYS LATER",
+          "x": 540,
+          "y": 423,
+          "size": 43,
+          "color": "#1E665C",
+          "background": "#E3EBD5"
+        }
+      },
+      {
+        "id": "flowers-rise",
+        "type": "scale",
+        "actor": "flowering-plant",
+        "start": 25.12,
+        "duration": 2.41,
+        "params": {
+          "to": 2.42,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "replace-leaf-stage",
+        "type": "fade",
+        "actor": "young-plant",
+        "start": 25.38,
+        "duration": 0.82,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "gardener-admires-flowers",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 27.24,
+        "duration": 0.91,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.11
+              },
+              "head": {
+                "pitch": 0.14
+              },
+              "rightShoulder": {
+                "pitch": 0.42
+              },
+              "rightElbow": {
+                "pitch": 0.89
+              },
+              "leftShoulder": {
+                "pitch": 0.26
+              },
+              "leftElbow": {
+                "pitch": 0.43
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "happy"
+          }
+        }
+      },
+      {
+        "id": "notice-the-neighbors-bloom",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 30.36,
+        "duration": 0.69,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": -0.03
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 1.34
+              },
+              "leftShoulder": {
+                "pitch": 0.25
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "perfectionist-finally-plants-reaches-into-pot",
+        "type": "pose",
+        "actor": "perfectionist",
+        "start": 33.16,
+        "duration": 0.82,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.17
+              },
+              "rightShoulder": {
+                "pitch": 1.2
+              },
+              "rightElbow": {
+                "pitch": 0.35
+              },
+              "leftShoulder": {
+                "pitch": 0.38
+              },
+              "leftElbow": {
+                "pitch": 0.57
+              },
+              "rightHip": {
+                "pitch": 0.16
+              },
+              "leftHip": {
+                "pitch": 0.14
+              },
+              "rightKnee": {
+                "pitch": -0.25
+              },
+              "leftKnee": {
+                "pitch": -0.23
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "perfectionist-finally-plants-releases-seed",
+        "type": "interaction",
+        "actor": "perfectionist",
+        "start": 34,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "left-seed"
+        }
+      },
+      {
+        "id": "perfectionist-finally-plants-seed-falls",
+        "type": "move",
+        "actor": "left-seed",
+        "start": 34,
+        "duration": 0.31,
+        "params": {
+          "to": [
+            383.88,
+            1066.14
+          ],
+          "easing": "ease-in"
+        }
+      },
+      {
+        "id": "friend-smiles-in-encouragement",
+        "type": "pose",
+        "actor": "gardener",
+        "start": 34.22,
+        "duration": 0.7,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.06
+              },
+              "head": {
+                "pitch": -0.1
+              },
+              "rightShoulder": {
+                "pitch": 0.65
+              },
+              "rightElbow": {
+                "pitch": 0.79
+              },
+              "leftShoulder": {
+                "pitch": 0.27
+              },
+              "leftElbow": {
+                "pitch": 0.46
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "happy"
+          }
+        }
+      },
+      {
+        "id": "perfectionist-finally-plants-covers-seed",
+        "type": "fade",
+        "actor": "left-seed",
+        "start": 34.23,
+        "duration": 0.14,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "perfectionist-finally-plants-straightens",
+        "type": "stand",
+        "actor": "perfectionist",
+        "start": 34.51,
+        "duration": 0.52,
+        "params": {}
+      },
+      {
+        "id": "ending-perfection",
+        "type": "text",
+        "start": 37.19,
+        "duration": 2.81,
+        "params": {
+          "text": "Perfection",
+          "x": 540,
+          "y": 1100,
+          "size": 99,
+          "color": "#F6CA75",
+          "maxWidth": 820
+        }
+      },
+      {
+        "id": "ending-progress",
+        "type": "text",
+        "start": 37.19,
+        "duration": 2.81,
+        "params": {
+          "text": "Progress over",
+          "x": 540,
+          "y": 1003,
+          "size": 87,
+          "color": "#F8F2E4",
+          "maxWidth": 820
+        }
+      },
+      {
+        "id": "ending-first-line",
+        "type": "text",
+        "start": 37.32,
+        "duration": 2.68,
+        "params": {
+          "text": "Start imperfectly.",
+          "x": 540,
+          "y": 1212,
+          "size": 49,
+          "color": "#F8F2E4",
+          "maxWidth": 790
+        }
+      },
+      {
+        "id": "ending-second-line",
+        "type": "text",
+        "start": 37.58,
+        "duration": 2.42,
+        "params": {
+          "text": "Improve along the way.",
+          "x": 540,
+          "y": 1275,
+          "size": 49,
+          "color": "#F8F2E4",
+          "maxWidth": 790
+        }
+      }
+    ]
+  }
+}

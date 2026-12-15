@@ -1,0 +1,296 @@
+# MCP Server — Full Project Access
+
+## Objective
+
+Upgrade the existing SVG Animation MCP Server to expose all safe files and directories within the Animation Project.
+
+Remove unnecessary directory-specific access restrictions.
+
+New project directories must automatically become accessible without requiring MCP server code changes.
+
+## 1. Analyze existing implementation
+
+Locate the existing MCP server implementation.
+
+Identify:
+
+- Project root resolution.
+- Shared directory allowlists.
+- File extension restrictions.
+- Directory traversal restrictions.
+- File reading restrictions.
+- Folder listing restrictions.
+- Existing MCP tool definitions.
+- Existing authentication and tunnel configuration.
+
+Identify why reports/FINAL-REGRESSION-REPORT.md is currently rejected as outside the shared project files.
+
+Do not create a second MCP server.
+
+## 2. Replace directory allowlists
+
+Replace hardcoded directory allowlists with project-root-based access control.
+
+Allow safe files throughout the configured Animation Project root.
+
+Automatically support newly created directories.
+
+Preserve the configured project root.
+
+Never expose the parent directory or unrelated local projects.
+
+## 3. Security exclusions
+
+Exclude sensitive and unnecessary files and directories, including:
+
+- .git/
+- node_modules/
+- .env and .env.* files
+- Private keys
+- Certificates containing private keys
+- API credentials
+- Authentication tokens
+- Tunnel credentials
+- Secret configuration files
+- Operating system metadata
+- Temporary caches
+- Dependency caches
+
+Apply exclusions consistently to file listing, searching and reading.
+
+Do not expose sensitive file contents through project context or status tools.
+
+## 4. Path validation
+
+Implement centralized path validation.
+
+Resolve requested paths against the configured project root.
+
+Validate canonical paths using realpath or an equivalent secure mechanism.
+
+Reject:
+
+- Directory traversal attempts.
+- Absolute paths outside the project.
+- Symbolic links pointing outside the project.
+- Requests for excluded files.
+- Invalid or malformed paths.
+
+Do not rely only on string prefix comparisons for path containment.
+
+## 5. Existing MCP tools
+
+Preserve the existing tool names and backward-compatible interfaces:
+
+- get_project_context
+- get_folder_structure
+- read_project_file
+- get_available_assets
+- get_project_status
+
+Update all relevant tools to use centralized project access validation.
+
+## 6. Folder structure
+
+Enhance get_folder_structure to support:
+
+- Project-relative directory paths.
+- Configurable directory depth.
+- Pagination for large results.
+- File sizes.
+- Modification timestamps.
+- File and directory types.
+- Optional filename filtering.
+- Optional extension filtering.
+
+Avoid returning the entire project tree by default.
+
+## 7. File reading
+
+Enhance read_project_file to support all safe text files within the project.
+
+Support relevant formats, including:
+
+- JavaScript
+- TypeScript
+- JSON
+- HTML
+- CSS
+- Markdown
+- TXT
+- SVG
+- YAML
+- Shell scripts
+- Configuration files
+- Test files
+- Log files without sensitive information
+
+Preserve offset and limit pagination.
+
+Detect binary files safely.
+
+Return metadata for unsupported binary content instead of decoding binary data as text.
+
+Do not return entire large files automatically.
+
+## 8. Add project file search
+
+Add a new MCP tool:
+
+search_project_files
+
+Support:
+
+- Filename search.
+- File extension filtering.
+- Directory filtering.
+- Text content search.
+- Case-sensitive and case-insensitive matching.
+- Matching line numbers.
+- Limited surrounding context.
+- Maximum result count.
+- Pagination.
+
+Search only permitted project files.
+
+Skip binary files and excluded directories.
+
+Avoid unnecessary full-project scans.
+
+## 9. Add project file metadata
+
+Add a new MCP tool:
+
+get_file_metadata
+
+Return:
+
+- Relative file path.
+- File type.
+- File size.
+- Last modification timestamp.
+- Whether the file supports text reading.
+- SHA-256 hash when requested.
+
+Do not return absolute machine paths unnecessarily.
+
+## 10. Improve project status
+
+Enhance get_project_status to include:
+
+- Engine inventory.
+- Available motion providers.
+- Test file inventory.
+- Available regression reports.
+- Story inventory.
+- Export inventory.
+- Upgrade prompts.
+- Recently modified files.
+
+Return concise summaries by default.
+
+Do not automatically include complete file contents.
+
+## 11. Token optimization
+
+Full project accessibility must not mean loading the entire project into AI context.
+
+Use:
+
+- On-demand file reading.
+- Targeted searches.
+- Pagination.
+- Compact metadata.
+- Limited search snippets.
+- Directory-specific inspection.
+
+Do not automatically read all files during MCP initialization.
+
+## 12. Preserve existing tunnel configuration
+
+Preserve:
+
+- Existing MCP endpoint.
+- Existing server port.
+- Existing server name.
+- Existing tunnel profile.
+- Existing authentication configuration.
+- Existing connection workflow.
+
+Do not create a new tunnel unless technically necessary and explicitly approved.
+
+Do not print or expose credentials.
+
+## 13. Read-only access
+
+The MCP server must remain read-only.
+
+Do not introduce tools for:
+
+- File modification.
+- File deletion.
+- Shell command execution.
+- Arbitrary code execution.
+- Access outside the Animation Project.
+
+## 14. Verification
+
+Verify that MCP can list and read safe files from:
+
+- engine/
+- scripts/
+- stories/
+- exports/
+- assets/
+- tests/
+- previews/
+- reports/
+- Upgrade/
+- Ideas/
+- Root-level files.
+
+Specifically verify access to:
+
+reports/FINAL-REGRESSION-REPORT.md
+
+Create a temporary safe test directory and verify that it becomes accessible automatically.
+
+Remove only the temporary test files after verification.
+
+Test that sensitive files, external symbolic links and directory traversal attempts are rejected.
+
+Verify existing MCP clients remain compatible.
+
+## 15. Restrictions
+
+Do not modify animation engines.
+
+Do not modify existing stories.
+
+Do not regenerate animation exports.
+
+Do not modify approved motion algorithms.
+
+Do not expose credentials.
+
+Do not automatically commit changes.
+
+## 16. Completion report
+
+Provide:
+
+- Previous access restrictions.
+- New access-control architecture.
+- Created and modified files.
+- Updated MCP tools.
+- New MCP tools and schemas.
+- Supported file types.
+- Security exclusions.
+- Test results.
+- Total accessible file count.
+- MCP server restart instructions.
+- Whether tunnel restart is required.
+- Whether ChatGPT MCP tool discovery must be refreshed.
+- Known limitations.
+
+Stop after implementation and verification.

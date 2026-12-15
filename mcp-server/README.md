@@ -23,7 +23,7 @@ npm --prefix mcp-server test
 npm test
 ```
 
-The MCP suite starts temporary loopback listeners and uses the official SDK client to check discovery, all five tools, and the file and HTTP restrictions. All three MCP tests passed. The second command runs the animation engine suite, including lifecycle, playback, shared Stick and Rounded motion, and all 19 story exports.
+The MCP suite starts temporary loopback listeners and uses the official SDK client to check discovery, tool compatibility, project access, and file and HTTP restrictions. The second command runs the animation engine suite and checks standalone exports in a temporary directory.
 
 With the main server running, use this request to check discovery at the actual port:
 
@@ -34,17 +34,9 @@ curl -fsS http://127.0.0.1:3100/mcp \
   --data '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
 
-## Project showcase
+## Story authoring
 
-Open the project’s [index.html](../index.html) from a local checkout. It links the engine, character, rig, motion, camera, timeline, interaction, asset, audio, story, JSON Playground, and documentation sections. Use the existing MCP tools to inspect story JSON and the underlying engine, asset, and documentation files.
-
-From the project root, run `node generate.mjs stories/my-story.json` after adding a story to produce its player. Register new artwork in the existing manifests. Run `npm run showcase` to refresh the local inventory and `npm test` to verify it. Scene Engine JSON previews run in the dashboard. Legacy template edits use the Node generator, and synchronized audio runs in the standalone exports. Browser narration voices vary by device.
-
-[Animation Studio](../index.html#studio) edits, previews, and validates the same Scene Engine JSON locally in the browser. Use its Export panel to download JSON, then run the production generator from the checkout. The MCP tools can inspect the resulting story and its supporting assets.
-
-### Interaction Engine
-
-The showcase includes seekable interaction cues and a catalog of registered handlers. Inspect [the example story](../stories/interaction-engine-demo.json), [the extension source](../engine/extensions/interaction-engine.js), and [the authoring schema](../ENGINE-CONTEXT.md#interaction-engine) with the existing project-file tools. Build the standalone example from the project root with `node generate.mjs stories/interaction-engine-demo.json`. The interaction layer uses shared rig anchors and scripted object and vehicle motion. Static PNG doors expose a state and landmark, and visible door movement requires a separate artwork actor.
+Use the [showcase](../index.html) or [Animation Studio](../index.html#studio) to preview and edit stories. Start a new MCP task with `get_project_context`, then open the relevant section from the [engine index](../ENGINE-CONTEXT.md) or [story-authoring guide](../docs/STORY-AUTHORING.md). Read the selected story JSON or asset metadata on demand. The production Node exporter generates standalone HTML from validated JSON.
 
 ## Connect the VS Code Codex extension
 
@@ -79,34 +71,26 @@ If you have the Codex CLI, you can add the same entry with `codex mcp add svg_an
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
-| `get_project_context` | None | Project README and AGENTS.md |
-| `get_folder_structure` | Optional `path` and `depth` | Relative paths and file metadata. Defaults to the root and two levels, with a maximum depth of six and up to 500 entries. |
-| `read_project_file` | Required `path`, optional `offset` and `limit` | UTF-8 text from files up to 512 KiB. The default page is 12,000 Unicode code points. Pass `nextOffset` into the next request until it is null. |
-| `get_available_assets` | Optional `type` and `category` | Asset IDs, dimensions, orientations, and file or template references from the manifests. Use `png`, `vehicle`, or `svg` for `type`. |
-| `get_project_status` | None | Current story and export counts, relative paths, sizes, and timestamps. |
+| `get_project_context` | None | Project overview, engine and documentation indexes, local commands, compact README (`readme`) and mandatory instructions (`instructions`). Detailed references remain on demand. |
+| `get_folder_structure` | Optional `path`, `depth`, `offset`, `limit`, `filename`, `extension` | File and directory metadata. Defaults to the root, two levels, and 100 entries. Maximum depth is six and maximum page size is 500. |
+| `read_project_file` | Required `path`. Optional `offset`, `limit` | UTF-8 text with a default page of 12,000 Unicode code points and a maximum of 16,000. Binary files return metadata. |
+| `search_project_files` | Optional `path`, `filename`, `extension`, `content`, `caseSensitive`, `contextLines`, `offset`, `limit` | Recursive literal search of readable text files. Content searches return one result per matching line, with a line number and excerpts. Defaults to case-insensitive matching, one context line on each side, and 25 results. The limits are three context lines and 100 results per page. |
+| `get_file_metadata` | Required `path`. Optional `sha256` boolean | Relative path, type, bytes, modification timestamp, text readability, and optional SHA-256. |
+| `get_available_assets` | Optional `type`, `category`, or exact `id` | Asset IDs, dimensions, orientations, and file or template references. Use `png`, `vehicle`, or `svg` for `type`. Open the selected manifest entry or actor profile only when you need supported views or anchors. |
+| `get_project_status` | None | File count, inventory counts and samples, registered motion providers, and ten recently modified files. Samples include up to 40 entries per inventory. |
 
-For a story with `"template": "scene-engine"`, use `read_project_file` with `engine/scene-player.js` to inspect standalone playback and `engine/core/scene-engine.js` to inspect scene rendering.
-For actor motion, read `engine/core/motion-engine.js` and the working example in `stories/motion-engine-demo.json`.
-For jump projection, displacement, poses, and landing recovery, read `stories/jump-motion-demo.json`.
+Pass `nextOffset` as the next `offset` until it is null. Keep the filters and limits consistent while paging. Pages reflect the current checkout. Edits between calls can move results. Filename filters are literal substrings. Extension filters accept values like `txt` or `.txt`. Use a directory and an extension to narrow content searches.
 
-For Timeline Engine stories, use `read_project_file` with `ENGINE-CONTEXT.md` for the action schema, public methods, examples, and limitations. Read `stories/timeline-engine-demo.json` for nested groups, dependencies, repetition, audio cues, and a scene transition. The example uses `timeline.actions` under the existing `scene-engine` template. The compiler in `engine/core/timeline-engine.js` delegates actor actions to Motion and resolves timings for the Scene Engine. The exporter and playback controls run locally, and browser speech depends on the voices the device exposes.
+After updating the server, stop the running Node process, run `npm --prefix mcp-server run build`, and start it again with `npm --prefix mcp-server start`. The existing tunnel process can keep running.
 
-For cinematic framing, use the Camera Engine section in `ENGINE-CONTEXT.md` and read `stories/camera-engine-demo.json`. The `camera` settings and Timeline camera actions are JSON. `engine/core/camera-engine.js` samples actor anchors and provides the world transform used by Scene Engine. Screen overlays and subtitles stay fixed. Framing uses actor anchors with configurable padding.
-
-For an end-to-end story, read `stories/animation-engine-demo.json` and the Animation Engine section of `ENGINE-CONTEXT.md`. `engine/core/animation-engine.js` compiles and runs the story, coordinates artwork and cue readiness, and exposes lifecycle, playback, and frame capture APIs. `engine/scene-player.js` connects that engine to browser controls and audio. `node generate.mjs stories/animation-engine-demo.json` builds the standalone export locally.
-
-For articulated characters, read the Character Rig section of `ENGINE-CONTEXT.md` and the modules under `engine/characters/`. The rig is an optional Actor Engine definition with a shared skeleton, presets, named poses, and a diagnostic renderer. Existing Classic SVG stories still use the asset registry.
-
-For Stick characters, read `stories/stick-character-demo.json` and the Stick Characters section of `ENGINE-CONTEXT.md`. Select `rig.renderer: "stick"` and use the existing motion actions and attachment anchors. The offline inspector is `assets/character-preview.html` and the demonstration is `exports/stick-character-demo.html`.
-
-For Rounded characters, read `stories/rounded-character-demo.json` and the Rounded Characters section of `ENGINE-CONTEXT.md`. Rounded is the default for new rig declarations. The offline preview compares Rounded and Stick at a shared timestamp and can load compatible Classic artwork.
-
-Stick and Rounded share the same walk, run, and sprint gait. For straight motion, omit `params.rig.strideLength` to let the shared engine fit the stance sweep to the actor's travel. Rebuild the standalone export after changing gait settings.
+If ChatGPT does not list `search_project_files` or `get_file_metadata`, compare `tools/list` on the localhost endpoint with the local SDK test. When localhost lists both tools, refresh discovery for the existing ChatGPT plugin and reconnect it if the cached list persists. If the rebuilt test server lists both and localhost omits one, restart the localhost Node process with the current build.
 
 ## Access boundaries
 
 The server listens on IPv4 loopback only. It checks the HTTP Host and any supplied Origin against the local endpoint. Processes on the same machine can call it without an application credential. Secure MCP Tunnel access uses the OpenAI organization and workspace permissions configured for the tunnel.
 
-The project allowlist covers the root documentation, generator, package manifest, and engine tests, plus `assets`, `engine`, `stories`, `exports`, `scripts`, `Ideas`, and `Upgrade`. Paths must be relative and use forward slashes. Hidden files and directories, dependency folders, common credential filenames and formats, symbolic links, and hard-linked files are excluded. Binary artwork appears in listings and asset metadata. The tool set is read-only and has no terminal access.
+The canonical project root defines the access boundary. Use project-relative paths with forward slashes. The server also accepts canonical absolute paths within the project and reports relative paths. It excludes hidden entries, common dependency and cache directories, OS metadata, temporary files, common credential names and formats, symbolic links, hard-linked files, and special files. The tools are read-only.
 
-Keep credentials outside shared source files. The filename rules cannot identify a secret pasted into otherwise permitted text.
+Folder listings and status inventory use filesystem metadata. Their counts include binary files. On-demand reads, search, and file metadata check for recognizable private keys and common credential patterns before returning results. Keep secrets outside the checkout. Filename and content checks cannot identify every opaque or custom credential format.
+
+UTF-8 text is readable regardless of extension, including source, configuration, logs, and extensionless files. Other encodings and binary content return metadata. A text read may scan the full file to check its encoding and credential patterns, then return only the requested page. Search skips binary files and limits excerpts. Status derives motion provider names from the checked-in registry declarations without executing project code.

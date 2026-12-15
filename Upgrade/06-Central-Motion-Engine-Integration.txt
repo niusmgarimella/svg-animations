@@ -1,0 +1,922 @@
+# Phase 6 — Central Motion Engine Integration
+
+## 1. Objective
+
+Integrate the following independent motion engines into the existing Central Motion Engine:
+
+- Walking Engine V09.
+- Running Engine V01.
+- Sprinting Engine V01.
+- Jumping Engine V01.
+- Shared Motion Utilities.
+
+The Central Motion Engine must coordinate motion execution while delegating joint calculations to independent motion providers.
+
+Preserve the original visual behavior of all four independent engines.
+
+Maintain backward compatibility with existing stories, actors, character presets, timelines and standalone HTML exports.
+
+This is an integration phase, not a motion redesign phase.
+
+## 2. Read project context
+
+Read the relevant sections of:
+
+- AGENTS.md
+- README.md
+- ENGINE-CONTEXT.md
+- engine/core/motion-engine.js
+- engine/core/actor-engine.js
+- engine/core/animation-engine.js
+- engine/core/timeline-engine.js
+- engine/core/scene-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+- engine/characters/character-renderer.js
+- engine/characters/character-presets.js
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/motions/sprinting-engine.js
+- engine/motions/jumping-engine.js
+- engine/motions/shared/
+- engine/scene-player.js
+- generate.mjs
+
+Inspect relevant validation, bundling and test files.
+
+Read representative existing stories that use walking, running and jumping.
+
+Do not scan unrelated project directories.
+
+## 3. Pre-implementation verification
+
+Verify:
+
+- All four independent engines exist.
+- Shared Motion Utilities exist.
+- Independent engine tests pass.
+- Motion parity tests pass.
+- Existing project regression tests pass.
+- All independent HTML previews work offline.
+
+Capture baseline outputs for existing Central Motion Engine behavior before modifying it.
+
+If prerequisites are missing or baseline tests fail, report the blocker and stop.
+
+Do not automatically implement missing previous phases.
+
+## 4. Preserve existing Central Motion Engine architecture
+
+The existing Central Motion Engine already includes:
+
+- motionTypes.
+- isMotionType().
+- easeMotion().
+- sampleMotionPath().
+- Motion path compilation.
+- Motion cycle calculations.
+- Motion state validation.
+- motionPatch().
+- applyJump().
+- Character motion sampling through createCharacterMotion().
+- Directional artwork selection.
+- Timeline integration.
+- Position tracks.
+- Rotation tracks.
+- Scale tracks.
+- Opacity tracks.
+- Jump elevation.
+- Sprite pose handling.
+
+Preserve these existing capabilities.
+
+Do not replace the entire Central Motion Engine.
+
+Introduce independent motion providers through the existing character-motion sampling pipeline wherever practical.
+
+## 5. Proposed new files
+
+```text
+engine/motions/motion-registry.js
+engine/motions/motion-adapter.js
+tests/motion-registry.test.mjs
+tests/motion-adapter.test.mjs
+tests/central-motion-integration.test.mjs
+stories/independent-motion-integration-demo.json
+```
+
+Modify existing integration and bundling files only where required.
+
+Generate the corresponding standalone HTML demonstration using the existing generator.
+
+Use existing project conventions if they require equivalent file locations.
+
+## 6. Motion Registry
+
+Create:
+
+```text
+engine/motions/motion-registry.js
+```
+
+The registry must provide a centralized mapping between supported motion names and independent motion providers.
+
+Register the following providers:
+
+| Motion | Provider | Version |
+|---|---|---|
+| walk | WalkingEngine | V09 |
+| run | RunningEngine | V01 |
+| sprint | SprintingEngine | V01 |
+| jump | JumpingEngine | V01 |
+
+Suggested interface:
+
+```javascript
+export class MotionRegistry {
+  register(name, factory, metadata = {}) {}
+
+  has(name) {}
+
+  get(name) {}
+
+  create(name, options = {}) {}
+
+  list() {}
+}
+```
+
+Adapt this interface to existing project conventions.
+
+Registry metadata should identify:
+
+- Motion name.
+- Engine version.
+- Motion category.
+- Cyclic or one-shot behavior.
+- Default duration.
+- Supported configuration.
+- Supported character views.
+- Required adapter capabilities.
+
+Do not store mutable actor-specific animation state in the global registry.
+
+Do not instantiate a new provider on every animation frame.
+
+Resolve and initialize providers during motion compilation or equivalent setup.
+
+## 7. Motion categories
+
+Classify providers as follows:
+
+```javascript
+{
+  walk: {
+    category: 'locomotion',
+    cyclic: true,
+    duration: 1.4
+  },
+  run: {
+    category: 'locomotion',
+    cyclic: true,
+    duration: 0.88
+  },
+  sprint: {
+    category: 'locomotion',
+    cyclic: true,
+    duration: 0.64
+  },
+  jump: {
+    category: 'action',
+    cyclic: false,
+    duration: 2.2
+  }
+}
+```
+
+These durations describe native provider cycles or actions, not mandatory story clip durations.
+
+Preserve the distinction between story duration and provider duration.
+
+## 8. Extend supported motion types
+
+Inspect the existing motion type declarations.
+
+The current motionPositionTypes declaration includes:
+
+```javascript
+[
+  'move',
+  'walk',
+  'run',
+  'jump',
+  'drive',
+  'accelerate',
+  'decelerate',
+  'brake',
+  'reverse',
+  'turn',
+  'stop',
+  'path'
+]
+```
+
+Add support for:
+
+```javascript
+'sprint'
+```
+
+Update all relevant motion-type validation, compilation and dispatch logic.
+
+Inspect downstream consumers that depend on the supported motion type list.
+
+Do not remove or rename existing motion types.
+
+Do not introduce incompatible story schema changes.
+
+## 9. Provider selection and backward compatibility
+
+Introduce a documented mechanism for selecting independent motion providers.
+
+Prefer an explicit opt-in provider selection using the existing motion configuration structure.
+
+For example, a provider selector may distinguish:
+
+- Existing legacy character motion.
+- Independent motion provider.
+
+The exact configuration field must follow the existing story schema and validation conventions.
+
+Do not blindly introduce a new field if an equivalent configuration already exists.
+
+Existing stories that do not explicitly select the new provider must preserve their existing behavior.
+
+The new integration demonstration must explicitly use the independent providers.
+
+Do not silently migrate existing stories to the new motion algorithms.
+
+Unsupported character views or incompatible rigs must produce a clear validation error for explicit independent-provider requests.
+
+Do not silently substitute a different animation.
+
+## 10. Motion Adapter
+
+Create:
+
+```text
+engine/motions/motion-adapter.js
+```
+
+The independent engines produce joint coordinates using their original preview coordinate systems.
+
+The existing character system uses its own rig, joint definitions, anchors, scaling and rendering conventions.
+
+Create an adapter that converts provider outputs into the existing character motion channel format.
+
+Inspect the actual Character Rig and Character Renderer contracts before implementing the mapping.
+
+Map the relevant joints:
+
+- Hip.
+- Torso.
+- Head.
+- Shoulder joints.
+- Elbow joints.
+- Wrist joints.
+- Knee joints.
+- Ankle joints.
+- Foot endpoints.
+
+Preserve foreground and background limb relationships.
+
+Preserve the original provider angles and relative joint geometry.
+
+Account for:
+
+- Character origin.
+- Local coordinates.
+- Rig proportions.
+- Character scale.
+- Facing direction.
+- Existing joint naming.
+- Existing renderer expectations.
+
+Do not assume that preview coordinates can be passed directly into the production renderer.
+
+Do not hardcode preview canvas dimensions into production actor positions.
+
+Do not mutate provider output.
+
+If the current rig cannot represent the independent motion accurately, report the limitation before changing the rig or renderer.
+
+## 11. Coordinate ownership
+
+Separate the following coordinate systems:
+
+### World coordinates
+
+Owned by the existing Central Motion Engine and actor positioning system.
+
+Used for:
+
+- Scene position.
+- Path movement.
+- Actor travel.
+- Direction.
+- World-space transforms.
+
+### Character-local coordinates
+
+Produced by the independent motion provider and converted by the adapter.
+
+Used for:
+
+- Limb positions.
+- Torso posture.
+- Arm movement.
+- Knee bending.
+- Relative joint geometry.
+- Local vertical motion.
+
+### Preview coordinates
+
+Used only by independent HTML previews.
+
+Do not transfer the following directly into production world coordinates:
+
+```javascript
+characterX: 350
+groundY: 253
+groundY: 278
+canvasWidth: 700
+```
+
+Convert provider coordinates using documented local anchors.
+
+Preserve the provider's original movement geometry after normalization.
+
+## 12. Walking integration
+
+When an independent walking provider is selected:
+
+- Resolve WalkingEngine V09.
+- Sample it using the appropriate clip-local time.
+- Preserve its 1.4-second native cycle.
+- Preserve all eight keyframes.
+- Preserve arm and leg calculations.
+- Preserve endpoint-based ground alignment.
+- Convert the output through the motion adapter.
+- Pass the result into the existing character rendering pipeline.
+
+World-space walking movement must remain controlled by the existing motion path or position tracks.
+
+Do not use preview road speed as actor movement speed.
+
+Do not introduce foot locking or inverse kinematics.
+
+## 13. Running integration
+
+When an independent running provider is selected:
+
+- Resolve RunningEngine V01.
+- Preserve its 0.88-second native cycle.
+- Preserve all eight keyframes.
+- Preserve the original arm swing.
+- Preserve forward body lean.
+- Preserve the original flight-pose lift.
+- Convert the output through the motion adapter.
+
+Do not implement running by accelerating WalkingEngine.
+
+Do not introduce additional physics or movement corrections.
+
+## 14. Sprinting integration
+
+When an independent sprinting provider is selected:
+
+- Resolve SprintingEngine V01.
+- Preserve its 0.64-second native cycle.
+- Preserve all eight keyframes.
+- Preserve the original arm swing.
+- Preserve the original forward body lean.
+- Preserve the original flight-pose lift.
+- Convert the output through the motion adapter.
+
+Support sprinting through the existing motion compilation and validation pipeline.
+
+Do not implement sprinting by accelerating RunningEngine.
+
+Preserve sprinting as a distinct motion provider.
+
+## 15. Jumping integration
+
+When an independent jumping provider is selected:
+
+- Resolve JumpingEngine V01.
+- Preserve its nine keyframes.
+- Preserve its 2.2-second native action duration.
+- Preserve preparation.
+- Preserve take-off.
+- Preserve ascending movement.
+- Preserve peak pose.
+- Preserve descending movement.
+- Preserve landing.
+- Preserve recovery.
+- Preserve final standing pose.
+
+Support:
+
+```javascript
+{
+  mode: 'forward',
+  height: 65,
+  distance: 260
+}
+```
+
+Also support vertical jumping with zero horizontal displacement.
+
+Validate options using the existing configuration conventions.
+
+Do not automatically repeat a completed jump.
+
+Explicit story-level repetition may be supported only through the existing timeline mechanisms.
+
+## 16. Prevent duplicate jumping movement
+
+The existing Central Motion Engine already calculates jumping behavior through:
+
+```javascript
+applyJump()
+```
+
+The independent Jumping Engine also calculates:
+
+- Horizontal displacement.
+- Parabolic trajectory lift.
+- Dynamic hip positioning.
+
+For independent jumping, establish exactly one owner for each movement channel.
+
+Recommended ownership:
+
+- Central Motion Engine owns world-space horizontal travel.
+- Independent Jumping Engine owns native jump timing, pose and trajectory calculation.
+- Motion Adapter converts provider displacement into the appropriate existing elevation or character-local channel.
+
+If the provider trajectory drives an existing elevation channel, remove that same displacement from the local pose representation before rendering.
+
+Do not apply provider lift and legacy applyJump elevation simultaneously.
+
+Do not apply provider horizontal displacement on top of an already-moving actor path.
+
+Do not apply legacy squash and stretch automatically to independent jumping.
+
+Preserve the original applyJump behavior for legacy stories and sprite-based jumping.
+
+Document the final ownership model.
+
+Test that the resulting jump height and horizontal distance are applied exactly once.
+
+## 17. Timing integration
+
+Preserve the existing timeline engine as the authoritative animation clock.
+
+Independent providers must not use:
+
+- Date.now().
+- performance.now().
+- setInterval().
+- Internal requestAnimationFrame loops.
+- Independent wall-clock timers.
+
+The Central Motion Engine must provide deterministic sample timestamps.
+
+For cyclic locomotion:
+
+```javascript
+provider.sample(localElapsedSeconds)
+```
+
+Use the native motion cycle duration unless an explicitly supported playback-rate option is provided.
+
+For one-shot jumping:
+
+```javascript
+provider.sample(
+  normalizedActionProgress *
+  providerDuration
+)
+```
+
+Use the existing clip timing semantics when mapping story duration to the provider action duration.
+
+Preserve the complete jump action when a story clip has a different duration.
+
+Document:
+
+- Native cycle duration.
+- Story clip duration.
+- Playback rate.
+- Repetition.
+- Reverse playback.
+- Ping-pong behavior.
+- Final action state.
+
+Do not introduce automatic motion blending in this phase.
+
+## 18. Direction and orientation
+
+Integrate with the existing directional artwork and facing-direction logic.
+
+Independent motion providers were designed for side-view characters.
+
+Initially support:
+
+- Right-facing side view.
+- Left-facing side view.
+
+For left-facing movement, mirror the adapted pose exactly once.
+
+Inspect whether the existing renderer already applies flipX or equivalent mirroring.
+
+Prevent double mirroring.
+
+Do not generate front-view, back-view or top-view versions of these independent motions in this phase.
+
+Preserve legacy behavior for unsupported views when no independent provider is requested.
+
+Do not change existing directional artwork selection.
+
+## 19. Character compatibility
+
+Inspect the actual supported character presets and renderers.
+
+Verify independent provider compatibility with:
+
+- Stick characters.
+- Rounded characters.
+- Existing compatible joint-based rigs.
+
+Do not assume all character presets share identical proportions.
+
+Preserve character appearance settings.
+
+Do not replace existing character assets with the blue preview character.
+
+Do not hardcode preview limb colors into production characters.
+
+The Character Renderer must continue to control:
+
+- Appearance.
+- Colors.
+- Line widths.
+- Character style.
+- Clothing and accessories where supported.
+- Existing rendering behavior.
+
+If a character type cannot support the provider output without a renderer redesign, report it as unsupported for this phase.
+
+## 20. Existing motion compatibility
+
+Preserve existing behavior for:
+
+```text
+move
+walk
+run
+jump
+drive
+accelerate
+decelerate
+brake
+reverse
+turn
+stop
+path
+rotate
+scale
+flip
+fade
+appear
+disappear
+sit
+stand
+wave
+dance
+pose
+```
+
+Independent provider integration must not affect vehicle movement or non-character animations.
+
+Preserve:
+
+- Existing path calculations.
+- Existing easing functions.
+- Existing motion tracks.
+- Existing timeline behavior.
+- Existing final-state handling.
+- Existing authored keyframe overrides.
+- Existing auto-facing behavior.
+- Existing sprite-based motion.
+
+Do not replace existing interpolation functions globally with Shared Motion Utilities.
+
+The existing Central Motion Engine may use different mathematical expressions whose behavior must remain unchanged.
+
+## 21. Story schema and validation
+
+Extend existing validation only where required.
+
+Validate:
+
+- Supported provider names.
+- Supported motion types.
+- Supported character rigs.
+- Supported character views.
+- Finite numeric configuration values.
+- Positive durations.
+- Supported playback rates.
+- Nonnegative jump height.
+- Supported jump distance.
+- Supported jumping mode.
+
+Use existing project error-reporting conventions.
+
+Do not create a second independent story schema.
+
+Do not modify existing story files to make regression tests pass.
+
+Document valid story JSON examples using the actual implemented schema.
+
+## 22. Motion integration demonstration
+
+Create:
+
+```text
+stories/independent-motion-integration-demo.json
+```
+
+Generate a standalone HTML export using the existing generator.
+
+Suggested duration: 24 seconds.
+
+Demonstrate four independent motion providers:
+
+| Time | Demonstration |
+|---|---|
+| 0–5 seconds | Walking |
+| 5–10 seconds | Running |
+| 10–15 seconds | Sprinting |
+| 15–19 seconds | Forward jumping |
+| 19–24 seconds | Vertical jumping |
+
+Use separate actors or independent scene segments to avoid introducing motion-transition requirements.
+
+Use existing character presets and environment assets.
+
+Show:
+
+- Actual world-space character movement.
+- Stationary ground.
+- Correct character orientation.
+- Correct independent motion poses.
+- Distinct walking, running and sprinting movements.
+- Forward and vertical jumping.
+
+The demonstration must use the production Central Motion Engine.
+
+Do not create a demonstration that bypasses the Central Motion Engine and directly renders independent previews.
+
+## 23. Offline export integration
+
+Inspect the existing standalone HTML generation and module-bundling mechanism.
+
+Ensure the exported HTML includes:
+
+- Central Motion Engine.
+- Motion Registry.
+- Motion Adapter.
+- Required independent motion providers.
+- Shared Motion Utilities.
+- Existing required engine modules.
+
+Use the existing local bundling approach.
+
+Do not introduce:
+
+- CDN dependencies.
+- Remote JavaScript imports.
+- External asset requests.
+- AI API calls.
+- New runtime package dependencies.
+
+The generated HTML must remain shareable and executable offline.
+
+Preserve all existing standalone export functionality.
+
+## 24. Automated testing
+
+### Registry tests
+
+Test:
+
+- Registration.
+- Provider resolution.
+- Duplicate registration handling.
+- Unknown provider handling.
+- Provider metadata.
+- Independent actor configurations.
+- No shared mutable actor state.
+
+### Adapter tests
+
+Test:
+
+- Joint mapping.
+- Coordinate normalization.
+- Character-local positioning.
+- Relative joint geometry.
+- Left-facing mirroring.
+- Right-facing rendering.
+- Character scaling.
+- No input mutation.
+- No invalid coordinates.
+- No duplicate displacement.
+
+### Central integration tests
+
+Test:
+
+- Independent walking dispatch.
+- Independent running dispatch.
+- Independent sprinting dispatch.
+- Independent jumping dispatch.
+- Native cycle timing.
+- Clip-local sampling.
+- Deterministic seeking.
+- Multiple simultaneous actors.
+- Repeated timeline sampling.
+- Clip completion.
+- Forward jumping.
+- Vertical jumping.
+- Unsupported view validation.
+- Unsupported rig validation.
+- Existing motion compatibility.
+- Existing timeline compatibility.
+- Existing path compatibility.
+- Existing authored state overrides.
+
+### Jump displacement tests
+
+Verify:
+
+- Horizontal displacement applied once.
+- Vertical trajectory applied once.
+- Correct take-off timing.
+- Correct peak timing.
+- Correct landing timing.
+- Final standing pose.
+- No unintended legacy squash or stretch.
+- No unexpected position reset after landing.
+
+### Regression tests
+
+Run:
+
+- Walking Engine tests.
+- Running Engine tests.
+- Sprinting Engine tests.
+- Jumping Engine tests.
+- Shared Motion Utilities tests.
+- Motion parity tests.
+- Existing project tests.
+- Existing timeline tests.
+- Existing story generation tests.
+- Standalone HTML export tests.
+
+Compare existing story outputs against the captured baseline.
+
+Require unchanged legacy behavior.
+
+## 25. Performance requirements
+
+- Resolve providers during compilation.
+- Reuse provider instances within their intended ownership scope.
+- Avoid creating providers on every frame.
+- Avoid repeated keyframe generation.
+- Avoid unnecessary deep cloning.
+- Avoid repeated schema validation during rendering.
+- Keep pose sampling deterministic.
+- Preserve existing rendering performance.
+
+Do not introduce speculative optimization that changes animation behavior.
+
+## 26. Strict restrictions
+
+Do not:
+
+- Modify approved independent motion keyframes.
+- Change native motion durations.
+- Change independent engine interpolation.
+- Change independent engine joint calculations.
+- Change independent engine trajectories.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Automatically correct moonwalking.
+- Automatically correct foot sliding.
+- Automatically correct vertical bouncing.
+- Implement motion blending.
+- Implement a Motion Transition Engine.
+- Implement Animation Studio controls.
+- Redesign the Character Rig.
+- Redesign the Character Renderer.
+- Rewrite the Central Motion Engine.
+- Break existing story compatibility.
+- Introduce external dependencies.
+- Introduce AI runtime dependencies.
+- Automatically commit changes.
+
+If integration requires a prohibited architectural change, report the blocker and wait for approval.
+
+## 27. Documentation
+
+Update relevant sections of:
+
+- README.md.
+- ENGINE-CONTEXT.md.
+- Existing motion documentation.
+- AGENTS.md only if development instructions need updating.
+
+Document:
+
+- Motion Registry.
+- Motion Adapter.
+- Independent provider selection.
+- Supported motion types.
+- Supported character views.
+- Supported character presets.
+- Motion configuration.
+- Timing ownership.
+- Coordinate ownership.
+- Jump displacement ownership.
+- Backward compatibility.
+- Offline export behavior.
+- Actual story JSON examples.
+- Known limitations.
+
+Keep documentation concise and suitable for future Codex context.
+
+## 28. Token optimization
+
+- Read only relevant project files.
+- Reuse existing motion implementations.
+- Reuse Shared Motion Utilities.
+- Avoid regenerating joint calculations.
+- Avoid duplicating animation algorithms.
+- Avoid unrelated refactoring.
+- Avoid external research.
+- Avoid unnecessary repository-wide scanning.
+- Use existing project generation mechanisms.
+
+Future story generation should require motion selection and configuration rather than repeated animation algorithm generation.
+
+## 29. Completion report
+
+Provide:
+
+- Created files.
+- Modified files.
+- Final integration architecture.
+- Motion Registry API.
+- Motion Adapter API.
+- Actual supported story schema.
+- Supported motion providers.
+- Supported character types.
+- Supported character views.
+- Timing ownership model.
+- Coordinate ownership model.
+- Jump displacement ownership model.
+- Independent engine parity results.
+- Integration test results.
+- Legacy regression test results.
+- Offline export verification.
+- Demonstration story location.
+- Generated HTML location.
+- Known limitations.
+- Git diff summary.
+
+Confirm:
+
+- Existing stories remain compatible.
+- Independent motion algorithms remain unchanged.
+- Independent previews remain functional.
+- Sprinting is supported.
+- Jump displacement is not duplicated.
+- No runtime AI dependency exists.
+
+Stop after completing Phase 6.
+
+Wait for user approval before Phase 7 — Animation Studio Integration.

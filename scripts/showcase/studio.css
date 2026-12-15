@@ -59,3 +59,7 @@ button.studio-clip[aria-pressed=true]{outline:2px solid var(--ring);outline-offs
 @media(max-width:1160px){.studio-workspace{grid-template-columns:minmax(155px,190px) minmax(0,1fr) minmax(165px,200px)}}
 @media(max-width:970px){.studio-workspace{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.studio-monitor{grid-column:1/-1;grid-row:1;max-height:390px}.studio-monitor canvas{max-height:365px}.studio-panel{max-height:450px}}
 @media(max-width:460px){.studio-workspace{display:flex;flex-direction:column}.studio-monitor{order:-1;max-height:320px;min-height:150px}.studio-monitor canvas{max-height:295px}.studio-panel{max-height:370px}.studio-timeline-grid{--studio-label:105px}}
+.studio-provider{padding:8px;border:1px solid var(--border);border-radius:7px;overflow-wrap:anywhere}
+.studio-provider h3{font-size:.8rem}
+.studio-provider dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;margin:4px 0 0}
+.studio-provider dd{margin:0}

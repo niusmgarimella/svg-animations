@@ -146,6 +146,22 @@ export function createInteractionEngine(config = {}, {schedule = [], scenes, act
     function localAnchors(id) {
       return interactionLocalAnchors(actors, registry, id, states.get(id), ownRig(id), authored[id]);
     }
+    function useInteractionRig(id, state) {
+      const localPose = state.rigBody?.motionPose;
+      if (!localPose) return;
+      delete state.rigBody;
+      if (localPose.elevation > 0) {
+        // The legacy rig no longer contains the provider's local elevation.
+        // Transfer it through the actor transform before resolving anchors.
+        state.elevation = localPose.elevation * state.scale;
+        const [x, y] = rotateActorPoint([0, state.flipY ? state.elevation : -state.elevation], state.rotation);
+        const visual = state.visual ?? {};
+        state.visual = {...visual, x: (visual.x ?? 0) + x, y: (visual.y ?? 0) + y};
+        raw.get(id).visual = interactionWorldActor(state, scenePlacements.get(id)).visual;
+      }
+      rigCache.delete(id);
+      cache.clear();
+    }
     function anchor(id, name, supplied) {
       const local = localAnchors(id).get(name);
       if (!local) interactionError('interaction anchor', id + ' does not support ' + name);
@@ -206,6 +222,7 @@ export function createInteractionEngine(config = {}, {schedule = [], scenes, act
       }
       const layer = interactionPoseLayer(recipe, plan.hand, phase, weight, time - start, partner,
         interactionProgress(time, start, commit));
+      if (layer.rigBody || layer.rigArms) useInteractionRig(id, state);
       if (recipe.mode === 'seat' && phase === 'reaching') {
         layer.rigBody = sampleCharacterPose('standing-up', 0, {progress: 1 - weight});
       } else if (recipe.mode === 'unseat' && time >= commit) {
@@ -310,6 +327,7 @@ export function createInteractionEngine(config = {}, {schedule = [], scenes, act
       if (node.recipe.mode !== 'controls') continue;
       const {actor, plan, params} = node;
       const state = states.get(actor);
+      useInteractionRig(actor, state);
       const world = resolve(actor);
       const point = anchor(params.target, plan.targetAnchor);
       const sides = plan.hand === 'both' ? ['left', 'right'] : [plan.hand];

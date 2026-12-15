@@ -1,0 +1,110 @@
+{
+  "template": "scene-engine",
+  "title": "Default motion provider demo",
+  "resolution": {
+    "width": 960,
+    "height": 540
+  },
+  "playback": {
+    "frameRate": 30,
+    "muted": true
+  },
+  "assets": {
+    "tree": "tree-large",
+    "cone": "traffic-cone"
+  },
+  "actors": [
+    {"id": "walking", "view": "right", "x": 135, "y": 425, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}},
+    {"id": "running", "view": "left", "x": 815, "y": 425, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}},
+    {"id": "sprinting", "view": "right", "x": 105, "y": 425, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}},
+    {"id": "forward", "view": "right", "x": 285, "y": 425, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}},
+    {"id": "vertical", "view": "right", "x": 480, "y": 425, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}},
+    {"id": "explicit", "view": "right", "x": 145, "y": 425, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}},
+    {"id": "legacy", "view": "left", "x": 820, "y": 425, "scale": 1.8, "rig": {"renderer": "stick", "appearancePreset": "runner", "height": 105}},
+    {"id": "fallback", "view": "front", "x": 480, "y": 425, "scale": 1.8, "rig": {"renderer": "rounded", "appearancePreset": "runner", "height": 105}}
+  ],
+  "scenes": [
+    {
+      "id": "walking", "start": 0, "end": 4,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "walking", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "running", "start": 4, "end": 8,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "running", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "sprinting", "start": 8, "end": 12,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "sprinting", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "forward", "start": 12, "end": 16,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "forward", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "vertical", "start": 16, "end": 20,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "vertical", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "explicit", "start": 20, "end": 24,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "explicit", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "legacy", "start": 24, "end": 28,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "legacy", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "fallback", "start": 28, "end": 32,
+      "background": {"type": "linear-gradient", "from": [0, 0], "to": [0, 1], "stops": [[0, "#cde4ea"], [0.59, "#edf1e5"], [0.59, "#afc8a7"], [0.68, "#afc8a7"], [0.68, "#5d6b70"], [0.782, "#5d6b70"], [0.782, "#e2dfc7"], [0.79, "#e2dfc7"], [0.79, "#5d6b70"], [1, "#3d4b53"]]},
+      "layers": [
+        {"zIndex": 0, "elements": [{"asset": "tree", "x": 116, "y": 289, "scale": 2.1, "opacity": 0.68}, {"asset": "tree", "x": 834, "y": 270, "scale": 2.4, "opacity": 0.75}, {"asset": "cone", "x": 74, "y": 459, "scale": 1.15}, {"asset": "cone", "x": 887, "y": 459, "scale": 1.15}]},
+        {"zIndex": 1, "elements": [{"actor": "fallback", "x": 0, "y": 0}]}
+      ]
+    }
+  ],
+  "timeline": {"duration": 32, "actions": [
+    {"id": "walking-label", "type": "text", "start": 0, "duration": 4, "params": {"space": "screen", "text": "Walking · Automatic", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "walking-motion", "type": "walk", "actor": "walking", "start": 0, "duration": 4, "params": {"to": [690, 425]}},
+    {"id": "running-label", "type": "text", "start": 4, "duration": 4, "params": {"space": "screen", "text": "Running · Automatic", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "running-motion", "type": "run", "actor": "running", "start": 4, "duration": 4, "params": {"to": [145, 425]}},
+    {"id": "sprinting-label", "type": "text", "start": 8, "duration": 4, "params": {"space": "screen", "text": "Sprinting · Automatic", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "sprinting-motion", "type": "sprint", "actor": "sprinting", "start": 8, "duration": 4, "params": {"to": [855, 425]}},
+    {"id": "forward-label", "type": "text", "start": 12, "duration": 4, "params": {"space": "screen", "text": "Forward jump · Automatic", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "forward-motion", "type": "jump", "actor": "forward", "start": 12.12, "duration": 3.35, "params": {}},
+    {"id": "vertical-label", "type": "text", "start": 16, "duration": 4, "params": {"space": "screen", "text": "Vertical jump · Automatic", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "vertical-motion", "type": "jump", "actor": "vertical", "start": 16.12, "duration": 3.35, "params": {"rig": {"mode": "vertical"}}},
+    {"id": "explicit-label", "type": "text", "start": 20, "duration": 4, "params": {"space": "screen", "text": "Running · Explicit independent", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "explicit-motion", "type": "run", "actor": "explicit", "start": 20, "duration": 4, "params": {"to": [795, 425], "rig": {"provider": "independent"}}},
+    {"id": "legacy-label", "type": "text", "start": 24, "duration": 4, "params": {"space": "screen", "text": "Walking · Explicit legacy", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "legacy-motion", "type": "walk", "actor": "legacy", "start": 24, "duration": 4, "params": {"to": [200, 425], "rig": {"provider": "legacy", "strideLength": 38}}},
+    {"id": "fallback-label", "type": "text", "start": 28, "duration": 4, "params": {"space": "screen", "text": "Front view · Legacy fallback", "x": 480, "y": 69, "size": 36, "color": "#223846"}},
+    {"id": "fallback-motion", "type": "walk", "actor": "fallback", "start": 28, "duration": 4, "params": {"to": [480, 425], "rig": {"provider": "auto"}}}
+  ]}
+}

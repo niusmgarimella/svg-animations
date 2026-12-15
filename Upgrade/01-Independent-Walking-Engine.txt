@@ -1,0 +1,319 @@
+# Phase 1 — Independent Walking Engine
+
+## 1. Objective
+
+Develop an independent Walking Engine that produces natural human walking animation using the existing project's visual style.
+
+The primary objective is visual quality, correct walking direction and natural hand and leg movements.
+
+Do not integrate this engine into the existing production animation pipeline yet.
+
+## 2. Existing project context
+
+Read the relevant sections of:
+
+- AGENTS.md
+- README.md
+- ENGINE-CONTEXT.md
+- engine/core/motion-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+- Existing Stick and Rounded character renderers.
+
+Reuse existing character proportions and rendering capabilities wherever possible without modifying existing source files.
+
+## 3. File structure
+
+Create:
+
+```text
+engine/
+└── motions/
+    └── walking-engine.js
+
+previews/
+└── walking-engine-preview.html
+
+tests/
+└── walking-engine.test.mjs
+```
+
+Keep the implementation isolated.
+
+Do not create shared motion utilities at this stage. Extract reusable utilities after the individual motion engines have been visually approved.
+
+## 4. Walking animation cycle
+
+Implement a dedicated walking cycle using the following eight phases:
+
+| Phase | Cycle position |
+|---|---:|
+| Initial contact | 0% |
+| Loading response | 10% |
+| Mid-stance | 30% |
+| Terminal stance | 50% |
+| Toe-off | 60% |
+| Initial swing | 73% |
+| Mid-swing | 87% |
+| Terminal swing | 100% |
+
+Use these percentages as approximate animation landmarks, not rigid anatomical constraints.
+
+The left and right legs should maintain a half-cycle phase difference.
+
+Use smooth interpolation between poses.
+
+## 5. Natural body movement
+
+### Head
+
+- Maintain an upright orientation.
+- Add minimal vertical movement.
+- Avoid excessive shaking.
+
+### Torso
+
+- Maintain a nearly upright posture.
+- Add subtle natural rotation.
+- Avoid running-style forward lean.
+
+### Arms
+
+- Relaxed shoulder movement.
+- Slight elbow bending.
+- Natural forward and backward swing.
+- Opposite arm-leg coordination.
+- Avoid exaggerated arm movement.
+
+### Legs
+
+- Natural forward leg extension.
+- Slight knee bending during weight acceptance.
+- Near-straight supporting leg during mid-stance.
+- Natural knee bending during recovery.
+- Low foot clearance during swing.
+- Smooth transition between steps.
+
+### Feet
+
+- Heel-first contact during normal forward walking.
+- Flat-foot support.
+- Heel lift.
+- Toe-off.
+- Forward recovery.
+- No ground penetration.
+- No unnatural ankle rotation.
+
+### Hips
+
+- Subtle vertical movement.
+- Natural weight transfer.
+- No excessive bouncing.
+- No airborne phase.
+
+## 6. Direction and moonwalking prevention
+
+This is the most important requirement.
+
+For a character walking toward the right:
+
+- The character faces right.
+- The recovering foot moves forward toward the right.
+- The supporting foot moves backward relative to the character's body.
+- The supporting contact point remains stationary relative to the world.
+- The actor moves forward over the supporting foot.
+
+For left-facing walking, mirror the complete motion consistently.
+
+Separate facing direction from travel direction.
+
+Support backward walking as a distinct motion variant rather than simply reversing the animation playback.
+
+Use world-space foot-contact references and inverse kinematics where necessary.
+
+Do not independently calculate unrelated road scrolling and walking speed.
+
+Synchronize stride length, gait frequency and actor travel distance.
+
+## 7. Walking configurations
+
+Support the following configurable properties:
+
+- Walking speed.
+- Stride length.
+- Step frequency.
+- Arm swing amplitude.
+- Elbow bending.
+- Knee bending.
+- Foot clearance.
+- Hip movement.
+- Character height.
+- Facing direction.
+- Travel direction.
+- Motion duration.
+
+Provide sensible default values.
+
+Keep speed, stride length and step frequency mathematically consistent.
+
+## 8. Walking variants
+
+Implement:
+
+- Normal walking.
+- Slow walking.
+- Fast walking.
+- Backward walking.
+- Walking in place.
+- Start walking.
+- Stop walking.
+
+Fast walking must still look like walking, not running.
+
+Maintain continuous ground contact during normal forward and backward walking.
+
+Walking in place is a diagnostic preview mode and does not require world-space forward travel.
+
+## 9. Character support
+
+Support:
+
+- Stick characters.
+- Rounded characters.
+
+Both characters must use the same walking pose calculations.
+
+Do not create separate walking algorithms for each renderer.
+
+Reuse existing renderers through a non-invasive adapter if required.
+
+## 10. Independent preview HTML
+
+Create:
+
+previews/walking-engine-preview.html
+
+The preview must work offline and must use the actual new Walking Engine.
+
+### Visual appearance
+
+- Light background.
+- Simple grey road.
+- Visible stationary ground reference markers.
+- Blue Stick character by default.
+- Grey or lighter background limbs for depth.
+- Clear side-view presentation.
+- Minimal visual distractions.
+
+### Preview controls
+
+Provide:
+
+- Stick / Rounded character selection.
+- Character color.
+- Walking variant.
+- Left / right facing direction.
+- Forward / backward travel direction.
+- Playback speed from 0.25x to 2x.
+- Play / pause.
+- Restart.
+- Frame-by-frame navigation.
+- Joint marker toggle.
+- Foot-contact marker toggle.
+- Static / following camera.
+- Ground reference marker toggle.
+
+### Camera modes
+
+Static camera:
+
+The character moves across the stationary road.
+
+Following camera:
+
+The camera follows the character while the world moves in the opposite screen direction.
+
+In-place preview:
+
+The character remains stationary while demonstrating its gait cycle.
+
+Camera settings must not change the underlying walking pose calculations.
+
+## 11. Motion debugging
+
+Provide an optional debug panel showing:
+
+- Current gait phase.
+- Current cycle percentage.
+- Left foot contact state.
+- Right foot contact state.
+- Actor travel speed.
+- Stride length.
+- Step frequency.
+- Foot sliding distance.
+- Current frame number.
+
+Highlight supporting and recovering feet using different debug colors.
+
+## 12. Testing
+
+Create independent tests covering:
+
+- Continuous ground contact.
+- Correct forward and backward movement.
+- Consistent limb lengths.
+- Opposite arm-leg coordination.
+- World-space supporting-foot stability.
+- Smooth pose interpolation.
+- Deterministic frame evaluation.
+- Left and right orientation.
+- Start and stop behavior.
+- No ground penetration.
+- No unreachable foot targets.
+
+Run the existing project regression tests as well.
+
+## 13. Acceptance criteria
+
+The Walking Engine is ready for visual approval when:
+
+- The character looks like a naturally walking human.
+- Walking does not resemble running.
+- Walking does not appear reversed.
+- Arms and legs move naturally.
+- Supporting feet do not visibly slide.
+- The body does not bounce excessively.
+- Both character renderers work correctly.
+- Static and following cameras work correctly.
+- Slow-motion playback clearly demonstrates correct gait phases.
+- Existing project functionality remains unchanged.
+
+## 14. Restrictions
+
+- Do not modify existing production engine files.
+- Do not modify existing story JSON files.
+- Do not modify the existing dashboard.
+- Do not modify Animation Studio.
+- Do not implement Running, Sprinting or Jumping.
+- Do not introduce external dependencies.
+- Do not use external AI APIs.
+- Do not prematurely extract shared utilities.
+- Do not overwrite existing animation exports.
+- Do not automatically commit changes.
+
+## 15. Completion report
+
+Provide:
+
+- Created files.
+- Walking algorithm explanation.
+- Supported configurations.
+- Preview HTML location.
+- Independent test results.
+- Existing regression test results.
+- Known limitations.
+- Git diff summary.
+
+Stop after completing the independent Walking Engine.
+
+Wait for user visual approval before modifying the existing production Motion Engine or proceeding to the Running Engine.

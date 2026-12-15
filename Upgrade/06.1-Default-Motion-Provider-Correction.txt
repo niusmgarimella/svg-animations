@@ -1,0 +1,463 @@
+# Phase 6.1 — Default Motion Provider Correction
+
+## 1. Objective
+
+Correct the existing Central Motion Engine integration so that independent motion providers become the default for compatible character motions in upcoming stories.
+
+Reuse all existing implementations.
+
+Do not rebuild any independent motion engine.
+
+## 2. Current implementation findings
+
+The project already contains:
+
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/motions/sprinting-engine.js
+- engine/motions/jumping-engine.js
+- engine/motions/motion-registry.js
+- engine/motions/motion-adapter.js
+- All five Shared Motion Utilities.
+
+The Central Motion Engine already imports the independent Motion Registry and uses the Motion Adapter.
+
+However, the inspected implementation and documentation currently rely on explicit independent provider selection:
+
+```json
+{
+  "rig": {
+    "provider": "independent"
+  }
+}
+```
+
+The desired behavior is to select independent providers automatically for compatible motions.
+
+Verify the latest implementation before making changes. If the desired behavior is already implemented, do not duplicate or rewrite it.
+
+## 3. Existing stories policy
+
+Previously completed animations are considered final.
+
+Do not:
+
+- Modify existing story JSON files.
+- Regenerate previously completed HTML exports.
+- Migrate existing stories.
+- Upgrade old animations.
+- Introduce story-version flags solely to preserve historical motion defaults.
+
+Focus exclusively on future story generation.
+
+If an old story is manually regenerated in the future, it may use the new default motion providers. This is acceptable.
+
+## 4. Inspect relevant files
+
+Read only the necessary sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/core/motion-engine.js
+- engine/core/actor-engine.js
+- engine/motions/motion-registry.js
+- engine/motions/motion-adapter.js
+- engine/characters/character-rig.js
+- engine/characters/character-renderer.js
+- engine/characters/character-presets.js
+- engine/core/timeline-engine.js
+- generate.mjs
+- scripts/bundle-independent-motion.mjs
+- Existing motion integration tests.
+
+Inspect the current provider selection function, validation rules, actor compatibility checks and motion compilation pipeline.
+
+Do not perform unnecessary repository-wide analysis.
+
+## 5. Default motion provider policy
+
+Implement the following default mapping:
+
+| Motion type | Default provider |
+|---|---|
+| walk | Walking Engine V09 |
+| run | Running Engine V01 |
+| sprint | Sprinting Engine V01 |
+| jump | Jumping Engine V01 |
+
+Apply these defaults when the actor, rig, view and motion configuration are compatible.
+
+Preserve existing behavior for all other motion types.
+
+Do not implement sprinting by increasing the running animation speed.
+
+## 6. Provider selection modes
+
+Support three selection modes.
+
+### Automatic — default
+
+When the provider is omitted or explicitly set to `auto`:
+
+- Resolve the independent provider when compatible.
+- Use a compatible legacy implementation when independent motion is unsupported.
+- Report a clear validation error if neither implementation supports the configuration.
+
+### Independent
+
+When explicitly configured:
+
+```json
+{
+  "rig": {
+    "provider": "independent"
+  }
+}
+```
+
+Use the independent provider.
+
+If the configuration is unsupported, return a clear validation error.
+
+Do not silently fall back.
+
+### Legacy
+
+When explicitly configured:
+
+```json
+{
+  "rig": {
+    "provider": "legacy"
+  }
+}
+```
+
+Use the existing legacy implementation.
+
+Preserve existing supported legacy tuning options.
+
+If no legacy implementation exists, report an unsupported configuration error.
+
+## 7. Provider resolution
+
+Use a single authoritative provider resolution mechanism within the Central Motion Engine.
+
+The resolver must consider:
+
+- Requested motion type.
+- Requested provider.
+- Actor type.
+- Character rig.
+- Character view.
+- Directional facing.
+- Custom joint rotations.
+- Custom joint limits.
+- Existing legacy tuning options.
+- Independent provider capabilities.
+
+Reuse the existing Motion Registry.
+
+Do not create another provider registry.
+
+Do not duplicate provider resolution logic in the Actor Engine, Character Renderer or Animation Studio.
+
+Use the existing compilation architecture.
+
+## 8. Compatibility rules
+
+Independent providers initially support compatible side-view characters.
+
+Support:
+
+- Stick characters.
+- Rounded characters.
+- Compatible diagnostic rigs.
+- Left-facing side views.
+- Right-facing side views.
+
+For unsupported configurations:
+
+- Automatic mode may use compatible legacy behavior.
+- Explicit independent mode must report an error.
+- Explicit legacy mode must validate legacy capabilities.
+
+Do not add new character views in this phase.
+
+Preserve custom character configurations.
+
+Do not silently ignore custom rig tuning.
+
+## 9. Legacy fallback
+
+Retain existing legacy motion implementations.
+
+Automatic fallback must be based on known compatibility limitations.
+
+Examples include:
+
+- Unsupported character views.
+- Unsupported character rigs.
+- Legacy-specific motion tuning.
+- Custom joint rotations or limits incompatible with independent providers.
+
+Do not use legacy fallback to hide programming errors, malformed input or unexpected runtime exceptions.
+
+Sprinting must use the independent provider unless an actual legacy sprint provider exists.
+
+Do not silently convert sprinting into running.
+
+## 10. Preserve existing configuration contracts
+
+The current registry exposes:
+
+- Locomotion configuration: speed.
+- Jump configuration: mode, height and distance.
+
+Preserve these existing configuration contracts.
+
+Use the actual implemented story schema.
+
+Do not introduce duplicate properties such as playbackRate if rig.speed already serves that purpose.
+
+Validate provider-specific options only after determining the appropriate provider.
+
+Distinguish unsupported options from invalid values.
+
+## 11. Motion timing
+
+Preserve the existing independent motion durations:
+
+| Motion | Native duration |
+|---|---|
+| Walking | 1.4 seconds |
+| Running | 0.88 seconds |
+| Sprinting | 0.64 seconds |
+| Jumping | 2.2 seconds |
+
+Preserve:
+
+- Existing keyframes.
+- Interpolation algorithms.
+- Joint calculations.
+- Motion sampling.
+- Motion phase information.
+- Shared utility behavior.
+
+Do not modify approved motion algorithms.
+
+The Timeline Engine remains the authoritative animation clock.
+
+## 12. Position and elevation ownership
+
+Preserve the existing integration architecture.
+
+The Central Motion Engine owns world-space actor movement.
+
+The independent providers supply character-local motion poses.
+
+The Motion Adapter converts provider coordinates into character-local skeleton coordinates.
+
+Prevent:
+
+- Duplicate horizontal displacement.
+- Duplicate jump elevation.
+- Double mirroring.
+- Double scaling.
+- Duplicate playback-rate adjustments.
+
+Preserve the existing implementation that prevents preview-space horizontal coordinates from becoming additional world-space movement.
+
+## 13. Provider metadata
+
+Expose the actual resolved provider through existing compilation metadata or a small reusable metadata interface.
+
+Include:
+
+- Motion type.
+- Requested provider.
+- Resolved provider.
+- Engine version.
+- Native duration.
+- Compatibility status.
+- Fallback reason when applicable.
+
+This information will be reused by Phase 7 — Animation Studio Integration.
+
+Do not introduce Studio-specific dependencies into the Central Motion Engine.
+
+## 14. New demonstration story
+
+Create:
+
+```text
+stories/default-motion-provider-demo.json
+```
+
+Demonstrate:
+
+1. Walking without explicit provider selection.
+2. Running without explicit provider selection.
+3. Sprinting without explicit provider selection.
+4. Forward jumping without explicit provider selection.
+5. Vertical jumping without explicit provider selection.
+6. Explicit independent selection.
+7. Explicit legacy selection.
+8. Automatic compatibility fallback.
+9. Left-facing and right-facing characters.
+10. Stick and Rounded characters.
+
+Use separate actors or scene segments.
+
+Do not introduce motion transitions.
+
+Generate:
+
+```text
+exports/default-motion-provider-demo.html
+```
+
+Use the existing standalone HTML generator.
+
+Do not modify the previous independent-motion-integration-demo story or export.
+
+## 15. Automated testing
+
+Extend existing motion integration tests rather than creating duplicate test suites.
+
+Verify:
+
+### Default provider selection
+
+- Omitted provider selects Walking V09.
+- Omitted provider selects Running V01.
+- Omitted provider selects Sprinting V01.
+- Omitted provider selects Jumping V01.
+- Explicit auto behaves identically to omitted provider.
+
+### Explicit selection
+
+- Independent selection works.
+- Legacy selection works.
+- Unsupported independent selection fails clearly.
+- Unsupported legacy sprinting fails clearly.
+- Invalid provider names fail validation.
+
+### Compatibility
+
+- Stick character support.
+- Rounded character support.
+- Left and right views.
+- Unsupported view fallback.
+- Custom rig compatibility.
+- Legacy-specific tuning preservation.
+
+### Motion parity
+
+Compare automatic independent selection with explicit independent selection.
+
+Both must produce equivalent motion samples for the same valid configuration.
+
+Verify:
+
+- Joint coordinates.
+- Motion timing.
+- Ground contact.
+- Character orientation.
+- Jump trajectory.
+- World-space position.
+- Deterministic timeline seeking.
+
+### Regression
+
+Run the existing project tests and all available independent motion, shared utility, parity and integration tests.
+
+Do not weaken existing test coverage.
+
+Do not modify completed story files to make tests pass.
+
+## 16. Documentation
+
+Update relevant sections of:
+
+- README.md
+- ENGINE-CONTEXT.md
+- AGENTS.md, only if necessary.
+
+Document:
+
+- Independent providers are now the default.
+- Explicit provider configuration is optional for compatible motions.
+- Explicit legacy selection remains available.
+- Automatic compatibility fallback.
+- Supported motion types and character views.
+- Actual story configuration examples.
+- Provider metadata available for Animation Studio.
+- Known limitations.
+
+Remove outdated instructions that describe explicit independent selection as mandatory.
+
+Keep documentation concise.
+
+Avoid repeating complete engine implementation details.
+
+## 17. Offline execution
+
+All provider selection, motion sampling, coordinate adaptation and rendering must execute locally.
+
+Do not introduce:
+
+- AI API calls.
+- External services.
+- CDN dependencies.
+- New runtime packages.
+- Internet requirements.
+
+Preserve standalone HTML generation.
+
+## 18. Strict restrictions
+
+Do not:
+
+- Rewrite the Central Motion Engine.
+- Rewrite independent motion engines.
+- Modify approved keyframes.
+- Change native cycle durations.
+- Remove legacy implementations.
+- Modify previously completed stories.
+- Regenerate previously completed exports.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Implement Animation Studio integration.
+- Implement motion transitions.
+- Perform unrelated refactoring.
+- Automatically commit changes.
+
+If the existing architecture prevents a targeted correction, report the blocker before making broader changes.
+
+## 19. Completion report
+
+Report:
+
+- Actual provider behavior before implementation.
+- Actual provider behavior after implementation.
+- Created files.
+- Modified files.
+- Provider resolution rules.
+- Compatibility fallback behavior.
+- Validation behavior.
+- Test results.
+- New demonstration story and export locations.
+- Offline execution verification.
+- Known limitations.
+- Git diff summary.
+
+Confirm that all compatible upcoming stories automatically use the independent motion providers.
+
+Confirm that previously completed story JSON files and HTML exports remain untouched.
+
+Stop after Phase 6.1.
+
+Wait for approval before Phase 7 — Animation Studio Integration.

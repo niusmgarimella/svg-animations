@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "activatedAt": "2026-12-15T07:12:10.293Z",
+  "historicalStories": [
+    "stories/Faster-Is-Slower-Paradox.json",
+    "stories/Just-One-More-Paradox-Passion.json",
+    "stories/Just-One-More-Paradox.json",
+    "stories/Machiavelli-Appearance-vs-Reality.json",
+    "stories/Save-Money-By-Spending-It.json",
+    "stories/animation-engine-demo.json",
+    "stories/animation-studio-demo.json",
+    "stories/camera-engine-demo.json",
+    "stories/consistency-beats-hard-work.json",
+    "stories/consistency-wins-stick.json",
+    "stories/default-motion-provider-demo.json",
+    "stories/final-regression-demo.json",
+    "stories/free-left.json",
+    "stories/friendship.json",
+    "stories/independent-motion-integration-demo.json",
+    "stories/interaction-engine-demo.json",
+    "stories/jump-motion-demo.json",
+    "stories/motion-engine-demo.json",
+    "stories/motion-transition-demo.json",
+    "stories/paradox-of-choice.json",
+    "stories/red-light-violation.json",
+    "stories/reduce-pollution.json",
+    "stories/roadside-pickup-svg.json",
+    "stories/roadside-pickup-vehicles.json",
+    "stories/roadside-pickup.json",
+    "stories/rounded-character-demo.json",
+    "stories/scene-engine-demo.json",
+    "stories/ship-of-theseus.json",
+    "stories/stick-character-demo.json",
+    "stories/studio-motion-integration-demo.json",
+    "stories/timeline-engine-demo.json",
+    "stories/wrong-way.json"
+  ],
+  "stories": [
+    {
+      "id": "83df954e-2fbe-4bca-8139-0c9fda2d3dcd",
+      "path": "stories/paradox-of-control.json",
+      "aliases": [],
+      "title": "The Paradox of Control",
+      "createdAt": "2026-12-15T07:28:25.194Z",
+      "generatedAt": "2026-12-15T07:37:01.483Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": "exports/paradox-of-control.html"
+    },
+    {
+      "id": "6f7daf89-7411-4d86-93b3-ae76154d08a9",
+      "path": "stories/paradox-of-time-saving.json",
+      "aliases": [],
+      "title": "The Paradox of Time Saving",
+      "createdAt": "2026-12-15T07:56:14.273Z",
+      "generatedAt": "2026-12-15T08:02:11.109Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": "exports/paradox-of-time-saving.html"
+    },
+    {
+      "id": "229f5736-3131-4751-b79b-50ea3511438c",
+      "path": "stories/dichotomy-of-control.json",
+      "aliases": [],
+      "title": "The Philosophy of the Dichotomy of Control",
+      "createdAt": "2026-12-15T08:50:37.284Z",
+      "generatedAt": "2026-12-15T08:56:37.520Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": "exports/dichotomy-of-control.html"
+    },
+    {
+      "id": "8a4e8d78-8de9-481b-8bcb-033c90c3d132",
+      "path": "stories/paradox-of-perfection.json",
+      "aliases": [],
+      "title": "Paradox of Perfection",
+      "createdAt": "2026-12-15T09:19:33.059Z",
+      "generatedAt": "2026-12-15T09:23:15.966Z",
+      "duration": 40,
+      "creationDuration": 40,
+      "exportPath": null
+    },
+    {
+      "id": "16d3cd78-5aac-4a80-af91-ea42d91288c1",
+      "path": "stories/debt-cycle.json",
+      "aliases": [],
+      "title": "The Debt Cycle — Borrowing to Survive",
+      "createdAt": "2026-12-15T13:19:04.862Z",
+      "generatedAt": "2026-12-15T13:23:04.001Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": null
+    },
+    {
+      "id": "accc4aaf-d26c-4e5a-831e-e54b0c6195aa",
+      "path": "stories/only-planning-no-action.json",
+      "aliases": [],
+      "title": "Only Planning, No Action",
+      "createdAt": "2026-12-15T13:37:52.089Z",
+      "generatedAt": "2026-12-15T13:41:57.509Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": null
+    }
+  ],
+  "operations": [
+    {
+      "id": "c6a8db86-25f1-455b-9daa-6a9b36cab5e9",
+      "storyId": "83df954e-2fbe-4bca-8139-0c9fda2d3dcd",
+      "type": "creation",
+      "startedAt": "2026-12-15T07:28:25.194Z",
+      "finishedAt": "2026-12-15T07:37:01.483Z",
+      "closedAt": "2026-12-15T07:38:51.895Z",
+      "outcome": "succeeded",
+      "sessionId": null,
+      "baseline": null
+    },
+    {
+      "id": "3a9d060e-099e-4ee5-a9d3-62d3ac2c7543",
+      "storyId": "6f7daf89-7411-4d86-93b3-ae76154d08a9",
+      "type": "creation",
+      "startedAt": "2026-12-15T07:56:14.273Z",
+      "finishedAt": "2026-12-15T08:02:11.109Z",
+      "closedAt": "2026-12-15T08:49:27.581Z",
+      "outcome": "succeeded",
+      "sessionId": null,
+      "baseline": null
+    },
+    {
+      "id": "f999d4a0-9cdf-48a7-a5b5-0de22c143bb7",
+      "storyId": "229f5736-3131-4751-b79b-50ea3511438c",
+      "type": "creation",
+      "startedAt": "2026-12-15T08:50:37.284Z",
+      "finishedAt": "2026-12-15T08:56:37.520Z",
+      "closedAt": "2026-12-15T08:57:37.923Z",
+      "outcome": "succeeded",
+      "sessionId": "eb7e1ed95323834eb81759a4fedec1a9",
+      "baseline": null
+    },
+    {
+      "id": "2017c3f4-1baa-43cf-bb18-a6560b3eadf6",
+      "storyId": "8a4e8d78-8de9-481b-8bcb-033c90c3d132",
+      "type": "creation",
+      "startedAt": "2026-12-15T09:19:33.059Z",
+      "finishedAt": "2026-12-15T09:23:15.966Z",
+      "closedAt": "2026-12-15T09:23:40.059Z",
+      "outcome": "succeeded",
+      "sessionId": "eb7e1ed95323834eb81759a4fedec1a9",
+      "baseline": null
+    },
+    {
+      "id": "ef682080-7d0c-4dd1-a17b-5a1800e26ea7",
+      "storyId": "16d3cd78-5aac-4a80-af91-ea42d91288c1",
+      "type": "creation",
+      "startedAt": "2026-12-15T13:19:04.862Z",
+      "finishedAt": "2026-12-15T13:23:04.001Z",
+      "closedAt": "2026-12-15T13:23:25.237Z",
+      "outcome": "succeeded",
+      "sessionId": "eb7e1ed95323834eb81759a4fedec1a9",
+      "baseline": null
+    },
+    {
+      "id": "b868e1ea-e408-4de8-a2d1-c0b063c403c8",
+      "storyId": "accc4aaf-d26c-4e5a-831e-e54b0c6195aa",
+      "type": "creation",
+      "startedAt": "2026-12-15T13:37:52.089Z",
+      "finishedAt": "2026-12-15T13:41:57.509Z",
+      "closedAt": null,
+      "outcome": "succeeded",
+      "sessionId": null,
+      "baseline": null
+    },
+    {
+      "id": "da8b9779-25ba-48be-8d69-193458981663",
+      "storyId": "accc4aaf-d26c-4e5a-831e-e54b0c6195aa",
+      "type": "revision",
+      "startedAt": "2026-12-15T13:52:47.120Z",
+      "finishedAt": "2026-12-15T13:54:42.691Z",
+      "closedAt": null,
+      "outcome": "succeeded",
+      "sessionId": null,
+      "baseline": null
+    }
+  ],
+  "records": [
+    {
+      "schemaVersion": 1,
+      "recordId": "96b8b85239a679ceab677b50e40bc02afa56e70e8aa7464cae818de40ff652a6",
+      "storyId": "83df954e-2fbe-4bca-8139-0c9fda2d3dcd",
+      "operationId": "c6a8db86-25f1-455b-9daa-6a9b36cab5e9",
+      "sessionId": "a79128bfc2b39ff01da83dfa54ce02a9",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T07:37:01.602Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 6560552,
+        "cached_input_tokens": 6507604,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 21688,
+        "reasoning_output_tokens": 7891,
+        "total_tokens": 6582240
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "f1fa8cc7f8eac71ee06ec2bad41d5b8d",
+        "from": 13093428,
+        "to": 19675668,
+        "eventId": "8e5fb108fb82442dcbd36bfd212ce740e2ca4bbdf216f1cd9a5fd1a6d3be798b"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "7f6a3f4addbd89fe4ef40fa393cd07450a0be658475efe061899c15fd489adb9",
+      "storyId": "83df954e-2fbe-4bca-8139-0c9fda2d3dcd",
+      "operationId": "c6a8db86-25f1-455b-9daa-6a9b36cab5e9",
+      "sessionId": "a79128bfc2b39ff01da83dfa54ce02a9",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T07:38:44.311Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 3363337,
+        "cached_input_tokens": 3349130,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5677,
+        "reasoning_output_tokens": 2179,
+        "total_tokens": 3369014
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "f1fa8cc7f8eac71ee06ec2bad41d5b8d",
+        "from": 19675668,
+        "to": 23044682,
+        "eventId": "22cd93ade55ac6e2f278c516b985c0273d2d35727159e611c0c8905dbc6d3931"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "e1ab16808f520d43bdc6e32fff8e8078282941116578f410cd97b9798af3fe83",
+      "storyId": "83df954e-2fbe-4bca-8139-0c9fda2d3dcd",
+      "operationId": "c6a8db86-25f1-455b-9daa-6a9b36cab5e9",
+      "sessionId": "a79128bfc2b39ff01da83dfa54ce02a9",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T07:38:51.871Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 571633,
+        "cached_input_tokens": 571059,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 487,
+        "reasoning_output_tokens": 165,
+        "total_tokens": 572120
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "f1fa8cc7f8eac71ee06ec2bad41d5b8d",
+        "from": 23044682,
+        "to": 23616802,
+        "eventId": "5a08e13b0579366eae8ce0b7a4a61d437d97c964b03b0cdac8fdaf1709606760"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "978a502f1e4f8d029392183bf2c169541100767e6cf0457540320fa1857b472d",
+      "storyId": "6f7daf89-7411-4d86-93b3-ae76154d08a9",
+      "operationId": "3a9d060e-099e-4ee5-a9d3-62d3ac2c7543",
+      "sessionId": "eb7e1ed95323834eb81759a4fedec1a9",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T08:49:27.292Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 2359787,
+        "cached_input_tokens": 2306307,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15800,
+        "reasoning_output_tokens": 2340,
+        "total_tokens": 2375587
+      },
+      "boundary": {
+        "scope": "operation",
+        "reference": "c650e2702f0e0b3f49463af712321f57",
+        "from": null,
+        "to": null,
+        "eventId": "c1e7afdcead322366b7c2ba86463a53be75427ba8f444619a8678c6517dbe4fc"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "72ded9c2d34a5f577123ebdd0a3a8b8e197e6fd97ea4231cb1ff36ffc4d9c572",
+      "storyId": "229f5736-3131-4751-b79b-50ea3511438c",
+      "operationId": "f999d4a0-9cdf-48a7-a5b5-0de22c143bb7",
+      "sessionId": null,
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T08:57:37.269Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 2804473,
+        "cached_input_tokens": 2769423,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15146,
+        "reasoning_output_tokens": 2897,
+        "total_tokens": 2819619
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "55f8cf8e45e7a916fc3fee796fdb2959",
+        "from": 3849127,
+        "to": 6668746,
+        "eventId": "6b2ab420c6049eefa2cef7bff9fe54ca2cbbe087fbabfcb194e95ed2f93118be"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "25e45302bad7a243337ca7e7681afb56e4d1c388479bb5454c71ab2a4d889a07",
+      "storyId": "8a4e8d78-8de9-481b-8bcb-033c90c3d132",
+      "operationId": "2017c3f4-1baa-43cf-bb18-a6560b3eadf6",
+      "sessionId": null,
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T09:23:39.399Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 2187350,
+        "cached_input_tokens": 2164906,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10617,
+        "reasoning_output_tokens": 2418,
+        "total_tokens": 2197967
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "55f8cf8e45e7a916fc3fee796fdb2959",
+        "from": 11343724,
+        "to": 13541691,
+        "eventId": "4065df22ae600eb39ab3d988cab50473a86d902d012f9679824a1990a33c0305"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "34e52cbe2a7dc80b10464b7120eb6ac9616843cfb33267c275440e0a85122925",
+      "storyId": "16d3cd78-5aac-4a80-af91-ea42d91288c1",
+      "operationId": "ef682080-7d0c-4dd1-a17b-5a1800e26ea7",
+      "sessionId": null,
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T13:23:24.559Z",
+      "source": "manual-json",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 1936188,
+        "cached_input_tokens": 1697066,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 12666,
+        "reasoning_output_tokens": 3571,
+        "total_tokens": 1948854
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "55f8cf8e45e7a916fc3fee796fdb2959",
+        "from": 14228871,
+        "to": 16177725,
+        "eventId": "07192ca0393b3fb719aa231ca95b6cc267d344db8565379e83b6b3a342b38cd3"
+      },
+      "issue": null
+    }
+  ]
+}

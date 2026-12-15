@@ -1,0 +1,780 @@
+# Phase 7 — Animation Studio Integration
+
+## 1. Objective
+
+Upgrade the existing Animation Studio to support the four independent motion engines through the production Central Motion Engine.
+
+Use the existing architecture, components, character rigs, timeline, rendering pipeline and standalone HTML generation.
+
+Do not create another Animation Studio.
+
+## 2. Current implementation status
+
+The following components are already implemented:
+
+- Walking Engine V09.
+- Running Engine V01.
+- Sprinting Engine V01.
+- Jumping Engine V01.
+- Shared Motion Utilities.
+- Motion Registry.
+- Motion Adapter.
+- Central Motion Engine Integration.
+- Automatic provider selection.
+- Legacy compatibility fallback.
+- Provider resolution metadata.
+
+Phase 6.1 introduced the following default behavior:
+
+```javascript
+const requestedProvider = spec.rig?.provider ?? 'auto';
+```
+
+Compatible character motions automatically use independent providers.
+
+Reuse this implementation without duplicating provider resolution logic.
+
+## 3. Issues identified during source-code analysis
+
+### Issue 1: Sprinting uses the legacy running variant
+
+The current Studio contains logic similar to:
+
+```javascript
+const type = option === 'sprint'
+  ? 'run'
+  : option === 'backward'
+    ? 'walk'
+    : rigOnly
+      ? 'pose'
+      : option;
+```
+
+It also assigns:
+
+```javascript
+params.rig = {
+  variant: 'sprinting'
+};
+```
+
+Correct this behavior for newly created sprint actions.
+
+Sprinting must use the dedicated `sprint` motion type and resolve to Sprinting Engine V01.
+
+### Issue 2: Jumping defaults to legacy configuration
+
+The current Studio creates jump actions using:
+
+```javascript
+params = {
+  height: 80,
+  projection: 'side',
+  landing: {
+    duration: .25
+  }
+};
+```
+
+The authored landing configuration is incompatible with the independent Jumping Engine and triggers legacy fallback.
+
+New jump actions must use independent-compatible configuration by default.
+
+### Issue 3: Legacy motion controls
+
+The current Studio exposes legacy-specific controls such as:
+
+- Gait variants.
+- Stride length.
+- Arm swing.
+- Jump pose variants.
+- Landing recovery duration.
+
+These controls must not be automatically applied to independent motion providers.
+
+Display controls appropriate to the selected or resolved provider.
+
+### Issue 4: Missing provider controls
+
+The Studio does not currently expose the complete provider selection and resolution information.
+
+Add provider selection, engine metadata and compatibility feedback.
+
+## 4. Pre-implementation verification
+
+Inspect the current implementation before modifying files.
+
+Read the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- scripts/showcase/studio.js
+- scripts/showcase/studio-model.js
+- scripts/showcase/studio.css
+- scripts/showcase/dashboard.js
+- scripts/showcase/dashboard.html
+- scripts/generate-project-showcase.mjs
+- scripts/bundle-independent-motion.mjs
+- engine/core/motion-engine.js
+- engine/core/timeline-engine.js
+- engine/core/actor-engine.js
+- engine/motions/motion-registry.js
+- engine/motions/motion-adapter.js
+- engine/characters/character-rig.js
+- engine/characters/character-renderer.js
+- generate.mjs
+
+Inspect the existing integration demonstration:
+
+```text
+stories/default-motion-provider-demo.json
+```
+
+Verify Phase 6.1 and existing test results.
+
+If any required dependency is missing or baseline tests fail, report the blocker before proceeding.
+
+Do not repeat earlier implementation phases.
+
+## 5. Existing stories policy
+
+Previously completed stories and exported animations must remain untouched.
+
+Do not:
+
+- Modify existing story JSON files.
+- Regenerate previously completed HTML exports.
+- Migrate old stories.
+- Automatically rewrite imported story configurations.
+- Upgrade previously completed animations.
+
+Focus exclusively on upcoming stories and newly created Studio actions.
+
+Existing imported configurations must remain editable without silently changing their authored parameters.
+
+## 6. Target architecture
+
+```text
+Animation Studio
+       |
+       v
+Story Configuration
+       |
+       v
+Timeline Engine
+       |
+       v
+Central Motion Engine
+       |
+       v
+Provider Resolution
+       |
+       +-- Walking Engine V09
+       +-- Running Engine V01
+       +-- Sprinting Engine V01
+       +-- Jumping Engine V01
+       +-- Compatible Legacy Motion
+       |
+       v
+Motion Adapter
+       |
+       v
+Character Rig
+       |
+       v
+Character Renderer
+       |
+       v
+Animation Preview / HTML Export
+```
+
+The Studio must remain a configuration and visualization layer.
+
+It must not implement independent motion calculations.
+
+## 7. Motion selection
+
+Expose the following character motion actions:
+
+| Display name | Motion type | Default provider |
+|---|---|---|
+| Walking | walk | Walking V09 |
+| Running | run | Running V01 |
+| Sprinting | sprint | Sprinting V01 |
+| Jumping | jump | Jumping V01 |
+
+Use Motion Registry metadata wherever practical.
+
+Preserve existing unrelated motion actions.
+
+Preserve backward walking through compatible existing behavior. Do not incorrectly map backward walking to a forward independent gait.
+
+## 8. Provider selection
+
+Add a provider selection control:
+
+- Auto — Default.
+- Independent.
+- Legacy.
+
+Use the actual existing configuration contract:
+
+```json
+{
+  "rig": {
+    "provider": "independent"
+  }
+}
+```
+
+For automatic selection, omit the provider property where appropriate or preserve an explicitly authored auto value.
+
+The Central Motion Engine must remain responsible for determining the resolved provider.
+
+Do not implement a separate provider resolver inside the Studio.
+
+## 9. Provider information panel
+
+Display the actual resolved motion metadata:
+
+- Motion type.
+- Requested provider.
+- Resolved provider.
+- Engine version.
+- Native duration.
+- Motion category.
+- Compatibility status.
+- Fallback reason, when applicable.
+
+Use the existing metadata produced by `resolveMotionProvider()`.
+
+If the metadata is not currently accessible to the Studio, expose it through a minimal read-only production interface.
+
+Do not duplicate provider compatibility rules.
+
+## 10. Walking controls
+
+For independent walking, expose:
+
+- Character selection.
+- Start time.
+- Clip duration.
+- Start position.
+- Destination.
+- Travel distance.
+- Facing direction.
+- Motion speed.
+- Provider selection.
+
+Use the existing `rig.speed` configuration.
+
+Native walking cycle: 1.4 seconds.
+
+Do not automatically assign legacy gait variants, stride length or arm swing.
+
+Preserve legacy controls when the legacy provider is selected.
+
+## 11. Running controls
+
+For independent running, expose:
+
+- Character selection.
+- Start time.
+- Clip duration.
+- Start position.
+- Destination.
+- Travel distance.
+- Facing direction.
+- Motion speed.
+- Provider selection.
+
+Native running cycle: 0.88 seconds.
+
+Use Running Engine V01.
+
+Do not implement running by accelerating the Walking Engine.
+
+## 12. Sprinting controls
+
+For independent sprinting, expose:
+
+- Character selection.
+- Start time.
+- Clip duration.
+- Start position.
+- Destination.
+- Travel distance.
+- Facing direction.
+- Motion speed.
+- Provider selection.
+
+Native sprinting cycle: 0.64 seconds.
+
+Use the dedicated `sprint` motion type.
+
+Do not create a `run` action with `variant: 'sprinting'` for newly created sprint actions.
+
+Update all relevant Studio motion type collections and inspector conditions to recognize sprinting.
+
+Do not silently convert unsupported sprinting into running.
+
+Disable or clearly reject unsupported legacy sprint selection.
+
+## 13. Jumping controls
+
+For independent jumping, expose:
+
+- Character selection.
+- Start time.
+- Clip duration.
+- Jump mode.
+- Jump height.
+- Jump distance.
+- Facing direction.
+- Provider selection.
+
+Supported modes:
+
+- Forward jump.
+- Vertical jump.
+
+Native action duration: 2.2 seconds.
+
+Use the existing provider configuration:
+
+```json
+{
+  "rig": {
+    "mode": "forward",
+    "height": 65,
+    "distance": 260
+  }
+}
+```
+
+Obtain default values from Motion Registry metadata where available.
+
+For vertical jumping, ensure there is no unintended horizontal displacement.
+
+Do not automatically assign legacy landing, takeoff pose, landing pose or jump variant properties.
+
+Do not expose independent jumping speed controls unless supported by the actual provider contract.
+
+Preserve legacy jump controls when legacy jumping is explicitly selected.
+
+## 14. Dynamic motion inspector
+
+Display only relevant controls for the current motion and provider.
+
+| Control | Walk | Run | Sprint | Jump |
+|---|---|---|---|---|
+| Clip duration | Yes | Yes | Yes | Yes |
+| Motion speed | Yes | Yes | Yes | No |
+| Travel configuration | Yes | Yes | Yes | Yes |
+| Jump mode | No | No | No | Yes |
+| Jump height | No | No | No | Yes |
+| Provider selection | Yes | Yes | Yes | Yes |
+
+Legacy-specific controls should appear only when appropriate.
+
+Do not write default legacy tuning properties merely because their controls are rendered.
+
+When changing providers, prevent incompatible configuration properties from remaining silently active.
+
+Preserve imported authored values unless the user explicitly changes the configuration.
+
+## 15. Character compatibility
+
+Support the existing compatible:
+
+- Stick characters.
+- Rounded characters.
+- Diagnostic rigs.
+- Left-facing side views.
+- Right-facing side views.
+
+Preserve character appearance, proportions, scale and existing renderer selection.
+
+For unsupported views or rigs, display the actual compatibility result from the Central Motion Engine.
+
+Automatic mode may fall back to legacy behavior.
+
+Explicit independent mode must display the validation error.
+
+Do not add new character rigs or character renderers.
+
+## 16. Preview integration
+
+Use the actual production animation pipeline.
+
+The Studio preview must render the same motion that the generated standalone HTML will render.
+
+Do not duplicate:
+
+- Keyframes.
+- Joint calculations.
+- Interpolation.
+- Motion trajectories.
+- Ground calculations.
+- Character projection.
+- Provider resolution.
+
+Reuse the existing compile, evaluate and render lifecycle.
+
+Maintain a single authoritative animation loop.
+
+## 17. Timeline integration
+
+Preserve existing timeline capabilities:
+
+- Play.
+- Pause.
+- Restart.
+- Seek.
+- Timeline scrubbing.
+- Action selection.
+- Action duplication.
+- Undo and redo.
+- Sequential actions.
+- Parallel actions.
+
+All motion sampling must depend on timeline time.
+
+Do not use independent wall-clock timers for individual characters.
+
+Distinguish between:
+
+- Native motion cycle duration.
+- Authored clip duration.
+- Motion speed.
+- Global preview playback speed.
+
+Prevent duplicate speed adjustments.
+
+Do not introduce automatic motion transitions.
+
+## 18. World position and elevation
+
+Preserve existing coordinate ownership.
+
+The Central Motion Engine controls world-space movement.
+
+Independent providers supply character-local poses.
+
+The Motion Adapter handles skeleton adaptation.
+
+Prevent:
+
+- Duplicate horizontal movement.
+- Duplicate jump elevation.
+- Double mirroring.
+- Double scaling.
+- Duplicate motion speed application.
+
+Use the existing jump trajectory implementation.
+
+Do not introduce new jump calculations in the Studio.
+
+## 19. Story JSON generation
+
+Use the existing production story schema.
+
+New Studio-generated actions must use valid motion types and provider configuration.
+
+Example sprint action:
+
+```json
+{
+  "id": "sprint-1",
+  "type": "sprint",
+  "actor": "character-1",
+  "start": 0,
+  "duration": 5,
+  "params": {
+    "to": [600, 400],
+    "rig": {
+      "speed": 1
+    }
+  }
+}
+```
+
+This is an illustrative configuration. Verify all fields against the actual Timeline Engine schema.
+
+Automatic provider selection must work without explicitly writing `provider: independent`.
+
+Preserve explicit provider choices during JSON export and import.
+
+Do not introduce a separate Studio-only motion schema.
+
+## 20. Validation and feedback
+
+Use existing production validation.
+
+Display meaningful errors for:
+
+- Invalid motion type.
+- Invalid provider.
+- Unsupported character rig.
+- Unsupported view.
+- Invalid clip duration.
+- Invalid motion speed.
+- Invalid jump height.
+- Invalid jump distance.
+- Incompatible provider options.
+- Unsupported legacy sprinting.
+
+Show compatibility fallback as informational feedback rather than an unexpected error.
+
+Do not hide programming errors using automatic fallback.
+
+Prevent exporting invalid configurations.
+
+## 21. Preserve existing Studio features
+
+Do not remove or break:
+
+- Scene management.
+- Actor management.
+- Character appearance controls.
+- Asset selection.
+- Camera controls.
+- Interaction controls.
+- Timeline editing.
+- Text and subtitles.
+- Narration.
+- Audio controls.
+- JSON import and export.
+- Undo and redo.
+- Existing preview functionality.
+- Existing standalone HTML export functionality.
+
+Extend the current Studio rather than replacing it.
+
+## 22. Multiple characters
+
+Support multiple characters using different motion providers simultaneously.
+
+Example:
+
+- Character A walking.
+- Character B running.
+- Character C sprinting.
+- Character D jumping.
+
+Each actor and action must maintain independent configuration and sampling state.
+
+Changing one character's motion settings must not modify another character.
+
+## 23. New demonstration story
+
+Create:
+
+```text
+stories/studio-motion-integration-demo.json
+```
+
+Demonstrate:
+
+1. Independent walking using automatic selection.
+2. Independent running using automatic selection.
+3. Dedicated sprinting.
+4. Forward jumping.
+5. Vertical jumping.
+6. Explicit legacy walking.
+7. Automatic compatibility fallback.
+8. Multiple characters.
+9. Stick and Rounded characters.
+10. Left-facing and right-facing movement.
+
+Use separate scene segments or actors where necessary.
+
+Do not implement motion transitions in this demonstration.
+
+Generate:
+
+```text
+exports/studio-motion-integration-demo.html
+```
+
+Do not modify any existing demonstration story or export.
+
+## 24. Root project showcase
+
+Update the existing project showcase generator to expose the enhanced Studio.
+
+Regenerate the root showcase using the existing command:
+
+```bash
+npm run showcase
+```
+
+Ensure the showcase loads the actual production motion providers and their dependencies.
+
+Do not regenerate unrelated completed story exports.
+
+## 25. Offline functionality
+
+The enhanced Studio and generated standalone animations must continue to work locally.
+
+Do not introduce:
+
+- AI API calls.
+- CDN dependencies.
+- External runtime services.
+- New framework dependencies.
+- Internet requirements.
+- Runtime LLM usage.
+
+Reuse the existing independent motion bundler and standalone HTML generation architecture.
+
+## 26. Automated testing
+
+Extend the existing Studio and integration test suites.
+
+Verify:
+
+### Action creation
+
+- Walking creates a walk action.
+- Running creates a run action.
+- Sprinting creates a sprint action.
+- Jumping creates independent-compatible jump configuration.
+- New actions do not accidentally contain legacy-only parameters.
+
+### Provider selection
+
+- Automatic provider selection.
+- Explicit independent selection.
+- Explicit legacy selection.
+- Compatibility fallback.
+- Unsupported provider validation.
+- Provider metadata display.
+
+### Studio controls
+
+- Correct controls for each motion.
+- Correct provider-specific controls.
+- Motion speed updates.
+- Jump mode updates.
+- Jump height and distance updates.
+- Character selection.
+- Undo and redo.
+
+### Timeline and rendering
+
+- Deterministic seeking.
+- Correct motion sampling.
+- Multiple independent actors.
+- No duplicate animation loops.
+- No duplicate horizontal displacement.
+- No duplicate jump elevation.
+- Preview and export parity.
+
+### Import and export
+
+- Valid story JSON generation.
+- Preservation of explicit provider configuration.
+- Existing imported configurations remain intact.
+- Standalone HTML generation.
+- Offline playback.
+
+Run:
+
+```bash
+npm test
+node --test tests/*.test.mjs
+```
+
+Verify the actual test directory and available scripts before executing commands.
+
+Run all existing motion parity and integration tests.
+
+Do not weaken existing assertions.
+
+## 27. Documentation
+
+Update relevant sections of:
+
+- README.md
+- ENGINE-CONTEXT.md
+- AGENTS.md, only if necessary.
+
+Document:
+
+- Studio motion controls.
+- Automatic provider selection.
+- Explicit provider selection.
+- Independent motion configuration.
+- Compatibility feedback.
+- Timeline behavior.
+- Preview and export workflow.
+- Known limitations.
+
+Keep documentation concise.
+
+Avoid duplicating engine implementation details or unnecessarily increasing context size.
+
+## 28. Strict restrictions
+
+Do not:
+
+- Rewrite Animation Studio.
+- Rewrite the Central Motion Engine.
+- Modify approved independent motion algorithms.
+- Modify motion keyframes.
+- Change native cycle durations.
+- Remove legacy motion support.
+- Modify previously completed stories.
+- Regenerate previously completed exports.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Implement motion transitions.
+- Introduce AI runtime dependencies.
+- Perform unrelated refactoring.
+- Automatically commit changes.
+
+## 29. Acceptance criteria
+
+Phase 7 is complete when:
+
+- All four independent motions are available in the existing Studio.
+- Compatible newly created actions use independent providers by default.
+- Sprinting uses the dedicated Sprinting Engine.
+- New jumping actions no longer unintentionally trigger legacy fallback.
+- Provider controls and metadata are available.
+- Provider-specific controls behave correctly.
+- Studio preview uses the production motion pipeline.
+- Timeline seeking remains deterministic.
+- Multiple characters work independently.
+- Valid standalone HTML exports work offline.
+- Existing tests pass.
+- Previously completed stories and exports remain untouched.
+
+## 30. Completion report
+
+Provide:
+
+- Existing issues identified.
+- Created files.
+- Modified files.
+- Studio controls implemented.
+- Provider selection behavior.
+- Actual story JSON examples.
+- Preview integration details.
+- Timeline integration details.
+- Compatibility behavior.
+- Test results.
+- Demonstration story location.
+- Demonstration export location.
+- Offline execution verification.
+- Known limitations.
+- Git diff summary.
+
+Confirm that previously completed story JSON files and HTML exports were not modified.
+
+Stop after Phase 7.
+
+Wait for approval before implementing Phase 8 — Motion Transition Engine.

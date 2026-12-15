@@ -1,0 +1,4115 @@
+{
+  "template": "scene-engine",
+  "title": "The Paradox of Control",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "voice": {
+    "lang": "en-US",
+    "gender": "female",
+    "name": "Samantha"
+  },
+  "narrationAudio": "paradox-of-control.wav",
+  "narration": [
+    [
+      0.75,
+      4.833,
+      "Two friends planted the same seeds, hoping for the same result."
+    ],
+    [
+      10.45,
+      14.641,
+      "One believed that controlling every little detail would guarantee success."
+    ],
+    [
+      20.55,
+      24.621,
+      "The other provided what was necessary and allowed nature to do its work."
+    ],
+    [
+      30.45,
+      34.046,
+      "The more impatient he became, the more damage he caused."
+    ],
+    [
+      40.45,
+      45.519,
+      "In trying to control the outcome, he destroyed the very thing he wanted to grow."
+    ],
+    [
+      50.6,
+      55.224,
+      "Growth requires care, patience and space. Not constant control."
+    ]
+  ],
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.96
+  },
+  "camera": {
+    "minZoom": 1,
+    "maxZoom": 1.24,
+    "keyframes": [
+      {
+        "at": 0,
+        "x": 960,
+        "y": 540,
+        "zoom": 1
+      },
+      {
+        "at": 4.7,
+        "x": 960,
+        "y": 610,
+        "zoom": 1.095,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 9.8,
+        "x": 951,
+        "y": 606,
+        "zoom": 1.04,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 12.6,
+        "x": 729,
+        "y": 615,
+        "zoom": 1.22,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 18.5,
+        "x": 808,
+        "y": 626,
+        "zoom": 1.13,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 22.2,
+        "x": 1183,
+        "y": 607,
+        "zoom": 1.19,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 26.5,
+        "x": 1140,
+        "y": 585,
+        "zoom": 1.105,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 29.6,
+        "x": 961,
+        "y": 599,
+        "zoom": 1.028,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 33.4,
+        "x": 750,
+        "y": 630,
+        "zoom": 1.195,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 37.05,
+        "x": 690,
+        "y": 613,
+        "zoom": 1.235,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 40.5,
+        "x": 960,
+        "y": 604,
+        "zoom": 1.055,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 49.6,
+        "x": 960,
+        "y": 598,
+        "zoom": 1.075,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 52.7,
+        "x": 968,
+        "y": 626,
+        "zoom": 1.205,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 55.12,
+        "x": 819,
+        "y": 635,
+        "zoom": 1.185,
+        "easing": "ease-in-out"
+      },
+      {
+        "at": 57.43,
+        "x": 960,
+        "y": 548,
+        "zoom": 1,
+        "easing": "ease-in-out"
+      }
+    ]
+  },
+  "assets": {
+    "end-sprout": "garden-sprout",
+    "far-tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#719d81",
+        "trim": "#568473"
+      }
+    },
+    "near-tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#8eac77",
+        "trim": "#6d986a"
+      }
+    },
+    "hedge": {
+      "id": "bush",
+      "config": {
+        "color": "#a7bb83",
+        "trim": "#739863"
+      }
+    },
+    "bench-top": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 466,
+        "panelHeight": 75,
+        "color": "#ceab84",
+        "trim": "#95765e"
+      }
+    },
+    "bench-leg": {
+      "id": "display-panel",
+      "config": {
+        "panelWidth": 130,
+        "panelHeight": 425,
+        "color": "#ac8869",
+        "trim": "#846753"
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "red",
+      "x": 449,
+      "y": 820,
+      "scale": 2.37,
+      "view": "right",
+      "rig": {
+        "renderer": "rounded",
+        "preset": "adult-man",
+        "height": 107
+      },
+      "appearance": {
+        "bodyColor": "#a7423c",
+        "headColor": "#f7d8c5",
+        "lineWidth": 4.5,
+        "face": "happy",
+        "headSize": 1.06,
+        "showJoints": true,
+        "jointColor": "#d2816b"
+      }
+    },
+    {
+      "id": "blue",
+      "x": 1483,
+      "y": 820,
+      "scale": 2.37,
+      "view": "left",
+      "rig": {
+        "renderer": "rounded",
+        "preset": "adult-man",
+        "height": 107
+      },
+      "appearance": {
+        "bodyColor": "#305b92",
+        "headColor": "#dbeaf3",
+        "lineWidth": 4.5,
+        "face": "happy",
+        "headSize": 1.06,
+        "showJoints": true,
+        "jointColor": "#78a4c5"
+      }
+    },
+    {
+      "id": "red-pot",
+      "asset": "garden-pot",
+      "x": 630,
+      "y": 679,
+      "scale": 1.23
+    },
+    {
+      "id": "blue-pot",
+      "asset": "garden-pot",
+      "x": 1290,
+      "y": 679,
+      "scale": 1.23
+    },
+    {
+      "id": "red-can",
+      "asset": "garden-watering-can",
+      "x": 468,
+      "y": 755,
+      "scale": 0.87,
+      "flipX": true
+    },
+    {
+      "id": "blue-can",
+      "asset": "garden-watering-can",
+      "x": 1452,
+      "y": 755,
+      "scale": 0.87
+    },
+    {
+      "id": "red-water",
+      "asset": "garden-water-stream",
+      "x": 630,
+      "y": 582,
+      "scale": 0.88,
+      "visible": false
+    },
+    {
+      "id": "blue-water",
+      "asset": "garden-water-stream",
+      "x": 1290,
+      "y": 582,
+      "scale": 0.88,
+      "visible": false
+    },
+    {
+      "id": "red-seed",
+      "asset": "garden-seed",
+      "x": 510,
+      "y": 680,
+      "scale": 0.91
+    },
+    {
+      "id": "blue-seed",
+      "asset": "garden-seed",
+      "x": 1409,
+      "y": 680,
+      "scale": 0.91
+    },
+    {
+      "id": "gift-seed",
+      "asset": "garden-seed",
+      "x": 1080,
+      "y": 690,
+      "scale": 0.94,
+      "visible": false
+    },
+    {
+      "id": "red-sprout",
+      "asset": "garden-sprout",
+      "x": 630,
+      "y": 678,
+      "scale": 0.88,
+      "visible": false
+    },
+    {
+      "id": "blue-sprout",
+      "asset": "garden-sprout",
+      "x": 1290,
+      "y": 678,
+      "scale": 0.88,
+      "visible": false
+    },
+    {
+      "id": "blue-young",
+      "asset": "garden-young-plant",
+      "x": 1290,
+      "y": 678,
+      "visible": false
+    },
+    {
+      "id": "blue-bloom",
+      "asset": "garden-bloom",
+      "x": 1290,
+      "y": 678,
+      "visible": false
+    },
+    {
+      "id": "red-break",
+      "asset": "garden-broken-stem",
+      "x": 630,
+      "y": 678,
+      "visible": false
+    },
+    {
+      "id": "red-tip",
+      "asset": "garden-stem-tip",
+      "x": 632,
+      "y": 652,
+      "scale": 0.8,
+      "visible": false
+    },
+    {
+      "id": "red-wilt",
+      "asset": "garden-wilted-plant",
+      "x": 630,
+      "y": 678,
+      "visible": false
+    },
+    {
+      "id": "spill",
+      "asset": "water-puddle",
+      "x": 633,
+      "y": 752,
+      "scale": 0.3,
+      "opacity": 0
+    },
+    {
+      "id": "sun",
+      "asset": "garden-sun",
+      "x": 1319,
+      "y": 220,
+      "scale": 0.735,
+      "opacity": 0.82
+    }
+  ],
+  "scenes": [
+    {
+      "id": "equal-beginnings",
+      "start": 0,
+      "end": 10,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#cde5df"
+          ],
+          [
+            0.64,
+            "#edf2d7"
+          ],
+          [
+            0.645,
+            "#c7d6a4"
+          ],
+          [
+            1,
+            "#a9bf87"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excessive-control",
+      "start": 10,
+      "end": 20,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#cce5da"
+          ],
+          [
+            0.64,
+            "#f0edd4"
+          ],
+          [
+            0.645,
+            "#c9d49e"
+          ],
+          [
+            1,
+            "#acc183"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.58
+      }
+    },
+    {
+      "id": "balanced-care",
+      "start": 20,
+      "end": 30,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#c4e5e3"
+          ],
+          [
+            0.64,
+            "#f7eed3"
+          ],
+          [
+            0.645,
+            "#d7dda6"
+          ],
+          [
+            1,
+            "#b2c484"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.58
+      }
+    },
+    {
+      "id": "impatience",
+      "start": 30,
+      "end": 40,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#cadfe0"
+          ],
+          [
+            0.64,
+            "#efe4c9"
+          ],
+          [
+            0.645,
+            "#cbd1a0"
+          ],
+          [
+            1,
+            "#a7b77f"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.58
+      }
+    },
+    {
+      "id": "passing-days",
+      "start": 40,
+      "end": 50,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#b9d3d9"
+          ],
+          [
+            0.64,
+            "#efead6"
+          ],
+          [
+            0.645,
+            "#c9d1a2"
+          ],
+          [
+            1,
+            "#afb988"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.58
+      }
+    },
+    {
+      "id": "realization",
+      "start": 50,
+      "end": 57.46,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#c3dfdd"
+          ],
+          [
+            0.64,
+            "#faf0d5"
+          ],
+          [
+            0.645,
+            "#d5dba5"
+          ],
+          [
+            1,
+            "#b5c58e"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -30,
+          "elements": [
+            {
+              "actor": "sun",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": -20,
+          "elements": [
+            {
+              "asset": "far-tree",
+              "x": 160,
+              "y": 469,
+              "scale": 8,
+              "opacity": 0.76
+            },
+            {
+              "asset": "near-tree",
+              "x": 1729,
+              "y": 532,
+              "scale": 8.8,
+              "opacity": 0.65
+            },
+            {
+              "asset": "hedge",
+              "x": 231,
+              "y": 698,
+              "scale": 4.8,
+              "opacity": 0.7
+            },
+            {
+              "asset": "hedge",
+              "x": 1697,
+              "y": 699,
+              "scale": 5.8,
+              "opacity": 0.75
+            },
+            {
+              "asset": "hedge",
+              "x": 921,
+              "y": 710,
+              "scale": 4.2,
+              "opacity": 0.6
+            }
+          ]
+        },
+        {
+          "zIndex": -10,
+          "elements": [
+            {
+              "asset": "bench-leg",
+              "x": 522,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 738,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1182,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-leg",
+              "x": 1398,
+              "y": 820,
+              "scale": 0.32
+            },
+            {
+              "asset": "bench-top",
+              "x": 630,
+              "y": 756,
+              "scale": 0.69
+            },
+            {
+              "asset": "bench-top",
+              "x": 1290,
+              "y": 756,
+              "scale": 0.69
+            }
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "actor": "spill",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-pot",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-sprout",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-young",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-bloom",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-break",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-wilt",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "gift-seed",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-tip",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-can",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "red-water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "blue-water",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.58
+      }
+    },
+    {
+      "id": "ending",
+      "start": 57.46,
+      "end": 60,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          1,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#162b2d"
+          ],
+          [
+            1,
+            "#263b2f"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "end-sprout",
+              "x": 960,
+              "y": 475,
+              "scale": 2.85
+            }
+          ],
+          "space": "screen"
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.67
+      }
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {
+        "id": "blue-label",
+        "type": "text",
+        "start": 0.2,
+        "duration": 3.55,
+        "params": {
+          "text": "BLUE",
+          "x": 1482,
+          "y": 472,
+          "size": 29,
+          "color": "#305b92",
+          "space": "world"
+        }
+      },
+      {
+        "id": "red-label",
+        "type": "text",
+        "start": 0.2,
+        "duration": 3.55,
+        "params": {
+          "text": "RED",
+          "x": 454,
+          "y": 472,
+          "size": 29,
+          "color": "#963c37",
+          "space": "world"
+        }
+      },
+      {
+        "id": "blue-show-seed",
+        "type": "interaction",
+        "actor": "blue",
+        "start": 0.28,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "blue-seed",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false
+          }
+        }
+      },
+      {
+        "id": "red-show-seed",
+        "type": "interaction",
+        "actor": "red",
+        "start": 0.28,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "red-seed",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false
+          }
+        }
+      },
+      {
+        "id": "blue-display",
+        "type": "pose",
+        "actor": "blue",
+        "start": 0.35,
+        "duration": 0.66,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.87
+              },
+              "rightElbow": {
+                "pitch": 0.97
+              },
+              "leftShoulder": {
+                "pitch": 0.18
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-display",
+        "type": "pose",
+        "actor": "red",
+        "start": 0.35,
+        "duration": 0.66,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.14
+              },
+              "head": {
+                "pitch": 0.08
+              },
+              "rightShoulder": {
+                "pitch": 0.87
+              },
+              "rightElbow": {
+                "pitch": 0.97
+              },
+              "leftShoulder": {
+                "pitch": 0.18
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-prepare",
+        "type": "stand",
+        "actor": "blue",
+        "start": 2.7,
+        "duration": 0.4,
+        "params": {}
+      },
+      {
+        "id": "red-prepare",
+        "type": "stand",
+        "actor": "red",
+        "start": 2.7,
+        "duration": 0.4,
+        "params": {}
+      },
+      {
+        "id": "blue-approach",
+        "type": "walk",
+        "actor": "blue",
+        "start": 3.15,
+        "duration": 1.65,
+        "params": {
+          "to": [
+            1389,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-approach",
+        "type": "walk",
+        "actor": "red",
+        "start": 3.15,
+        "duration": 1.65,
+        "params": {
+          "to": [
+            531,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-plant",
+        "type": "pose",
+        "actor": "blue",
+        "start": 4.84,
+        "duration": 1.04,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-plant",
+        "type": "pose",
+        "actor": "red",
+        "start": 4.84,
+        "duration": 1.04,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-release-seed",
+        "type": "interaction",
+        "actor": "blue",
+        "start": 5.95,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "blue-seed"
+        }
+      },
+      {
+        "id": "blue-seed-to-soil",
+        "type": "move",
+        "actor": "blue-seed",
+        "start": 5.95,
+        "duration": 0.42,
+        "params": {
+          "to": [
+            1290,
+            679
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-release-seed",
+        "type": "interaction",
+        "actor": "red",
+        "start": 5.95,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "red-seed"
+        }
+      },
+      {
+        "id": "red-seed-to-soil",
+        "type": "move",
+        "actor": "red-seed",
+        "start": 5.95,
+        "duration": 0.42,
+        "params": {
+          "to": [
+            630,
+            679
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-seed-hide-6-39",
+        "type": "disappear",
+        "actor": "blue-seed",
+        "start": 6.39,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-seed-hide-6-39",
+        "type": "disappear",
+        "actor": "red-seed",
+        "start": 6.39,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-rise",
+        "type": "stand",
+        "actor": "blue",
+        "start": 6.65,
+        "duration": 0.82,
+        "params": {}
+      },
+      {
+        "id": "red-rise",
+        "type": "stand",
+        "actor": "red",
+        "start": 6.65,
+        "duration": 0.82,
+        "params": {}
+      },
+      {
+        "id": "blue-first-growth",
+        "type": "scale",
+        "actor": "blue-sprout",
+        "start": 9.25,
+        "duration": 0.7,
+        "params": {
+          "from": 0.38,
+          "to": 0.87,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "blue-sprout-show-9-25",
+        "type": "appear",
+        "actor": "blue-sprout",
+        "start": 9.25,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-first-growth",
+        "type": "scale",
+        "actor": "red-sprout",
+        "start": 9.25,
+        "duration": 0.7,
+        "params": {
+          "from": 0.38,
+          "to": 0.87,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "red-sprout-show-9-25",
+        "type": "appear",
+        "actor": "red-sprout",
+        "start": 9.25,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "first-pour-raise",
+        "type": "move",
+        "actor": "red-can",
+        "start": 10.23,
+        "duration": 0.58,
+        "params": {
+          "to": [
+            606,
+            605
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-reach",
+        "type": "pose",
+        "actor": "red",
+        "start": 10.23,
+        "duration": 0.58,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.09
+              },
+              "head": {
+                "pitch": 0.05
+              },
+              "rightShoulder": {
+                "pitch": 1.12
+              },
+              "rightElbow": {
+                "pitch": 1.27
+              },
+              "leftShoulder": {
+                "pitch": 0.16
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-tilt",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 10.81,
+        "duration": 0.3,
+        "params": {
+          "to": 0.44,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-stream-position",
+        "type": "move",
+        "actor": "red-water",
+        "start": 10.85,
+        "duration": 0.22,
+        "params": {
+          "to": [
+            640,
+            640
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-stream-size",
+        "type": "scale",
+        "actor": "red-water",
+        "start": 10.870000000000001,
+        "duration": 0.19,
+        "params": {
+          "to": 0.44
+        }
+      },
+      {
+        "id": "red-water-show-11-09",
+        "type": "appear",
+        "actor": "red-water",
+        "start": 11.09,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "first-pour-level",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 11.88,
+        "duration": 0.35,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-water-hide-11-88",
+        "type": "disappear",
+        "actor": "red-water",
+        "start": 11.88,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "first-pour-lower",
+        "type": "move",
+        "actor": "red-can",
+        "start": 12.31,
+        "duration": 0.45,
+        "params": {
+          "to": [
+            557,
+            755
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-pour-rest",
+        "type": "stand",
+        "actor": "red",
+        "start": 12.31,
+        "duration": 0.45,
+        "params": {}
+      },
+      {
+        "id": "red-test-soil",
+        "type": "pose",
+        "actor": "red",
+        "start": 12.94,
+        "duration": 0.83,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-grips-pot",
+        "type": "pose",
+        "actor": "red",
+        "start": 13.92,
+        "duration": 0.51,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-follow-pot",
+        "type": "move",
+        "actor": "red",
+        "start": 14.57,
+        "duration": 0.89,
+        "params": {
+          "to": [
+            620,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-shift-pot",
+        "type": "move",
+        "actor": "red-pot",
+        "start": 14.57,
+        "duration": 0.89,
+        "params": {
+          "to": [
+            719,
+            679
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-shift-sprout",
+        "type": "move",
+        "actor": "red-sprout",
+        "start": 14.57,
+        "duration": 0.89,
+        "params": {
+          "to": [
+            719,
+            678
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-raise",
+        "type": "move",
+        "actor": "red-can",
+        "start": 16.37,
+        "duration": 0.58,
+        "params": {
+          "to": [
+            695,
+            605
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-reach",
+        "type": "pose",
+        "actor": "red",
+        "start": 16.37,
+        "duration": 0.58,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.09
+              },
+              "head": {
+                "pitch": 0.05
+              },
+              "rightShoulder": {
+                "pitch": 1.12
+              },
+              "rightElbow": {
+                "pitch": 1.27
+              },
+              "leftShoulder": {
+                "pitch": 0.16
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-tilt",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 16.95,
+        "duration": 0.3,
+        "params": {
+          "to": 0.44,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-stream-position",
+        "type": "move",
+        "actor": "red-water",
+        "start": 16.990000000000002,
+        "duration": 0.22,
+        "params": {
+          "to": [
+            729,
+            640
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-stream-size",
+        "type": "scale",
+        "actor": "red-water",
+        "start": 17.01,
+        "duration": 0.19,
+        "params": {
+          "to": 0.44
+        }
+      },
+      {
+        "id": "red-water-show-17-23",
+        "type": "appear",
+        "actor": "red-water",
+        "start": 17.23,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-water-hide-17-63",
+        "type": "disappear",
+        "actor": "red-water",
+        "start": 17.63,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "second-pour-level",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 17.63,
+        "duration": 0.35,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-lower",
+        "type": "move",
+        "actor": "red-can",
+        "start": 18.06,
+        "duration": 0.45,
+        "params": {
+          "to": [
+            646,
+            755
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-pour-rest",
+        "type": "stand",
+        "actor": "red",
+        "start": 18.06,
+        "duration": 0.45,
+        "params": {}
+      },
+      {
+        "id": "red-grips-rim",
+        "type": "pose",
+        "actor": "red",
+        "start": 18.53,
+        "duration": 0.34,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-return-pot",
+        "type": "move",
+        "actor": "red-pot",
+        "start": 18.88,
+        "duration": 0.76,
+        "params": {
+          "to": [
+            630,
+            679
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-return-sprout",
+        "type": "move",
+        "actor": "red-sprout",
+        "start": 18.88,
+        "duration": 0.76,
+        "params": {
+          "to": [
+            630,
+            678
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-return-to-start",
+        "type": "move",
+        "actor": "red",
+        "start": 18.88,
+        "duration": 0.76,
+        "params": {
+          "to": [
+            531,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-watch",
+        "type": "stand",
+        "actor": "red",
+        "start": 19.76,
+        "duration": 0.46,
+        "params": {
+          "initial": {
+            "view": "right"
+          }
+        }
+      },
+      {
+        "id": "gentle-pour-raise",
+        "type": "move",
+        "actor": "blue-can",
+        "start": 20.38,
+        "duration": 0.58,
+        "params": {
+          "to": [
+            1314,
+            605
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-reach",
+        "type": "pose",
+        "actor": "blue",
+        "start": 20.38,
+        "duration": 0.58,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.09
+              },
+              "head": {
+                "pitch": 0.05
+              },
+              "rightShoulder": {
+                "pitch": 1.12
+              },
+              "rightElbow": {
+                "pitch": 1.27
+              },
+              "leftShoulder": {
+                "pitch": 0.16
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-tilt",
+        "type": "rotate",
+        "actor": "blue-can",
+        "start": 20.959999999999997,
+        "duration": 0.3,
+        "params": {
+          "to": -0.44,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-stream-position",
+        "type": "move",
+        "actor": "blue-water",
+        "start": 21,
+        "duration": 0.22,
+        "params": {
+          "to": [
+            1280,
+            640
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-stream-size",
+        "type": "scale",
+        "actor": "blue-water",
+        "start": 21.02,
+        "duration": 0.19,
+        "params": {
+          "to": 0.44
+        }
+      },
+      {
+        "id": "blue-water-show-21-24",
+        "type": "appear",
+        "actor": "blue-water",
+        "start": 21.24,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-water-hide-22-06",
+        "type": "disappear",
+        "actor": "blue-water",
+        "start": 22.06,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "gentle-pour-level",
+        "type": "rotate",
+        "actor": "blue-can",
+        "start": 22.06,
+        "duration": 0.35,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-lower",
+        "type": "move",
+        "actor": "blue-can",
+        "start": 22.49,
+        "duration": 0.45,
+        "params": {
+          "to": [
+            1363,
+            755
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gentle-pour-rest",
+        "type": "stand",
+        "actor": "blue",
+        "start": 22.49,
+        "duration": 0.45,
+        "params": {}
+      },
+      {
+        "id": "sun-to-blue",
+        "type": "move",
+        "actor": "sun",
+        "start": 22.7,
+        "duration": 3,
+        "params": {
+          "to": [
+            1468,
+            208
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-satisfied",
+        "type": "pose",
+        "actor": "blue",
+        "start": 23.06,
+        "duration": 0.64,
+        "params": {
+          "to": "nodding",
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-walk-away",
+        "type": "walk",
+        "actor": "blue",
+        "start": 24.3,
+        "duration": 4.5,
+        "params": {
+          "to": [
+            1732,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-new-growth",
+        "type": "scale",
+        "actor": "blue-young",
+        "start": 28.71,
+        "duration": 1.25,
+        "params": {
+          "from": 0.71,
+          "to": 1.2,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "blue-young-show-28-71",
+        "type": "appear",
+        "actor": "blue-young",
+        "start": 28.71,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-sprout-hide-28-72",
+        "type": "disappear",
+        "actor": "blue-sprout",
+        "start": 28.72,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-looking-back",
+        "type": "stand",
+        "actor": "blue",
+        "start": 28.91,
+        "duration": 0.46,
+        "params": {
+          "initial": {
+            "view": "left"
+          }
+        }
+      },
+      {
+        "id": "red-compares",
+        "type": "pose",
+        "actor": "red",
+        "start": 30.13,
+        "duration": 0.74,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.1
+              },
+              "rightShoulder": {
+                "pitch": 1.29
+              },
+              "rightElbow": {
+                "pitch": 0.22
+              },
+              "head": {
+                "pitch": -0.09
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-raise",
+        "type": "move",
+        "actor": "red-can",
+        "start": 31.42,
+        "duration": 0.58,
+        "params": {
+          "to": [
+            606,
+            605
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-reach",
+        "type": "pose",
+        "actor": "red",
+        "start": 31.42,
+        "duration": 0.58,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.09
+              },
+              "head": {
+                "pitch": 0.05
+              },
+              "rightShoulder": {
+                "pitch": 1.12
+              },
+              "rightElbow": {
+                "pitch": 1.27
+              },
+              "leftShoulder": {
+                "pitch": 0.16
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-tilt",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 32,
+        "duration": 0.3,
+        "params": {
+          "to": 0.44,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-stream-position",
+        "type": "move",
+        "actor": "red-water",
+        "start": 32.04,
+        "duration": 0.22,
+        "params": {
+          "to": [
+            640,
+            640
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-stream-size",
+        "type": "scale",
+        "actor": "red-water",
+        "start": 32.06,
+        "duration": 0.19,
+        "params": {
+          "to": 0.58
+        }
+      },
+      {
+        "id": "red-water-show-32-28",
+        "type": "appear",
+        "actor": "red-water",
+        "start": 32.28,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "spill-extends",
+        "type": "scale",
+        "actor": "spill",
+        "start": 32.36,
+        "duration": 1.64,
+        "params": {
+          "to": 2.05,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "spill-revealed",
+        "type": "fade",
+        "actor": "spill",
+        "start": 32.36,
+        "duration": 0.95,
+        "params": {
+          "to": 0.82,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-level",
+        "type": "rotate",
+        "actor": "red-can",
+        "start": 34.01,
+        "duration": 0.35,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-water-hide-34-01",
+        "type": "disappear",
+        "actor": "red-water",
+        "start": 34.01,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "flood-pour-lower",
+        "type": "move",
+        "actor": "red-can",
+        "start": 34.44,
+        "duration": 0.45,
+        "params": {
+          "to": [
+            557,
+            755
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "flood-pour-rest",
+        "type": "stand",
+        "actor": "red",
+        "start": 34.44,
+        "duration": 0.45,
+        "params": {}
+      },
+      {
+        "id": "red-grasps-shoot",
+        "type": "pose",
+        "actor": "red",
+        "start": 35.09,
+        "duration": 0.89,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-stretches-stem",
+        "type": "scale",
+        "actor": "red-sprout",
+        "start": 35.92,
+        "duration": 0.88,
+        "params": {
+          "to": 1.36,
+          "easing": "ease-in"
+        }
+      },
+      {
+        "id": "red-tugs",
+        "type": "pose",
+        "actor": "red",
+        "start": 35.99,
+        "duration": 0.83,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.18
+              },
+              "head": {
+                "pitch": -0.15
+              },
+              "rightShoulder": {
+                "pitch": 1.16
+              },
+              "rightElbow": {
+                "pitch": 1.36
+              },
+              "leftShoulder": {
+                "pitch": -0.22
+              },
+              "leftElbow": {
+                "pitch": 0.36
+              },
+              "rightHip": {
+                "pitch": 0.15
+              },
+              "leftHip": {
+                "pitch": -0.18
+              },
+              "rightKnee": {
+                "pitch": 0.25
+              },
+              "leftKnee": {
+                "pitch": 0.24
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-holds-broken-stem",
+        "type": "interaction",
+        "actor": "red",
+        "start": 36.8,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "red-tip",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false
+          }
+        }
+      },
+      {
+        "id": "red-break-show-36-82",
+        "type": "appear",
+        "actor": "red-break",
+        "start": 36.82,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-sprout-hide-36-82",
+        "type": "disappear",
+        "actor": "red-sprout",
+        "start": 36.82,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-tip-show-36-82",
+        "type": "appear",
+        "actor": "red-tip",
+        "start": 36.82,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-lets-stem-fall",
+        "type": "interaction",
+        "actor": "red",
+        "start": 38.04,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "red-tip"
+        }
+      },
+      {
+        "id": "stem-falls",
+        "type": "move",
+        "actor": "red-tip",
+        "start": 38.04,
+        "duration": 0.63,
+        "params": {
+          "to": [
+            704,
+            739
+          ],
+          "easing": "ease-in",
+          "keyframes": [
+            {
+              "at": 0.55,
+              "state": {
+                "rotation": 0.58
+              }
+            },
+            {
+              "at": 1,
+              "state": {
+                "rotation": 1.67
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "red-disappointed",
+        "type": "pose",
+        "actor": "red",
+        "start": 38.34,
+        "duration": 1,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.37
+              },
+              "head": {
+                "pitch": 0.39
+              },
+              "rightShoulder": {
+                "pitch": -0.08
+              },
+              "rightElbow": {
+                "pitch": 0.31
+              },
+              "leftShoulder": {
+                "pitch": 0.04
+              },
+              "leftElbow": {
+                "pitch": 0.29
+              },
+              "rightHip": {
+                "pitch": -0.16
+              },
+              "leftHip": {
+                "pitch": -0.08
+              },
+              "rightKnee": {
+                "pitch": 0.31
+              },
+              "leftKnee": {
+                "pitch": 0.26
+              }
+            }
+          },
+          "initial": {
+            "expression": {
+              "asset": "sad",
+              "config": {
+                "color": "#f7d8c5"
+              },
+              "scale": 0.47
+            }
+          }
+        }
+      },
+      {
+        "id": "sun-first-arc",
+        "type": "move",
+        "actor": "sun",
+        "start": 40,
+        "duration": 3.05,
+        "params": {
+          "to": [
+            1788,
+            363
+          ],
+          "easing": "ease-in-out",
+          "keyframes": [
+            {
+              "at": 0.5,
+              "state": {
+                "x": 1450,
+                "y": 162
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "day-1",
+        "type": "text",
+        "start": 40.37,
+        "duration": 2.1,
+        "params": {
+          "text": "Day 1",
+          "x": 960,
+          "y": 196,
+          "size": 34,
+          "color": "#294c45",
+          "space": "screen",
+          "background": "#f3f0dd",
+          "maxWidth": 300
+        }
+      },
+      {
+        "id": "evaporating-spill",
+        "type": "fade",
+        "actor": "spill",
+        "start": 40.45,
+        "duration": 6,
+        "params": {
+          "to": 0.07,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "passing-shadow-1",
+        "type": "effect",
+        "start": 42.5,
+        "duration": 1.03,
+        "params": {
+          "color": "#425f76",
+          "opacity": 0.25
+        }
+      },
+      {
+        "id": "sun-first-fade",
+        "type": "fade",
+        "actor": "sun",
+        "start": 42.7,
+        "duration": 0.42,
+        "params": {
+          "to": 0.04,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sun-reset-position",
+        "type": "move",
+        "actor": "sun",
+        "start": 43.19,
+        "duration": 0.32,
+        "params": {
+          "to": [
+            418,
+            398
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "day-2",
+        "type": "text",
+        "start": 43.56,
+        "duration": 2.1,
+        "params": {
+          "text": "Day 2",
+          "x": 960,
+          "y": 196,
+          "size": 34,
+          "color": "#294c45",
+          "space": "screen",
+          "background": "#f3f0dd",
+          "maxWidth": 300
+        }
+      },
+      {
+        "id": "sun-second-arc",
+        "type": "move",
+        "actor": "sun",
+        "start": 43.56,
+        "duration": 3,
+        "params": {
+          "to": [
+            1743,
+            435
+          ],
+          "easing": "ease-in-out",
+          "keyframes": [
+            {
+              "at": 0.53,
+              "state": {
+                "x": 1030,
+                "y": 136
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "sun-second-rise",
+        "type": "fade",
+        "actor": "sun",
+        "start": 43.56,
+        "duration": 0.73,
+        "params": {
+          "to": 0.75,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-break-hide-43-7",
+        "type": "disappear",
+        "actor": "red-break",
+        "start": 43.7,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-tip-hide-43-7",
+        "type": "disappear",
+        "actor": "red-tip",
+        "start": 43.7,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-wilt-show-43-7",
+        "type": "appear",
+        "actor": "red-wilt",
+        "start": 43.7,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-bloom-opens",
+        "type": "scale",
+        "actor": "blue-bloom",
+        "start": 44.88,
+        "duration": 2.12,
+        "params": {
+          "from": 0.86,
+          "to": 1.76,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "blue-bloom-show-44-88",
+        "type": "appear",
+        "actor": "blue-bloom",
+        "start": 44.88,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-young-hide-44-9",
+        "type": "disappear",
+        "actor": "blue-young",
+        "start": 44.9,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "passing-shadow-2",
+        "type": "effect",
+        "start": 46,
+        "duration": 1.02,
+        "params": {
+          "color": "#425f76",
+          "opacity": 0.23
+        }
+      },
+      {
+        "id": "red-lowers-head",
+        "type": "pose",
+        "actor": "red",
+        "start": 46.02,
+        "duration": 1.05,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.37
+              },
+              "head": {
+                "pitch": 0.39
+              },
+              "rightShoulder": {
+                "pitch": -0.08
+              },
+              "rightElbow": {
+                "pitch": 0.31
+              },
+              "leftShoulder": {
+                "pitch": 0.04
+              },
+              "leftElbow": {
+                "pitch": 0.29
+              },
+              "rightHip": {
+                "pitch": -0.16
+              },
+              "leftHip": {
+                "pitch": -0.08
+              },
+              "rightKnee": {
+                "pitch": 0.31
+              },
+              "leftKnee": {
+                "pitch": 0.26
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sun-second-fade",
+        "type": "fade",
+        "actor": "sun",
+        "start": 46.18,
+        "duration": 0.42,
+        "params": {
+          "to": 0.12,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sun-third-rise",
+        "type": "move",
+        "actor": "sun",
+        "start": 46.67,
+        "duration": 0.31,
+        "params": {
+          "to": [
+            560,
+            288
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "day-3",
+        "type": "text",
+        "start": 46.87,
+        "duration": 2.1,
+        "params": {
+          "text": "Day 3",
+          "x": 960,
+          "y": 196,
+          "size": 34,
+          "color": "#294c45",
+          "space": "screen",
+          "background": "#f3f0dd",
+          "maxWidth": 300
+        }
+      },
+      {
+        "id": "sun-third-bright",
+        "type": "fade",
+        "actor": "sun",
+        "start": 47,
+        "duration": 0.72,
+        "params": {
+          "to": 0.88,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "sun-passing-end",
+        "type": "move",
+        "actor": "sun",
+        "start": 47.03,
+        "duration": 2.81,
+        "params": {
+          "to": [
+            1190,
+            217
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-gently-nods",
+        "type": "pose",
+        "actor": "blue",
+        "start": 47.64,
+        "duration": 1.08,
+        "params": {
+          "to": "nodding",
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-ready-to-listen",
+        "type": "stand",
+        "actor": "red",
+        "start": 49.25,
+        "duration": 0.58,
+        "params": {
+          "initial": {
+            "view": "right"
+          }
+        }
+      },
+      {
+        "id": "blue-returns",
+        "type": "walk",
+        "actor": "blue",
+        "start": 50.03,
+        "duration": 1.72,
+        "params": {
+          "to": [
+            1101,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-meets-blue",
+        "type": "walk",
+        "actor": "red",
+        "start": 50.05,
+        "duration": 1.75,
+        "params": {
+          "to": [
+            821,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "blue-offers",
+        "type": "pose",
+        "actor": "blue",
+        "start": 51.78,
+        "duration": 0.47,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.19
+              },
+              "head": {
+                "pitch": 0.1
+              },
+              "rightShoulder": {
+                "pitch": 0.73
+              },
+              "rightElbow": {
+                "pitch": 0.88
+              },
+              "leftShoulder": {
+                "pitch": 0.2
+              },
+              "leftElbow": {
+                "pitch": 0.22
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-accepts",
+        "type": "pose",
+        "actor": "red",
+        "start": 51.8,
+        "duration": 0.51,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.19
+              },
+              "head": {
+                "pitch": 0.1
+              },
+              "rightShoulder": {
+                "pitch": 0.73
+              },
+              "rightElbow": {
+                "pitch": 0.88
+              },
+              "leftShoulder": {
+                "pitch": 0.2
+              },
+              "leftElbow": {
+                "pitch": 0.22
+              }
+            }
+          },
+          "initial": {
+            "expression": null
+          }
+        }
+      },
+      {
+        "id": "blue-holds-new-seed",
+        "type": "interaction",
+        "actor": "blue",
+        "start": 51.9,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "gift-seed",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "grip",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false
+          }
+        }
+      },
+      {
+        "id": "gift-seed-show-51-91",
+        "type": "appear",
+        "actor": "gift-seed",
+        "start": 51.91,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "share-new-seed",
+        "type": "interaction",
+        "actor": "blue",
+        "start": 52.33,
+        "duration": 1,
+        "params": {
+          "kind": "hand-over",
+          "target": "gift-seed",
+          "hand": "right",
+          "childAnchor": "grip",
+          "participants": [
+            {
+              "actor": "red",
+              "role": "receiver"
+            }
+          ],
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false
+          }
+        }
+      },
+      {
+        "id": "red-brings-seed-to-pot",
+        "type": "walk",
+        "actor": "red",
+        "start": 53.36,
+        "duration": 0.96,
+        "params": {
+          "to": [
+            544,
+            820
+          ],
+          "easing": "ease-in-out",
+          "initial": {
+            "view": "left"
+          }
+        }
+      },
+      {
+        "id": "blue-follows-to-pot",
+        "type": "walk",
+        "actor": "blue",
+        "start": 53.37,
+        "duration": 0.94,
+        "params": {
+          "to": [
+            741,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "retire-withered-stem",
+        "type": "move",
+        "actor": "red-wilt",
+        "start": 53.6,
+        "duration": 0.54,
+        "params": {
+          "to": [
+            590,
+            644
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "fade-withered-stem",
+        "type": "fade",
+        "actor": "red-wilt",
+        "start": 53.95,
+        "duration": 0.34,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-wilt-hide-54-34",
+        "type": "disappear",
+        "actor": "red-wilt",
+        "start": 54.34,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-replants",
+        "type": "pose",
+        "actor": "red",
+        "start": 54.36,
+        "duration": 0.5,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.34
+              },
+              "head": {
+                "pitch": 0.12
+              },
+              "rightShoulder": {
+                "pitch": 0.62
+              },
+              "rightElbow": {
+                "pitch": 0.48
+              },
+              "leftShoulder": {
+                "pitch": 0.17
+              },
+              "leftElbow": {
+                "pitch": 0.33
+              },
+              "rightHip": {
+                "pitch": -0.22
+              },
+              "leftHip": {
+                "pitch": -0.27
+              },
+              "rightKnee": {
+                "pitch": 0.39
+              },
+              "leftKnee": {
+                "pitch": 0.39
+              }
+            }
+          },
+          "initial": {
+            "view": "right"
+          }
+        }
+      },
+      {
+        "id": "last-gentle-pour-raise",
+        "type": "move",
+        "actor": "blue-can",
+        "start": 54.37,
+        "duration": 0.58,
+        "params": {
+          "to": [
+            666,
+            605
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "last-gentle-pour-reach",
+        "type": "pose",
+        "actor": "blue",
+        "start": 54.37,
+        "duration": 0.58,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.09
+              },
+              "head": {
+                "pitch": 0.05
+              },
+              "rightShoulder": {
+                "pitch": 1.12
+              },
+              "rightElbow": {
+                "pitch": 1.27
+              },
+              "leftShoulder": {
+                "pitch": 0.16
+              },
+              "leftElbow": {
+                "pitch": 0.2
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "gift-settles",
+        "type": "move",
+        "actor": "gift-seed",
+        "start": 54.88,
+        "duration": 0.25,
+        "params": {
+          "to": [
+            630,
+            679
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-plants-gift",
+        "type": "interaction",
+        "actor": "red",
+        "start": 54.88,
+        "duration": 0,
+        "params": {
+          "kind": "detach",
+          "target": "gift-seed"
+        }
+      },
+      {
+        "id": "last-gentle-pour-tilt",
+        "type": "rotate",
+        "actor": "blue-can",
+        "start": 54.949999999999996,
+        "duration": 0.3,
+        "params": {
+          "to": -0.44,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "last-gentle-pour-stream-position",
+        "type": "move",
+        "actor": "blue-water",
+        "start": 54.989999999999995,
+        "duration": 0.22,
+        "params": {
+          "to": [
+            632,
+            640
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "last-gentle-pour-stream-size",
+        "type": "scale",
+        "actor": "blue-water",
+        "start": 55.01,
+        "duration": 0.19,
+        "params": {
+          "to": 0.43
+        }
+      },
+      {
+        "id": "gift-seed-hide-55-16",
+        "type": "disappear",
+        "actor": "gift-seed",
+        "start": 55.16,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "blue-water-show-55-23",
+        "type": "appear",
+        "actor": "blue-water",
+        "start": 55.23,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "red-leaves-pot",
+        "type": "stand",
+        "actor": "red",
+        "start": 55.23,
+        "duration": 0.22,
+        "params": {
+          "initial": {
+            "view": "left"
+          }
+        }
+      },
+      {
+        "id": "blue-water-hide-55-37",
+        "type": "disappear",
+        "actor": "blue-water",
+        "start": 55.37,
+        "duration": 0.01,
+        "params": {}
+      },
+      {
+        "id": "last-gentle-pour-level",
+        "type": "rotate",
+        "actor": "blue-can",
+        "start": 55.37,
+        "duration": 0.35,
+        "params": {
+          "to": 0,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "red-walks-away",
+        "type": "walk",
+        "actor": "red",
+        "start": 55.68,
+        "duration": 1.7,
+        "params": {
+          "to": [
+            315,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "last-gentle-pour-lower",
+        "type": "move",
+        "actor": "blue-can",
+        "start": 55.8,
+        "duration": 0.45,
+        "params": {
+          "to": [
+            715,
+            755
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "last-gentle-pour-rest",
+        "type": "stand",
+        "actor": "blue",
+        "start": 55.8,
+        "duration": 0.45,
+        "params": {}
+      },
+      {
+        "id": "blue-walks-away",
+        "type": "walk",
+        "actor": "blue",
+        "start": 56.27,
+        "duration": 1.14,
+        "params": {
+          "to": [
+            1025,
+            820
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "ending-message",
+        "type": "text",
+        "start": 57.96,
+        "duration": 2.04,
+        "params": {
+          "text": "Control what you can. Allow the rest to unfold.",
+          "x": 960,
+          "y": 661,
+          "size": 47,
+          "color": "#f4dca1",
+          "space": "screen",
+          "maxWidth": 1560
+        }
+      },
+      {
+        "id": "ending-title",
+        "type": "text",
+        "start": 57.96,
+        "duration": 2.04,
+        "params": {
+          "text": "The Paradox of Control",
+          "x": 960,
+          "y": 554,
+          "size": 79,
+          "color": "#ffffff",
+          "space": "screen",
+          "maxWidth": 1500
+        }
+      }
+    ]
+  }
+}

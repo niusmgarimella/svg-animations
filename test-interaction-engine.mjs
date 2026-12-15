@@ -198,6 +198,30 @@ export function testInteractionEngine(work) {
   near(contactA.x, contactB.x);
   near(contactA.y, contactB.y);
 
+  const sideCast = cast.map(actor => actor.id === 'ada' ? {...actor, view: 'right'} : actor);
+  const approach = {id: 'approach-ben', type: 'walk', actor: 'ada', start: 0, duration: 2, params: {to: [220, 295]}};
+  const greet = action('greet', 'ada', 'ben', 2.25, 2);
+  const departure = {...approach, id: 'depart', start: 5, params: {to: [315, 295]}};
+  const greeting = create([approach, greet, departure], {actors: sideCast});
+  const beforeGreeting = greeting.evaluate(2.1);
+  assert.ok(beforeGreeting.actors.get('ada').rigBody.motionPose);
+  const waved = greeting.evaluate(4);
+  assert.equal(waved.rigs.get('ada').view, 'front-right');
+  assert.equal(waved.actors.get('ada').rigBody?.motionPose, undefined);
+  assert.ok(waved.actors.get('ada').rigArms.joints.rightElbow);
+  assert.equal(greeting.evaluate(5.5).rigs.get('ada').view, 'right');
+  assert.ok(greeting.evaluate(5.5).actors.get('ada').rigBody.motionPose);
+  assert.deepEqual(greeting.evaluate(4), waved);
+
+  const jump = {id: 'jump-greeting', type: 'jump', actor: 'ada', start: 2, duration: 4,
+    params: {rig: {mode: 'vertical'}}};
+  const airborneTime = 2 + 4 * .98 / 2.2;
+  const airborne = create([jump, action('greet', 'ada', 'ben', 1.5, 3)], {actors: sideCast}).evaluate(airborneTime);
+  const jumpOnly = create([jump], {actors: sideCast}).evaluate(airborneTime);
+  assert.equal(airborne.actors.get('ada').rigBody?.motionPose, undefined);
+  near(airborne.actors.get('ada').elevation, jumpOnly.actors.get('ada').elevation);
+  near(airborne.actors.get('ada').visual.y, -jumpOnly.actors.get('ada').elevation);
+
   const transitions = create([holdBag], {scenes: [
     {id: 'first', start: 0, end: 5, background: {type: 'solid', color: '#ffffff'}, layers: [{zIndex: 0,
       elements: cast.map(({id}) => ({actor: id, x: 0, y: 0}))}]},

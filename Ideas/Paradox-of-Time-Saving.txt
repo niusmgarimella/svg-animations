@@ -1,0 +1,129 @@
+# The Paradox of Time Saving
+
+## Objective
+
+Create a 60-second sticky animation demonstrating how constantly trying to save time can leave us with less time to enjoy life.
+
+## Animation Requirements
+
+- Duration: 60 seconds.
+- Style: Joint-based stick figure animation.
+- Aspect ratio: 16:9.
+- Characters: Two adult male friends.
+- Person A: Blue.
+- Person B: Orange.
+- Voiceover: Calm English male narrator.
+- Include synchronized subtitles.
+- Reuse existing characters, assets and animation engines.
+
+## Scene 1 — Two Different Lifestyles (0–8 seconds)
+
+Show two friends leaving their respective houses in the morning.
+
+Person A walks towards the office.
+
+Person B looks at his watch, gets into his car and drives towards the office.
+
+**Voiceover:** “Two friends had the same twenty-four hours, but very different ideas about saving time.”
+
+## Scene 2 — Saving Time (8–18 seconds)
+
+Person B reaches the office before Person A.
+
+He looks at his watch and smiles.
+
+Display a floating message: “30 minutes saved!”
+
+Person A arrives later, looking relaxed.
+
+**Voiceover:** “One walked to work. The other bought a car to save valuable time.”
+
+## Scene 3 — Increasing Productivity (18–30 seconds)
+
+Show both characters working at their desks.
+
+Person A completes his regular tasks.
+
+Person B uses technology and automation to complete his work faster.
+
+Display a floating message: “60 minutes saved!”
+
+Person B happily accepts additional assignments.
+
+**Voiceover:** “He used technology to finish his work faster. But every minute he saved became an opportunity to do more work.”
+
+## Scene 4 — Evening (30–42 seconds)
+
+Show the office clock reaching 6 PM.
+
+Person A shuts down his computer and walks home.
+
+Person B continues working, surrounded by increasing documents and tasks.
+
+Gradually transition the environment from daylight to darkness.
+
+**Voiceover:** “When the working day ended, one went home. The other was still trying to become more productive.”
+
+## Scene 5 — The Contrast (42–52 seconds)
+
+Use a split-screen layout.
+
+Left side:
+- Person A spends time with his family.
+- Relaxed body language.
+- Warm lighting.
+
+Right side:
+- Person B sits alone at his office desk.
+- Tired body posture.
+- Clock showing 10 PM.
+- Dark surroundings.
+
+Person B looks at the clock.
+
+**Person B dialogue:** “I saved so much time. Where did it all go?”
+
+## Scene 6 — Final Message (52–60 seconds)
+
+Slowly fade both scenes into the background.
+
+Display the title:
+
+**THE PARADOX OF TIME SAVING**
+
+Followed by:
+
+“The more time we try to save, the less time we seem to have.”
+
+End with:
+
+**“Saving time is meaningless if you never make time to live.”**
+
+## Technical Implementation Instructions
+
+- Follow the existing Animation Studio story-generation workflow.
+- Read only the necessary engine documentation and story schema.
+- Generate a Studio-compatible declarative story JSON using the existing supported schema.
+- Reuse the existing Scene, Actor, Motion, Timeline, Camera and Animation engines.
+- Reuse existing vehicle, house, office, furniture and character assets wherever available.
+- Use existing motion providers for walking and other supported actions.
+- Use camera transitions and split-screen composition where supported.
+- Do not regenerate existing engines or assets unnecessarily.
+- Do not modify existing stories.
+- Do not introduce new engines for this story.
+- If a requested action is unsupported, use the closest existing capability and report the limitation.
+- Validate the story configuration before rendering.
+- Generate the animation using the existing local Studio rendering pipeline.
+- Export a standalone HTML file without external runtime dependencies.
+- Track actual token consumption using the existing token analytics mechanism.
+- Use the JSON import fallback if automatic token collection is unavailable.
+- Update the Token Analytics Dashboard without modifying historical records.
+
+## Expected Deliverables
+
+1. Studio-compatible story JSON.
+2. Standalone HTML animation.
+3. Synchronized voiceover and subtitles.
+4. Token usage analytics record.
+5. Summary of reused engines and assets.
+6. Report of any unsupported capabilities or newly generated code.

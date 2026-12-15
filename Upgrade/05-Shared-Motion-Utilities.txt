@@ -1,0 +1,617 @@
+# Phase 5 — Shared Motion Utilities
+
+## 1. Objective
+
+Extract common mathematical calculations from the four existing independent motion engines into a shared utility layer.
+
+Existing engines:
+
+- Walking Engine V09.
+- Running Engine V01.
+- Sprinting Engine V01.
+- Jumping Engine V01.
+
+This phase is strictly a code-reuse refactoring phase.
+
+Do not change any existing animation behavior, keyframe values, timing, rendering appearance or character movement.
+
+## 2. Pre-implementation verification
+
+Read the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/motions/walking-engine.js
+- engine/motions/running-engine.js
+- engine/motions/sprinting-engine.js
+- engine/motions/jumping-engine.js
+
+Verify that all four independent engines exist.
+
+Run their existing tests and project regression tests before making changes.
+
+If any engine is missing or existing tests fail, report the blocker and stop.
+
+Capture baseline pose outputs from all four engines before refactoring.
+
+Include exact keyframe timestamps, intermediate timestamps, cycle boundaries and final action states.
+
+Do not regenerate or redesign any motion engine.
+
+## 3. Create shared utility files
+
+```text
+engine/motions/shared/motion-math.js
+engine/motions/shared/motion-kinematics.js
+engine/motions/shared/motion-keyframes.js
+engine/motions/shared/motion-ground.js
+engine/motions/shared/motion-trajectory.js
+tests/shared-motion-utilities.test.mjs
+tests/motion-engine-parity.test.mjs
+```
+
+Use existing project naming and module conventions where necessary.
+
+Do not introduce external dependencies.
+
+## 4. Motion Math Utilities
+
+File:
+
+```text
+engine/motions/shared/motion-math.js
+```
+
+Implement pure reusable functions.
+
+```javascript
+export function degToRad(degrees) {
+  return degrees * Math.PI / 180;
+}
+
+export function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+export function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+export function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+```
+
+Preserve the original calculation order.
+
+Do not automatically clamp smoothstep inputs if the existing engine does not clamp them.
+
+Do not introduce alternative easing functions.
+
+## 5. Motion Kinematics Utilities
+
+File:
+
+```text
+engine/motions/shared/motion-kinematics.js
+```
+
+Extract the common leg forward-kinematics calculation.
+
+```javascript
+import { degToRad } from './motion-math.js';
+
+export function calculateLeg({
+  hipAngle,
+  kneeBendAngle,
+  footAngle,
+  thighLength = 51,
+  shinLength = 51,
+  footLength = 17
+}) {
+  const h = degToRad(hipAngle);
+  const n = h - degToRad(kneeBendAngle);
+  const f = degToRad(footAngle);
+
+  const x = thighLength * Math.sin(h);
+  const y = thighLength * Math.cos(h);
+
+  const ax = x + shinLength * Math.sin(n);
+  const ay = y + shinLength * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + footLength * Math.cos(f),
+    ty: ay + footLength * Math.sin(f)
+  };
+}
+```
+
+Extract the common arm-coordinate calculation.
+
+```javascript
+export function calculateArm({
+  shoulderX,
+  shoulderY,
+  armAngle,
+  elbowOffset,
+  upperArmLength = 30,
+  forearmLength = 27
+}) {
+  const h = degToRad(armAngle);
+
+  const ex =
+    shoulderX + upperArmLength * Math.sin(h);
+
+  const ey =
+    shoulderY + upperArmLength * Math.cos(h);
+
+  const f = h + elbowOffset;
+
+  return {
+    shoulder: {
+      x: shoulderX,
+      y: shoulderY
+    },
+    elbow: {
+      x: ex,
+      y: ey
+    },
+    wrist: {
+      x: ex + forearmLength * Math.sin(f),
+      y: ey + forearmLength * Math.cos(f)
+    }
+  };
+}
+```
+
+Preserve the existing degree and radian conventions.
+
+Each individual engine must continue to calculate its own arm angle, shoulder position and elbow offset.
+
+Do not introduce inverse kinematics.
+
+## 6. Motion Keyframe Utilities
+
+File:
+
+```text
+engine/motions/shared/motion-keyframes.js
+```
+
+Extract reusable keyframe-generation and sampling functions.
+
+### Mirrored keyframes
+
+Support the existing Walking, Running and Sprinting keyframe structures.
+
+```javascript
+export function createMirroredCycle(base) {
+  return base.concat(
+    base.map(p => ({
+      ...p,
+      a: p.b,
+      b: p.a,
+      arm: -p.arm
+    }))
+  );
+}
+```
+
+Important:
+
+Walking V09 uses only the first four entries of its original five-entry base array.
+
+Walking must pass:
+
+```javascript
+base.slice(0, 4)
+```
+
+Running and Sprinting use their complete four-entry base arrays.
+
+Preserve the existing lift property for Running and Sprinting.
+
+Do not introduce mirrored keyframes for Jumping.
+
+Avoid accidental mutation of keyframe data.
+
+Preserve existing public keyframe structures and ownership semantics.
+
+### Cyclic keyframe sampling
+
+Extract the original calculation:
+
+```javascript
+const q =
+  time * poses.length / cycleDuration;
+
+const i =
+  Math.floor(q) % poses.length;
+
+let u = q % 1;
+
+u = smoothstep(u);
+
+const a = poses[i];
+const b = poses[(i + 1) % poses.length];
+```
+
+Suggested function:
+
+```javascript
+sampleCyclicKeyframes(
+  poses,
+  time,
+  cycleDuration
+)
+```
+
+Preserve the exact original calculation order.
+
+Support the existing fixed-pose sampling behavior.
+
+### Timed keyframe sampling
+
+Extract the original Jumping Engine calculation:
+
+```javascript
+const q = Math.min(time, duration);
+
+let i = 0;
+
+while (
+  i < poses.length - 2 &&
+  q >= poses[i + 1].t
+) {
+  i++;
+}
+
+const a = poses[i];
+const b = poses[i + 1];
+
+let u = Math.max(
+  0,
+  Math.min(
+    1,
+    (q - a.t) / (b.t - a.t)
+  )
+);
+
+u = smoothstep(u);
+```
+
+Suggested function:
+
+```javascript
+sampleTimedKeyframes(
+  poses,
+  time,
+  duration
+)
+```
+
+Preserve nonuniform keyframe timestamps and final standing-pose behavior.
+
+Do not convert Jumping into a cyclic locomotion animation.
+
+## 7. Motion Ground Utilities
+
+File:
+
+```text
+engine/motions/shared/motion-ground.js
+```
+
+Extract the existing endpoint-based ground-alignment calculation.
+
+```javascript
+export function calculateHipY({
+  groundY,
+  legs,
+  lift = 0,
+  groundOffset = 4
+}) {
+  return (
+    groundY -
+    groundOffset -
+    Math.max(
+      ...legs.flatMap(l => [l.ay, l.ty])
+    ) -
+    lift
+  );
+}
+```
+
+Each engine retains its own ground position and lift values.
+
+Preserve:
+
+- Walking groundY: 253.
+- Running groundY: 253.
+- Sprinting groundY: 253.
+- Jumping groundY: 278.
+- Ground offset: 4.
+
+Do not introduce foot locking, collision detection or automatic ground-contact correction.
+
+## 8. Motion Trajectory Utilities
+
+File:
+
+```text
+engine/motions/shared/motion-trajectory.js
+```
+
+Extract the original Jumping Engine trajectory calculation.
+
+```javascript
+import { clamp } from './motion-math.js';
+
+export function calculateParabolicTrajectory({
+  time,
+  takeoffTime,
+  airborneDuration,
+  height,
+  distance,
+  centerX
+}) {
+  const flight = clamp(
+    (time - takeoffTime) / airborneDuration,
+    0,
+    1
+  );
+
+  const lift =
+    4 * height * flight * (1 - flight);
+
+  const x =
+    centerX - distance / 2 +
+    distance * flight;
+
+  return {
+    flight,
+    lift,
+    x
+  };
+}
+```
+
+Preserve the original Jumping Engine defaults:
+
+```javascript
+{
+  takeoffTime: 0.50,
+  airborneDuration: 0.90,
+  height: 65,
+  distance: 260,
+  centerX: 350
+}
+```
+
+For vertical jumping, pass distance as zero.
+
+Do not use this trajectory function to replace the existing Running or Sprinting airborne lift calculations.
+
+Their airborne displacement must remain keyframe-based.
+
+## 9. Refactor existing independent engines
+
+Update:
+
+```text
+engine/motions/walking-engine.js
+engine/motions/running-engine.js
+engine/motions/sprinting-engine.js
+engine/motions/jumping-engine.js
+```
+
+Replace duplicated mathematical calculations with imports from the shared utility files.
+
+Refactor one engine at a time.
+
+Run its existing tests and baseline parity tests immediately after each refactoring step.
+
+If an extracted utility changes the existing output, correct the extraction rather than modifying the approved motion.
+
+Each engine must retain ownership of:
+
+- Motion-specific keyframes.
+- Motion-specific timing.
+- Configuration defaults.
+- Body posture.
+- Arm movement parameters.
+- Airborne behavior.
+- Motion-specific metadata.
+- Public API.
+
+Do not introduce inheritance or a common base class in this phase.
+
+## 10. Preserve existing configuration
+
+| Parameter | Walking | Running | Sprinting | Jumping |
+|---|---:|---:|---:|---:|
+| Duration | 1.4 | 0.88 | 0.64 | 2.2 |
+| Keyframes | 8 | 8 | 8 | 9 |
+| Thigh length | 51 | 51 | 51 | 51 |
+| Shin length | 51 | 51 | 51 | 51 |
+| Foot length | 17 | 17 | 17 | 17 |
+| Ground Y | 253 | 253 | 253 | 278 |
+
+Do not centralize motion-specific defaults into a global mutable configuration.
+
+## 11. Preview compatibility
+
+Preserve all existing HTML previews:
+
+```text
+previews/walking-engine-preview.html
+previews/running-engine-preview.html
+previews/sprinting-engine-preview.html
+previews/jumping-engine-preview.html
+```
+
+All existing preview controls must continue to work.
+
+Update the existing local preview-generation mechanism if required to resolve shared utility imports.
+
+Preserve offline execution.
+
+Do not manually duplicate shared utility functions inside preview source files.
+
+Generated standalone HTML may embed the required utility code through the existing local bundling mechanism.
+
+Do not change the visual appearance of the previews.
+
+## 12. Shared utility tests
+
+Test:
+
+- Degree-to-radian conversion.
+- Linear interpolation.
+- Smoothstep interpolation.
+- Clamp behavior.
+- Leg joint coordinates.
+- Arm joint coordinates.
+- Constant limb lengths.
+- Mirrored keyframe generation.
+- Cyclic keyframe sampling.
+- Timed keyframe sampling.
+- Ground alignment.
+- Parabolic trajectory.
+- Deterministic calculations.
+- Absence of unintended input mutation.
+
+## 13. Motion parity tests
+
+Compare outputs captured before refactoring against outputs after refactoring.
+
+Test all four engines at:
+
+- Every exact keyframe.
+- Intermediate keyframe positions.
+- At least 240 evenly spaced samples per complete cycle or action.
+- Cycle boundaries.
+- Multiple locomotion cycles.
+- Fixed-pose selections.
+- Jump take-off.
+- Jump peak.
+- Jump landing.
+- Jump recovery.
+- Final standing pose.
+
+Test different supported configuration values where applicable.
+
+Compare:
+
+- Hip coordinates.
+- Knee coordinates.
+- Ankle coordinates.
+- Foot coordinates.
+- Shoulder coordinates.
+- Elbow coordinates.
+- Wrist coordinates.
+- Torso coordinates.
+- Head coordinates.
+- Airborne displacement.
+- Horizontal displacement.
+- Keyframe indices.
+- Phase names.
+- Public output structures.
+
+Require exact numeric equality wherever possible.
+
+Allow a maximum absolute floating-point difference of 1e-9 only where mathematically equivalent extraction produces unavoidable rounding differences.
+
+Require exact equality for nonnumeric metadata.
+
+Report the maximum observed numeric difference for each engine.
+
+Do not silently accept behavioral differences.
+
+## 14. Strict restrictions
+
+Do not:
+
+- Change any original keyframe values.
+- Change animation durations.
+- Change limb proportions.
+- Change arm movement.
+- Change body posture.
+- Change airborne displacement.
+- Change ground alignment behavior.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Correct perceived moonwalking.
+- Correct excessive bouncing.
+- Redesign existing animations.
+- Introduce a base motion engine class.
+- Modify the central Motion Engine.
+- Modify the Character Rig.
+- Modify the Character Renderer.
+- Modify Animation Studio.
+- Modify existing stories.
+- Modify the root showcase.
+- Introduce external dependencies.
+- Introduce AI runtime dependencies.
+- Automatically commit changes.
+
+The approved motion behavior takes priority over reducing code duplication.
+
+## 15. Token optimization
+
+- Read only relevant files.
+- Reuse existing implementations.
+- Extract common calculations without redesigning them.
+- Avoid unrelated repository scanning.
+- Avoid unnecessary documentation generation.
+- Avoid speculative optimization.
+- Keep implementation focused.
+- Do not research new animation algorithms.
+
+## 16. Documentation
+
+Update only the relevant sections of existing engine documentation.
+
+Document:
+
+- Shared utility file responsibilities.
+- Exported utility functions.
+- Dependency relationships.
+- Independent engine responsibilities.
+- Offline compatibility.
+- Motion parity verification.
+
+Do not rewrite unrelated documentation.
+
+## 17. Completion report
+
+Provide:
+
+- Created files.
+- Modified files.
+- Shared utility API.
+- Duplicate calculations removed.
+- Before-and-after source line counts.
+- Shared utility test results.
+- Walking Engine regression results.
+- Running Engine regression results.
+- Sprinting Engine regression results.
+- Jumping Engine regression results.
+- Motion parity test results.
+- Maximum observed coordinate differences.
+- Existing project regression results.
+- Offline preview verification.
+- Known limitations.
+- Git diff summary.
+
+Confirm that all four engines preserve their original visual behavior.
+
+Stop after completing Shared Motion Utilities.
+
+Wait for user approval before integrating the independent motion engines into the central Motion Engine.

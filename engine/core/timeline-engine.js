@@ -513,6 +513,8 @@ export function createTimelineEngine(config, {actors, story, now, onAdvance, act
     evaluateActors,
     get scenes() { return timelineCopy(scenes); },
     getAssetRequirements: ids => motion?.getAssetRequirements(ids) ?? {ids: [], selections: []},
+    getMotionProviders: () => motion?.getMotionProviders() ?? [],
+    getMotionTransitions: () => motion?.getMotionTransitions() ?? [],
     getAudioCues: (time = clock.time) => timelineCopy(audioCues(clampTime(time))),
     getSchedule: () => timelineCopy(schedule),
     hasActions: type => tracks.has(type),

@@ -1,0 +1,479 @@
+# Phase 1 — Independent Walking Engine V09
+
+## 1. Objective
+
+Implement an independent Walking Engine using the approved Reference-based Walking Cycle V09.
+
+The animation algorithm, joint angles, timing, interpolation and visual appearance have already been approved.
+
+Do not redesign, optimize or automatically correct the approved walking movement.
+
+Visual consistency with the approved sample is more important than anatomical accuracy.
+
+## 2. Project context
+
+Read only the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/core/motion-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+
+Understand the existing architecture without modifying production engines.
+
+## 3. Create files
+
+Create the following files:
+
+```text
+engine/motions/walking-engine.js
+previews/walking-engine-preview.html
+tests/walking-engine.test.mjs
+```
+
+The Walking Engine must be independent, reusable and deterministic.
+
+The preview must use the actual Walking Engine implementation, not a duplicate animation algorithm.
+
+## 4. Approved animation configuration
+
+Use these exact default values:
+
+```javascript
+const WALK_CONFIG = {
+  cycleDuration: 1.4,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  torsoLength: 61,
+  headRadius: 15,
+  roadSpeed: 76,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+};
+```
+
+All dimensions are based on the approved preview coordinate system.
+
+## 5. Exact approved keyframes
+
+Use the following keyframes without changing their values.
+
+```javascript
+const base = [
+  {
+    a: [32, 4, -20],
+    b: [-30, 5, 30],
+    arm: 24
+  },
+  {
+    a: [24, 25, 0],
+    b: [-35, 72, 65],
+    arm: 18
+  },
+  {
+    a: [0, 3, 0],
+    b: [18, 65, 35],
+    arm: 0
+  },
+  {
+    a: [-22, 4, 45],
+    b: [38, 48, 15],
+    arm: -18
+  },
+  {
+    a: [-30, 5, 30],
+    b: [32, 4, -20],
+    arm: -24
+  }
+];
+```
+
+Each leg array represents:
+
+```javascript
+[
+  hipAngle,
+  kneeBendAngle,
+  footAngle
+]
+```
+
+All angles are in degrees.
+
+Generate the complete eight-keyframe walking cycle exactly as follows:
+
+```javascript
+const poses = base.slice(0, 4).concat(
+  base.slice(0, 4).map(p => ({
+    a: p.b,
+    b: p.a,
+    arm: -p.arm
+  }))
+);
+```
+
+Pose labels:
+
+```javascript
+const names = [
+  'CONTACT',
+  'DOWN',
+  'PASS',
+  'UP'
+];
+```
+
+Do not introduce additional keyframes.
+
+## 6. Animation timing and interpolation
+
+Use the original approved timing calculation:
+
+```javascript
+const q = time * 8 / 1.4;
+const i = Math.floor(q) % 8;
+
+let u = q % 1;
+
+u = u * u * (3 - 2 * u);
+
+const a = poses[i];
+const b = poses[(i + 1) % 8];
+
+const mix = (x, y) => x + (y - x) * u;
+
+const rad = x => x * Math.PI / 180;
+```
+
+Requirements:
+
+- Preserve smoothstep interpolation.
+- Preserve the 1.4-second cycle.
+- Preserve the original keyframe order.
+- Do not replace interpolation with quintic easing.
+- Do not add pauses between keyframes.
+- Support deterministic sampling at any timestamp.
+
+## 7. Exact leg calculation
+
+Use forward kinematics with the approved joint angles.
+
+```javascript
+const L = 51;
+
+function leg(k) {
+  const h = rad(mix(a[k][0], b[k][0]));
+
+  const n =
+    h - rad(mix(a[k][1], b[k][1]));
+
+  const f = rad(mix(a[k][2], b[k][2]));
+
+  const x = L * Math.sin(h);
+  const y = L * Math.cos(h);
+
+  const ax = x + L * Math.sin(n);
+  const ay = y + L * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + 17 * Math.cos(f),
+    ty: ay + 17 * Math.sin(f)
+  };
+}
+```
+
+Preserve the original coordinate system and angle conventions.
+
+Do not use inverse kinematics.
+
+Do not automatically correct knee angles or foot trajectories.
+
+## 8. Exact hip positioning
+
+Use the original ground alignment algorithm:
+
+```javascript
+const legs = [
+  leg('b'),
+  leg('a')
+];
+
+const hx = 350;
+const G = 253;
+
+const hy =
+  G - 4 -
+  Math.max(
+    ...legs.flatMap(l => [l.ay, l.ty])
+  );
+```
+
+This algorithm dynamically positions the hip according to the lowest leg endpoint.
+
+Do not replace it with:
+
+- Fixed hip height.
+- World-space foot locking.
+- Physics simulation.
+- Smooth maximum calculations.
+- Automatic weight-transfer algorithms.
+
+## 9. Exact leg rendering
+
+```javascript
+function drawLeg(l, color) {
+  line([
+    [hx, hy],
+    [hx + l.x, hy + l.y],
+    [hx + l.ax, hy + l.ay],
+    [hx + l.tx, hy + l.ty]
+  ], color, 7);
+}
+```
+
+Draw the background leg first and the foreground leg afterward.
+
+## 10. Exact arm calculation
+
+```javascript
+function drawArm(sign, color) {
+  const h = rad(
+    mix(a.arm, b.arm) * sign
+  );
+
+  const x = hx + 2;
+  const y = hy - 49;
+
+  const ex = x + 30 * Math.sin(h);
+  const ey = y + 30 * Math.cos(h);
+
+  line([
+    [x, y],
+    [ex, ey],
+    [
+      ex + 27 * Math.sin(h + 0.22),
+      ey + 27 * Math.cos(h + 0.22)
+    ]
+  ], color, 6);
+}
+```
+
+Preserve the original arm movement and elbow angle.
+
+## 11. Character rendering
+
+Use this exact rendering order:
+
+```javascript
+drawArm(1, '#9caaba');
+
+drawLeg(legs[0], '#9caaba');
+
+line([
+  [hx, hy],
+  [hx + 2, hy - 61]
+], '#2563eb', 8);
+
+ctx.beginPath();
+
+ctx.arc(
+  hx + 3,
+  hy - 79,
+  15,
+  0,
+  Math.PI * 2
+);
+
+ctx.strokeStyle = '#2563eb';
+ctx.lineWidth = 5;
+ctx.stroke();
+
+drawLeg(legs[1], '#2563eb');
+
+drawArm(-1, '#2563eb');
+```
+
+Use rounded line caps and rounded line joins.
+
+```javascript
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+```
+
+Preserve:
+
+- Circular head.
+- Simple straight torso.
+- Blue foreground limbs.
+- Grey background limbs.
+- Side-view appearance.
+- Original limb proportions.
+
+Do not add facial features, additional joints or decorative elements.
+
+## 12. Road and background
+
+Use the approved background rendering:
+
+```javascript
+ctx.fillStyle = '#edf5fc';
+ctx.fillRect(0, 0, 700, 320);
+
+ctx.fillStyle = '#818892';
+ctx.fillRect(0, 253, 700, 67);
+
+for (let j = -1; j < 15; j++) {
+  ctx.fillStyle = '#ffffff';
+
+  ctx.fillRect(
+    j * 60 - (time * 76) % 60,
+    286,
+    30,
+    3
+  );
+}
+```
+
+Display the current walking pose in the upper-left corner.
+
+Example:
+
+```text
+WALK → CONTACT
+```
+
+## 13. Independent engine API
+
+Expose a reusable API similar to:
+
+```javascript
+export class WalkingEngine {
+  constructor(options = {}) {}
+
+  sample(timeInSeconds) {}
+
+  getPose(index) {}
+
+  getCycleDuration() {}
+
+  getKeyframes() {}
+}
+```
+
+The sample method should return the calculated pose, joint positions, arm positions, hip position and current keyframe information.
+
+Separate pose calculation from rendering.
+
+The engine must not depend on the DOM, Canvas or browser APIs.
+
+Keep all default calculations identical to the approved preview.
+
+## 14. Interactive preview
+
+Create:
+
+```text
+previews/walking-engine-preview.html
+```
+
+Provide the following controls:
+
+- Play/Pause.
+- Next pose.
+- Playback speed from 0.25x to 1.5x.
+- Continuous walking.
+- A1 — Contact.
+- A2 — Down.
+- A3 — Pass.
+- A4 — Up.
+- A5 — Contact.
+
+Use requestAnimationFrame for playback.
+
+Preserve the original time progression:
+
+```javascript
+time += Math.min(
+  0.04,
+  deltaTimeInSeconds
+) * playbackSpeed;
+```
+
+The preview must work offline.
+
+If bundling is required, use a dependency-free local build approach. Do not duplicate the motion algorithm manually.
+
+## 15. Testing
+
+Test the following:
+
+- Exactly eight generated keyframes.
+- Original keyframe values remain unchanged.
+- Cycle duration equals 1.4 seconds.
+- Deterministic pose sampling.
+- Correct alternating leg positions.
+- Correct angle conversion.
+- Constant thigh and shin lengths.
+- Smoothstep interpolation.
+- Continuous cycle looping.
+- No invalid numeric values.
+- Correct ground alignment.
+- Correct pose selection.
+- Existing project regression tests pass.
+
+Do not enforce realistic gait constraints that would require changing the approved motion.
+
+## 16. Strict restrictions
+
+Do not:
+
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Change the approved keyframes.
+- Change the walking speed.
+- Change the interpolation algorithm.
+- Change the limb proportions.
+- Change the character appearance.
+- Automatically fix perceived moonwalking.
+- Modify the existing Motion Engine.
+- Modify existing Character Rig files.
+- Modify Running, Sprinting or Jumping.
+- Modify Animation Studio.
+- Create shared motion utilities.
+- Introduce external dependencies.
+- Use AI APIs at runtime.
+- Automatically commit changes.
+
+The existing V09 limitations are intentionally accepted for this phase.
+
+## 17. Completion report
+
+Provide:
+
+- Created files.
+- Preview location.
+- Engine API.
+- Test results.
+- Existing regression test results.
+- Known limitations.
+- Git diff summary.
+
+Stop after completing the independent Walking Engine V09.
+
+Wait for user approval before production integration or further motion engine development.

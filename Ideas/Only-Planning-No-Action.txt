@@ -1,0 +1,102 @@
+# Only Planning, No Action
+
+## Objective
+Create a 60-second philosophical animation demonstrating the difference between excessive planning and consistent action.
+
+## Animation requirements
+- Duration: 60 seconds.
+- Resolution: 1920 × 1080.
+- Character renderer: Rounded.
+- Character view: Side.
+- Voiceover: English male, preferably Indian English.
+- Subtitles: English.
+- Reuse existing engines, characters and registered assets.
+
+## Characters
+- Character A: Rounded adult male with a red shirt. Overthinks and continuously plans.
+- Character B: Rounded adult male with a blue shirt. Plans briefly and takes action.
+- Maintain consistent body proportions, clothing and appearance throughout.
+- Use appropriate facial expressions and articulated hand and leg movements.
+
+## Environment
+- A perspective road extending from the background towards the foreground.
+- A desk, chair and planning documents at the starting point.
+- Small obstacles along the road.
+- A clearly marked destination.
+
+## Scene 1 — Same Goal (0–10 seconds)
+Both characters stand facing the camera at the starting point.
+
+Display their common goal.
+
+Character A starts thinking deeply. Character B briefly considers the journey.
+
+**Voiceover:** "Two people had the same dream, the same opportunity and the same destination."
+
+## Scene 2 — Planning vs Action (10–20 seconds)
+Character A sits at the desk and starts preparing detailed plans.
+
+Character B starts walking towards the camera.
+
+Use gradual position and scale changes to represent forward movement through perspective.
+
+**Voiceover:** "One wanted to create the perfect plan. The other made a simple plan and took the first step."
+
+## Scene 3 — Facing Obstacles (20–30 seconds)
+Character A repeatedly reviews and modifies documents.
+
+Character B encounters an obstacle, stops briefly, moves around it and continues walking.
+
+**Voiceover:** "While one was trying to predict every problem, the other was learning by facing them."
+
+## Scene 4 — Learning Through Action (30–40 seconds)
+Character A becomes frustrated and prepares another plan.
+
+Character B encounters another obstacle, overcomes it and continues confidently.
+
+Show the contrasting facial expressions of both characters.
+
+**Voiceover:** "Every mistake became a lesson. Every lesson helped him move forward."
+
+## Scene 5 — The Result (40–50 seconds)
+Character B reaches the destination in the foreground and celebrates by raising both hands with a happy expression.
+
+Character A remains at the starting point, surrounded by planning documents, with a disappointed expression.
+
+**Voiceover:** "Eventually, one reached his destination. The other was still preparing to begin."
+
+## Scene 6 — Final Message (50–60 seconds)
+Gradually zoom out to reveal both characters and their contrasting progress.
+
+Display the following message prominently:
+
+"Planning gives you direction.
+Action takes you to your destination."
+
+**Voiceover:** "An imperfect action is more valuable than a perfect plan that never begins."
+
+## Technical requirements
+- Use the existing rounded character renderer.
+- Maintain front-facing character views.
+- Use compatible front-view walking motions.
+- Use Auto motion provider selection and supported fallback behavior.
+- Do not force side-view independent motion providers.
+- Synchronize walking cadence, position and perspective scaling.
+- Avoid sliding, moonwalking and unnatural joint movements.
+- Use existing sitting, standing, thinking and celebration poses where supported.
+- Synchronize narration, subtitles and actions.
+- Reuse existing Scene, Actor, Motion, Timeline, Camera and Interaction engines.
+- Do not modify existing engines or introduce new functionality.
+- Verify character, motion and asset compatibility locally.
+
+## Output requirements
+- Generate only `stories/only-planning-no-action.json`.
+- Follow the existing Animation Studio JSON-first workflow.
+- Register the story with Token Analytics before authoring.
+- Validate JSON compatibility with Animation Studio.
+- Record actual token usage where available.
+- Leave unavailable token measurements pending.
+- Do not generate HTML.
+- Do not execute the HTML exporter.
+- Do not rebuild the showcase or refresh the analytics dashboard.
+- Report the JSON file path and validation status, then stop.

@@ -160,14 +160,17 @@ export const characterPoseNames = Object.freeze([
 ]);
 export const characterGestureNames = Object.freeze(['none', 'wave', 'stop']);
 
+const characterTuningLimits = {speed: [0, 100], strideLength: [0, 10000], armSwing: [0, Math.PI],
+  kneeBend: [0, 2.6], elbowBend: [0, 2.65], bodyLean: [-1.4, 1.4], cycleDuration: [0, 3600]};
+
+export const isCharacterTuningOption = key => key === 'variant' || Object.hasOwn(characterTuningLimits, key);
+
 export function validateCharacterTuning(options = {}) {
-  const limits = {speed: [0, 100], strideLength: [0, 10000], armSwing: [0, Math.PI],
-    kneeBend: [0, 2.6], elbowBend: [0, 2.65], bodyLean: [-1.4, 1.4], cycleDuration: [0, 3600]};
   if (!options || typeof options !== 'object' || Array.isArray(options)) throw Error('expected rig motion options');
   for (const [key, value] of Object.entries(options)) {
     if (key === 'variant' && characterPoseNames.includes(value)) continue;
-    const range = limits[key];
-    if (!Object.hasOwn(limits, key) || !Number.isFinite(value) || value < range[0] || value > range[1] ||
+    const range = characterTuningLimits[key];
+    if (!Object.hasOwn(characterTuningLimits, key) || !Number.isFinite(value) || value < range[0] || value > range[1] ||
       (['speed', 'cycleDuration'].includes(key) && value === 0)) throw Error('invalid rig motion option ' + key);
   }
   return {...options};
@@ -216,6 +219,12 @@ export function composeCharacterPose(base, body, arms, head) {
   return characterPose(joints, posture.grounded, posture.support);
 }
 
+export function characterMotionChannel(name) {
+  if (Object.hasOwn(characterGestures, name)) return 'rigArms';
+  if (Object.hasOwn(characterHeadActions, name)) return 'rigHead';
+  return 'rigBody';
+}
+
 export function createCharacterMotion(type, {variant, to, seed, takeoffPose, landingPose, proportions, travel, ...tuning}) {
   const defaults = {walk: 'walking', run: 'running', jump: 'jump-vertical', wave: 'waving',
     sit: 'sitting', stand: 'standing-up', pose: to};
@@ -239,8 +248,8 @@ export function createCharacterMotion(type, {variant, to, seed, takeoffPose, lan
       jump: characterJumpStyles};
     if (!allowed[type]?.includes(variant)) throw Error('rig variant ' + variant + ' is unavailable for ' + type);
   }
-  const arm = Object.hasOwn(characterGestures, name), head = Object.hasOwn(characterHeadActions, name);
-  const channel = arm ? 'rigArms' : head ? 'rigHead' : 'rigBody';
+  const channel = characterMotionChannel(name);
+  const arm = channel === 'rigArms', head = channel === 'rigHead';
   const source = seed[channel] ?? (arm || head ? characterPose() :
     sampleCharacterPose(seed.pose ?? (type === 'pose' && name === 'standing-up' ? 'sitting' : 'standing')));
   const fixed = Object.hasOwn(characterStatic, name) && name !== 'standing' || name === 'pointing';

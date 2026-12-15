@@ -1,0 +1,76 @@
+# The Paradox of Control — Animation
+
+Generate a 60-second joint-based stick-figure animation using the existing SVG animation project.
+
+## Requirements
+
+- Reuse existing engines, characters, assets and motion utilities.
+- Use two characters: Red and Blue.
+- Maintain consistent character proportions and natural joint movements.
+- Include English female voiceover and synchronized subtitles.
+- Use smooth camera transitions.
+- Generate a standalone HTML file without external runtime dependencies.
+
+## Timeline
+
+**0–10 seconds — Equal beginnings**
+
+Two friends plant identical seeds in separate pots.
+
+Voiceover: “Two friends planted the same seeds, hoping for the same result.”
+
+**10–20 seconds — Excessive control**
+
+Red repeatedly waters his plant, checks the soil and changes the pot's position.
+
+Voiceover: “One believed that controlling every little detail would guarantee success.”
+
+**20–30 seconds — Balanced care**
+
+Blue provides sufficient water and sunlight, then walks away peacefully.
+
+Voiceover: “The other provided what was necessary and allowed nature to do its work.”
+
+**30–40 seconds — Impatience**
+
+Red notices Blue's plant growing faster. He adds excessive water and pulls the stem upward. The stem breaks.
+
+Voiceover: “The more impatient he became, the more damage he caused.”
+
+**40–50 seconds — Consequences**
+
+Show a time-lapse of passing days. Red's plant wilts while Blue's plant blooms. Red looks disappointed.
+
+Voiceover: “In trying to control the outcome, he destroyed the very thing he wanted to grow.”
+
+**50–60 seconds — Realization**
+
+Blue gives Red another seed. Together, they plant it, water it and walk away.
+
+Voiceover: “Growth requires care, patience and space. Not constant control.”
+
+## Ending screen
+
+Title: The Paradox of Control
+
+Message: “Control what you can. Allow the rest to unfold.”
+
+## Technical instructions
+
+- Follow existing project documentation and engine contracts.
+- Minimize context loading and token consumption.
+- Reuse existing engines, characters, assets and motion utilities.
+- Generate story JSON compatible with Animation Studio.
+- Preserve editable characters, actions, camera and timeline.
+- Use existing configurable engine capabilities wherever possible.
+- Add reusable gardening assets and interactions only if unavailable.
+- Avoid unnecessary engine development.
+- Do not modify existing stories or completed animations.
+- Validate animation timing, character movements and object interactions.
+- Track actual token consumption for this story.
+- Update the Token Usage Analytics Dashboard using the existing collection mechanism or JSON import fallback.
+- Do not fabricate token usage.
+- Generate and validate the standalone HTML output.
+- Provide the generated story JSON and HTML file paths.
+- Provide instructions for importing the story into Animation Studio.
+- Identify visual adjustments that can be performed manually through Animation Studio rather than repeated AI generation.

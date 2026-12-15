@@ -1,0 +1,70 @@
+{
+  "Faster-Is-Slower-Paradox.json": {
+    "samples": 522,
+    "hash": "808e597bbb67b39686f91a96a807dca3bbe1952aba88bd1a62c87b97cf29202f"
+  },
+  "Just-One-More-Paradox-Passion.json": {
+    "samples": 1078,
+    "hash": "649f417f4592ebc7b75e1861cc45eab27b9a04c0959b078741c4796738608fe8"
+  },
+  "Just-One-More-Paradox.json": {
+    "samples": 831,
+    "hash": "f0804748e92ad5587cea8423feb6383eb92da2d70bdc512cb972074c19790797"
+  },
+  "animation-engine-demo.json": {
+    "samples": 325,
+    "hash": "88c9541a1957e798509f647a730150b2c27d4868cf57da068943103c8d315fd7"
+  },
+  "animation-studio-demo.json": {
+    "samples": 298,
+    "hash": "ec3dd746c483b1e16e7ddc7383bb0df2ff11f362cab062608010979ce1ee3f3e"
+  },
+  "camera-engine-demo.json": {
+    "samples": 344,
+    "hash": "ce3335745b215842e73e7d3fde1dd54516cd44eb9fb4315a90ee4c9bc111dc04"
+  },
+  "consistency-beats-hard-work.json": {
+    "samples": 369,
+    "hash": "fc1b1e85686f9e6e98dae6b66099e96977bfce72a40644f5832501347edd3c9a"
+  },
+  "consistency-wins-stick.json": {
+    "samples": 392,
+    "hash": "c1e8b5b88448583fb798fbedb458a8dc846f0ef4d96d149e9f9d2483847cd226"
+  },
+  "interaction-engine-demo.json": {
+    "samples": 363,
+    "hash": "cbf9de61524802fa72bde0fe3ea963e1641fb1af6813fdb41c5352449b035f98"
+  },
+  "jump-motion-demo.json": {
+    "samples": 277,
+    "hash": "fc574c0f447f281c2ba9e21d1ee8a460a43c32e9bcc8a517ff65573573447f27"
+  },
+  "motion-engine-demo.json": {
+    "samples": 289,
+    "hash": "6a700cb5f5793771db1528659e216a08665451d331ffd9157b11a9d13d5ab2d0"
+  },
+  "paradox-of-choice.json": {
+    "samples": 652,
+    "hash": "70706988b3f1ab94cef44c7746c8a9d57bd20ad5abac8369af2b0de5d975aca6"
+  },
+  "rounded-character-demo.json": {
+    "samples": 440,
+    "hash": "66c2c3a24355543a9720efba93b64e0b3ed3254b9fd79449d820bf0a1d94cdb1"
+  },
+  "scene-engine-demo.json": {
+    "samples": 241,
+    "hash": "8a35f52c95f9c68a2da61fb007e10bc522daf113f5afec2a87df0191729bc887"
+  },
+  "ship-of-theseus.json": {
+    "samples": 860,
+    "hash": "474d0403e5f0c67a128554e6361c0fe108185855c7a53b70375192de66a5ca4e"
+  },
+  "stick-character-demo.json": {
+    "samples": 356,
+    "hash": "5a3fd6ca882e28ffdfda48509837655491a542553fce5aa08eda3b4d888ffdda"
+  },
+  "timeline-engine-demo.json": {
+    "samples": 360,
+    "hash": "73edbae769fa231dca9ed8d4b894527106e514c467f823b1d756c60a37fecdc1"
+  }
+}

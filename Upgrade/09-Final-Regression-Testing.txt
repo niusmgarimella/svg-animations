@@ -1,0 +1,635 @@
+# Phase 9 — Final Regression Testing
+
+## 1. Objective
+
+Perform comprehensive regression testing of the existing Animation Project.
+
+Verify that all engines, character systems, motion providers, transitions, timeline functionality, Animation Studio and standalone HTML generation work together correctly.
+
+This is a stabilization phase.
+
+Do not introduce new animation features.
+
+## 2. Preflight analysis
+
+Read the relevant sections of AGENTS.md, ENGINE-CONTEXT.md and README.md.
+
+Inspect:
+
+- package.json
+- test.mjs
+- test-timeline-engine.mjs
+- tests/
+- engine/core/
+- engine/motions/
+- engine/motions/shared/
+- engine/characters/
+- engine/extensions/
+- engine/scene-player.js
+- scripts/showcase/
+- scripts/bundle-independent-motion.mjs
+- generate.mjs
+
+Identify all existing automated test suites.
+
+Inspect the current Git status.
+
+Preserve existing user changes.
+
+Record the baseline test results before modifying any files.
+
+Do not repeatedly scan unrelated assets or historical animation exports.
+
+## 3. Existing stories protection
+
+Previously completed animations must remain untouched.
+
+Do not:
+
+- Modify existing story JSON files.
+- Regenerate existing HTML exports.
+- Migrate old stories.
+- Automatically update old animation configurations.
+
+Record hashes of existing story JSON files and completed HTML exports before testing.
+
+Verify their hashes again after testing.
+
+Use temporary output directories or newly created regression demonstration files.
+
+## 4. Independent motion engine testing
+
+Verify all four approved independent engines.
+
+| Engine | Version | Native duration |
+|---|---|---|
+| Walking | V09 | 1.4 seconds |
+| Running | V01 | 0.88 seconds |
+| Sprinting | V01 | 0.64 seconds |
+| Jumping | V01 | 2.2 seconds |
+
+Verify:
+
+- Exact keyframe values.
+- Intermediate pose sampling.
+- Native cycle durations.
+- Deterministic results.
+- Finite joint coordinates.
+- Valid segment lengths.
+- Cycle boundary continuity.
+- Independent actor instances.
+- Supported configuration values.
+- Invalid configuration handling.
+
+Run existing motion parity tests.
+
+Sample at least 240 evenly distributed timestamps per native cycle or jump action.
+
+Test exact keyframe boundaries separately.
+
+Do not modify approved motion algorithms to make tests pass.
+
+## 5. Walking verification
+
+Verify:
+
+- Forward walking.
+- Left-facing walking.
+- Right-facing walking.
+- Walking in place.
+- Different motion speeds.
+- Alternating arm and leg movements.
+- Cycle repetition.
+- Ground alignment.
+
+Check for apparent backward gait, excessive sliding, sudden pose changes and unintended limb reversal.
+
+Separate numerical test results from visual observations.
+
+Do not introduce foot locking or inverse kinematics.
+
+## 6. Running and sprinting verification
+
+Verify:
+
+- Dedicated provider selection.
+- Native cycle timing.
+- Correct torso lean.
+- Arm and leg movement.
+- Flight intervals.
+- Different motion speeds.
+- Left and right facing.
+- Multiple simultaneous actors.
+
+Confirm that sprinting is not implemented as a legacy running variant.
+
+Preserve the approved Running V01 and Sprinting V01 algorithms.
+
+## 7. Jumping verification
+
+Test:
+
+- Forward jumping.
+- Vertical jumping.
+- Different jump heights.
+- Different jump distances.
+- Different authored clip durations.
+- Preparation.
+- Takeoff.
+- Ascending.
+- Peak.
+- Descending.
+- Landing.
+- Recovery.
+
+Verify that vertical jumping does not introduce unintended horizontal displacement.
+
+Verify that elevation and horizontal displacement are applied exactly once.
+
+Confirm that jumping returns to its intended grounded state.
+
+## 8. Shared motion utilities
+
+Test:
+
+- Angle conversion.
+- Linear interpolation.
+- Smoothstep interpolation.
+- Clamping.
+- Leg kinematics.
+- Arm kinematics.
+- Mirrored keyframes.
+- Cyclic keyframe sampling.
+- Timed keyframe sampling.
+- Ground calculations.
+- Parabolic trajectory calculations.
+
+Verify parity with existing approved engine behavior.
+
+## 9. Provider resolution
+
+Verify:
+
+- Omitted provider configuration selects auto.
+- Explicit auto selection.
+- Explicit independent selection.
+- Explicit legacy selection.
+- Compatible independent provider resolution.
+- Automatic compatibility fallback.
+- Unsupported explicit provider errors.
+- Unsupported legacy sprint errors.
+- Invalid configuration errors.
+- Accurate provider metadata.
+
+Test Stick, Rounded and supported diagnostic rigs.
+
+Test supported side views and incompatible views.
+
+Do not silently ignore incompatible authored configuration.
+
+## 10. Motion Adapter verification
+
+Verify:
+
+- Character-local coordinates.
+- World-space coordinate ownership.
+- Character proportions.
+- Actor scaling.
+- Left and right projection.
+- Limb depth.
+- Ground contact metadata.
+- Interaction anchors.
+- Elevation representation.
+
+Check for duplicate scaling, mirroring, displacement and elevation.
+
+Verify that all generated joint coordinates remain finite.
+
+## 11. Motion Transition Engine verification
+
+Test all eight implemented transitions:
+
+1. Standing to Walking.
+2. Walking to Running.
+3. Running to Sprinting.
+4. Sprinting to Running.
+5. Running to Walking.
+6. Walking to Standing.
+7. Running to Jump preparation.
+8. Landing to Walking.
+
+Verify:
+
+- Default transition presets.
+- Custom durations.
+- Linear easing.
+- Smoothstep easing.
+- Zero-duration cuts.
+- Exact source and target endpoints.
+- Target motion phase continuity.
+- Deterministic phase alignment.
+- Shortest-angle interpolation.
+- Valid joint geometry.
+- Multiple actors.
+- Disabled transitions.
+
+## 12. Known transition concerns
+
+Previous source-code inspection identified three areas requiring particular attention.
+
+### Segment lengths
+
+The Transition Engine currently interpolates source and target segment lengths.
+
+Measure segment lengths throughout transitions.
+
+Determine whether differences are intentional provider geometry differences or unintended limb stretching.
+
+Report maximum segment-length deviation.
+
+Do not change approved provider geometry without approval.
+
+### Gait phase alignment
+
+The current implementation aligns corresponding keyframe slots and fractional cycle progress.
+
+Verify whether this produces compatible contact, support and flight phases.
+
+Check for abrupt limb reversal or unnatural movement.
+
+Do not claim physically accurate phase alignment without evidence.
+
+### Timeline restrictions
+
+Repeat, reverse and ping-pong are currently unsupported on transitioning clips.
+
+Verify that unsupported configurations produce meaningful validation errors.
+
+Do not expand the supported transition feature set during regression testing.
+
+## 13. Transition boundary testing
+
+Evaluate poses immediately before, at and immediately after:
+
+- Source action completion.
+- Transition start.
+- Transition completion.
+- Target action completion.
+- Jump takeoff.
+- Jump landing.
+
+Measure local pose discontinuity.
+
+Distinguish between pose continuity and world-space velocity continuity.
+
+Do not alter authored movement paths merely to improve pose blending.
+
+## 14. Timeline Engine testing
+
+Verify:
+
+- Sequential actions.
+- Parallel actions.
+- Delayed actions.
+- Action dependencies.
+- Actor-specific actions.
+- Scene boundaries.
+- Playback.
+- Pause and resume.
+- Restart.
+- Arbitrary seeking.
+- Repeat behavior.
+- Reverse behavior.
+- Ping-pong behavior.
+- Supported transition configurations.
+
+Evaluate identical timestamps in different orders.
+
+Confirm deterministic results independent of previously evaluated frames.
+
+## 15. Character and renderer testing
+
+Verify:
+
+- Stick characters.
+- Rounded characters.
+- Supported diagnostic rigs.
+- Character appearance presets.
+- Character scaling.
+- Joint topology.
+- Left and right facing.
+- Existing supported legacy views.
+- Character anchors.
+- Ground alignment.
+
+Ensure that motion changes do not unexpectedly modify character appearance.
+
+## 16. Interaction Engine regression
+
+Test existing supported interactions, including:
+
+- Greeting.
+- Handshake.
+- Picking up an object.
+- Giving an object.
+- Receiving an object.
+- Carrying an object.
+- Supported vehicle interactions.
+
+Use actual registered interaction types.
+
+Verify interaction anchors and actor ownership.
+
+Test interactions before and after locomotion.
+
+Verify compatible legacy fallback where independent providers cannot support layered actions.
+
+Do not implement new interaction types.
+
+## 17. Camera and scene regression
+
+Verify existing supported:
+
+- Camera pan.
+- Zoom.
+- Rotation.
+- Follow.
+- Focus.
+- Actor framing.
+- Scene changes.
+- Scene transitions.
+- World-space layers.
+- Screen-space layers.
+
+Verify that camera operations do not modify underlying character motion calculations.
+
+## 18. Animation Studio regression
+
+Verify:
+
+- Story creation.
+- Scene creation.
+- Actor creation.
+- Character selection.
+- Motion selection.
+- Provider selection.
+- Motion speed controls.
+- Jump mode controls.
+- Transition controls.
+- Provider metadata.
+- Compatibility feedback.
+- Timeline editing.
+- Undo and redo.
+- Action duplication.
+- JSON import and export.
+- Preview playback.
+- Timeline seeking.
+- Standalone HTML export.
+
+Confirm that newly created sprint actions use the dedicated sprint motion type.
+
+Confirm that newly created jump actions do not accidentally contain legacy landing configuration.
+
+Verify that imported configurations remain unchanged unless explicitly edited.
+
+## 19. Preview and export parity
+
+Compare Studio preview evaluation with standalone HTML evaluation.
+
+Use identical story configuration and timestamps.
+
+Compare:
+
+- Actor position.
+- Character pose.
+- Provider selection.
+- Transition state.
+- Elevation.
+- Facing direction.
+- Camera state.
+- Scene state.
+
+Use the existing production evaluation pipeline.
+
+Do not create a separate animation implementation for testing.
+
+## 20. Offline verification
+
+Verify that newly generated standalone HTML files work without an internet connection.
+
+Check for:
+
+- Missing embedded modules.
+- Missing assets.
+- External script dependencies.
+- External stylesheet dependencies.
+- Runtime API calls.
+- Unresolved module imports.
+- Browser console errors.
+
+Use available browser automation if already supported.
+
+If browser execution is unavailable, report the limitation and provide manual verification steps.
+
+Do not report offline playback as passed unless it was actually tested.
+
+## 21. Performance testing
+
+Measure the existing engine performance with:
+
+- 1 character.
+- 5 characters.
+- 10 characters.
+- 20 characters.
+- 50 characters.
+
+Test locomotion, jumping and compatible transitions.
+
+Record:
+
+- Story compilation time.
+- Average evaluation time.
+- Median evaluation time.
+- 95th percentile evaluation time.
+- Maximum evaluation time.
+- Rendering time, if browser measurement is available.
+- Generated HTML size.
+
+Record the test environment and sample count.
+
+Separate engine evaluation performance from actual browser rendering performance.
+
+Do not invent FPS or memory measurements.
+
+Do not impose arbitrary performance targets without baseline evidence.
+
+## 22. Regression demonstration
+
+Create a new story:
+
+```text
+stories/final-regression-demo.json
+```
+
+Suggested duration: 60 seconds.
+
+Demonstrate:
+
+- Walking.
+- Running.
+- Sprinting.
+- Forward jumping.
+- Vertical jumping.
+- Standing transitions.
+- Locomotion transitions.
+- Jump preparation and landing transitions.
+- Multiple actors.
+- Character interaction.
+- Camera movement.
+- Explicit legacy selection.
+- Automatic compatibility fallback.
+
+Use separate actors or scene segments where necessary.
+
+Generate:
+
+```text
+exports/final-regression-demo.html
+```
+
+Do not regenerate existing demonstration exports.
+
+## 23. Automated test execution
+
+Inspect actual test scripts and run every available relevant suite.
+
+Expected commands include:
+
+```bash
+npm test
+node test-timeline-engine.mjs
+node --test tests/*.test.mjs
+```
+
+Adapt commands to the actual project structure.
+
+Capture:
+
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Execution duration.
+- Failure messages.
+
+Do not hide failed tests.
+
+Do not weaken assertions or increase tolerances merely to make tests pass.
+
+## 24. Defect classification
+
+Classify discovered issues as:
+
+- Critical: crashes, invalid output or unusable animations.
+- High: incorrect motion, broken transitions or incorrect provider resolution.
+- Medium: isolated visual, timing or Studio usability problems.
+- Low: minor documentation or cosmetic issues.
+
+Fix confirmed implementation defects only when the correction is focused and does not change approved animation behavior.
+
+For changes requiring new motion algorithms, keyframes or architectural decisions, report the issue and wait for approval.
+
+## 25. Regression report
+
+Create:
+
+```text
+reports/FINAL-REGRESSION-REPORT.md
+```
+
+Include:
+
+- Executive summary.
+- Test environment.
+- Engine inventory.
+- Baseline test results.
+- Final test results.
+- Engine-wise verification.
+- Transition verification.
+- Studio verification.
+- Performance measurements.
+- Offline verification.
+- Defects discovered.
+- Defects corrected.
+- Outstanding issues.
+- Manual visual checks.
+- Existing story and export integrity verification.
+- Release readiness assessment.
+
+Use Pass, Fail, Skipped and Not Verified accurately.
+
+## 26. Documentation
+
+Update relevant sections of README.md and ENGINE-CONTEXT.md only when necessary.
+
+Keep documentation concise.
+
+Do not perform the planned context and token optimization phase yet.
+
+## 27. Strict restrictions
+
+Do not:
+
+- Rewrite existing engines.
+- Change approved motion keyframes.
+- Change native motion durations.
+- Introduce new animation algorithms.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Modify existing story JSON files.
+- Regenerate previously completed HTML exports.
+- Remove legacy support.
+- Introduce AI runtime dependencies.
+- Perform unrelated refactoring.
+- Automatically commit changes.
+
+## 28. Acceptance criteria
+
+Phase 9 is complete when:
+
+- All available automated tests have been executed.
+- Test results are documented accurately.
+- Independent motion parity is verified.
+- Transition behavior is verified.
+- Studio functionality is verified.
+- Existing story and export hashes remain unchanged.
+- Performance measurements are recorded.
+- Critical and high-priority defects are resolved or explicitly reported as blockers.
+- Remaining visual verification requirements are documented.
+- A new regression demonstration is available.
+- The final regression report is available.
+
+Do not declare the project production-ready if unresolved blockers remain.
+
+## 29. Completion report
+
+Provide:
+
+- Overall verification status.
+- Total tests and results.
+- Engine-wise results.
+- Defects discovered.
+- Defects corrected.
+- Remaining blockers.
+- Performance results.
+- Created files.
+- Modified files.
+- Regression demonstration location.
+- Regression report location.
+- Existing file integrity results.
+- Git diff summary.
+
+Stop after Phase 9.
+
+Wait for approval before implementing Phase 10 — Context and Token Optimization.

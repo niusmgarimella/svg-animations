@@ -1,0 +1,3262 @@
+{
+  "template": "scene-engine",
+  "title": "The Debt Cycle — Borrowing to Survive",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "playback": {
+    "frameRate": 30,
+    "volume": 0.92
+  },
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male",
+    "name": "Rishi",
+    "rate": 1.05
+  },
+  "narration": [
+    [
+      0.38,
+      1.49,
+      "Meet Ravi."
+    ],
+    [
+      1.58,
+      4.84,
+      "He earns fifty thousand rupees every month"
+    ],
+    [
+      4.95,
+      7.36,
+      "and lives a comfortable life."
+    ],
+    [
+      8.4,
+      11.79,
+      "But his monthly expenses reach fifty-five thousand."
+    ],
+    [
+      11.92,
+      15.51,
+      "To cover the shortage, he takes a loan."
+    ],
+    [
+      16.39,
+      18.86,
+      "The loan solves today's problem."
+    ],
+    [
+      18.98,
+      21.31,
+      "But next month, he has the same expenses"
+    ],
+    [
+      21.42,
+      23.83,
+      "and an additional EMI."
+    ],
+    [
+      24.32,
+      26.95,
+      "His salary is no longer enough."
+    ],
+    [
+      27.04,
+      30.73,
+      "He borrows again to manage existing repayments."
+    ],
+    [
+      30.84,
+      33.86,
+      "Interest grows, and his financial freedom shrinks."
+    ],
+    [
+      34.16,
+      37.51,
+      "Borrow, repay, run out of money, and borrow again."
+    ],
+    [
+      37.57,
+      41.59,
+      "He works harder every month, yet his debt keeps growing."
+    ],
+    [
+      41.72,
+      43.85,
+      "This is the debt cycle."
+    ],
+    [
+      44.27,
+      47.64,
+      "Breaking the cycle begins with controlling expenses,"
+    ],
+    [
+      47.79,
+      50.05,
+      "avoiding unnecessary borrowing,"
+    ],
+    [
+      50.21,
+      52.57,
+      "prioritizing debt repayment"
+    ],
+    [
+      52.74,
+      55.64,
+      "and gradually building emergency savings."
+    ],
+    [
+      56.11,
+      58,
+      "Take control of your money."
+    ],
+    [
+      58.1,
+      59.98,
+      "Break the debt cycle."
+    ]
+  ],
+  "camera": {
+    "minZoom": 1,
+    "maxZoom": 1.21
+  },
+  "assets": {
+    "office-wall": {
+      "id": "display-panel",
+      "config": {
+        "color": "#DDE9E9",
+        "trim": "#BED1D5",
+        "panelWidth": 860,
+        "panelHeight": 535,
+        "panelRows": 1
+      }
+    },
+    "home-wall": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F3DFC9",
+        "trim": "#D7BAA2",
+        "panelWidth": 895,
+        "panelHeight": 595,
+        "panelRows": 1
+      }
+    },
+    "bank-wall": {
+      "id": "display-panel",
+      "config": {
+        "color": "#D9E7EC",
+        "trim": "#B0C6D2",
+        "panelWidth": 905,
+        "panelHeight": 560,
+        "panelRows": 1
+      }
+    },
+    "glass": {
+      "id": "display-panel",
+      "config": {
+        "color": "#ACCEDC",
+        "trim": "#779AA9",
+        "panelWidth": 438,
+        "panelHeight": 244,
+        "panelRows": 2
+      }
+    },
+    "summary-surface": {
+      "id": "display-panel",
+      "config": {
+        "color": "#FBF7ED",
+        "trim": "#CEC8B7",
+        "panelWidth": 716,
+        "panelHeight": 605,
+        "panelRows": 1
+      }
+    },
+    "summary-divider": {
+      "id": "display-panel",
+      "config": {
+        "color": "#DAD4C6",
+        "trim": "#DAD4C6",
+        "panelWidth": 575,
+        "panelHeight": 75,
+        "panelRows": 1
+      }
+    },
+    "stack-panel": {
+      "id": "display-panel",
+      "config": {
+        "color": "#393044",
+        "trim": "#695061",
+        "panelWidth": 720,
+        "panelHeight": 549,
+        "panelRows": 1
+      }
+    },
+    "check-surface": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F9FCF4",
+        "trim": "#ACC2AD",
+        "panelWidth": 735,
+        "panelHeight": 638,
+        "panelRows": 1
+      }
+    },
+    "check-highlight": {
+      "id": "display-panel",
+      "config": {
+        "color": "#D7EAD9",
+        "trim": "#D7EAD9",
+        "panelWidth": 620,
+        "panelHeight": 80,
+        "panelRows": 1
+      }
+    },
+    "ring-opening": {
+      "id": "display-panel",
+      "config": {
+        "color": "#EAF2E8",
+        "trim": "#EAF2E8",
+        "panelWidth": 150,
+        "panelHeight": 185,
+        "panelRows": 1
+      }
+    },
+    "end-panel": {
+      "id": "display-panel",
+      "config": {
+        "color": "#21493C",
+        "trim": "#537760",
+        "panelWidth": 950,
+        "panelHeight": 485,
+        "panelRows": 1
+      }
+    },
+    "gold-rule": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F5CD79",
+        "trim": "#F5CD79",
+        "panelWidth": 230,
+        "panelHeight": 75,
+        "panelRows": 1
+      }
+    },
+    "navy-rule": {
+      "id": "display-panel",
+      "config": {
+        "color": "#CBD8DF",
+        "trim": "#CBD8DF",
+        "panelWidth": 470,
+        "panelHeight": 75,
+        "panelRows": 1
+      }
+    },
+    "red-ring": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#A84349",
+        "trim": "#A84349"
+      }
+    },
+    "green-ring": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#3D7961",
+        "trim": "#3D7961"
+      }
+    },
+    "cycle-inner": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#F2E7E4",
+        "trim": "#F2E7E4"
+      }
+    },
+    "recovery-inner": {
+      "id": "graphic-circle",
+      "config": {
+        "color": "#EAF2E8",
+        "trim": "#EAF2E8"
+      }
+    },
+    "obligation-base": {
+      "id": "display-panel",
+      "config": {
+        "color": "#D6968D",
+        "trim": "#D6968D",
+        "panelWidth": 130,
+        "panelHeight": 75,
+        "panelRows": 1
+      }
+    },
+    "obligation-level": {
+      "id": "display-panel",
+      "config": {
+        "color": "#C26669",
+        "trim": "#C26669",
+        "panelWidth": 130,
+        "panelHeight": 175,
+        "panelRows": 1
+      }
+    },
+    "obligation-high": {
+      "id": "display-panel",
+      "config": {
+        "color": "#983F54",
+        "trim": "#983F54",
+        "panelWidth": 130,
+        "panelHeight": 280,
+        "panelRows": 1
+      }
+    },
+    "office": {
+      "id": "office-building",
+      "config": {
+        "color": "#A2C4D1",
+        "trim": "#4C7690"
+      }
+    },
+    "house": {
+      "id": "house-front",
+      "config": {
+        "color": "#E9CCA2",
+        "trim": "#9C6552"
+      }
+    },
+    "desk": {
+      "id": "office-desk",
+      "config": {
+        "color": "#AF947F",
+        "trim": "#735A58"
+      }
+    },
+    "counter": {
+      "id": "office-desk",
+      "config": {
+        "color": "#85A4AC",
+        "trim": "#45636B"
+      }
+    },
+    "chair": {
+      "id": "office-chair",
+      "config": {
+        "color": "#809DA8",
+        "trim": "#465E72"
+      }
+    },
+    "computer": {
+      "id": "desktop-computer",
+      "config": {
+        "color": "#5885A6",
+        "trim": "#344A61"
+      }
+    },
+    "envelope": {
+      "id": "salary-envelope",
+      "config": {
+        "color": "#EABB70",
+        "trim": "#9D6B43"
+      }
+    },
+    "paper": {
+      "id": "office-document",
+      "config": {
+        "color": "#D49963",
+        "trim": "#775A60"
+      }
+    },
+    "calendar": {
+      "id": "wall-calendar",
+      "config": {
+        "color": "#BC7969",
+        "trim": "#7D5661"
+      }
+    },
+    "tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#93AD90",
+        "trim": "#5C8675"
+      }
+    },
+    "bush": {
+      "id": "bush",
+      "config": {
+        "color": "#A3B082",
+        "trim": "#788F70"
+      }
+    },
+    "street": "walking-road",
+    "savings": {
+      "id": "savings-jar",
+      "config": {
+        "weathering": 0.21
+      }
+    },
+    "coin": "gold-coin"
+  },
+  "actors": [
+    {
+      "id": "ravi",
+      "x": 408,
+      "y": 770,
+      "view": "right",
+      "scale": 2.45,
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#246BB3",
+        "headColor": "#E4BA97",
+        "hairStyle": "sweep",
+        "hair": "#29313B",
+        "face": "neutral",
+        "lineWidth": 4.1,
+        "showJoints": true,
+        "jointColor": "#246BB3"
+      }
+    },
+    {
+      "id": "representative",
+      "x": 1026,
+      "y": 770,
+      "view": "left",
+      "scale": 2.45,
+      "rig": {
+        "renderer": "stick",
+        "preset": "adult-man",
+        "height": 106
+      },
+      "appearance": {
+        "bodyColor": "#596674",
+        "headColor": "#EDC7A5",
+        "hairStyle": "short",
+        "hair": "#29313B",
+        "face": "neutral",
+        "lineWidth": 4.1,
+        "showJoints": true,
+        "jointColor": "#596674"
+      }
+    },
+    {
+      "id": "pay-envelope",
+      "asset": "salary-envelope",
+      "x": 720,
+      "y": 675,
+      "scale": 0.96,
+      "appearance": {
+        "color": "#EABB70",
+        "trim": "#9D6B43"
+      }
+    },
+    {
+      "id": "loan-envelope",
+      "asset": "salary-envelope",
+      "x": 911,
+      "y": 687,
+      "scale": 1,
+      "appearance": {
+        "color": "#EABB70",
+        "trim": "#9D6B43"
+      }
+    },
+    {
+      "id": "second-envelope",
+      "asset": "salary-envelope",
+      "x": 911,
+      "y": 687,
+      "scale": 1,
+      "appearance": {
+        "color": "#EABB70",
+        "trim": "#9D6B43"
+      }
+    },
+    {
+      "id": "home-bill-1",
+      "asset": "office-document",
+      "x": 634,
+      "y": 700,
+      "scale": 0.69,
+      "appearance": {
+        "color": "#D49963",
+        "trim": "#775A60"
+      },
+      "opacity": 0,
+      "rotation": -0.19
+    },
+    {
+      "id": "home-bill-2",
+      "asset": "office-document",
+      "x": 672,
+      "y": 687,
+      "scale": 0.69,
+      "appearance": {
+        "color": "#D49963",
+        "trim": "#775A60"
+      },
+      "opacity": 0,
+      "rotation": 0.13
+    },
+    {
+      "id": "home-bill-3",
+      "asset": "office-document",
+      "x": 716,
+      "y": 699,
+      "scale": 0.69,
+      "appearance": {
+        "color": "#D49963",
+        "trim": "#775A60"
+      },
+      "opacity": 0,
+      "rotation": -0.13
+    },
+    {
+      "id": "debt-bar-one",
+      "asset": "display-panel",
+      "x": 1378,
+      "y": 600,
+      "scale": 1,
+      "appearance": {
+        "color": "#D6968D",
+        "trim": "#D6968D",
+        "panelWidth": 130,
+        "panelHeight": 75,
+        "panelRows": 1
+      },
+      "opacity": 0
+    },
+    {
+      "id": "debt-bar-two",
+      "asset": "display-panel",
+      "x": 1532,
+      "y": 550,
+      "scale": 1,
+      "appearance": {
+        "color": "#C26669",
+        "trim": "#C26669",
+        "panelWidth": 130,
+        "panelHeight": 175,
+        "panelRows": 1
+      },
+      "opacity": 0
+    },
+    {
+      "id": "debt-bar-three",
+      "asset": "display-panel",
+      "x": 1686,
+      "y": 497,
+      "scale": 1,
+      "appearance": {
+        "color": "#983F54",
+        "trim": "#983F54",
+        "panelWidth": 130,
+        "panelHeight": 280,
+        "panelRows": 1
+      },
+      "opacity": 0
+    },
+    {
+      "id": "recovery-rim",
+      "asset": "graphic-circle",
+      "x": 680,
+      "y": 557,
+      "scale": 2.6,
+      "appearance": {
+        "color": "#3D7961",
+        "trim": "#3D7961"
+      },
+      "opacity": 0
+    },
+    {
+      "id": "track-opening",
+      "asset": "display-panel",
+      "x": 394,
+      "y": 557,
+      "scale": 0.75,
+      "appearance": {
+        "color": "#EAF2E8",
+        "trim": "#EAF2E8",
+        "panelWidth": 150,
+        "panelHeight": 185,
+        "panelRows": 1
+      },
+      "opacity": 0
+    },
+    {
+      "id": "emergency-jar",
+      "asset": "savings-jar",
+      "x": 1337,
+      "y": 774,
+      "scale": 1.22,
+      "appearance": {
+        "weathering": 0.21
+      },
+      "opacity": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "monthly-salary",
+      "start": 0,
+      "end": 8,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#B9D1D8"
+          ],
+          [
+            0.62,
+            "#E9ECDA"
+          ],
+          [
+            0.625,
+            "#C6D4B2"
+          ],
+          [
+            1,
+            "#ABB99D"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "office-wall",
+              "x": 452,
+              "y": 427,
+              "scale": 1
+            },
+            {
+              "asset": "glass",
+              "x": 487,
+              "y": 433,
+              "scale": 1.09
+            },
+            {
+              "asset": "house",
+              "x": 1540,
+              "y": 586,
+              "scale": 4.58
+            },
+            {
+              "asset": "tree",
+              "x": 1747,
+              "y": 548,
+              "scale": 6.1
+            },
+            {
+              "asset": "bush",
+              "x": 1180,
+              "y": 686,
+              "scale": 3.1
+            },
+            {
+              "asset": "street",
+              "x": 960,
+              "y": 778,
+              "scale": 0.94
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 411,
+              "y": 691,
+              "scale": 2.55
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 587,
+              "y": 700,
+              "scale": 2.72
+            },
+            {
+              "asset": "computer",
+              "x": 658,
+              "y": 622,
+              "scale": 1.88
+            },
+            {
+              "actor": "pay-envelope",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 922,
+            "y": 536,
+            "zoom": 1.06,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 4,
+            "x": 948,
+            "y": 545,
+            "zoom": 1.06,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 8,
+            "x": 1075,
+            "y": 543,
+            "zoom": 1.04,
+            "easing": "ease-in-out"
+          }
+        ],
+        "bounds": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 2060,
+          "maxY": 1100
+        }
+      }
+    },
+    {
+      "id": "expenses-exceed-income",
+      "start": 8,
+      "end": 16,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#F1DECA"
+          ],
+          [
+            0.71,
+            "#E8D5C2"
+          ],
+          [
+            0.715,
+            "#D1BAA3"
+          ],
+          [
+            1,
+            "#C2AAA0"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "home-wall",
+              "x": 476,
+              "y": 443,
+              "scale": 1
+            },
+            {
+              "asset": "glass",
+              "x": 411,
+              "y": 449,
+              "scale": 0.95
+            },
+            {
+              "asset": "calendar",
+              "x": 777,
+              "y": 418,
+              "scale": 1.28
+            },
+            {
+              "asset": "summary-surface",
+              "x": 1382,
+              "y": 523,
+              "scale": 1
+            },
+            {
+              "asset": "summary-divider",
+              "x": 1382,
+              "y": 629,
+              "scale": 0.83
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "chair",
+              "x": 430,
+              "y": 696,
+              "scale": 2.72
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": -1085,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {
+              "asset": "desk",
+              "x": 583,
+              "y": 714,
+              "scale": 3.1
+            },
+            {
+              "actor": "home-bill-1",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "home-bill-2",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "home-bill-3",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 8,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          }
+        ]
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.57
+      }
+    },
+    {
+      "id": "temporary-relief",
+      "start": 16,
+      "end": 24,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#D3E1E9"
+          ],
+          [
+            0.73,
+            "#C2D1D9"
+          ],
+          [
+            0.735,
+            "#A4BCC9"
+          ],
+          [
+            1,
+            "#9AB1BD"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "bank-wall",
+              "x": 604,
+              "y": 466,
+              "scale": 1
+            },
+            {
+              "asset": "glass",
+              "x": 698,
+              "y": 460,
+              "scale": 1.08
+            },
+            {
+              "asset": "calendar",
+              "x": 411,
+              "y": 472,
+              "scale": 0.78
+            },
+            {
+              "asset": "office",
+              "x": 232,
+              "y": 568,
+              "scale": 2.7
+            },
+            {
+              "asset": "summary-surface",
+              "x": 1462,
+              "y": 520,
+              "scale": 1
+            },
+            {
+              "asset": "summary-divider",
+              "x": 1462,
+              "y": 606,
+              "scale": 0.77
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "counter",
+              "x": 879,
+              "y": 716,
+              "scale": 2.45
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": -1275,
+              "y": 0
+            },
+            {
+              "actor": "representative",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "loan-envelope",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 8,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          }
+        ]
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.52
+      }
+    },
+    {
+      "id": "growing-debt",
+      "start": 24,
+      "end": 34,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#CBB7BD"
+          ],
+          [
+            0.73,
+            "#B49FAA"
+          ],
+          [
+            0.735,
+            "#978693"
+          ],
+          [
+            1,
+            "#8D8091"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "bank-wall",
+              "x": 604,
+              "y": 466,
+              "scale": 1
+            },
+            {
+              "asset": "glass",
+              "x": 698,
+              "y": 460,
+              "scale": 1.08
+            },
+            {
+              "asset": "calendar",
+              "x": 411,
+              "y": 472,
+              "scale": 0.78
+            },
+            {
+              "asset": "office",
+              "x": 232,
+              "y": 568,
+              "scale": 2.7
+            },
+            {
+              "asset": "stack-panel",
+              "x": 1534,
+              "y": 495,
+              "scale": 1
+            },
+            {
+              "actor": "debt-bar-one",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "debt-bar-two",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "debt-bar-three",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "asset": "counter",
+              "x": 879,
+              "y": 716,
+              "scale": 2.45
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": -1666,
+              "y": 0
+            },
+            {
+              "actor": "representative",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "actor": "second-envelope",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "the-debt-cycle",
+      "start": 34,
+      "end": 44,
+      "background": {
+        "type": "solid",
+        "color": "#F2E7E4"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "red-ring",
+              "x": 680,
+              "y": 557,
+              "scale": 2.6
+            },
+            {
+              "asset": "cycle-inner",
+              "x": 680,
+              "y": 557,
+              "scale": 2.22
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 851,
+            "y": 503,
+            "zoom": 1.15,
+            "easing": "ease-in-out"
+          },
+          {
+            "at": 9.8,
+            "x": 960,
+            "y": 540,
+            "zoom": 1,
+            "easing": "ease-in-out"
+          }
+        ]
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.42
+      }
+    },
+    {
+      "id": "breaking-the-cycle",
+      "start": 44,
+      "end": 56,
+      "background": {
+        "type": "solid",
+        "color": "#EAF2E8"
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "red-ring",
+              "x": 680,
+              "y": 557,
+              "scale": 2.6
+            },
+            {
+              "actor": "recovery-rim",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "recovery-inner",
+              "x": 680,
+              "y": 557,
+              "scale": 2.22
+            }
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {
+              "actor": "track-opening",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {
+              "actor": "ravi",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "asset": "check-surface",
+              "x": 1425,
+              "y": 488,
+              "scale": 1
+            },
+            {
+              "actor": "emergency-jar",
+              "x": 0,
+              "y": 0
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.62
+      }
+    },
+    {
+      "id": "closing-message",
+      "start": 56,
+      "end": 60,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#2A5747"
+          ],
+          [
+            1,
+            "#132E2A"
+          ]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {
+              "asset": "end-panel",
+              "x": 960,
+              "y": 518,
+              "scale": 1.47
+            },
+            {
+              "asset": "gold-rule",
+              "x": 960,
+              "y": 333,
+              "scale": 0.59
+            },
+            {
+              "asset": "coin",
+              "x": 960,
+              "y": 278,
+              "scale": 1.31
+            }
+          ]
+        }
+      ],
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.72
+      }
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {
+        "id": "ravi-works-at-his-desk",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 0,
+        "duration": 0.32,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.79
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.47
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "opening-title",
+        "type": "text",
+        "start": 0.28,
+        "duration": 7.7,
+        "params": {
+          "text": "Monthly salary",
+          "x": 500,
+          "y": 126,
+          "size": 65,
+          "color": "#274257"
+        }
+      },
+      {
+        "id": "ravi-types",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 0.5,
+        "duration": 0.53,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.59
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.74
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "ravi-finishes-a-task",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 1.37,
+        "duration": 0.56,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.81
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.51
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "opening-pay",
+        "type": "text",
+        "start": 1.43,
+        "duration": 6.55,
+        "params": {
+          "text": "₹50,000",
+          "x": 500,
+          "y": 219,
+          "size": 67,
+          "color": "#296992"
+        }
+      },
+      {
+        "id": "ravi-checks-his-pay",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 2.16,
+        "duration": 0.65,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": -0.05
+              },
+              "rightShoulder": {
+                "pitch": 0.75
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.66
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "happy"
+          }
+        }
+      },
+      {
+        "id": "ravi-stands-to-go-home",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 3.36,
+        "duration": 0.64,
+        "params": {}
+      },
+      {
+        "id": "camera-follows-ravi-home",
+        "type": "camera",
+        "start": 4.01,
+        "duration": 3.84,
+        "params": {
+          "mode": "follow",
+          "target": "ravi",
+          "offset": [
+            540,
+            -227
+          ],
+          "blend": 0.66,
+          "smoothing": 0.26,
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "ravi-walks-toward-home",
+        "type": "walk",
+        "actor": "ravi",
+        "start": 4.01,
+        "duration": 3.77,
+        "params": {
+          "to": [
+            1515,
+            770
+          ],
+          "rig": {
+            "speed": 1.2
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "ravi-arrives-home",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 7.78,
+        "duration": 0.21,
+        "params": {}
+      },
+      {
+        "id": "ravi-sits-with-his-bills",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 8.02,
+        "duration": 0.7,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.66
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.84
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "home-title",
+        "type": "text",
+        "start": 8.6,
+        "duration": 7.38,
+        "params": {
+          "text": "Monthly budget",
+          "x": 1382,
+          "y": 306,
+          "size": 54,
+          "color": "#274257"
+        }
+      },
+      {
+        "id": "income-amount",
+        "type": "text",
+        "start": 8.74,
+        "duration": 7.24,
+        "params": {
+          "text": "₹50,000",
+          "x": 1586,
+          "y": 443,
+          "size": 43,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "income-label",
+        "type": "text",
+        "start": 8.74,
+        "duration": 7.24,
+        "params": {
+          "text": "Monthly income",
+          "x": 1274,
+          "y": 443,
+          "size": 37,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "bill-appears-1",
+        "type": "fade",
+        "actor": "home-bill-1",
+        "start": 9.18,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "ravi-checks-bill-1",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 9.18,
+        "duration": 0.42,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.86
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.48
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "expense-amount",
+        "type": "text",
+        "start": 10.16,
+        "duration": 5.82,
+        "params": {
+          "text": "₹55,000",
+          "x": 1586,
+          "y": 532,
+          "size": 43,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "expense-label",
+        "type": "text",
+        "start": 10.16,
+        "duration": 5.82,
+        "params": {
+          "text": "Monthly expenses",
+          "x": 1274,
+          "y": 532,
+          "size": 35,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "bill-appears-2",
+        "type": "fade",
+        "actor": "home-bill-2",
+        "start": 10.24,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "ravi-checks-bill-2",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 10.24,
+        "duration": 0.42,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.76
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.6
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "bill-appears-3",
+        "type": "fade",
+        "actor": "home-bill-3",
+        "start": 11.69,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "ravi-checks-bill-3",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 11.69,
+        "duration": 0.42,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.13
+              },
+              "head": {
+                "pitch": 0.15
+              },
+              "rightShoulder": {
+                "pitch": 0.6599999999999999
+              },
+              "rightElbow": {
+                "pitch": 0.91
+              },
+              "leftShoulder": {
+                "pitch": 0.72
+              },
+              "leftElbow": {
+                "pitch": 0.91
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "shortage-amount",
+        "type": "text",
+        "start": 12.35,
+        "duration": 3.63,
+        "params": {
+          "text": "₹5,000",
+          "x": 1586,
+          "y": 708,
+          "size": 53,
+          "color": "#A2393E",
+          "background": "#F4D9D6"
+        }
+      },
+      {
+        "id": "shortage-label",
+        "type": "text",
+        "start": 12.35,
+        "duration": 3.63,
+        "params": {
+          "text": "Shortage",
+          "x": 1267,
+          "y": 708,
+          "size": 39,
+          "color": "#A2393E"
+        }
+      },
+      {
+        "id": "ravi-realizes-the-shortage",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 12.55,
+        "duration": 0.82,
+        "params": {
+          "to": {
+            "joints": {
+              "rightHip": {
+                "pitch": 1.51
+              },
+              "leftHip": {
+                "pitch": 1.48
+              },
+              "rightKnee": {
+                "pitch": -1.52
+              },
+              "leftKnee": {
+                "pitch": -1.48
+              },
+              "spine": {
+                "pitch": -0.32
+              },
+              "head": {
+                "pitch": 0.29
+              },
+              "rightShoulder": {
+                "pitch": 0.92
+              },
+              "rightElbow": {
+                "pitch": 1.43
+              },
+              "leftShoulder": {
+                "pitch": 0.48
+              },
+              "leftElbow": {
+                "pitch": 0.73
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "worried"
+          }
+        }
+      },
+      {
+        "id": "ravi-prepares-to-visit-bank",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 15.24,
+        "duration": 0.67,
+        "params": {}
+      },
+      {
+        "id": "ravi-walks-toward-the-bank",
+        "type": "walk",
+        "actor": "ravi",
+        "start": 16.03,
+        "duration": 2.76,
+        "params": {
+          "to": [
+            2094,
+            770
+          ],
+          "rig": {
+            "speed": 1.02
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "bank-arrival-label",
+        "type": "text",
+        "start": 16.48,
+        "duration": 7.49,
+        "params": {
+          "text": "BANK",
+          "x": 688,
+          "y": 221,
+          "size": 52,
+          "color": "#274257",
+          "background": "#F5FAF8"
+        }
+      },
+      {
+        "id": "first-loan-envelope-raised",
+        "actor": "loan-envelope",
+        "type": "move",
+        "start": 18.82,
+        "duration": 0.44,
+        "params": {
+          "to": [
+            922.9,
+            576.6
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "first-loan-ravi-reaches",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 18.82,
+        "duration": 0.44,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 1.35
+              },
+              "rightElbow": {
+                "pitch": 0.55
+              },
+              "leftShoulder": {
+                "pitch": 0.6
+              },
+              "leftElbow": {
+                "pitch": 0.55
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "neutral"
+          }
+        }
+      },
+      {
+        "id": "first-loan-rep-offers",
+        "type": "pose",
+        "actor": "representative",
+        "start": 18.82,
+        "duration": 0.44,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 1.35
+              },
+              "rightElbow": {
+                "pitch": 0.55
+              },
+              "leftShoulder": {
+                "pitch": 0.6
+              },
+              "leftElbow": {
+                "pitch": 0.55
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "loan-label",
+        "type": "text",
+        "start": 18.9,
+        "duration": 2.71,
+        "params": {
+          "text": "Loan received",
+          "x": 1462,
+          "y": 380,
+          "size": 54,
+          "color": "#274257"
+        }
+      },
+      {
+        "id": "first-loan-rep-holds-envelope",
+        "type": "interaction",
+        "actor": "representative",
+        "start": 19.26,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "loan-envelope",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "center",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.09
+          }
+        }
+      },
+      {
+        "id": "first-loan-passes-to-ravi",
+        "type": "interaction",
+        "actor": "representative",
+        "start": 19.330000000000002,
+        "duration": 0,
+        "params": {
+          "kind": "transfer-attachment",
+          "target": "loan-envelope",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "center",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.09
+          },
+          "receiverAnchor": "right-hand",
+          "participants": [
+            {
+              "actor": "ravi",
+              "role": "receiver"
+            }
+          ]
+        }
+      },
+      {
+        "id": "first-loan-ravi-takes-envelope",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 19.37,
+        "duration": 0.52,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.04
+              },
+              "head": {
+                "pitch": -0.04
+              },
+              "rightShoulder": {
+                "pitch": 0.36
+              },
+              "rightElbow": {
+                "pitch": 0.72
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "happy"
+          }
+        }
+      },
+      {
+        "id": "first-loan-rep-lowers-hand",
+        "type": "pose",
+        "actor": "representative",
+        "start": 19.46,
+        "duration": 0.57,
+        "params": {
+          "to": {
+            "joints": {
+              "head": {
+                "pitch": 0.06
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "paid-label",
+        "type": "text",
+        "start": 20.08,
+        "duration": 1.53,
+        "params": {
+          "text": "Pending expenses paid",
+          "x": 1462,
+          "y": 525,
+          "size": 39,
+          "color": "#206348"
+        }
+      },
+      {
+        "id": "first-loan-pays-existing-expenses",
+        "type": "fade",
+        "actor": "loan-envelope",
+        "start": 20.45,
+        "duration": 0.52,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "transition-to-next-month",
+        "type": "effect",
+        "start": 21.6,
+        "duration": 0.52,
+        "params": {
+          "color": "#F7F1D9",
+          "opacity": 0.56
+        }
+      },
+      {
+        "id": "next-month-label",
+        "type": "text",
+        "start": 21.92,
+        "duration": 2.07,
+        "params": {
+          "text": "Next month",
+          "x": 1462,
+          "y": 310,
+          "size": 54,
+          "color": "#274257"
+        }
+      },
+      {
+        "id": "next-month-income",
+        "type": "text",
+        "start": 22.07,
+        "duration": 1.92,
+        "params": {
+          "text": "Income  ₹50,000",
+          "x": 1462,
+          "y": 455,
+          "size": 39,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "ravi-discovers-the-emi",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 22.16,
+        "duration": 0.81,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.22
+              },
+              "head": {
+                "pitch": 0.25
+              },
+              "rightShoulder": {
+                "pitch": 0.82
+              },
+              "rightElbow": {
+                "pitch": 1.55
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "worried"
+          }
+        }
+      },
+      {
+        "id": "next-month-expenses",
+        "type": "text",
+        "start": 22.31,
+        "duration": 1.68,
+        "params": {
+          "text": "Same expenses  ₹55,000",
+          "x": 1462,
+          "y": 531,
+          "size": 39,
+          "color": "#233846"
+        }
+      },
+      {
+        "id": "additional-loan-emi",
+        "type": "text",
+        "start": 22.62,
+        "duration": 1.37,
+        "params": {
+          "text": "+ Loan EMI",
+          "x": 1462,
+          "y": 679,
+          "size": 47,
+          "color": "#A2393E",
+          "background": "#F2D7D5"
+        }
+      },
+      {
+        "id": "ravi-returns-to-the-bank",
+        "type": "walk",
+        "actor": "ravi",
+        "start": 24.06,
+        "duration": 3.14,
+        "params": {
+          "to": [
+            2485,
+            770
+          ],
+          "rig": {
+            "speed": 0.97
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "pressure-title",
+        "type": "text",
+        "start": 24.55,
+        "duration": 9.44,
+        "params": {
+          "text": "Repayment pressure",
+          "x": 1534,
+          "y": 291,
+          "size": 45,
+          "color": "#FDF5E0"
+        }
+      },
+      {
+        "id": "income-stays-the-same",
+        "type": "text",
+        "start": 24.6,
+        "duration": 9.39,
+        "params": {
+          "text": "Salary stays at ₹50,000",
+          "x": 1534,
+          "y": 362,
+          "size": 35,
+          "color": "#FAE7B6"
+        }
+      },
+      {
+        "id": "loan-stack-one",
+        "type": "text",
+        "start": 25.14,
+        "duration": 8.09,
+        "params": {
+          "text": "Loan 1",
+          "x": 480,
+          "y": 379,
+          "size": 32,
+          "color": "#A2393E",
+          "background": "#F6E2E0"
+        }
+      },
+      {
+        "id": "active-month-1",
+        "type": "text",
+        "start": 25.3,
+        "duration": 2.58,
+        "params": {
+          "text": "MONTH 1",
+          "x": 620,
+          "y": 186,
+          "size": 44,
+          "color": "#274257",
+          "background": "#EFE4E9"
+        }
+      },
+      {
+        "id": "chart-month-1",
+        "type": "text",
+        "start": 25.3,
+        "duration": 8.69,
+        "params": {
+          "text": "M1",
+          "x": 1378,
+          "y": 682,
+          "size": 28,
+          "color": "#FDF5E0"
+        }
+      },
+      {
+        "id": "debt-bar-one-appears",
+        "type": "fade",
+        "actor": "debt-bar-one",
+        "start": 25.37,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "debt-bar-one-grows",
+        "type": "scale",
+        "actor": "debt-bar-one",
+        "start": 25.37,
+        "duration": 0.62,
+        "params": {
+          "from": 0.28,
+          "to": 1,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "debt-bar-one-rise",
+        "type": "move",
+        "actor": "debt-bar-one",
+        "start": 25.37,
+        "duration": 0.62,
+        "params": {
+          "to": [
+            1378,
+            600
+          ],
+          "from": [
+            1378,
+            627
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-loan-envelope-raised",
+        "actor": "second-envelope",
+        "type": "move",
+        "start": 27.37,
+        "duration": 0.44,
+        "params": {
+          "to": [
+            922.9,
+            576.6
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-loan-ravi-reaches",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 27.37,
+        "duration": 0.44,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 1.35
+              },
+              "rightElbow": {
+                "pitch": 0.55
+              },
+              "leftShoulder": {
+                "pitch": 0.6
+              },
+              "leftElbow": {
+                "pitch": 0.55
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "worried"
+          }
+        }
+      },
+      {
+        "id": "second-loan-rep-offers",
+        "type": "pose",
+        "actor": "representative",
+        "start": 27.37,
+        "duration": 0.44,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.05
+              },
+              "head": {
+                "pitch": 0.06
+              },
+              "rightShoulder": {
+                "pitch": 1.35
+              },
+              "rightElbow": {
+                "pitch": 0.55
+              },
+              "leftShoulder": {
+                "pitch": 0.6
+              },
+              "leftElbow": {
+                "pitch": 0.55
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-loan-rep-holds-envelope",
+        "type": "interaction",
+        "actor": "representative",
+        "start": 27.810000000000002,
+        "duration": 0,
+        "params": {
+          "kind": "attach",
+          "target": "second-envelope",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "center",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.09
+          }
+        }
+      },
+      {
+        "id": "loan-stack-two",
+        "type": "text",
+        "start": 27.87,
+        "duration": 5.36,
+        "params": {
+          "text": "Loan 2",
+          "x": 623,
+          "y": 350,
+          "size": 32,
+          "color": "#A2393E",
+          "background": "#F2D4D5"
+        }
+      },
+      {
+        "id": "active-month-2",
+        "type": "text",
+        "start": 27.88,
+        "duration": 2.72,
+        "params": {
+          "text": "MONTH 2",
+          "x": 620,
+          "y": 186,
+          "size": 44,
+          "color": "#274257",
+          "background": "#EFE4E9"
+        }
+      },
+      {
+        "id": "chart-month-2",
+        "type": "text",
+        "start": 27.88,
+        "duration": 6.11,
+        "params": {
+          "text": "M2",
+          "x": 1532,
+          "y": 682,
+          "size": 28,
+          "color": "#FDF5E0"
+        }
+      },
+      {
+        "id": "second-loan-passes-to-ravi",
+        "type": "interaction",
+        "actor": "representative",
+        "start": 27.880000000000003,
+        "duration": 0,
+        "params": {
+          "kind": "transfer-attachment",
+          "target": "second-envelope",
+          "sourceAnchor": "right-hand",
+          "childAnchor": "center",
+          "attachment": {
+            "scaleMode": "world",
+            "inheritRotation": false,
+            "depth": 0.09
+          },
+          "receiverAnchor": "right-hand",
+          "participants": [
+            {
+              "actor": "ravi",
+              "role": "receiver"
+            }
+          ]
+        }
+      },
+      {
+        "id": "debt-bar-two-appears",
+        "type": "fade",
+        "actor": "debt-bar-two",
+        "start": 27.9,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "debt-bar-two-grows",
+        "type": "scale",
+        "actor": "debt-bar-two",
+        "start": 27.9,
+        "duration": 0.62,
+        "params": {
+          "from": 0.28,
+          "to": 1,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "debt-bar-two-rise",
+        "type": "move",
+        "actor": "debt-bar-two",
+        "start": 27.9,
+        "duration": 0.62,
+        "params": {
+          "to": [
+            1532,
+            550
+          ],
+          "from": [
+            1532,
+            613
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "second-loan-ravi-takes-envelope",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 27.92,
+        "duration": 0.52,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": 0.04
+              },
+              "head": {
+                "pitch": -0.04
+              },
+              "rightShoulder": {
+                "pitch": 0.36
+              },
+              "rightElbow": {
+                "pitch": 0.72
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "frustrated"
+          }
+        }
+      },
+      {
+        "id": "second-loan-rep-lowers-hand",
+        "type": "pose",
+        "actor": "representative",
+        "start": 28.01,
+        "duration": 0.57,
+        "params": {
+          "to": {
+            "joints": {
+              "head": {
+                "pitch": 0.06
+              }
+            }
+          },
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "loan-interest",
+        "type": "text",
+        "start": 30.32,
+        "duration": 2.91,
+        "params": {
+          "text": "Interest grows",
+          "x": 826,
+          "y": 375,
+          "size": 33,
+          "color": "#A2393E",
+          "background": "#F2D4D5"
+        }
+      },
+      {
+        "id": "ravi-feels-the-pressure",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 30.51,
+        "duration": 0.9,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.19
+              },
+              "head": {
+                "pitch": 0.26
+              },
+              "rightShoulder": {
+                "pitch": 0.94
+              },
+              "rightElbow": {
+                "pitch": 1.51
+              },
+              "leftShoulder": {
+                "pitch": 0.59
+              },
+              "leftElbow": {
+                "pitch": 0.79
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "frustrated"
+          }
+        }
+      },
+      {
+        "id": "active-month-3",
+        "type": "text",
+        "start": 30.6,
+        "duration": 3.39,
+        "params": {
+          "text": "MONTH 3",
+          "x": 620,
+          "y": 186,
+          "size": 44,
+          "color": "#274257",
+          "background": "#EFE4E9"
+        }
+      },
+      {
+        "id": "chart-month-3",
+        "type": "text",
+        "start": 30.6,
+        "duration": 3.39,
+        "params": {
+          "text": "M3",
+          "x": 1686,
+          "y": 682,
+          "size": 28,
+          "color": "#FDF5E0"
+        }
+      },
+      {
+        "id": "debt-bar-three-appears",
+        "type": "fade",
+        "actor": "debt-bar-three",
+        "start": 30.62,
+        "duration": 0.35,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "debt-bar-three-grows",
+        "type": "scale",
+        "actor": "debt-bar-three",
+        "start": 30.62,
+        "duration": 0.62,
+        "params": {
+          "from": 0.28,
+          "to": 1,
+          "easing": "ease-out"
+        }
+      },
+      {
+        "id": "debt-bar-three-rise",
+        "type": "move",
+        "actor": "debt-bar-three",
+        "start": 30.62,
+        "duration": 0.62,
+        "params": {
+          "to": [
+            1686,
+            497
+          ],
+          "from": [
+            1686,
+            597.8
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "loan-paper-fades-to-cycle",
+        "type": "fade",
+        "actor": "second-envelope",
+        "start": 32.76,
+        "duration": 0.5,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "ravi-blends-into-metaphor",
+        "type": "fade",
+        "actor": "ravi",
+        "start": 33.69,
+        "duration": 0.29,
+        "params": {
+          "to": 0
+        }
+      },
+      {
+        "id": "ravi-rescales-for-cycle",
+        "type": "scale",
+        "actor": "ravi",
+        "start": 33.87,
+        "duration": 0.22,
+        "params": {
+          "to": 1.65
+        }
+      },
+      {
+        "id": "ravi-enters-cycle",
+        "type": "move",
+        "actor": "ravi",
+        "start": 34.02,
+        "duration": 0.12,
+        "params": {
+          "to": [
+            413,
+            557
+          ],
+          "from": [
+            413,
+            557
+          ],
+          "easing": "ease-in-out"
+        }
+      },
+      {
+        "id": "ravi-appears-on-cycle",
+        "type": "fade",
+        "actor": "ravi",
+        "start": 34.06,
+        "duration": 0.42,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "cycle-half-1",
+        "type": "run",
+        "actor": "ravi",
+        "start": 34.14,
+        "duration": 2.34,
+        "params": {
+          "path": {
+            "type": "circular",
+            "center": [
+              680,
+              557
+            ],
+            "radius": 267,
+            "startAngle": 3.141592653589793,
+            "endAngle": 6.283185307179586
+          },
+          "rig": {
+            "speed": 0.94
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "cycle-title",
+        "type": "text",
+        "start": 34.43,
+        "duration": 9.57,
+        "params": {
+          "text": "THE DEBT CYCLE",
+          "x": 960,
+          "y": 113,
+          "size": 64,
+          "color": "#733441"
+        }
+      },
+      {
+        "id": "stage-1",
+        "type": "text",
+        "start": 34.52,
+        "duration": 9.48,
+        "params": {
+          "text": "Borrow money",
+          "x": 680,
+          "y": 402,
+          "size": 30,
+          "color": "#743747",
+          "space": "world"
+        }
+      },
+      {
+        "id": "stage-2",
+        "type": "text",
+        "start": 34.52,
+        "duration": 9.48,
+        "params": {
+          "text": "Repay loans",
+          "x": 842,
+          "y": 524,
+          "size": 30,
+          "color": "#743747",
+          "space": "world"
+        }
+      },
+      {
+        "id": "stage-3",
+        "type": "text",
+        "start": 34.52,
+        "duration": 9.48,
+        "params": {
+          "text": "Run out of money",
+          "x": 680,
+          "y": 650,
+          "size": 30,
+          "color": "#743747",
+          "space": "world"
+        }
+      },
+      {
+        "id": "stage-4",
+        "type": "text",
+        "start": 34.52,
+        "duration": 9.48,
+        "params": {
+          "text": "Borrow again",
+          "x": 512,
+          "y": 524,
+          "size": 30,
+          "color": "#743747",
+          "space": "world"
+        }
+      },
+      {
+        "id": "cycle-message-one",
+        "type": "text",
+        "start": 35.31,
+        "duration": 8.69,
+        "params": {
+          "text": "More work. Same cycle.",
+          "x": 1450,
+          "y": 469,
+          "size": 46,
+          "color": "#753B43"
+        }
+      },
+      {
+        "id": "cycle-half-2",
+        "type": "run",
+        "actor": "ravi",
+        "start": 36.48,
+        "duration": 2.34,
+        "params": {
+          "path": {
+            "type": "circular",
+            "center": [
+              680,
+              557
+            ],
+            "radius": 267,
+            "startAngle": 6.283185307179586,
+            "endAngle": 9.42477796076938
+          },
+          "rig": {
+            "speed": 0.94
+          },
+          "initial": {
+            "view": "left"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "cycle-message-two",
+        "type": "text",
+        "start": 37.55,
+        "duration": 6.45,
+        "params": {
+          "text": "The debt keeps growing.",
+          "x": 1450,
+          "y": 549,
+          "size": 39,
+          "color": "#753B43"
+        }
+      },
+      {
+        "id": "cycle-half-3",
+        "type": "run",
+        "actor": "ravi",
+        "start": 38.82,
+        "duration": 2.34,
+        "params": {
+          "path": {
+            "type": "circular",
+            "center": [
+              680,
+              557
+            ],
+            "radius": 267,
+            "startAngle": 9.42477796076938,
+            "endAngle": 12.566370614359172
+          },
+          "rig": {
+            "speed": 0.94
+          },
+          "initial": {
+            "view": "right"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "cycle-half-4",
+        "type": "run",
+        "actor": "ravi",
+        "start": 41.16,
+        "duration": 2.34,
+        "params": {
+          "path": {
+            "type": "circular",
+            "center": [
+              680,
+              557
+            ],
+            "radius": 267,
+            "startAngle": 12.566370614359172,
+            "endAngle": 15.707963267948966
+          },
+          "rig": {
+            "speed": 0.94
+          },
+          "initial": {
+            "view": "left"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "ravi-stops-running",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 43.5,
+        "duration": 0.56,
+        "params": {}
+      },
+      {
+        "id": "ravi-reviews-his-situation",
+        "type": "pose",
+        "actor": "ravi",
+        "start": 44.28,
+        "duration": 0.94,
+        "params": {
+          "to": {
+            "joints": {
+              "spine": {
+                "pitch": -0.08
+              },
+              "head": {
+                "pitch": 0.21
+              },
+              "rightShoulder": {
+                "pitch": 0.94
+              },
+              "rightElbow": {
+                "pitch": 1.62
+              },
+              "leftShoulder": {
+                "pitch": 0.48
+              },
+              "leftElbow": {
+                "pitch": 0.71
+              }
+            }
+          },
+          "easing": "ease-in-out",
+          "final": {
+            "expression": "neutral"
+          }
+        }
+      },
+      {
+        "id": "recovery-heading",
+        "type": "text",
+        "start": 44.53,
+        "duration": 11.46,
+        "params": {
+          "text": "Breaking the cycle",
+          "x": 1425,
+          "y": 240,
+          "size": 57,
+          "color": "#206348"
+        }
+      },
+      {
+        "id": "green-color-replaces-red",
+        "type": "fade",
+        "actor": "recovery-rim",
+        "start": 45.24,
+        "duration": 8.71,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "recovery-step-1",
+        "type": "text",
+        "start": 45.64,
+        "duration": 10.35,
+        "params": {
+          "text": "Control expenses.",
+          "x": 1425,
+          "y": 350,
+          "size": 39,
+          "color": "#206348",
+          "background": "#DCECDD"
+        }
+      },
+      {
+        "id": "recovery-step-2",
+        "type": "text",
+        "start": 47.82,
+        "duration": 8.17,
+        "params": {
+          "text": "Avoid unnecessary borrowing.",
+          "x": 1425,
+          "y": 450,
+          "size": 39,
+          "color": "#206348",
+          "background": "#DCECDD"
+        }
+      },
+      {
+        "id": "recovery-step-3",
+        "type": "text",
+        "start": 50.15,
+        "duration": 5.84,
+        "params": {
+          "text": "Create a repayment plan.",
+          "x": 1425,
+          "y": 550,
+          "size": 39,
+          "color": "#206348",
+          "background": "#DCECDD"
+        }
+      },
+      {
+        "id": "a-gap-opens-in-the-loop",
+        "type": "fade",
+        "actor": "track-opening",
+        "start": 50.4,
+        "duration": 1.43,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "ravi-stands-ready-to-leave",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 51.53,
+        "duration": 0.49,
+        "params": {}
+      },
+      {
+        "id": "ravi-walks-out-of-the-debt-cycle",
+        "type": "walk",
+        "actor": "ravi",
+        "start": 52.03,
+        "duration": 2.55,
+        "params": {
+          "to": [
+            198,
+            557
+          ],
+          "rig": {
+            "speed": 0.87
+          },
+          "initial": {
+            "view": "left"
+          },
+          "autoFace": false
+        }
+      },
+      {
+        "id": "recovery-step-4",
+        "type": "text",
+        "start": 52.67,
+        "duration": 3.32,
+        "params": {
+          "text": "Build emergency savings.",
+          "x": 1425,
+          "y": 650,
+          "size": 39,
+          "color": "#206348",
+          "background": "#DCECDD"
+        }
+      },
+      {
+        "id": "savings-begin-to-build",
+        "type": "fade",
+        "actor": "emergency-jar",
+        "start": 53.2,
+        "duration": 0.78,
+        "params": {
+          "to": 1
+        }
+      },
+      {
+        "id": "recovery-starts",
+        "type": "text",
+        "start": 53.83,
+        "duration": 2.16,
+        "params": {
+          "text": "Recovery starts here.",
+          "x": 463,
+          "y": 764,
+          "size": 44,
+          "color": "#206348"
+        }
+      },
+      {
+        "id": "ravi-stops-outside-the-cycle",
+        "type": "stand",
+        "actor": "ravi",
+        "start": 54.58,
+        "duration": 0.81,
+        "params": {
+          "final": {
+            "expression": "relaxed"
+          }
+        }
+      },
+      {
+        "id": "ending-quote-one",
+        "type": "text",
+        "start": 56.67,
+        "duration": 3.33,
+        "params": {
+          "text": "Don't borrow from tomorrow",
+          "x": 960,
+          "y": 453,
+          "size": 75,
+          "color": "#FDF5E0",
+          "maxWidth": 1440
+        }
+      },
+      {
+        "id": "ending-quote-two",
+        "type": "text",
+        "start": 56.67,
+        "duration": 3.33,
+        "params": {
+          "text": "to survive today.",
+          "x": 960,
+          "y": 546,
+          "size": 77,
+          "color": "#FDF5E0",
+          "maxWidth": 1440
+        }
+      },
+      {
+        "id": "ending-message",
+        "type": "text",
+        "start": 57.28,
+        "duration": 2.72,
+        "params": {
+          "text": "Break the Debt Cycle.",
+          "x": 960,
+          "y": 695,
+          "size": 55,
+          "color": "#F5CD79"
+        }
+      }
+    ]
+  }
+}

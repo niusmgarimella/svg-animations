@@ -1,0 +1,173 @@
+# The Debt Cycle — Borrowing to Survive
+
+## Objective
+
+Create a 60-second educational stick-figure animation explaining how repeatedly borrowing money to manage expenses and existing loan repayments can trap a person in a debt cycle.
+
+## Animation Configuration
+
+- Duration: Exactly 60 seconds.
+- Resolution: 1920 × 1080.
+- Frame rate: 30 FPS.
+- Character style: Joint-based stick figures.
+- Voice-over: Male, Indian English.
+- Subtitles: English, synchronized with narration.
+- Template: scene-engine.
+- Output: stories/debt-cycle.json.
+
+## Characters
+
+- Ravi: Main character, adult male, blue stick figure.
+- Bank representative: Supporting character, grey stick figure.
+
+Maintain consistent character appearance throughout the animation.
+
+## Scene 1 — Monthly Salary (0–8 seconds)
+
+Visuals:
+- Ravi works at an office desk.
+- Display his monthly salary of ₹50,000.
+- Ravi happily walks towards his home.
+- Use a smooth camera pan following Ravi.
+
+Voice-over:
+"Meet Ravi. He earns fifty thousand rupees every month and lives a comfortable life."
+
+## Scene 2 — Expenses Exceed Income (8–16 seconds)
+
+Visuals:
+- Ravi sits at home reviewing his monthly expenses.
+- Display expenses appearing one after another.
+- Show the following financial summary:
+  - Monthly income: ₹50,000
+  - Monthly expenses: ₹55,000
+  - Shortage: ₹5,000
+- Ravi becomes worried.
+- Highlight the shortage in red.
+
+Voice-over:
+"But his monthly expenses reach fifty-five thousand. To cover the shortage, he takes a loan."
+
+## Scene 3 — Temporary Relief (16–24 seconds)
+
+Visuals:
+- Ravi walks towards a bank.
+- He receives a loan from the bank representative.
+- Ravi clears his pending expenses.
+- His expression changes from worried to happy.
+- Transition to the following month.
+- Display an additional loan EMI.
+
+Voice-over:
+"The loan solves today's problem. But next month, he has the same expenses and an additional EMI."
+
+## Scene 4 — Growing Debt (24–34 seconds)
+
+Visuals:
+- Display changing months.
+- Show salary remaining constant while repayment obligations increase.
+- Ravi visits the bank again.
+- Show multiple loan labels accumulating around him.
+- Gradually change his expression from worried to frustrated.
+- Represent increasing financial pressure using growing red bars.
+
+Voice-over:
+"His salary is no longer enough. He borrows again to manage existing repayments. Interest grows, and his financial freedom shrinks."
+
+## Scene 5 — The Debt Cycle (34–44 seconds)
+
+Visuals:
+- Create a large circular track representing the debt cycle.
+- Display four stages around the track:
+  1. Borrow money.
+  2. Repay loans.
+  3. Run out of money.
+  4. Borrow again.
+- Ravi continuously runs around the circular track.
+- Despite running, he repeatedly returns to the same position.
+- Use the existing running motion provider.
+- Gradually zoom out to reveal the entire cycle.
+- Display the title "THE DEBT CYCLE".
+
+Voice-over:
+"Borrow, repay, run out of money, and borrow again. He works harder every month, yet his debt keeps growing. This is the debt cycle."
+
+## Scene 6 — Breaking the Cycle (44–56 seconds)
+
+Visuals:
+- Ravi stops running.
+- He thinks and reviews his financial situation.
+- Display the following actions sequentially:
+  - Control expenses.
+  - Avoid unnecessary borrowing.
+  - Create a repayment plan.
+  - Build emergency savings.
+- Show a possible exit opening in the circular track.
+- Ravi walks out of the cycle.
+- Gradually transition from red to green surroundings.
+- Represent the beginning of financial recovery, not instant debt elimination.
+
+Voice-over:
+"Breaking the cycle begins with controlling expenses, avoiding unnecessary borrowing, prioritizing debt repayment and gradually building emergency savings."
+
+## Scene 7 — Final Message (56–60 seconds)
+
+Visuals:
+- Ravi stands outside the circular track.
+- Fade into a clean end card.
+
+Main text:
+"Don't borrow from tomorrow to survive today."
+
+Secondary text:
+"Break the Debt Cycle."
+
+Voice-over:
+"Take control of your money. Break the debt cycle."
+
+## Technical Requirements
+
+- Read AGENTS.md and the relevant project documentation.
+- Follow the existing Animation Studio JSON-first workflow.
+- Reuse existing Scene, Actor, Motion, Timeline, Camera, Animation and Interaction engines.
+- Reuse registered characters and assets wherever possible.
+- Use existing independent walking and running motion providers where compatible.
+- Use supported circular paths for the debt cycle visualization.
+- Maintain natural hand and leg movements.
+- Avoid moonwalking, unnatural joint bending and unnecessary motion pauses.
+- Ensure narration fits within each scene's duration.
+- Keep all scenes contiguous and within 60 seconds.
+- Ensure captions remain readable during camera movements.
+- Use existing text and graphical capabilities for financial information.
+- Do not modify existing engines, assets or completed stories.
+- Do not introduce new dependencies or functionality.
+
+## Token Analytics
+
+- Register the story path with Token Analytics before authoring.
+- Save the operation ID.
+- Record the authoring outcome after validation.
+- Collect actual token usage where available.
+- Leave unavailable measurements pending.
+- Never fabricate token counts.
+- Do not automatically refresh the analytics dashboard.
+
+## Output and Validation
+
+- Generate only stories/debt-cycle.json.
+- Ensure compatibility with Animation Studio.
+- Run the existing JSON-only parser and compiler validation.
+- Correct validation errors until validation passes.
+- Do not generate HTML.
+- Do not execute generate.mjs.
+- Do not regenerate the showcase.
+- Do not run unnecessary regression tests.
+
+After successful validation, report:
+- Generated JSON file path.
+- Total duration.
+- Number of scenes.
+- JSON validation status.
+- Token analytics operation ID and usage status.
+
+Stop after completing JSON generation and validation.

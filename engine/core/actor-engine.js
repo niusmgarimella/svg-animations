@@ -3,6 +3,7 @@ import {characterAnchors, characterViews, createCharacterRig} from '../character
 import {characterGestureNames, characterPoseNames, composeCharacterPose, sampleCharacterPose} from '../characters/character-poses.js';
 import {defaultCharacterRenderer, resolveCharacterRenderer, validateCharacterAppearance} from '../characters/character-renderer.js';
 import {getCharacterAppearancePreset, roundedExpressions} from '../characters/character-appearance-presets.js';
+import {projectIndependentMotion} from '../motions/motion-adapter.js';
 
 const actorViews = ['front', 'back', 'left', 'right', 'top',
   'front-left', 'front-right', 'back-left', 'back-right'];
@@ -323,19 +324,26 @@ export function createActorEngine(configs = [], {registry, drawAsset, characterR
   function evaluateRig(actor, overrides, time = 0) {
     const {state, parts, rig} = actor;
     if (!rig) return;
-    const base = sampleCharacterPose(overrides?.pose ?? state.pose ?? 'standing');
-    const gesture = state.appearance.gesture;
-    const restArms = gesture === 'wave' || gesture === 'stop'
-      ? sampleCharacterPose(gesture === 'wave' ? 'waving' : 'pointing') : undefined;
-    const pose = composeCharacterPose(base, overrides?.rigBody, overrides?.rigArms ?? restArms, overrides?.rigHead);
-    if (overrides?.elevation > 0) {
-      pose.grounded = false;
-      pose.normalizeGround = true;
+    const independentPose = overrides?.rigBody?.motionPose;
+    let skeleton;
+    if (independentPose) {
+      actor.independentReference ??= rig.evaluate({}, state.view);
+      skeleton = projectIndependentMotion(actor.independentReference, independentPose);
+    } else {
+      const base = sampleCharacterPose(overrides?.pose ?? state.pose ?? 'standing');
+      const gesture = state.appearance.gesture;
+      const restArms = gesture === 'wave' || gesture === 'stop'
+        ? sampleCharacterPose(gesture === 'wave' ? 'waving' : 'pointing') : undefined;
+      const pose = composeCharacterPose(base, overrides?.rigBody, overrides?.rigArms ?? restArms, overrides?.rigHead);
+      if (overrides?.elevation > 0) {
+        pose.grounded = false;
+        pose.normalizeGround = true;
+      }
+      for (const [id, axes] of Object.entries(state.rig.joints ?? {})) {
+        pose.joints[id] = {...pose.joints[id], ...axes};
+      }
+      skeleton = rig.evaluate(pose, state.view);
     }
-    for (const [id, axes] of Object.entries(state.rig.joints ?? {})) {
-      pose.joints[id] = {...pose.joints[id], ...axes};
-    }
-    const skeleton = rig.evaluate(pose, state.view);
     const attachments = parts.flatMap(part => {
       if (!part.anchor) return [{...part, depth: 0}];
       const anchor = skeleton.anchors[part.anchor];
@@ -411,7 +419,9 @@ export function createActorEngine(configs = [], {registry, drawAsset, characterR
           [...new Set([...available.values()].flatMap(art => art.asset.properties?.gesture?.values ?? []))],
         category: rig ? 'characters' : registry.get(state.asset).category,
         topOrientation: available.get('top')?.asset?.orientation,
-        ...(rig && {rig: rig.proportions, evaluatePose: rig.evaluate})
+        ...(rig && {rig: rig.proportions, evaluatePose: rig.evaluate,
+          supportsIndependentPose: ['stick', 'rounded', 'diagnostic'].includes(state.rig.renderer ?? defaultCharacterRenderer) &&
+            !Object.keys(state.rig.joints ?? {}).length && !Object.keys(state.rig.limits ?? {}).length})
       };
     },
     evaluateRig: (id, overrides, time) => evaluateRig(renderVariant(requireActor(id), overrides), overrides, time),

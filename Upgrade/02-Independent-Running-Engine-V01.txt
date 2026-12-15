@@ -1,0 +1,622 @@
+# Phase 2 — Independent Running Engine V01
+
+## 1. Objective
+
+Implement an independent Running Engine using the approved Running V01 visual prototype.
+
+The animation movement, joint angles, body posture, timing, interpolation and visual appearance have already been approved.
+
+Preserve the exact approved animation.
+
+Do not redesign, optimize or automatically correct the running movement.
+
+Follow the architectural approach established by Independent Walking Engine V09.
+
+## 2. Project context
+
+Read only the relevant sections of:
+
+- AGENTS.md
+- ENGINE-CONTEXT.md
+- README.md
+- engine/motions/walking-engine.js
+- engine/core/motion-engine.js
+- engine/characters/character-rig.js
+- engine/characters/character-poses.js
+
+Use the Walking Engine as an architectural reference only.
+
+Do not reuse walking keyframes or modify the Walking Engine.
+
+## 3. Create files
+
+```text
+engine/motions/running-engine.js
+previews/running-engine-preview.html
+tests/running-engine.test.mjs
+```
+
+Follow the existing Walking Engine file conventions wherever applicable.
+
+The Running Engine must be independent, reusable and deterministic.
+
+The HTML preview must consume the actual Running Engine implementation instead of duplicating the animation algorithm.
+
+## 4. Approved animation configuration
+
+Use these exact default values:
+
+```javascript
+const RUN_CONFIG = {
+  cycleDuration: 0.88,
+  thighLength: 51,
+  shinLength: 51,
+  footLength: 17,
+  upperArmLength: 30,
+  forearmLength: 27,
+  headRadius: 15,
+  roadSpeed: 175,
+  groundY: 253,
+  characterX: 350,
+  canvasWidth: 700,
+  canvasHeight: 320,
+  foregroundColor: '#2563eb',
+  backgroundLimbColor: '#9caaba',
+  skyColor: '#edf5fc',
+  roadColor: '#818892'
+};
+```
+
+All dimensions are based on the approved preview coordinate system.
+
+## 5. Exact approved keyframes
+
+Use the following keyframes without modification:
+
+```javascript
+const base = [
+  {
+    a: [43, 12, -12],
+    b: [-24, 100, 55],
+    arm: 42,
+    lift: 0
+  },
+  {
+    a: [20, 32, 0],
+    b: [12, 108, 40],
+    arm: 15,
+    lift: 0
+  },
+  {
+    a: [-32, 12, 55],
+    b: [65, 70, 10],
+    arm: -24,
+    lift: 0
+  },
+  {
+    a: [-38, 55, 55],
+    b: [57, 22, -15],
+    arm: -42,
+    lift: 13
+  }
+];
+```
+
+Each leg array represents:
+
+```javascript
+[
+  hipAngle,
+  kneeBendAngle,
+  footAngle
+]
+```
+
+All joint angles are expressed in degrees.
+
+The lift property represents the additional vertical displacement during the airborne phase.
+
+Generate the complete eight-keyframe running cycle exactly as follows:
+
+```javascript
+const poses = base.concat(
+  base.map(p => ({
+    a: p.b,
+    b: p.a,
+    arm: -p.arm,
+    lift: p.lift
+  }))
+);
+```
+
+Pose names:
+
+```javascript
+const names = [
+  'CONTACT',
+  'COMPRESSION',
+  'PUSH-OFF',
+  'FLIGHT'
+];
+```
+
+Do not introduce additional keyframes.
+
+## 6. Exact timing and interpolation
+
+```javascript
+const T = 0.88;
+
+const q = time * 8 / T;
+
+const i = Math.floor(q) % 8;
+
+let u = q % 1;
+
+u = u * u * (3 - 2 * u);
+
+const a = poses[i];
+const b = poses[(i + 1) % 8];
+
+const mix = (x, y) =>
+  x + (y - x) * u;
+
+const rad = x =>
+  x * Math.PI / 180;
+```
+
+Requirements:
+
+- Preserve the 0.88-second running cycle.
+- Preserve smoothstep interpolation.
+- Preserve the original keyframe sequence.
+- Interpolate joint angles and airborne displacement.
+- Support deterministic sampling at any nonnegative finite timestamp.
+- Preserve continuous cycle looping.
+
+Do not introduce alternative easing algorithms.
+
+## 7. Exact leg calculation
+
+Use forward kinematics.
+
+```javascript
+const L = 51;
+
+function leg(k) {
+  const h = rad(
+    mix(a[k][0], b[k][0])
+  );
+
+  const n = h - rad(
+    mix(a[k][1], b[k][1])
+  );
+
+  const f = rad(
+    mix(a[k][2], b[k][2])
+  );
+
+  const x = L * Math.sin(h);
+  const y = L * Math.cos(h);
+
+  const ax = x + L * Math.sin(n);
+  const ay = y + L * Math.cos(n);
+
+  return {
+    x,
+    y,
+    ax,
+    ay,
+    tx: ax + 17 * Math.cos(f),
+    ty: ay + 17 * Math.sin(f)
+  };
+}
+```
+
+Preserve the original angle conventions and coordinate system.
+
+Do not introduce inverse kinematics, joint constraints or automatic knee corrections.
+
+## 8. Exact hip positioning and airborne phase
+
+```javascript
+const legs = [
+  leg('b'),
+  leg('a')
+];
+
+const hx = 350;
+const G = 253;
+
+const hy =
+  G - 4 -
+  Math.max(
+    ...legs.flatMap(l => [
+      l.ay,
+      l.ty
+    ])
+  ) -
+  mix(a.lift, b.lift);
+```
+
+The airborne phase must use the interpolated lift value.
+
+Preserve the approved maximum flight-pose lift of 13 units.
+
+Do not introduce:
+
+- Gravity simulation.
+- Physics-based jumping.
+- Fixed hip positioning.
+- Additional vertical bouncing.
+- World-space foot locking.
+- Automatic ground-contact corrections.
+
+## 9. Exact leg rendering
+
+```javascript
+function drawLeg(l, color) {
+  line([
+    [hx, hy],
+    [hx + l.x, hy + l.y],
+    [hx + l.ax, hy + l.ay],
+    [hx + l.tx, hy + l.ty]
+  ], color, 7);
+}
+```
+
+Render the background leg before the foreground leg.
+
+## 10. Exact arm calculation
+
+```javascript
+function drawArm(sign, color) {
+  const h = rad(
+    mix(a.arm, b.arm) * sign - 12
+  );
+
+  const x = hx + 12;
+  const y = hy - 48;
+
+  const ex = x + 30 * Math.sin(h);
+  const ey = y + 30 * Math.cos(h);
+
+  const f = h + 1.38;
+
+  line([
+    [x, y],
+    [ex, ey],
+    [
+      ex + 27 * Math.sin(f),
+      ey + 27 * Math.cos(f)
+    ]
+  ], color, 6);
+}
+```
+
+Preserve:
+
+- Shoulder offset.
+- Arm swing angles.
+- Upper-arm length.
+- Forearm length.
+- Elbow bending.
+- Forward arm offset of 12 degrees.
+
+The elbow offset of 1.38 is expressed in radians.
+
+## 11. Exact character rendering
+
+Use the following rendering order:
+
+```javascript
+drawArm(1, '#9caaba');
+
+drawLeg(legs[0], '#9caaba');
+
+line([
+  [hx, hy],
+  [hx + 15, hy - 60]
+], '#2563eb', 8);
+
+ctx.beginPath();
+
+ctx.arc(
+  hx + 19,
+  hy - 77,
+  15,
+  0,
+  Math.PI * 2
+);
+
+ctx.strokeStyle = '#2563eb';
+ctx.lineWidth = 5;
+ctx.stroke();
+
+drawLeg(legs[1], '#2563eb');
+
+drawArm(-1, '#2563eb');
+```
+
+Use the following line-rendering helper:
+
+```javascript
+function line(points, color, width) {
+  ctx.beginPath();
+
+  ctx.moveTo(...points[0]);
+
+  points.slice(1).forEach(point => {
+    ctx.lineTo(...point);
+  });
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  ctx.stroke();
+}
+```
+
+Preserve:
+
+- Forward-leaning torso.
+- Circular head.
+- Blue foreground limbs.
+- Grey background limbs.
+- Side-view character.
+- Original character proportions.
+- Original line thickness.
+
+Do not add facial expressions, additional joints or decorative elements.
+
+## 12. Road and background
+
+Use the exact approved background rendering:
+
+```javascript
+ctx.fillStyle = '#edf5fc';
+ctx.fillRect(0, 0, 700, 320);
+
+ctx.fillStyle = '#818892';
+ctx.fillRect(0, 253, 700, 67);
+
+for (let j = -1; j < 15; j++) {
+  ctx.fillStyle = '#ffffff';
+
+  ctx.fillRect(
+    j * 60 - (time * 175) % 60,
+    286,
+    30,
+    3
+  );
+}
+```
+
+The character remains horizontally centered while the road moves toward the left.
+
+Display the current keyframe segment in the upper-left corner:
+
+```javascript
+ctx.fillStyle = '#334155';
+ctx.font = 'bold 16px system-ui';
+
+ctx.fillText(
+  'RUN → ' + names[i % 4],
+  18,
+  28
+);
+```
+
+Do not synchronize road movement with foot trajectories in this phase.
+
+## 13. Independent Running Engine API
+
+Expose an API consistent with the existing Walking Engine.
+
+Suggested interface:
+
+```javascript
+export class RunningEngine {
+  constructor(options = {}) {}
+
+  sample(timeInSeconds) {}
+
+  getPose(index) {}
+
+  getCycleDuration() {}
+
+  getKeyframes() {}
+}
+```
+
+The sample method should return:
+
+- Current keyframe index.
+- Current pose name.
+- Interpolation progress.
+- Hip position.
+- Foreground leg joint positions.
+- Background leg joint positions.
+- Foreground arm joint positions.
+- Background arm joint positions.
+- Torso coordinates.
+- Head coordinates.
+- Airborne displacement.
+
+Separate pose calculation from rendering.
+
+The engine must not depend on:
+
+- DOM.
+- Canvas.
+- Browser APIs.
+- Walking Engine runtime.
+- External libraries.
+- AI APIs.
+
+Preserve all approved default calculations.
+
+## 14. Interactive HTML preview
+
+Create:
+
+```text
+previews/running-engine-preview.html
+```
+
+Canvas dimensions:
+
+```text
+700 × 320
+```
+
+Provide the following controls:
+
+- Play/Pause.
+- Restart.
+- Next pose.
+- Playback speed.
+- Pose selection.
+
+Playback speed configuration:
+
+```javascript
+{
+  min: 0.25,
+  max: 2,
+  step: 0.25,
+  default: 1
+}
+```
+
+Pose selection options:
+
+```text
+Continuous running
+R1 — Contact
+R2 — Compression
+R3 — Push-off
+R4 — Flight
+R5 — Contact
+```
+
+For fixed-pose selection, use the selected pose index directly instead of the time-derived index.
+
+Preserve the approved sampling behavior:
+
+```javascript
+const q = fixedPose >= 0
+  ? fixedPose
+  : time * 8 / 0.88;
+```
+
+Use requestAnimationFrame for playback.
+
+Preserve the original time progression:
+
+```javascript
+time += Math.min(
+  0.04,
+  deltaTimeInSeconds
+) * playbackSpeed;
+```
+
+Restart must reset time to zero, select continuous running and resume playback.
+
+The Next Pose button must pause playback and advance through the five displayed pose options.
+
+The preview must work offline.
+
+Use the existing local preview-generation approach where available.
+
+Do not manually duplicate the Running Engine algorithm inside the HTML.
+
+## 15. Testing
+
+Create automated tests covering:
+
+- Exactly eight generated keyframes.
+- Exact approved joint-angle values.
+- Correct mirrored keyframes.
+- Cycle duration equals 0.88 seconds.
+- Deterministic pose sampling.
+- Correct angle conversion.
+- Constant thigh length of 51.
+- Constant shin length of 51.
+- Constant foot length of 17.
+- Correct arm lengths.
+- Smoothstep interpolation.
+- Continuous cycle looping.
+- Correct ground alignment.
+- Correct flight-pose lift of 13.
+- Correct fixed-pose sampling.
+- No invalid numeric values.
+- No dependency on the Walking Engine runtime.
+
+Validate the calculated joint coordinates against the original approved formulas.
+
+Run existing Walking Engine tests and project regression tests.
+
+Do not introduce tests that require changing the approved running motion.
+
+## 16. Strict restrictions
+
+Do not:
+
+- Modify Walking Engine V09.
+- Modify the existing Motion Engine.
+- Modify the existing Character Rig.
+- Modify the Character Renderer.
+- Modify Animation Studio.
+- Modify existing story files.
+- Modify the root showcase.
+- Implement Sprinting or Jumping.
+- Introduce inverse kinematics.
+- Introduce foot locking.
+- Introduce physics simulation.
+- Change the approved keyframes.
+- Change the approved cycle duration.
+- Change the approved body posture.
+- Change the approved arm movements.
+- Change the airborne displacement.
+- Change the interpolation algorithm.
+- Automatically correct perceived moonwalking.
+- Create shared motion utilities.
+- Introduce external dependencies.
+- Use AI APIs at runtime.
+- Automatically commit changes.
+
+The existing visual limitations are intentionally accepted for this phase.
+
+## 17. Token optimization
+
+- Read only files relevant to this implementation.
+- Do not scan the entire project unnecessarily.
+- Reuse existing architectural conventions.
+- Do not research running animation techniques.
+- Do not generate alternative animation algorithms.
+- Do not redesign the approved prototype.
+- Avoid unrelated refactoring.
+- Keep implementation and reporting focused.
+
+All required motion calculations are already provided in this document.
+
+## 18. Completion report
+
+Provide:
+
+- Created files.
+- Preview location.
+- Running Engine API.
+- Running Engine test results.
+- Walking Engine regression test results.
+- Existing project regression test results.
+- Known limitations.
+- Git diff summary.
+- Confirmation that Walking Engine V09 remains unchanged.
+
+Stop after completing Independent Running Engine V01.
+
+Wait for user approval before production integration or further motion engine development.

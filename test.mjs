@@ -265,19 +265,26 @@ async function testRedLight() {
 async function testSvgLibrary() {
   const registry = loadAssetRegistry();
   const groups = {
-    environment: 'house house-front apartment office-building shop hospital school restaurant petrol-station bus-stop tree-large tree-small bush street-light bench dustbin wooden-ship-frame ship-mast ship-sail wooden-dock ocean-surface display-panel shop-door destination-flag walking-road',
+    environment: 'house house-front apartment office-building shop hospital school restaurant petrol-station bus-stop tree-large tree-small bush street-light bench dustbin wooden-ship-frame ship-mast ship-sail wooden-dock ocean-surface display-panel shop-door destination-flag walking-road farm-mountain-ridge farm-plot farm-soil-cracks graphic-circle',
     traffic: 'signal-red signal-yellow signal-green no-parking no-stopping no-entry one-way speed-limit no-horn pedestrian-crossing school-zone parking-sign pickup-area traffic-cone barricade',
     characters: 'man woman elderly-man elderly-woman school-boy school-girl office-worker traffic-police delivery-person friend-waving pedestrian wheelchair-person',
     expressions: 'happy neutral angry frustrated worried shocked sad confused relaxed sleepy',
-    objects: 'mobile-phone helmet character-glasses character-cap character-backpack character-walking-stick character-sunglasses character-police-cap character-handbag character-book character-umbrella character-briefcase character-wheelchair seat-belt water-puddle pothole garbage-bag shopping-bag wrist-watch wooden-plank hammer wooden-plank-stack ice-cream-cone gold-coin painting-easel paintbrush paint-palette office-desk office-chair desktop-computer salary-envelope savings-jar wall-calendar calendar-page wall-clock office-document canvas-cover'
+    objects: 'mobile-phone helmet character-glasses character-cap character-backpack character-walking-stick character-sunglasses character-police-cap character-handbag character-book character-umbrella character-briefcase character-wheelchair seat-belt water-puddle pothole garbage-bag shopping-bag wrist-watch wooden-plank hammer wooden-plank-stack ice-cream-cone gold-coin painting-easel paintbrush paint-palette office-desk office-chair desktop-computer salary-envelope savings-jar wall-calendar calendar-page wall-clock office-document canvas-cover garden-pot garden-seed garden-watering-can garden-water-stream garden-sprout garden-young-plant garden-bloom garden-broken-stem garden-stem-tip garden-wilted-plant garden-sun farm-well farm-bucket'
   };
   const vectors = [...registry.values()].filter(asset=>asset.format==='svg');
-  const groundAnchors = {'destination-flag': {x:29,y:194}, 'walking-road': {x:1200,y:7}};
+  const customAnchors = {
+    'destination-flag': {x:29,y:194}, 'walking-road': {x:1200,y:7},
+    'garden-pot': {x:60,y:34}, 'garden-watering-can': {x:57,y:26}, 'garden-water-stream': {x:60,y:7},
+    'garden-sprout': {x:60,y:106}, 'garden-young-plant': {x:60,y:106}, 'garden-bloom': {x:60,y:106},
+    'farm-mountain-ridge': {x:360,y:240}, 'farm-plot': {x:360,y:140}, 'farm-soil-cracks': {x:360,y:140},
+    'farm-well': {x:60,y:110}, 'farm-bucket': {x:60,y:27},
+    'garden-broken-stem': {x:60,y:106}, 'garden-stem-tip': {x:60,y:88}, 'garden-wilted-plant': {x:60,y:106}
+  };
   for(const [category,ids] of Object.entries(groups)){
     assert.deepEqual(vectors.filter(asset=>asset.category===category).map(asset=>asset.id).sort(),ids.split(' ').sort());
   }
   for(const asset of vectors){
-    assert.deepEqual(asset.anchor,groundAnchors[asset.id] ?? {x:asset.width/2,y:asset.height/2});
+    assert.deepEqual(asset.anchor,customAnchors[asset.id] ?? {x:asset.width/2,y:asset.height/2});
     assert.ok(asset.renderWidth>0 && asset.renderHeight>0);
     assert.ok(['up','fixed'].includes(asset.orientation));
     const markup=svgMarkup(asset,asset.implementation,svgProperties(asset));

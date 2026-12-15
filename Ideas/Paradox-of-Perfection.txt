@@ -1,0 +1,23 @@
+Title: Paradox of Perfection
+Duration: 40 seconds
+Resolution: 1080 x 1920 (vertical 9:16)
+Frame rate: 30 FPS
+Characters: Two joint-based stick figures, visually distinct.
+Voice: Male, English (en-IN). Synchronized English captions.
+
+0–7s: Two friends receive identical pots and seeds.
+Narration: Two friends started with the same goal. One wanted perfection. The other wanted progress.
+
+7–15s: The first repeatedly examines the pot, soil and seed, waiting for ideal conditions.
+Narration: The first kept searching for the perfect soil, the perfect pot and the perfect time.
+
+15–24s: The second plants his seed, waters it and watches it grow. Show time passing.
+Narration: The second simply planted his seed, learned from his mistakes and improved every day.
+
+24–33s: The second person's plant blooms. The first still holds an unplanted seed.
+Narration: Days passed. One was still preparing to begin. The other was already enjoying the results.
+
+33–40s: The first finally plants his seed. His friend smiles. Show end card: Progress over Perfection. Start imperfectly. Improve along the way.
+Narration: Perfection can become the enemy of progress. Start imperfectly. Improve along the way.
+
+Implementation: Reuse existing scene, actor, motion, timeline, camera and interaction engines. Verify registered garden-seed, garden-pot, garden-watering-can, garden-sprout, garden-young-plant and garden-bloom assets. Keep characters and captions inside portrait safe areas. Read AGENTS.md and relevant local references. Register token analytics before authoring. Generate only stories/paradox-of-perfection.json using the existing Animation Studio workflow. Validate using the JSON-only Studio parser/compiler, fix errors, record actual available token usage and leave unavailable measurements pending. Report JSON path and validation status, then stop. Do not generate HTML, modify engines or refresh analytics dashboard.
