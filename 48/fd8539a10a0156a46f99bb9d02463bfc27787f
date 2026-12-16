@@ -1,0 +1,327 @@
+docs/STUDIO-AUDIO-TIMELINE-REFERENCE.md
+  s_0fe628ac9f9be8::t_f69b854d1a3609 31
+  s_0fe628ac9f9be8::t_5175471088a00b 43-46
+  s_0fe628ac9f9be8::t_97c968a6c9aa25 1-14,16-30,32-42
+  s_0fe628ac9f9be8::t_a3e10bdbe71726 15
+engine/audio/transcription-normalizer.mjs
+  s_0fe628ac9f9be8::t_04af84aa99ba22 75-77
+  s_0fe628ac9f9be8::t_a00d5706e9f7d3 1-74,78-88
+engine/audio/script-segmenter.mjs
+  s_0fe628ac9f9be8::t_eda482fdad8723 1-40
+engine/audio/transcript-alignment-engine.mjs
+  s_0fe628ac9f9be8::t_b066932e4b280c 1-50,52-95,102-105,110-219
+  s_0fe628ac9f9be8::t_c4408cddaa5ed5 96-101,106-109
+  s_0fe628ac9f9be8::t_36f04245a34ae8 51
+Ideas/Grandfather-Paradox.txt
+  h_66e6661b58dc06 1-72
+engine/video/video-audio.mjs
+  s_0fe628ac9f9be8::t_c37157577b6767 85
+  s_0fe628ac9f9be8::t_2940283e2ed551 1-7,10-40,42-47,50-59,61-70,76-77,79-84,86-92,96-104,113-114,116-124,126-131,156,165-168,170-173,180-187
+  s_0fe628ac9f9be8::t_ac8da013d2cc98 48-49,174
+  s_0fe628ac9f9be8::t_30e897fd04bfb2 41,60,71-75,78,93-95,105-112,115,125,132-141,143-155,157-164,169
+  s_0fe628ac9f9be8::t_cb86bfab6de6da 142
+  s_0fe628ac9f9be8::t_ed94eab908c87f 8,175-179
+  s_0fe628ac9f9be8::t_5769a5ae1f4ab6 9
+engine/video/video-multiplex.mjs
+  s_0fe628ac9f9be8::t_cb86bfab6de6da 4,94
+  s_0fe628ac9f9be8::t_c37157577b6767 1-3,5-10,12-29,31-42,45-67,77-93,95-133
+  s_0fe628ac9f9be8::t_51d2bc1570f031 11,30,43-44,68-76
+Ideas/Grandfather-Paradox-Narration.txt
+  h_66e6661b58dc06 1-15
+.gitignore
+  h_66e6661b58dc06 1
+  h_66e6661b58dc06 2
+engine/audio/providers/whisper-provider.mjs
+  s_0fe628ac9f9be8::t_a00d5706e9f7d3 1-36,38-70,72-101
+  s_0fe628ac9f9be8::t_04af84aa99ba22 71
+  s_0fe628ac9f9be8::t_6e65cc307f4360 37
+engine/media/ffmpeg.mjs
+  s_0fe628ac9f9be8::t_67f9007d0abf0d 1-5
+engine/media/ffprobe.mjs
+  s_0fe628ac9f9be8::t_d5b9c903c1d205 1-38
+docs/PHASE-12-LOCAL-WORKFLOW.md
+  s_0fe628ac9f9be8::t_5175471088a00b 1-34
+index.html
+  s_0fe628ac9f9be8::t_eb5dfac5a9f2f9 170-195,197-214,216-217,8221-8222,8224-8261,8264-8336,8342,8347-8417,8420-8450,8453-8461,8463-8464,8469-8472,8475-8484,8489-8498,8500-8634,8644-8760,8762-8765,8771-8789,8791-8807,8811-8847,8849-8851,8866-8900,8903,8906-8924,8927-9117,9119-9125,9128-9144,9148-9149,9152-9192,9194-9195,9201,9203-9214,9217-9220,9648,10008,10101,10103,10105-10108,10110-10114,10117-10120,10127-10129,10131-10140,10157-10158,10160-10161,10201-10232,10289-10290,10299,10302,10307-10308,10310,10321-10324,10332,10351-10353,10355,10375,10667,11339,11437,11451
+  s_0fe628ac9f9be8::t_ecc8d49da9d811 10037
+  s_0fe628ac9f9be8::t_cb8462b18d3dc1 9778-9780,9874-9877,9879
+  s_0fe628ac9f9be8::t_320b970529b74a 218-232,8462,8474,8485-8488,8761,8808,9193,9196-9200,9202,9215-9216,9221-9350,9353-9367,9372-9381,9383-9405,9408-9647,9649-9698,9700-9777,9781-9784,9786-9873,9878,9880-10007,10009-10035,10125-10126,10130,10141-10156,10159,10162-10200,10300-10301,10303-10304,10331,10354,10356-10357,10381-10384,10391-10393,11450
+  h_66e6661b58dc06 343
+  s_0fe628ac9f9be8::t_97c968a6c9aa25 196,215,8790,8809-8810,8848,8852-8865,8901-8902,8904-8905,8925-8926,9118,9145-9147,9150-9151
+  s_0fe628ac9f9be8::t_f777e87de05e11 9351-9352,9382,9785,12564-12565,12568-12571,12573-12578,12582-12583,12585,12601-12609,12625-12626,12746-12749,12806,12818-12819,12833,12852-12853,12870-12872
+  s_0fe628ac9f9be8::t_3d34bd8accc0aa 311-313,8223,8262-8263,8337-8341,8343-8346,8418-8419,8451-8452,8465-8468,8473,8499,8635-8643,8766-8770,9126-9127,9368-9371,9406-9407,9699,10036,12456-12472,12566-12567,12572,12579-12581,12584,12586-12600,12610-12624,12632-12633,12635-12636,12655,12674-12683,12685-12687,12690-12721,12750-12769,12802-12805,12807-12817,12820,12834-12836,12860-12861,12873-12879
+  s_0fe628ac9f9be8::t_2664fbb7aebe5f 12684,12688-12689
+engine/audio/speech-recognition-engine.mjs
+  s_0fe628ac9f9be8::t_6e65cc307f4360 11,35,41,53-54
+  s_0fe628ac9f9be8::t_c4408cddaa5ed5 43
+  s_0fe628ac9f9be8::t_b894441e85c1a5 1-10,12-34,36-40,42,44-52,55-118
+docs/AUDIO-ANALYSIS-REFERENCE.md
+  s_0fe628ac9f9be8::t_8ba95fb9ff0034 68
+  s_0fe628ac9f9be8::t_5024d4c158badd 1-2,4-6,10-11,29,33-35,65,67
+  s_0fe628ac9f9be8::t_5175471088a00b 69-72
+  s_0fe628ac9f9be8::t_58cbdb4662a07b 3,7-9,12-28,30-32,36-64,66
+Upgrade/Phase-12.3-Speech-Recognition-Engine.txt
+  h_66e6661b58dc06 1-263
+transcribe-audio.mjs
+  s_0fe628ac9f9be8::t_b894441e85c1a5 1-11,13-24,26-36,38-50
+  s_0fe628ac9f9be8::t_6e65cc307f4360 12,25,37
+scripts/showcase/audio-timeline-waveform.js
+  s_0fe628ac9f9be8::t_7316b54832ec25 1-37,39-50,58-70
+  s_0fe628ac9f9be8::t_118de219216b81 38,51-57
+README.md
+  s_0fe628ac9f9be8::t_0a559551f9d624 39
+Upgrade/Phase-12.6-Scene-Subtitle-Synchronization-Engine.txt
+  h_66e6661b58dc06 1-531
+engine/media/media-fingerprint.mjs
+  s_0fe628ac9f9be8::t_0759f4e82e821e 1-8
+engine/media/media-process.mjs
+  s_0fe628ac9f9be8::t_a00d5706e9f7d3 1-5,7,9-10
+  s_0fe628ac9f9be8::t_2f656d4e3bc5c9 6,8
+docs/PHASE-12.8-VALIDATION.md
+  s_0fe628ac9f9be8::t_109ac3057e30ad 1-56
+Upgrade/Phase-12.5-Studio-Audio-Timeline.txt
+  h_66e6661b58dc06 1-395
+scripts/showcase/audio-timeline.css
+  s_0fe628ac9f9be8::t_9f781303015abf 27,46
+  s_0fe628ac9f9be8::t_165b878635f356 1-26,28-45,47
+Upgrade/Phase-12.2-Waveform-Silence-Detection.txt
+  h_66e6661b58dc06 1-213
+Upgrade/Phase-12.7-Video-Export-With-Audio.txt
+  h_66e6661b58dc06 1-559
+analytics/token-usage.json
+  s_0fe628ac9f9be8::t_7ed9c85fa0757e 137-141,143,147,310-316,320
+  s_84832603408f57::t_257b320ad8505e 131-135
+  s_84832603408f57::t_a1125fe064620f 308-309,321-331,350-352,674-731
+  s_84832603408f57::t_9b19a351a621d0 153,155-157,338,340
+  s_0fe628ac9f9be8::t_05bf214ac417b6 142,144-146,317,319
+  s_84832603408f57::t_afb8ae4b64d50c 302-303
+  s_84832603408f57::t_b78a4871195d37 126-127,130,136,148-152,154,158,300-301,304,307,332-337,339,341-342,346
+  s_84832603408f57::t_78b22a8abb1eb9 128-129
+  s_84832603408f57::t_a26bcc746a0ff6 305-306
+  s_0fe628ac9f9be8::t_1e9ff63292ed69 318
+  s_84832603408f57::t_f3ecbc65326129 343-345
+  s_84832603408f57::t_8d75cdde7d4b2e 347-349
+stories/grandfather-paradox.json
+  s_84832603408f57::t_71c0080c9d4e29 1-9,11-61,90-108,110-334,336-610,613-617,619-766,783-787,790-802,805-920
+  s_84832603408f57::t_9dad7892597cf5 10,109,335
+  s_84832603408f57::t_de28e67781c987 62-89,611-612,618,767-782,788-789,803-804
+scripts/showcase/audio-timeline-model.js
+  s_0fe628ac9f9be8::t_4c9b09edb5444e 1-3,5-42,45-117,123,128-198,201-231,234-242,244-245,250-253,256-266,271-277
+  s_0fe628ac9f9be8::t_36c5e6db6be7a3 243,255,267-270
+  s_0fe628ac9f9be8::t_d90d1f361769b5 4,43-44,118-122,124-127,199-200,232-233,246-249,254
+engine/audio/sequence-aligner.mjs
+  s_0fe628ac9f9be8::t_36f04245a34ae8 56-57,61
+  s_0fe628ac9f9be8::t_eda482fdad8723 1-55,58-60,62-126
+engine/audio/alignment-timestamps.mjs
+  s_0fe628ac9f9be8::t_5b411c95498445 1-94
+docs/TRANSCRIPT-ALIGNMENT-REFERENCE.md
+  s_0fe628ac9f9be8::t_7412b2d6d921f3 1-77
+  s_0fe628ac9f9be8::t_97c968a6c9aa25 78
+engine/audio/synchronization-time.js
+  s_0fe628ac9f9be8::t_d1a4cc52da5aba 1-48,50-59,61-121
+  s_0fe628ac9f9be8::t_36c5e6db6be7a3 49,60
+reports/grandfather-paradox-alignment.json
+  h_66e6661b58dc06 1-289
+exports/playing-with-kids-in-park.html
+  h_66e6661b58dc06 1-6846
+ENGINE-CONTEXT.md
+  s_0fe628ac9f9be8::t_f69b854d1a3609 30
+  s_0fe628ac9f9be8::t_fd9d8e7c277cdb 28
+  s_0fe628ac9f9be8::t_58cbdb4662a07b 26
+  s_0fe628ac9f9be8::t_97c968a6c9aa25 29
+  s_0fe628ac9f9be8::t_f777e87de05e11 25
+  s_0fe628ac9f9be8::t_8ba95fb9ff0034 27
+scripts/showcase/audio-timeline.js
+  s_0fe628ac9f9be8::t_118de219216b81 364-365
+  s_0fe628ac9f9be8::t_41f1fadcee1228 1,19-23,379-380
+  s_0fe628ac9f9be8::t_36c5e6db6be7a3 14,446,450-453,455,468
+  s_0fe628ac9f9be8::t_165b878635f356 2-13,15-18,24-42,44-60,64-100,102-104,119-153,156,159-177,180-363,366-370,372-378,381-397,401-402,405-445,447-448,454,456-467,470-476
+  s_0fe628ac9f9be8::t_9f781303015abf 43,62-63,101,105-118,154-155,157-158,178-179,371,398-400,403-404
+  s_0fe628ac9f9be8::t_96b7d99bf4f5ee 61,449,469
+generate-video.mjs
+  s_0fe628ac9f9be8::t_af026e7d2f44dd 3,6,25-34,37-40,92,94-103
+  s_0fe628ac9f9be8::t_adf5ac02f87009 18-24,35-36,45-46,74,80-82
+engine/audio/waveform-engine.mjs
+  s_0fe628ac9f9be8::t_67f9007d0abf0d 1-56
+engine/video/video-options.mjs
+  s_0fe628ac9f9be8::t_1f0c2463f7af79 112-113,116-119,121-126,130-131,133,149-157,173-174
+  s_0fe628ac9f9be8::t_22b25da592a553 232,236-237
+  s_0fe628ac9f9be8::t_5769a5ae1f4ab6 4-6,221-231,238-268
+  s_0fe628ac9f9be8::t_a7af96f4751b79 7-20,114-115,120,127-129,132,134-148,158-172,180-181,183-184,203
+  s_0fe628ac9f9be8::t_ed94eab908c87f 233-235
+tests/video-audio.test.mjs
+  s_0fe628ac9f9be8::t_59c046ebdde8bc 188-198
+  s_0fe628ac9f9be8::t_005f55e99ee6f1 15-16,23,255-329
+  s_0fe628ac9f9be8::t_3def5257531ff0 1-7,13-14,17-22,24-187,199-254,403
+  s_0fe628ac9f9be8::t_3d34bd8accc0aa 8-12,330-402
+tests/studio-audio-browser.test.mjs
+  s_0fe628ac9f9be8::t_90c19c454a57d5 1-111,114-182,205-207,333-336,339-341,345-347,349-350,381
+  s_0fe628ac9f9be8::t_35081b90a14b7a 295-332
+  s_0fe628ac9f9be8::t_8342c88cd38c08 225-234,256-287,289-292
+  s_0fe628ac9f9be8::t_71aa822ee43c72 351-380
+  s_0fe628ac9f9be8::t_20b8e345f0d73d 112-113,204,224,235-255,288,293-294,337-338,342-344,348
+  s_0fe628ac9f9be8::t_a3e10bdbe71726 208-223
+  s_0fe628ac9f9be8::t_28f39cfd00d13a 183-203
+scripts/showcase/video-export.js
+  s_0fe628ac9f9be8::t_0ca1ec6ad830fc 29-48,81-84,86-96,99,113-115,139-140,152-158
+  s_0fe628ac9f9be8::t_adf5ac02f87009 25-28,85,97-98,112,131-132,149-151
+reports/grandfather-paradox-transcript.json
+  h_66e6661b58dc06 1-20
+scripts/showcase/audio-timeline-playback.js
+  s_0fe628ac9f9be8::t_118de219216b81 119-125
+  s_0fe628ac9f9be8::t_d90d1f361769b5 2,138-146
+  s_0fe628ac9f9be8::t_7316b54832ec25 1,3-118,126-137,147-181
+engine/audio/silence-detection-engine.mjs
+  s_0fe628ac9f9be8::t_0d208eb7532f1b 11,33,59
+  s_0fe628ac9f9be8::t_67f9007d0abf0d 1-10,12-32,34-58,60-74
+Ideas/Playing-With-Kids-In-Park.txt
+  h_66e6661b58dc06 1-158
+STORY-GENERATION-CONTEXT.md
+  s_0fe628ac9f9be8::t_75fac7ef413188 5,7,19,54,128,132,137,143-144,152-159,244,266,275,290
+  s_0fe628ac9f9be8::t_f777e87de05e11 67
+  s_0fe628ac9f9be8::t_37a723e7aea409 110,283,285
+  s_0fe628ac9f9be8::t_05cbc8496723f9 166
+  s_0fe628ac9f9be8::t_e3cf636f8c5e9e 68,139,148,169,173,175,240
+  s_0fe628ac9f9be8::t_49cd07b2c79940 9-10,13,15,17,23,44,46,56-57,72,76-78,82,86-98,100-103,105-109,113,115-116,119,123,125-127,135,150-151,160-163,245-248,252,258,263,268-274,276-278,280,282,284,287,289,291-292
+  s_0fe628ac9f9be8::t_ceb774b6d6ecf9 3,11-12,42,48-53,55,58,60-66,70,74-75,79-80,84,99,111-112,114,118,120-121,129-131,133,165,167,256
+  s_0fe628ac9f9be8::t_1faf17adb4e891 171,177,179,181,183,185-232,235-237
+  s_0fe628ac9f9be8::t_90f4df58cbdb1c 18,134,149,164,168,170,267
+align-transcript.mjs
+  s_0fe628ac9f9be8::t_b066932e4b280c 1-72
+tests/audio-features.test.mjs
+  s_0fe628ac9f9be8::t_38e990a4b09398 1-176,178-179,183-201
+  s_0fe628ac9f9be8::t_0d208eb7532f1b 177,180-182
+docs/VIDEO-EXPORT-REFERENCE.md
+  s_0fe628ac9f9be8::t_f777e87de05e11 3,7,34-45,47,79-80,82-85,93
+  s_0fe628ac9f9be8::t_5175471088a00b 46,48-78,81,89
+engine/audio/synchronization-input.js
+  s_0fe628ac9f9be8::t_2f656d4e3bc5c9 6-7,37
+  s_0fe628ac9f9be8::t_c4408cddaa5ed5 23-26,61-62
+  s_0fe628ac9f9be8::t_d1a4cc52da5aba 1-5,8-22,27-36,38-60,63-84
+synchronize-story.mjs
+  s_0fe628ac9f9be8::t_290e760f87ad86 1-57
+scripts/generate-project-showcase.mjs
+  s_0fe628ac9f9be8::t_96b7d99bf4f5ee 141-143,150
+  s_0fe628ac9f9be8::t_5a51d3731255bf 139-140
+generate.mjs
+  s_0fe628ac9f9be8::t_2f656d4e3bc5c9 262-263
+  s_0fe628ac9f9be8::t_cb86bfab6de6da 271-278
+scripts/showcase/studio-synchronization.js
+  s_0fe628ac9f9be8::t_5b2899fc63835a 1-83,88,90-246
+  s_0fe628ac9f9be8::t_b4841eb4903af0 84-87,89
+reports/grandfather-paradox-transcript-v2.json
+  h_66e6661b58dc06 1-756
+engine/media/ffprobe-samples.mjs
+  s_0fe628ac9f9be8::t_219a4e2f25dc02 1-34
+engine/audio/audio-features.mjs
+  s_0fe628ac9f9be8::t_67f9007d0abf0d 1-60
+scripts/showcase/video-export.css
+  s_0fe628ac9f9be8::t_0ca1ec6ad830fc 7-9
+engine/audio/text-normalizer.mjs
+  s_0fe628ac9f9be8::t_522e3a02be5503 1
+  s_0fe628ac9f9be8::t_eda482fdad8723 2-8
+engine/video/video-encoder.mjs
+  s_0fe628ac9f9be8::t_51d2bc1570f031 13-19,129,141,146
+  s_0fe628ac9f9be8::t_ac8da013d2cc98 6-7,47,54,126-128,140,142-143,147,152-181
+  s_0fe628ac9f9be8::t_67f9007d0abf0d 4,36
+  s_0fe628ac9f9be8::t_d5b9c903c1d205 5,29,37,55,130-131
+Upgrade/Phase-12.4-Transcript-Alignment-Engine.txt
+  h_66e6661b58dc06 1-302
+Upgrade/Phase-12.1-Audio-Analysis-Engine.txt
+  h_66e6661b58dc06 1-114
+engine/audio/audio-analysis-engine.mjs
+  s_0fe628ac9f9be8::t_8a95f1f7258902 118-120
+  s_0fe628ac9f9be8::t_c4408cddaa5ed5 7,80-81
+  s_0fe628ac9f9be8::t_219a4e2f25dc02 6,22,27,65,76,85
+  s_0fe628ac9f9be8::t_45430ff385466d 8-11,21,23-26,39-43,60,95-113
+  s_0fe628ac9f9be8::t_d5b9c903c1d205 1-5,12-20,28-38,44-59,61-64,66-75,77-79,82-84,86-94,114-117,121-134
+tests/speech-recognition.test.mjs
+  s_0fe628ac9f9be8::t_6e65cc307f4360 164,172
+  s_0fe628ac9f9be8::t_04be766c8364f4 1-163,165-171,173-254
+stories/playing-with-kids-in-park.json
+  s_0fe628ac9f9be8::t_05191081fe8d9c 476,923-925
+  s_0fe628ac9f9be8::t_af4abe1706de5a 85
+  s_0fe628ac9f9be8::t_2c1d72a1bebebb 1-84,86-475,477-907,914-922,926-941
+  s_0fe628ac9f9be8::t_82084dc5f6eda1 908-913
+engine/audio/synchronization-adapters.js
+  s_0fe628ac9f9be8::t_69af60edb470b4 1-202
+scripts/showcase/studio.js
+  s_0fe628ac9f9be8::t_96b7d99bf4f5ee 88-89,93,104-119,122,125-163,263-264,266-267,294,317,319-320,344-347,354-356,1413
+  s_0fe628ac9f9be8::t_118de219216b81 285-287
+  s_0fe628ac9f9be8::t_5a51d3731255bf 64,66,68-71,73-77,80-83,90-92,94-103,120-121,123-124,164-195,252-253,262,265,270-271,273,284,295,314-316,318,338,630,1302,1400,1414
+tests/audio-analysis.test.mjs
+  s_0fe628ac9f9be8::t_6e0e7266d24bf1 1-68,70-74,79-95,105-111,113-169
+  s_0fe628ac9f9be8::t_8a95f1f7258902 69,75-78,112
+  s_0fe628ac9f9be8::t_e7a4192674b8e9 96-104
+engine/video/video-engine.mjs
+  s_0fe628ac9f9be8::t_ac8da013d2cc98 10,83,87-88,95-96,144-147,149,151,158-159
+  s_0fe628ac9f9be8::t_accfdeaab747f4 9,11-12,16,26,41-62,84,91,148,153-157
+scripts/showcase/studio-synchronization.css
+  s_0fe628ac9f9be8::t_5b2899fc63835a 1-14
+tests/transcript-alignment.test.mjs
+  s_0fe628ac9f9be8::t_3cc3cef717dae9 1-61,64-217
+  s_0fe628ac9f9be8::t_522e3a02be5503 62-63
+tests/studio-audio-timeline.test.mjs
+  s_0fe628ac9f9be8::t_9a87c685c6afdb 1-229
+docs/STUDIO-REFERENCE.md
+  s_0fe628ac9f9be8::t_5175471088a00b 36-39
+  s_0fe628ac9f9be8::t_97c968a6c9aa25 31-32
+  s_0fe628ac9f9be8::t_f777e87de05e11 25
+  s_0fe628ac9f9be8::t_f69b854d1a3609 33-34
+Upgrade/Phase-12.8-Audio-Video-Stabilization.txt
+  h_66e6661b58dc06 1-524
+docs/SPEECH-RECOGNITION-REFERENCE.md
+  s_0fe628ac9f9be8::t_5175471088a00b 83-86
+  s_0fe628ac9f9be8::t_8ba95fb9ff0034 1-69,71-82
+  s_0fe628ac9f9be8::t_e67b9a4d35daac 70
+reports/grandfather-paradox-sync-plan.json
+  h_66e6661b58dc06 1-67
+docs/STORY-SYNCHRONIZATION-REFERENCE.md
+  s_0fe628ac9f9be8::t_f69b854d1a3609 1-71
+  s_0fe628ac9f9be8::t_f777e87de05e11 72
+reports/grandfather-paradox-analysis.json
+  h_66e6661b58dc06 1-12800
+AGENTS.md
+  s_0fe628ac9f9be8::t_e2f653568a74ba 3,5,7-11,13,15,17,24,26,28,30,34-36
+engine/audio/story-synchronization-engine.js
+  s_0fe628ac9f9be8::t_290e760f87ad86 1-71,73-150,154-157,159-164
+  s_0fe628ac9f9be8::t_c4408cddaa5ed5 72
+  s_0fe628ac9f9be8::t_b4841eb4903af0 151-153
+  s_0fe628ac9f9be8::t_2f656d4e3bc5c9 158
+analyze-audio.mjs
+  s_0fe628ac9f9be8::t_730d23395407cb 1,4-60
+  s_0fe628ac9f9be8::t_d5b9c903c1d205 2-3,61-62
+tests/story-synchronization.test.mjs
+  s_0fe628ac9f9be8::t_b4841eb4903af0 189-190
+  s_0fe628ac9f9be8::t_8c5c2b7a953e19 1-38,40-188,191-239
+  s_0fe628ac9f9be8::t_8342c88cd38c08 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48fd8539a10a0156a46f99bb9d02463bfc27787f",
+  "prompts": {},
+  "humans": {
+    "h_66e6661b58dc06": {
+      "author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  },
+  "sessions": {
+    "s_0fe628ac9f9be8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a279ec-31f1-7221-94fd-1aaad61026e4",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    },
+    "s_84832603408f57": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b48-73ec-7772-87f3-e3a897af6647",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  }
+}
