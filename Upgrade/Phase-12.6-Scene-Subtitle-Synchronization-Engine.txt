@@ -1,0 +1,531 @@
+# Phase 12.6 — Scene and Subtitle Synchronization Engine
+
+## Objective
+
+Implement a reusable offline synchronization engine that adjusts existing Scene Engine stories to match reviewed external voice-over timings.
+
+Integrate the engine with the Audio Timeline implemented in Phase 12.5.
+
+Enable users to synchronize narration, subtitles, scene durations, character movements, camera movements, transitions and interactions without requiring external AI services.
+
+## Existing project context
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse:
+
+- engine/core/scene-engine.js
+- Existing Timeline Engine.
+- Existing Motion Engine and Motion Transition Engine.
+- Existing Camera Engine.
+- Existing Interaction Engine.
+- Existing Animation Engine and story compiler.
+- engine/audio/audio-analysis-engine.mjs
+- engine/audio/speech-recognition-engine.mjs
+- engine/audio/transcript-alignment-engine.mjs
+- scripts/showcase/audio-timeline.js
+- scripts/showcase/audio-timeline-model.js
+- scripts/showcase/audio-timeline-playback.js
+- scripts/showcase/audio-timeline-waveform.js
+- scripts/showcase/studio.js
+- scripts/showcase/studio-model.js
+- Existing story validation and Studio history utilities.
+
+Verify actual file paths, schemas and public APIs before implementation.
+
+Do not duplicate existing engine functionality.
+
+## 1. Synchronization input
+
+Support:
+
+- Existing Scene Engine story JSON.
+- Phase 12.5 Audio Timeline export JSON.
+- Current reviewed Audio Timeline state within Studio.
+- Measured external audio duration.
+- Approved narration cues.
+- Approved subtitle cues.
+- Existing scene boundaries.
+- Optional user-defined scene-to-narration mappings.
+
+Validate the Phase 12.5 schemaVersion 1 export structure.
+
+Reuse its existing fields, including:
+
+- storyTitle
+- audioReference
+- audioDurationSeconds
+- animationDurationSeconds
+- sceneBoundaries
+- narration
+- subtitles
+- approvals
+- manualCorrections
+- unresolvedSegments
+- warnings
+
+Reject invalid or incompatible synchronization inputs.
+
+Detect stale timeline exports and story mismatches.
+
+Do not assume that matching titles or filenames prove identity.
+
+## 2. Synchronization strategies
+
+Implement selectable strategies.
+
+### Subtitle Only
+
+- Apply approved subtitle cues.
+- Preserve all existing scene and motion timings.
+- Report subtitle cues extending beyond the story duration.
+
+### Narration Only
+
+- Apply approved narration cues.
+- Preserve existing animation timings.
+- Report duration conflicts.
+
+### Proportional Synchronization
+
+- Calculate the ratio between audio duration and animation duration.
+- Generate a consistent mapping from original time to synchronized time.
+- Adjust supported temporal properties.
+- Preserve spatial coordinates and visual appearance.
+- Report actions that cannot safely be scaled.
+
+### Scene-Based Synchronization
+
+- Allow approved narration segments to be explicitly associated with scenes.
+- Calculate proposed scene boundaries.
+- Preserve scene order.
+- Preserve intentional pauses where possible.
+- Prevent overlapping or invalid scenes.
+- Handle narration crossing scene boundaries.
+- Support scenes without narration.
+- Do not infer semantic scene mappings solely from transcript similarity.
+- Require manual review when mappings are ambiguous.
+
+### Manual Synchronization
+
+- Allow users to specify target scene boundaries.
+- Allow locking selected scene durations.
+- Validate the proposed timeline before applying changes.
+
+## 3. Synchronization planning
+
+Create a non-destructive synchronization plan before modifying any story.
+
+Include:
+
+- Original animation duration.
+- Target animation duration.
+- External audio duration.
+- Selected synchronization strategy.
+- Original and proposed scene boundaries.
+- Per-scene timing scale.
+- Scene-to-narration mappings.
+- Changed timing properties.
+- Preserved timing properties.
+- Unresolved segments.
+- Dependency conflicts.
+- Motion and interaction warnings.
+- Validation status.
+
+Use deterministic piecewise time mapping for scene-based synchronization.
+
+Maintain a clear distinction between absolute story time, scene-relative time and action-relative time.
+
+Never recursively scale arbitrary numeric properties.
+
+## 4. Scene synchronization
+
+Adjust supported scene timing properties according to the synchronization plan.
+
+Requirements:
+
+- Preserve scene IDs.
+- Preserve scene order.
+- Preserve actors and registered assets.
+- Preserve backgrounds and layers.
+- Preserve visual composition.
+- Preserve scene-relative references.
+- Prevent unintended gaps and overlaps.
+- Preserve intentional gaps where supported by the existing schema.
+- Validate scene transition durations.
+- Handle locked scenes.
+- Report impossible timing constraints.
+
+Do not change story meaning or choreography automatically.
+
+## 5. Motion synchronization
+
+Reuse the existing Motion Engine and Motion Transition Engine.
+
+Support synchronization of:
+
+- Walking.
+- Running.
+- Sprinting.
+- Jumping.
+- Vehicle movement.
+- Transform animations.
+- Posture changes.
+- Path movement.
+- Motion keyframes.
+- Repeated actions.
+- Motion transitions.
+
+Preserve:
+
+- Motion provider selection.
+- Character orientation.
+- Movement direction.
+- Spatial positions.
+- Path geometry.
+- Character appearance.
+- Existing motion parameters.
+
+Distinguish motion duration from gait cadence.
+
+Do not blindly scale physical motion parameters or gait cycles.
+
+Where possible, adjust scheduling, repetitions or idle periods while preserving natural movement.
+
+Detect and report:
+
+- Excessively fast or slow movement.
+- Foot-sliding risks.
+- Invalid jump timing.
+- Motion transition conflicts.
+- Unsupported motion retiming.
+
+Do not silently replace independent motion providers with legacy providers.
+
+## 6. Camera synchronization
+
+Adjust supported camera timing properties.
+
+Include:
+
+- Pan.
+- Zoom.
+- Rotate.
+- Shake.
+- Focus.
+- Follow.
+- Frame.
+- Cut.
+- Reset.
+- Camera keyframes.
+
+Preserve camera positions, target references, framing and intended movement.
+
+Do not scale spatial coordinates, zoom values or rotation angles.
+
+Validate camera actions against synchronized scene boundaries.
+
+## 7. Interaction synchronization
+
+Preserve coordinated timing between actors and objects.
+
+Handle existing interaction types, including:
+
+- Hand-over.
+- Pick-up.
+- Carry.
+- Put-down.
+- Handshake.
+- Shared-carry.
+- Enter and exit vehicle.
+- Sit and stand.
+- Attach and detach.
+
+Retiming must preserve:
+
+- Interaction dependencies.
+- Contact timing.
+- Ownership changes.
+- Actor and object references.
+- Coordinated actions.
+
+Treat dependent actions as coordinated groups where necessary.
+
+Reject or flag synchronization plans that break interaction ordering or contact constraints.
+
+## 8. Timeline synchronization
+
+Reuse the existing Timeline Engine.
+
+Adjust supported timing fields for:
+
+- Motion clips.
+- Camera clips.
+- Interaction clips.
+- Text overlays.
+- Effects.
+- Visibility changes.
+- Groups.
+- Repeated actions.
+- Dependencies.
+- Keyframes.
+- Transitions.
+- Sound effect triggers.
+
+Preserve relative ordering and dependency relationships.
+
+Use schema-aware timing adapters.
+
+Do not scale unrelated numeric values such as coordinates, colors, dimensions, angles or opacity.
+
+Preserve sound effect playback characteristics unless an existing engine explicitly supports retiming them.
+
+## 9. Narration and subtitle synchronization
+
+Apply only approved and valid cues from Phase 12.5.
+
+Requirements:
+
+- Preserve approved narration text.
+- Preserve English and Telugu Unicode text.
+- Preserve approved timestamps.
+- Use the existing narration and subtitle schemas.
+- Prevent invalid or overlapping cues.
+- Preserve intentional pauses.
+- Report cues outside the animation duration.
+- Exclude unresolved or unapproved segments.
+- Prevent silent removal of existing narration when approved replacement cues are incomplete.
+
+Allow separate selection of narration and subtitle replacement.
+
+Display a clear warning when only part of the narration has been approved.
+
+Do not generate new narration text.
+
+Do not modify external audio files.
+
+## 10. Animation Studio integration
+
+Extend the existing Audio Timeline panel.
+
+Add a Synchronization section with:
+
+- Synchronization strategy selector.
+- Original animation duration.
+- Target animation duration.
+- Audio duration.
+- Duration difference.
+- Scene-to-narration mapping controls.
+- Scene duration locking.
+- Manual boundary controls.
+- Generate Synchronization Plan button.
+- Validation results.
+- Before-and-after timing comparison.
+- Preview Synchronized Animation button.
+- Apply Synchronization button.
+- Cancel button.
+- Download Synchronized Story JSON button.
+
+Keep the original story unchanged until the user explicitly applies a validated plan.
+
+Integrate with existing Studio undo and redo history.
+
+Do not introduce a separate competing story editor.
+
+## 11. Preview and validation
+
+Compile the proposed synchronized story using the existing shared story compiler.
+
+Validate:
+
+- Story schema.
+- Scene boundaries.
+- Total duration.
+- Actor and asset references.
+- Motion timing.
+- Camera timing.
+- Interaction timing.
+- Timeline dependencies.
+- Transition timing.
+- Narration cues.
+- Subtitle cues.
+
+Preview the synchronized animation using the existing Studio playback system.
+
+Reuse Phase 12.5 external audio playback.
+
+Verify actual playback integration, including play, pause, seek, restart, audio replacement and narration duplication prevention.
+
+Do not apply a plan that fails compilation.
+
+Clearly distinguish structural validation from visual or physical motion quality.
+
+## 12. Story JSON export
+
+Allow downloading the synchronized story as a new JSON file.
+
+Suggested naming convention:
+
+original-story-name-synchronized.json
+
+Preserve the original story.
+
+Export only valid story schema fields.
+
+Keep synchronization reports and diagnostics separate from the story JSON unless the existing schema explicitly supports them.
+
+Do not overwrite existing files without explicit permission.
+
+Do not generate standalone HTML automatically.
+
+## 13. CLI integration
+
+Provide a local CLI for synchronization without opening Studio.
+
+Suggested entry point:
+
+synchronize-story.mjs
+
+Support:
+
+- Existing story JSON path.
+- Audio Timeline export JSON path.
+- Synchronization strategy.
+- Optional scene mapping configuration.
+- Optional target duration.
+- Plan-only mode.
+- Explicit synchronized story output path.
+- Optional synchronization report output path.
+- Help and usage instructions.
+
+Default to non-destructive plan generation.
+
+Require explicit output configuration to write a synchronized story.
+
+## 14. Architecture
+
+Suggested modules:
+
+- engine/audio/story-synchronization-engine.js
+- engine/audio/synchronization-planner.js
+- engine/audio/time-mapping.js
+- engine/audio/timing-adapters.js
+- engine/audio/synchronization-validator.js
+- scripts/showcase/studio-synchronization.js
+- scripts/showcase/studio-synchronization.css
+
+Adapt module names to existing project conventions.
+
+Keep pure synchronization logic compatible with browser and Node.js execution.
+
+Separate Node-only file operations from browser-compatible synchronization logic.
+
+Reuse the existing shared compiler and validation utilities.
+
+Avoid unnecessary dependencies.
+
+## 15. Error handling
+
+Handle:
+
+- Invalid story JSON.
+- Invalid Audio Timeline export.
+- Story identity mismatch.
+- Missing approved narration.
+- Missing approved subtitles.
+- Unresolved narration segments.
+- Invalid audio duration.
+- Unsupported timing properties.
+- Overlapping scenes.
+- Invalid scene mappings.
+- Impossible locked-scene constraints.
+- Broken motion dependencies.
+- Broken interaction dependencies.
+- Invalid camera timing.
+- Story compilation failures.
+
+Never silently discard unsupported actions or fabricate timestamps.
+
+## 16. Testing
+
+Add deterministic tests covering:
+
+- Subtitle-only synchronization.
+- Narration-only synchronization.
+- Proportional time mapping.
+- Scene-based synchronization.
+- Manual scene boundaries.
+- Locked scenes.
+- Different audio and animation durations.
+- Scene-relative and absolute timestamps.
+- Motion timing preservation.
+- Camera keyframe synchronization.
+- Interaction dependency preservation.
+- Timeline groups and repeats.
+- Transition validation.
+- Unapproved cue exclusion.
+- English and Telugu subtitles.
+- Original story immutability.
+- Synchronized story compilation.
+- JSON export.
+- Studio undo and redo.
+
+Include regression tests using representative existing stories containing walking, running, jumping, vehicle movements and coordinated interactions.
+
+Perform actual browser integration tests where supported.
+
+Verify Phase 12.5 audio playback integration.
+
+Clearly distinguish executed tests from unexecuted tests.
+
+## Constraints
+
+- Entirely offline runtime.
+- Zero external AI API calls.
+- Zero cloud AI token consumption during synchronization.
+- No additional AI models.
+- No automatic model downloads.
+- No new backend server.
+- No automatic story overwrites.
+- No automatic asset registration.
+- No automatic voice-over generation.
+- No automatic semantic choreography generation.
+- No standalone HTML generation.
+- No video export changes in this phase.
+- Preserve existing stories and engines.
+- Maintain backward compatibility.
+
+## Documentation
+
+Update relevant engine and Studio documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Document:
+
+- Synchronization architecture.
+- Supported synchronization strategies.
+- Time mapping rules.
+- Supported temporal properties.
+- Motion preservation limitations.
+- Interaction dependency handling.
+- Audio Timeline integration.
+- Studio workflow.
+- CLI usage.
+- JSON export workflow.
+- Validation and manual review requirements.
+- Readiness for Phase 12.7.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Implemented functionality.
+- Synchronization strategies.
+- Studio usage instructions.
+- CLI usage examples.
+- Sample before-and-after timing report.
+- Actual test results.
+- Known limitations.
+- Readiness for Phase 12.7.
+
+Stop after completing Phase 12.6.

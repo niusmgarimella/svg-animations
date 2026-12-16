@@ -1,0 +1,20 @@
+{
+  "filename": "grandfather-paradox.wav",
+  "durationSeconds": 31.399,
+  "provider": "whisper.cpp",
+  "modelId": null,
+  "configuredLanguage": "en",
+  "detectedLanguage": null,
+  "transcript": "",
+  "segments": [],
+  "processingDurationSeconds": 0.234,
+  "status": "error",
+  "errors": [
+    {
+      "code": "missing-whisper",
+      "message": "Put whisper-cli on PATH or set WHISPER_BIN or --whisper-bin."
+    }
+  ],
+  "warnings": [],
+  "audioFingerprint": "sha256:ad0300e97eec93b4b618dfc62a43fe45998611e3f1fce85c9a4e5f6dfbd38f73"
+}

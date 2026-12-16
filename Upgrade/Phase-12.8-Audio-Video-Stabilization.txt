@@ -1,0 +1,524 @@
+# Phase 12.8 — Audio and Video Engine Stabilization
+
+## Objective
+
+Stabilize the existing Audio Synchronization and Video Export architecture implemented in Phases 12.1 through 12.7.
+
+Complete missing functionality, correct identified defects, improve validation and verify the complete offline animation production workflow.
+
+This is a stabilization phase, not a major architectural redesign.
+
+## Existing project context
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse:
+
+- generate-video.mjs
+- analyze-audio.mjs
+- transcribe-audio.mjs
+- align-transcript.mjs
+- synchronize-story.mjs
+- engine/video/video-audio.mjs
+- engine/video/video-engine.mjs
+- engine/video/video-encoder.mjs
+- engine/video/video-options.mjs
+- engine/video/frame-capture.mjs
+- engine/media/
+- engine/audio/
+- scripts/showcase/audio-timeline.js
+- scripts/showcase/audio-timeline-model.js
+- scripts/showcase/audio-timeline-playback.js
+- scripts/showcase/studio-synchronization.js
+- scripts/showcase/video-export.js
+- scripts/showcase/studio.js
+- Existing tests and documentation.
+
+Verify current implementation before making changes.
+
+Reuse existing functionality rather than introducing duplicate engines.
+
+## 1. Critical fix — Narration truncation protection
+
+The current video audio implementation can trim narration exceeding the selected animation duration after issuing a warning.
+
+Correct this behaviour.
+
+Requirements:
+
+- Validate narration duration before frame rendering.
+- Account for narration offset and explicit source trim boundaries.
+- Reject narration exceeding the full animation duration by default.
+- Require explicit approval before truncating narration.
+- Report how much narration will be removed.
+- Preserve intentional partial-range video exports.
+- Clearly distinguish intentional range selection from accidental narration truncation.
+- Recommend Phase 12.6 synchronization when narration is longer than the animation.
+- Never silently remove spoken content.
+- Never automatically change narration speed.
+
+Add an explicit allow-audio-trim option.
+
+## 2. Audio duration policies
+
+Implement configurable duration policies.
+
+### Match Video
+
+Default policy.
+
+- Preserve animation duration.
+- Pad shorter narration with silence.
+- Reject longer narration unless explicit trimming is approved.
+
+### Strict Match
+
+- Require effective narration duration to match animation duration within a documented tolerance.
+- Reject incompatible durations before rendering.
+
+### Explicit Trim
+
+- Allow approved narration trimming.
+- Report original and resulting audio durations.
+- Preserve the original recording.
+
+Validate duration policies consistently across CLI and Studio configuration.
+
+## 3. Audio start offset
+
+Support configurable narration start offset.
+
+Requirements:
+
+- Allow narration to begin at a specified story timestamp.
+- Insert silence before narration begins.
+- Preserve narration playback speed.
+- Support offsets for optional music and sound-effect tracks.
+- Account for partial-range exports.
+- Validate effective track duration after applying offsets.
+- Reject invalid or out-of-range offsets.
+
+Warn when narration offsets conflict with approved subtitle or narration timestamps.
+
+Do not automatically shift approved cues without user confirmation.
+
+## 4. Audio fade-in and fade-out
+
+Add optional fade controls for supported audio tracks.
+
+Support:
+
+- Narration fade-in.
+- Narration fade-out.
+- Background music fade-in.
+- Background music fade-out.
+- Sound-effect fade-in and fade-out.
+
+Validate fade durations against effective track duration.
+
+Default narration fades to disabled.
+
+Warn when narration fades could obscure spoken content.
+
+Preserve existing audio quality and synchronization.
+
+## 5. Audio bitrate configuration
+
+Support configurable audio bitrate.
+
+Provide sensible defaults:
+
+- MP4 AAC: 192 kbps.
+- WebM Opus: 128 kbps.
+
+Validate supported bitrate values and codec compatibility.
+
+Preserve the existing 48 kHz stereo output configuration unless a justified compatibility requirement demands otherwise.
+
+Expose audio bitrate in CLI and Studio export settings.
+
+## 6. Background music improvements
+
+Implement optional background music looping.
+
+Requirements:
+
+- Loop only when explicitly enabled.
+- Stop music at the video export boundary.
+- Preserve narration timing.
+- Support music fade-out at the end.
+- Preserve existing music gain defaults.
+- Prevent unintended clipping.
+
+Implement optional narration-based background music ducking using available FFmpeg filters.
+
+Ducking must be disabled by default.
+
+Detect unavailable FFmpeg filters and provide actionable messages.
+
+Do not require additional AI models.
+
+## 7. Multiplex-only export
+
+Implement a dedicated local multiplex-only workflow.
+
+Allow an existing compatible video to receive:
+
+- New narration.
+- Replacement narration.
+- Background music.
+- External sound effects.
+- Mixed audio tracks.
+
+Reuse the existing video-audio.mjs mixing and muxing functionality.
+
+Requirements:
+
+- Do not render animation frames again.
+- Copy compatible video streams without re-encoding.
+- Preserve video resolution, frame rate and visual quality.
+- Validate source video duration and codec.
+- Validate synchronization compatibility.
+- Require explicit confirmation when replacing existing audio.
+- Preserve the original video.
+- Validate the final output with FFprobe.
+
+When associating an existing video with a story, verify a reliable render fingerprint or provenance record where available.
+
+Do not assume that matching duration and resolution prove that a video belongs to a story.
+
+Reject stale video reuse or require explicit acknowledgement when provenance cannot be established.
+
+Document the exact CLI usage.
+
+## 8. Audio recording identity validation
+
+Strengthen the relationship between:
+
+- Audio Analysis reports.
+- Speech Recognition reports.
+- Transcript Alignment reports.
+- Audio Timeline exports.
+- Synchronization plans.
+- Final video export.
+
+Use a deterministic audio content fingerprint, such as SHA-256 of the original recording.
+
+Requirements:
+
+- Calculate fingerprints locally.
+- Preserve fingerprints across supported report formats.
+- Detect changed or replaced audio recordings.
+- Reject incompatible reviewed reports.
+- Maintain compatibility with older reports lacking fingerprints.
+- Display warnings when recording identity cannot be established.
+- Do not expose unnecessary local filesystem information.
+
+Invalidate previous approvals when the reviewed recording changes.
+
+Do not treat matching filename, file size and duration as definitive identity verification.
+
+## 9. Studio export panel improvements
+
+Extend the existing Video Export panel.
+
+Add controls for:
+
+- Narration file path.
+- Background music file path.
+- Sound-effects file path.
+- Narration gain.
+- Music gain.
+- Sound-effects gain.
+- Narration start offset.
+- Audio duration policy.
+- Explicit audio trim approval.
+- Audio bitrate.
+- Audio fade-in and fade-out.
+- Background music looping.
+- Optional music ducking.
+- Audio Timeline report path.
+- Synchronization report path.
+
+Generate valid CLI commands using the actual supported options.
+
+Reuse shared validation utilities.
+
+Preserve existing story selection and export settings.
+
+Display warnings for:
+
+- Audio duration mismatch.
+- Unapproved trimming.
+- Unsaved Studio drafts.
+- Missing synchronization reports.
+- Invalid configuration.
+
+Do not introduce a new backend server.
+
+Preserve the existing terminal-command-based export workflow.
+
+Do not claim that browser-selected files are directly accessible to Node.js.
+
+## 10. Unified audio configuration
+
+Create a validated audio export configuration schema if needed.
+
+Support:
+
+- Narration.
+- Background music.
+- Sound effects.
+- Per-track gain.
+- Per-track offset.
+- Per-track fades.
+- Optional music looping.
+- Duration policy.
+- Audio bitrate.
+- Explicit trim approval.
+- Reviewed report references.
+
+Use one shared configuration contract for CLI and Studio.
+
+Maintain backward compatibility with existing CLI flags.
+
+Reject conflicting configuration options.
+
+Avoid unnecessary new dependencies.
+
+## 11. Audio Timeline playback stabilization
+
+Review Phase 12.5 playback integration.
+
+Verify:
+
+- Play.
+- Pause.
+- Restart.
+- Seek.
+- Scrubbing.
+- Volume adjustment.
+- Audio replacement.
+- Audio removal.
+- Audio ending before animation.
+- Audio extending beyond animation.
+- Preview timing consistency.
+- Browser object URL cleanup.
+- Prevention of duplicate narration.
+
+Ensure that external audio playback and animation preview use a consistent time reference.
+
+Do not introduce competing playback clocks.
+
+Test playback behaviour in an actual supported browser where possible.
+
+## 12. Scene synchronization stabilization
+
+Review Phase 12.6 synchronization functionality.
+
+Verify:
+
+- Subtitle-only synchronization.
+- Narration-only synchronization.
+- Proportional synchronization.
+- Scene-based synchronization.
+- Manual scene boundaries.
+- Scene duration locking.
+- Motion provider preservation.
+- Camera timing.
+- Interaction dependencies.
+- Scene transitions.
+- Timeline groups and repeated actions.
+- Approved cue replacement.
+- Story compilation.
+- Undo and redo.
+- Original story immutability.
+
+Preserve existing warnings and rejection rules for unsafe motion retiming.
+
+Do not silently alter choreography.
+
+## 13. Final output validation
+
+Strengthen existing FFprobe validation.
+
+Verify:
+
+- Video stream.
+- Audio stream when requested.
+- Expected codecs.
+- Resolution.
+- Frame rate.
+- Frame count.
+- Audio sample rate.
+- Channel count.
+- Audio start timestamp.
+- Video start timestamp.
+- Audio duration.
+- Video duration.
+- Audio and video synchronization tolerance.
+- Expected decoded audio sample count.
+- Output file readability.
+
+Account for AAC and Opus encoder padding.
+
+Preserve the existing staged output publication mechanism.
+
+Do not publish invalid output files.
+
+Do not overwrite existing files without explicit permission.
+
+## 14. Performance and resource management
+
+Review the complete audio and video pipeline.
+
+Ensure:
+
+- Bounded memory usage.
+- Efficient frame rendering.
+- Efficient waveform processing.
+- Safe FFmpeg process execution.
+- Child process cancellation.
+- Temporary directory cleanup.
+- No unnecessary audio decoding.
+- No unnecessary video re-encoding.
+- No repeated Whisper execution when valid reports already exist.
+- No unnecessary full-story regeneration.
+
+Report performance measurements from actual executed tests.
+
+Do not invent performance improvements.
+
+## 15. End-to-end integration testing
+
+Create a reproducible local integration test workflow.
+
+Use short deterministic fixtures for automated tests.
+
+Additionally, validate one representative 30–40 second Scene Engine story where practical.
+
+Cover:
+
+1. Load original story JSON.
+2. Load external narration.
+3. Analyze audio duration.
+4. Generate waveform and silence data.
+5. Generate speech timestamps.
+6. Align the original narration script.
+7. Import reports into Animation Studio.
+8. Review and approve narration and subtitle cues.
+9. Synchronize the story.
+10. Compile synchronized story JSON.
+11. Export MP4 with narration.
+12. Export WebM with narration.
+13. Export with background music.
+14. Replace audio using multiplex-only export.
+15. Verify final output streams with FFprobe.
+
+Use saved transcription reports for deterministic tests when local Whisper models are unavailable.
+
+Separately report real Whisper integration tests.
+
+Test English and Telugu narration and subtitles where suitable fixtures are available.
+
+Clearly distinguish automated tests, browser tests, real media encoding tests and manual visual inspection.
+
+## 16. Regression testing
+
+Preserve compatibility with:
+
+- Existing story JSON files.
+- Existing fixed animation templates.
+- Existing Scene Engine stories.
+- Independent Walking Engine.
+- Independent Running Engine.
+- Independent Sprinting Engine.
+- Independent Jumping Engine.
+- Motion Transition Engine.
+- Existing camera actions.
+- Existing interactions.
+- Existing silent video export.
+- Existing Studio workflows.
+- Existing token analytics.
+
+Unsupported synchronization cases must remain explicitly unsupported rather than silently modified.
+
+Run focused tests and the existing regression suite.
+
+Report actual passed, failed and skipped tests.
+
+## 17. Documentation consolidation
+
+Update:
+
+- AGENTS.md
+- STORY-GENERATION-CONTEXT.md
+- Existing Audio Engine documentation.
+- Existing Video Export documentation.
+- Existing Animation Studio documentation.
+
+Document:
+
+- Complete Phase 12 architecture.
+- Local installation prerequisites.
+- FFmpeg and FFprobe requirements.
+- Chromium requirements.
+- Local Whisper setup.
+- English and Telugu recognition support.
+- Audio report formats.
+- Audio identity validation.
+- Synchronization strategies.
+- Audio duration policies.
+- CLI commands.
+- Studio workflow.
+- Multiplex-only workflow.
+- Supported formats and codecs.
+- Known limitations.
+- Troubleshooting instructions.
+
+Include a concise quick-start guide for producing a complete animation with external narration.
+
+Keep STORY-GENERATION-CONTEXT.md compact and suitable for future story generation without repeatedly loading the entire project.
+
+## Constraints
+
+- Entirely offline runtime.
+- Zero external AI API calls during local processing.
+- Zero cloud AI token consumption during local processing.
+- No additional AI models.
+- No automatic model downloads.
+- No new backend server.
+- No major architecture redesign.
+- No unrelated engine upgrades.
+- No automatic narration truncation.
+- No automatic narration speed changes.
+- No automatic story overwrites.
+- No automatic asset registration.
+- No unnecessary dependencies.
+- Preserve existing stories.
+- Maintain backward compatibility.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Defects identified and corrected.
+- Completed missing features.
+- Remaining limitations.
+- CLI usage examples.
+- Studio usage instructions.
+- Actual regression test results.
+- Actual FFmpeg integration test results.
+- Actual browser test results.
+- End-to-end workflow results.
+- Final FFprobe validation results.
+- Local performance measurements.
+- Remaining setup requirements.
+- Updated documentation locations.
+
+Provide a requirements checklist showing completed, partial, failed and untested functionality.
+
+Do not mark the complete system production-ready unless supported by actual validation.
+
+Stop after completing Phase 12.8.

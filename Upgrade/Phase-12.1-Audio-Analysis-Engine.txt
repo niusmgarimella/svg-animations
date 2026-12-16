@@ -1,0 +1,114 @@
+# Phase 12.1 — Audio Analysis Engine
+
+## Objective
+
+Implement a reusable offline Audio Analysis Engine for the existing SVG Animation project. This is the foundation for synchronizing externally generated voice-over files with animation timelines.
+
+## Existing project
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect the existing audio playback, narrationAudio schema, asset registry, Animation Studio and FFmpeg/FFprobe utilities.
+
+Reuse existing functionality wherever possible.
+
+## Functional requirements
+
+### 1. Audio input
+
+- Support local WAV and MP3 files for analysis.
+- Validate file existence, format and readability.
+- Preserve the original audio file.
+- Do not upload audio to external services.
+
+### 2. Audio metadata
+
+Use existing FFprobe utilities where available.
+
+Extract:
+
+- Actual duration in seconds with millisecond precision.
+- Audio codec.
+- Sample rate.
+- Channel count.
+- Bit rate where available.
+- File size.
+
+### 3. Audio analysis output
+
+Produce structured JSON containing:
+
+- Audio filename.
+- Audio duration.
+- Audio metadata.
+- Analysis status.
+- Validation errors or warnings.
+
+Do not generate estimated sentence timestamps.
+
+### 4. Narration compatibility
+
+Compare actual audio duration with the supplied story JSON duration when a story is provided.
+
+Report:
+
+- Animation duration.
+- Audio duration.
+- Duration difference.
+- Whether audio exceeds the animation timeline.
+- Whether audio format is compatible with existing narration playback.
+
+Do not automatically change story duration or choreography.
+
+MP3 analysis must not imply MP3 playback support. Preserve the existing WAV narration contract.
+
+### 5. Command-line interface
+
+Provide a simple Node.js command for analyzing a local audio file, with an optional story JSON argument.
+
+Follow existing project naming and command conventions.
+
+### 6. Error handling
+
+Handle:
+
+- Missing audio files.
+- Unsupported formats.
+- Corrupted audio.
+- Missing FFprobe installation.
+- Invalid story JSON.
+- Invalid audio duration.
+
+### 7. Testing
+
+Add focused tests for audio metadata extraction, duration comparison and invalid inputs.
+
+Use local fixtures and existing narration WAV files where appropriate.
+
+## Constraints
+
+- No external AI APIs.
+- No Whisper installation in this phase.
+- No automatic transcript generation.
+- No changes to existing animation engines unless strictly necessary.
+- No changes to existing stories or HTML exports.
+- Preserve backward compatibility.
+- Avoid unnecessary dependencies.
+- Keep processing local.
+
+## Documentation
+
+Update the relevant engine documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md with the implemented capabilities and usage commands.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Audio Analysis Engine architecture.
+- CLI usage examples.
+- Actual test results.
+- Known limitations.
+- Readiness for Phase 12.2.
+
+Stop after completing Phase 12.1.

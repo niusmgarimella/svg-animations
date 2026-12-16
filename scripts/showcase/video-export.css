@@ -4,6 +4,9 @@
 .video-export-fields input, .video-export-fields select { width: 100%; }
 .video-export-layout details { margin-top: 0; }
 .video-export-layout details .video-export-fields { margin-top: 10px; }
+.video-export-track { min-width: 0; margin: 10px 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.video-export-track legend { font-weight: 650; }
+.video-export-track input { width: 100%; }
 .video-export-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 .video-export-summary > div { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
 .video-export-summary dt { color: var(--muted); font-size: .8rem; }

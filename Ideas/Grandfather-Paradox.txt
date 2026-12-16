@@ -1,0 +1,72 @@
+# Grandfather Paradox
+
+Create a 40-second educational stick-figure animation explaining the Grandfather Paradox.
+
+## Configuration
+
+- Duration: Exactly 40 seconds.
+- Resolution: 1920 × 1080.
+- Frame rate: 30 FPS.
+- Characters: Joint-based stick figures.
+- Narration: English, Indian male voice.
+- Subtitles: Enabled and synchronized.
+- Reuse existing animation engines and registered assets.
+
+## Characters
+
+- Time traveller: Blue stick figure.
+- Young grandfather: Green stick figure.
+- Young grandmother: Purple stick figure.
+
+## Scene 1: Time Travel (0–5 seconds)
+
+Introduce the time traveller. Represent the time machine using registered graphic-circle assets, scaling, rotation and fade effects. The traveller enters the portal.
+
+Narration: "Imagine you could travel back in time, before your grandparents ever met."
+
+## Scene 2: The Past (5–12 seconds)
+
+Show a park using existing trees, benches and scenery assets. The young grandfather and grandmother walk towards each other. The time traveller appears nearby.
+
+Narration: "You arrive in the past, just moments before your grandfather meets your grandmother."
+
+## Scene 3: Changing History (12–19 seconds)
+
+The traveller approaches his grandfather, gestures towards another direction and distracts him. The grandfather walks away without meeting the grandmother.
+
+Narration: "You stop them from meeting. They never marry, and your parent is never born."
+
+## Scene 4: Disappearing Existence (19–26 seconds)
+
+The traveller looks surprised. Gradually reduce his opacity until he disappears.
+
+Narration: "If your parent was never born, then neither were you."
+
+## Scene 5: The Contradiction (26–34 seconds)
+
+Use a rewind sound and scene transition to represent history resetting. Without the traveller's intervention, the grandparents meet. Transition briefly to the future, showing the traveller existing again.
+
+Narration: "But if you were never born, who travelled back in time to stop them from meeting?"
+
+## Scene 6: Conclusion (34–40 seconds)
+
+Display a dark background with a circular time-loop representation and question mark using supported registered assets and text overlays.
+
+Title: THE GRANDFATHER PARADOX
+
+Narration: "Can you change the past without changing the reason you went there?"
+
+## Technical Requirements
+
+- Follow STORY-GENERATION-CONTEXT.md and AGENTS.md.
+- Use the existing Scene, Actor, Motion, Timeline, Camera, Animation and Interaction engines wherever applicable.
+- Use existing independent walking providers with compatible side views.
+- Maintain consistent character appearance.
+- Avoid unsupported assets and custom JavaScript.
+- Use ship-of-theseus.json as a narrative reference.
+- Register and track token usage.
+- Generate only stories/grandfather-paradox.json.
+- Validate using the existing JSON-only validator.
+- Do not modify engines or existing stories.
+- Do not generate HTML or video.
+- Stop after JSON validation.

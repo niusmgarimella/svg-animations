@@ -1,0 +1,559 @@
+# Phase 12.7 — Video Export with Audio Engine
+
+## Objective
+
+Extend the existing Video Export Engine to generate complete MP4 and WebM videos containing synchronized animation, external narration, rendered subtitles and optional background audio.
+
+Reuse the audio synchronization engines implemented in Phases 12.1 through 12.6.
+
+All rendering, audio processing and video encoding must execute locally without external AI APIs.
+
+## Existing project context
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse:
+
+- generate-video.mjs
+- engine/video/video-encoder.mjs
+- Existing video rendering and frame capture modules.
+- engine/media/ffprobe.mjs
+- Existing FFmpeg discovery utilities.
+- engine/audio/audio-analysis-engine.mjs
+- engine/audio/waveform-engine.mjs
+- engine/audio/silence-detection-engine.mjs
+- engine/audio/speech-recognition-engine.mjs
+- engine/audio/transcript-alignment-engine.mjs
+- engine/audio/story-synchronization-engine.js
+- engine/audio/synchronization-adapters.js
+- engine/audio/synchronization-input.js
+- engine/audio/synchronization-time.js
+- synchronize-story.mjs
+- scripts/showcase/video-export.js
+- scripts/showcase/video-export.css
+- scripts/showcase/audio-timeline.js
+- scripts/showcase/audio-timeline-model.js
+- scripts/showcase/audio-timeline-playback.js
+- scripts/showcase/studio-synchronization.js
+- scripts/showcase/studio.js
+
+Verify actual file paths, schemas and public APIs before implementation.
+
+Do not duplicate existing video rendering or audio processing functionality.
+
+## 1. Export input
+
+Support:
+
+- Existing Scene Engine story JSON.
+- Synchronized story JSON from Phase 12.6.
+- External WAV narration.
+- External MP3 narration.
+- Optional background music file.
+- Optional explicitly configured sound effect audio files.
+- Existing resolution and frame rate settings.
+- Optional reviewed Audio Timeline export.
+
+Validate all inputs before rendering.
+
+Compare audio duration against the compiled animation duration.
+
+Detect stale or incompatible synchronization reports.
+
+Do not require Whisper execution when approved synchronization data already exists.
+
+## 2. Video rendering
+
+Reuse the existing deterministic frame rendering pipeline.
+
+Preserve:
+
+- Scene rendering.
+- Actor rendering.
+- Motion providers.
+- Camera movements.
+- Character interactions.
+- Scene transitions.
+- Text overlays.
+- Synchronized subtitles.
+- Resolution.
+- Frame rate.
+- Existing visual quality.
+
+Use deterministic animation timestamps.
+
+Do not depend on real-time browser playback or browser speech synthesis for final video rendering.
+
+Do not modify existing story JSON.
+
+## 3. Audio processing
+
+Implement reusable local audio processing using FFmpeg.
+
+Support:
+
+- WAV input.
+- MP3 input.
+- Audio stream validation.
+- Sample rate conversion.
+- Channel conversion.
+- Audio volume adjustment.
+- Configurable narration start offset.
+- Optional fade-in and fade-out.
+- Silence padding.
+- Explicitly approved audio trimming.
+
+Use the existing Audio Analysis Engine to inspect audio metadata and duration.
+
+Preserve the original audio files.
+
+Use temporary files where necessary and clean them up after processing.
+
+Do not automatically alter narration speed or pitch.
+
+## 4. Audio track architecture
+
+Support configurable audio tracks.
+
+Initial track types:
+
+- Narration.
+- Background music.
+- Sound effects.
+
+Each track should support appropriate configuration for:
+
+- Local source file.
+- Track type.
+- Start time.
+- Volume.
+- Optional source trim boundaries.
+- Optional fade-in.
+- Optional fade-out.
+- Optional looping for background music.
+
+Keep audio track configuration separate from story JSON unless the existing story schema explicitly supports it.
+
+Do not silently register audio files as project assets.
+
+Do not assume that browser-generated sound effects or MIDI music are already available as rendered audio files.
+
+Report unsupported audio sources clearly.
+
+## 5. Audio mixing
+
+Implement deterministic local audio mixing.
+
+Requirements:
+
+- Preserve narration timing.
+- Support independent track volumes.
+- Mix narration and optional background music.
+- Mix explicitly configured sound effects.
+- Support background music looping when enabled.
+- Prevent unintended clipping.
+- Provide optional peak limiting or normalization.
+- Preserve intentional silence.
+- Avoid introducing unnecessary timing offsets.
+
+Use conservative default music volume.
+
+Provide optional narration-based background music ducking where supported by the existing FFmpeg installation.
+
+Keep advanced mixing optional.
+
+Do not generate music, speech or sound effects using external AI services.
+
+## 6. Audio and video duration policies
+
+Implement explicit duration handling policies.
+
+### Match Video Duration
+
+- Preserve compiled animation duration.
+- Pad shorter audio with silence.
+- Reject longer narration unless trimming is explicitly approved.
+
+### Strict Duration Match
+
+- Require audio and video durations to match within a documented tolerance.
+- Report mismatches before rendering.
+
+### Explicit Audio Trim
+
+- Allow trimming only after explicit user selection.
+- Report the amount of audio that will be removed.
+
+Do not silently truncate narration using FFmpeg shortest-stream behaviour.
+
+Do not automatically retime animation scenes during export.
+
+Recommend Phase 12.6 synchronization when audio and animation durations differ significantly.
+
+## 7. MP4 export
+
+Extend existing MP4 export support.
+
+Use compatible codecs where available:
+
+- H.264 video.
+- AAC audio.
+- Compatible pixel format.
+- Existing resolution and frame rate settings.
+
+Support configurable audio bitrate.
+
+Enable web-friendly MP4 playback metadata where supported.
+
+Preserve existing silent MP4 export behaviour.
+
+Detect unavailable encoders and provide actionable error messages.
+
+## 8. WebM export
+
+Extend existing WebM export support.
+
+Use compatible codecs where available:
+
+- Existing VP8 or VP9 video encoder.
+- Opus audio.
+
+Preserve existing WebM export configuration.
+
+Detect unsupported codec combinations.
+
+Preserve existing silent WebM export behaviour.
+
+## 9. Audio and video multiplexing
+
+Implement a reusable multiplexing stage.
+
+Support:
+
+- Combining an existing silent video with processed audio.
+- Combining an existing silent video with a mixed audio track.
+- Video stream copying when the existing video codec and container are compatible.
+- Re-encoding only when required.
+- Explicit audio and video stream selection.
+- Preservation of video resolution and frame rate.
+- Preservation of synchronized subtitle rendering.
+
+Allow audio replacement without rendering animation frames again when the existing video remains compatible with the synchronized story.
+
+Never reuse a stale video after story timing or visual content changes.
+
+## 10. Subtitle support
+
+Reuse the existing synchronized subtitle rendering system.
+
+Requirements:
+
+- Preserve approved subtitle text.
+- Preserve approved subtitle timestamps.
+- Support English and Telugu Unicode text.
+- Render subtitles consistently with Studio preview.
+- Preserve existing subtitle styling.
+- Prevent duplicate subtitle rendering.
+
+Keep rendered subtitles as the default export behaviour.
+
+Optional SRT or VTT sidecar export may be supported if compatible with existing architecture.
+
+Do not introduce a separate subtitle rendering engine.
+
+## 11. Animation Studio integration
+
+Extend the existing Video Export panel.
+
+Add controls for:
+
+- Include external audio.
+- Select narration audio.
+- Use current Audio Timeline audio.
+- Select optional background music.
+- Narration volume.
+- Background music volume.
+- Audio start offset.
+- Audio duration policy.
+- Audio bitrate.
+- Audio fade-in and fade-out.
+- MP4 or WebM format.
+- Existing resolution and frame rate options.
+- Export validation.
+- Export progress.
+- Cancel export.
+- Download or locate final video.
+
+Display:
+
+- Animation duration.
+- Narration duration.
+- Duration difference.
+- Audio format.
+- Selected audio tracks.
+- Synchronization status.
+- Validation warnings.
+
+Preserve existing silent export controls.
+
+Reuse the current Audio Timeline working state where appropriate.
+
+Do not automatically apply unapproved narration or subtitle cues.
+
+## 12. Browser and Node.js integration
+
+The existing FFmpeg-based export pipeline executes locally through Node.js.
+
+Preserve the existing browser and Node.js integration boundary.
+
+Requirements:
+
+- Do not import Node-only modules directly into browser code.
+- Do not execute arbitrary shell commands from the browser.
+- Do not introduce a new backend server without approval.
+- Do not assume browser object URLs are accessible to Node.js.
+- Reuse existing local video export integration mechanisms.
+
+If direct browser-triggered audio export is not supported by the current architecture, provide:
+
+- Downloadable validated export configuration.
+- Local CLI execution instructions.
+- Clear instructions for referencing local audio files.
+
+Do not claim that Studio can directly export audio-enabled videos unless the integration actually works.
+
+## 13. CLI integration
+
+Extend generate-video.mjs while preserving existing command behaviour.
+
+Support options equivalent to:
+
+- External narration file.
+- Optional background music file.
+- Narration volume.
+- Background music volume.
+- Audio start offset.
+- Audio bitrate.
+- Audio duration policy.
+- Audio fade-in and fade-out.
+- Optional audio track configuration JSON.
+- Existing silent video input for multiplex-only mode.
+- Output video path.
+- Existing video format, resolution and frame rate settings.
+
+Follow actual project CLI conventions.
+
+Provide help and usage documentation.
+
+Preserve existing silent export commands without requiring new arguments.
+
+Do not overwrite existing output files without explicit permission.
+
+## 14. Export progress and cancellation
+
+Expose meaningful export stages:
+
+- Input validation.
+- Audio analysis.
+- Frame rendering.
+- Video encoding.
+- Audio processing.
+- Audio mixing.
+- Multiplexing.
+- Final output validation.
+- Completion.
+
+Reuse existing progress reporting.
+
+Support cancellation where the existing architecture permits it.
+
+Terminate associated child processes safely.
+
+Clean up temporary files after failure or cancellation.
+
+Do not report completion until the final output has passed validation.
+
+## 15. Final video validation
+
+Use FFprobe to inspect the generated video.
+
+Verify:
+
+- Output file exists.
+- Output file is readable.
+- Video stream exists.
+- Audio stream exists when requested.
+- Expected video codec.
+- Expected audio codec.
+- Expected resolution.
+- Expected frame rate.
+- Video duration.
+- Audio duration.
+- Audio and video start timestamps.
+- Audio and video duration difference.
+
+Use a documented tolerance that accounts for frame duration, audio encoder padding and container metadata.
+
+Report validation results in structured JSON where appropriate.
+
+Distinguish stream-level validation from actual perceptual synchronization quality.
+
+## 16. Architecture
+
+Suggested modules:
+
+- engine/video/audio-mux-engine.mjs
+- engine/audio/audio-mixing-engine.mjs
+- engine/audio/audio-track-config.mjs
+- engine/video/video-output-validator.mjs
+
+Adapt filenames to existing project conventions.
+
+Keep audio processing, mixing, multiplexing and validation independently testable.
+
+Reuse existing FFmpeg and FFprobe utilities.
+
+Use safe process execution without shell interpolation.
+
+Avoid unnecessary dependencies.
+
+## 17. Error handling
+
+Handle:
+
+- Missing FFmpeg.
+- Missing FFprobe.
+- Missing audio files.
+- Corrupted audio.
+- Unsupported audio format.
+- Invalid audio track configuration.
+- Unsupported codecs.
+- Invalid synchronized story.
+- Audio duration mismatch.
+- Invalid audio offsets.
+- Invalid volume settings.
+- Missing video streams.
+- Missing audio streams.
+- Insufficient disk space.
+- Encoding failures.
+- Multiplexing failures.
+- Export cancellation.
+- Temporary file cleanup failures.
+
+Provide actionable error messages.
+
+Never silently fall back to a silent video when audio export was explicitly requested.
+
+## 18. Testing
+
+Add deterministic tests covering:
+
+- Existing silent video export.
+- MP4 export with WAV narration.
+- MP4 export with MP3 narration.
+- WebM export with narration.
+- Short audio silence padding.
+- Longer audio rejection.
+- Explicit audio trimming.
+- Audio offset.
+- Volume adjustment.
+- Background music mixing.
+- Multiple audio tracks.
+- Audio fade-in and fade-out.
+- Multiplex-only export.
+- Invalid audio handling.
+- Missing encoder handling.
+- Output validation.
+- Existing story compatibility.
+
+Perform real local FFmpeg integration tests using short deterministic audio and video fixtures.
+
+Verify actual audio and video streams using FFprobe.
+
+Test at least one synchronized Scene Engine story.
+
+Perform Studio integration tests where supported.
+
+Verify English and Telugu subtitle rendering.
+
+Clearly distinguish mocked tests from actual encoded video tests.
+
+## 19. End-to-end workflow validation
+
+Validate the complete Phase 12 workflow:
+
+1. Load an existing story JSON.
+2. Import external narration audio.
+3. Analyze audio duration.
+4. Generate waveform and silence reports.
+5. Recognize speech using the existing local Whisper provider.
+6. Align recognized speech with the original narration script.
+7. Import reports into Animation Studio.
+8. Review and approve narration and subtitle cues.
+9. Synchronize the story.
+10. Validate the synchronized story.
+11. Export a video with external narration.
+12. Verify the final video and audio streams.
+
+Use existing saved reports for deterministic integration tests when local Whisper models are unavailable.
+
+Report which steps were actually executed.
+
+Do not fabricate successful end-to-end test results.
+
+## Constraints
+
+- Entirely offline runtime.
+- Zero external AI API calls.
+- Zero cloud AI token consumption during video generation.
+- No additional AI models.
+- No automatic model downloads.
+- No new backend server without approval.
+- No automatic story modification.
+- No automatic narration generation.
+- No automatic narration speed changes.
+- No automatic audio truncation.
+- No automatic asset registration.
+- Preserve existing animation engines.
+- Preserve existing silent video export.
+- Maintain backward compatibility.
+- Avoid unnecessary dependencies.
+
+## Documentation
+
+Update relevant video engine documentation, audio engine documentation, Studio documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Document:
+
+- Video export architecture.
+- Audio mixing architecture.
+- Supported formats and codecs.
+- Audio duration policies.
+- Studio export workflow.
+- CLI usage.
+- Multiplex-only workflow.
+- Local FFmpeg requirements.
+- Export configuration schema.
+- Output validation.
+- Complete Phase 12 workflow.
+- Known limitations.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Implemented functionality.
+- Supported audio and video formats.
+- Studio usage instructions.
+- CLI usage examples.
+- Sample audio export configuration.
+- Actual test results.
+- FFprobe validation results.
+- End-to-end workflow test results.
+- Known limitations.
+- Remaining manual setup requirements.
+
+Stop after completing Phase 12.7.
+
+Do not start unrelated engine upgrades.

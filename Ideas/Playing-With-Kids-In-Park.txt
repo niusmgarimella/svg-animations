@@ -1,0 +1,158 @@
+# Playing With Kids in Park
+
+## Objective
+
+Create a 60-second animation showing a father spending quality time with his two children in a beautiful park.
+
+**Message:** The best gift you can give your children is your time.
+
+## Technical requirements
+
+- Resolution: 1920 × 1080.
+- Frame rate: 30 FPS.
+- Duration: 60 seconds.
+- Character renderer: Stick.
+- Voiceover: Indian English, male.
+- Use the existing Animation Studio JSON-first workflow.
+- Reuse existing engines, motion providers and registered assets.
+- Do not create new engines or SVG assets.
+
+## Characters
+
+- Father: `adult-man`, dark blue.
+- Son: `boy`, orange.
+- Daughter: `girl`, purple.
+
+Maintain consistent character proportions, colors and appearance throughout the animation.
+
+## Park environment
+
+Create a beautiful park using existing registered assets:
+
+- `tree-large`
+- `tree-small`
+- `bush`
+- `bench`
+- `walking-road`
+- `garden-sun`
+- `dustbin`
+- `street-light`
+
+Arrange multiple trees and bushes at different scales to create visual depth. Use a pleasant sky gradient and a green landscape. Keep sufficient open space for playing.
+
+Maintain environmental continuity across scenes.
+
+## Scene 1 — Entering the park (0–10 seconds)
+
+- Establish the park with a wide camera shot.
+- Father and children enter from the left.
+- All three walk towards the right.
+- Children have happy expressions.
+- Use Walking V09.
+- Slowly pan the camera.
+
+Narration:
+"Sometimes, the most beautiful moments in life are the simplest ones."
+
+## Scene 2 — Catch me if you can (10–22 seconds)
+
+- Both children start running.
+- Father playfully runs behind them.
+- Maintain appropriate spacing between characters.
+- Use Running V01.
+- Use the existing walk-to-run transition.
+- Camera follows the characters.
+- Gradually slow down and stop towards the end.
+
+Narration:
+"An evening walk with your children. Running together without worrying about who wins."
+
+## Scene 3 — Jumping challenge (22–34 seconds)
+
+- Father challenges the children to jump.
+- Son performs two vertical jumps.
+- Daughter performs two vertical jumps.
+- Father claps and encourages them.
+- Use Jumping V01.
+- Maintain realistic jump heights and grounded recovery.
+- Frame all three characters.
+
+Narration:
+"Jumping, laughing, and celebrating the little things."
+
+## Scene 4 — Dancing together (34–44 seconds)
+
+- All three characters dance together.
+- Include playful hand and body movements.
+- Use existing dance and wave actions.
+- Show happy expressions.
+- Slowly zoom towards the family.
+
+Narration:
+"For a moment, forget your deadlines, responsibilities, and worries. Because childhood doesn't wait."
+
+## Scene 5 — Relaxing on the bench (44–54 seconds)
+
+- All three walk towards the park bench.
+- Use the existing sit-on-bench interaction.
+- Position characters naturally without overlapping.
+- Gradually change the background lighting to warm sunset colors.
+- Slowly zoom out to reveal the park.
+
+Narration:
+"One day, these little hands will grow bigger, and these playful evenings will become memories."
+
+## Scene 6 — Final message (54–60 seconds)
+
+Fade into a dark green background.
+
+Display:
+
+**The best gift you can give your children is your time.**
+
+Secondary text:
+
+Make memories, not just money.
+
+Narration:
+"The best gift you can give your children is your time."
+
+## Engine usage
+
+Reuse the existing:
+
+- Scene Engine
+- Actor Engine
+- Character Rig Engine
+- Motion Engine
+- Walking V09
+- Running V01
+- Jumping V01
+- Motion Transition Engine
+- Interaction Engine
+- Camera Engine
+- Timeline Engine
+- Animation Engine
+
+## Implementation instructions
+
+1. Follow `AGENTS.md` and `STORY-GENERATION-CONTEXT.md`.
+2. Reuse registered assets and existing story examples.
+3. Register the story with Token Analytics before authoring.
+4. Generate only `stories/playing-with-kids-in-park.json`.
+5. Use the `scene-engine` template.
+6. Validate using the existing JSON-only Studio validator.
+7. Verify character placement, motion direction, transitions, bench alignment and narration timing.
+8. Record actual available token usage.
+9. Report the generated JSON path and validation status.
+
+## Restrictions
+
+- Do not generate HTML.
+- Do not execute `generate.mjs`.
+- Do not modify existing engines.
+- Do not create new assets.
+- Do not rebuild the showcase.
+- Do not refresh the dashboard.
+- Do not modify existing stories.
+- Stop after JSON generation and validation.

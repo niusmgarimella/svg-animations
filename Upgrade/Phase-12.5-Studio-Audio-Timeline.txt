@@ -1,0 +1,395 @@
+# Phase 12.5 — Animation Studio Audio Timeline
+
+## Objective
+
+Extend the existing Animation Studio with a visual audio timeline that integrates the audio analysis, waveform, silence detection, speech recognition and transcript alignment engines implemented in Phases 12.1 through 12.4.
+
+Enable users to import external voice-over files, inspect audio timing, review aligned narration and manually correct cue timestamps.
+
+All runtime processing must remain local.
+
+## Existing project context
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse:
+
+- index.html
+- scripts/showcase/studio.js
+- scripts/showcase/studio-model.js
+- scripts/showcase/studio.css
+- scripts/showcase/video-export.js
+- engine/audio/audio-analysis-engine.mjs
+- engine/audio/waveform-engine.mjs
+- engine/audio/silence-detection-engine.mjs
+- engine/audio/speech-recognition-engine.mjs
+- engine/audio/transcript-alignment-engine.mjs
+- engine/audio/alignment-timestamps.mjs
+- analyze-audio.mjs
+- transcribe-audio.mjs
+- align-transcript.mjs
+- Existing Animation Engine and Timeline Engine playback APIs.
+
+Preserve the existing Studio architecture and avoid duplicating functionality.
+
+## 1. Audio Timeline panel
+
+Add a dedicated Audio Timeline panel within Animation Studio.
+
+Follow the existing Studio design and styling conventions.
+
+Provide:
+
+- Audio import controls.
+- Audio metadata summary.
+- Audio playback controls.
+- Current playback position.
+- Total audio duration.
+- Total animation duration.
+- Audio and animation duration difference.
+- Timeline zoom controls.
+- Scrollable timeline.
+- Track visibility controls.
+- Expand and collapse functionality.
+
+Do not redesign unrelated Studio panels.
+
+## 2. Local audio import
+
+Support WAV and MP3 files through the browser file picker.
+
+Requirements:
+
+- Preserve original audio files.
+- Use local browser playback.
+- Support replacing and removing imported audio.
+- Revoke unused object URLs.
+- Display audio loading and decoding errors.
+- Validate supported file formats.
+- Prevent accidental remote uploads.
+
+Distinguish browser preview support from existing standalone animation audio format support.
+
+Do not silently register imported files as project assets.
+
+## 3. Audio analysis report import
+
+Support importing JSON reports produced by the existing local audio CLI commands.
+
+Accept:
+
+- Phase 12.1 audio analysis reports.
+- Phase 12.2 waveform and silence reports.
+- Phase 12.3 transcription reports.
+- Phase 12.4 transcript alignment reports.
+
+Validate imported report structures.
+
+Compare report durations with the loaded audio duration.
+
+Display filename and duration mismatches.
+
+Do not assume that matching filenames prove recording identity.
+
+Reuse saved reports instead of running Whisper repeatedly.
+
+## 4. Browser and Node.js integration boundary
+
+The existing audio analysis engines use Node.js and local executables.
+
+Do not import Node-only modules directly into browser-side Studio code.
+
+For this phase:
+
+- Use local browser APIs for audio playback.
+- Use imported analysis JSON for engine-generated data.
+- Reuse existing local integration mechanisms where available.
+- Provide documented CLI commands for generating reports.
+- Do not introduce a new backend server solely for this phase.
+- Do not execute arbitrary shell commands from the browser.
+
+Keep the architecture ready for optional direct local engine integration in the future.
+
+## 5. Timeline tracks
+
+Implement separate synchronized tracks for:
+
+- Existing animation scenes.
+- Audio waveform.
+- Silent intervals.
+- Active audio intervals.
+- Recognized speech segments.
+- Aligned narration segments.
+- Subtitle cues.
+
+Each track must use a common time scale.
+
+Support:
+
+- Horizontal scrolling.
+- Timeline zoom.
+- Time markers.
+- Shared playhead.
+- Segment selection.
+- Track visibility.
+- Tooltips containing start, end and duration.
+
+Keep rendering efficient for large waveform reports.
+
+## 6. Waveform visualization
+
+Render waveform data from Phase 12.2 reports.
+
+Support:
+
+- Minimum and maximum amplitudes.
+- Peak amplitude visualization.
+- Optional RMS visualization.
+- Leading and trailing silence.
+- Zoom-dependent rendering.
+- Efficient Canvas or SVG rendering.
+
+Do not render excessive individual DOM elements for large waveform datasets.
+
+Display a clear unavailable state when waveform data has not been imported.
+
+## 7. Audio and animation playback synchronization
+
+Integrate the audio timeline with the existing Studio playback system.
+
+Support:
+
+- Play.
+- Pause.
+- Seek.
+- Restart.
+- Scrubbing.
+- Current time display.
+- Playback speed where supported.
+- Audio mute and volume controls.
+
+Use a single authoritative playback clock.
+
+When external narration is enabled, use its media playback position as the preview time reference where compatible with the existing engine.
+
+Prevent:
+
+- Multiple independent playback loops.
+- Duplicate narration playback.
+- Browser speech and external audio playing simultaneously.
+- Audio continuing after animation playback stops.
+- Stale event listeners.
+- Uncontrolled timing drift.
+
+Handle different audio and animation durations without automatically changing either.
+
+## 8. Narration and subtitle inspection
+
+Display original script segments alongside recognized speech.
+
+For each segment, show:
+
+- Original narration text.
+- Matched recognized text.
+- Start and end timestamps.
+- Duration.
+- Match status.
+- Text similarity.
+- Timestamp source.
+- Review-required status.
+- Alignment warnings.
+
+Visually distinguish exact, approximate, partial, unmatched and ambiguous segments.
+
+Display unresolved segments in a separate review list when they have no reliable timeline position.
+
+Never assign fabricated timestamps to unresolved segments.
+
+## 9. Manual cue editing
+
+Allow users to review and edit narration and subtitle cue candidates.
+
+Support:
+
+- Editing start time.
+- Editing end time.
+- Dragging timed segments.
+- Resizing segment boundaries.
+- Editing cue text.
+- Explicit approval of reviewed cues.
+- Undo and redo.
+- Resetting to imported alignment data.
+
+Validate:
+
+- Non-negative timestamps.
+- Start time before end time.
+- Audio duration boundaries.
+- Cue overlaps.
+- Invalid or unresolved timing.
+
+Keep original imported reports immutable.
+
+Maintain manual edits in a separate working state.
+
+Do not automatically approve ambiguous alignment results.
+
+## 10. Scene boundary visualization
+
+Read existing scene boundaries from the currently loaded story.
+
+Display:
+
+- Scene IDs or names.
+- Scene start and end times.
+- Scene durations.
+- Narration segments crossing scene boundaries.
+- Audio extending beyond animation duration.
+- Animation extending beyond audio duration.
+
+Scene boundaries must remain read-only in this phase.
+
+Do not automatically retime scenes, character movements, camera tracks or interactions.
+
+Those responsibilities belong to Phase 12.6.
+
+## 11. Timeline data export
+
+Allow users to export reviewed timeline data as local JSON.
+
+Include:
+
+- Audio reference metadata.
+- Audio duration.
+- Animation duration.
+- Original imported alignment information.
+- Reviewed narration cues.
+- Reviewed subtitle cues.
+- Manual timing corrections.
+- Approval status.
+- Unresolved segments.
+- Validation warnings.
+- Schema version.
+
+Reuse existing narration and subtitle cue formats where appropriate.
+
+Do not overwrite original story JSON or audio analysis reports.
+
+Prepare the exported data for Phase 12.6 synchronization.
+
+## 12. Architecture
+
+Follow existing Studio module conventions.
+
+Suggested modules:
+
+- scripts/showcase/audio-timeline.js
+- scripts/showcase/audio-timeline-model.js
+- scripts/showcase/audio-timeline.css
+
+Separate:
+
+- Timeline state.
+- Report validation.
+- Audio playback.
+- Waveform rendering.
+- Cue editing.
+- Playback synchronization.
+- JSON export.
+
+Reuse existing Studio utilities and playback APIs.
+
+Avoid unnecessary frontend dependencies.
+
+## 13. Error handling
+
+Handle:
+
+- Unsupported audio formats.
+- Invalid JSON reports.
+- Missing waveform data.
+- Missing transcription data.
+- Missing alignment data.
+- Audio and report duration mismatches.
+- Invalid cue timestamps.
+- Unresolved narration segments.
+- Browser audio playback restrictions.
+- Audio decoding failures.
+- Empty timelines.
+- Large waveform datasets.
+- Replacing audio during playback.
+- Loading a different animation story.
+
+Provide clear user-facing messages.
+
+## 14. Testing
+
+Add focused tests covering:
+
+- Audio timeline state.
+- Report import validation.
+- Waveform rendering calculations.
+- Time-to-position and position-to-time conversion.
+- Timeline zoom.
+- Cue editing.
+- Cue overlap validation.
+- Manual approval.
+- Undo and redo.
+- JSON export.
+- Audio replacement and cleanup.
+- Playback synchronization.
+- Existing Studio compatibility.
+
+Perform browser integration tests where supported by the existing project.
+
+Test English and Telugu narration text rendering.
+
+Clearly distinguish actual browser test results from mocked tests.
+
+## Constraints
+
+- Entirely local execution.
+- No external AI APIs.
+- No cloud AI tokens during runtime.
+- No new backend server without approval.
+- No additional AI models.
+- No automatic model downloads.
+- No automatic scene retiming.
+- No automatic story JSON modification.
+- No automatic audio asset registration.
+- No standalone HTML generation.
+- No video export changes.
+- Preserve all existing animation functionality.
+- Avoid unnecessary dependencies.
+
+## Documentation
+
+Update relevant Studio documentation, engine documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Document:
+
+- Audio Timeline architecture.
+- Audio import workflow.
+- Local CLI report generation commands.
+- Supported report formats.
+- Playback synchronization.
+- Manual cue editing.
+- Review and approval workflow.
+- JSON export schema.
+- Browser and Node.js integration limitations.
+- Readiness for Phase 12.6.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Implemented functionality.
+- Studio usage instructions.
+- Local CLI commands.
+- Screenshots if actual browser testing is available.
+- Actual test results.
+- Known limitations.
+- Readiness for Phase 12.6.
+
+Stop after completing Phase 12.5.

@@ -123,6 +123,39 @@
       "duration": 40,
       "creationDuration": 40,
       "exportPath": null
+    },
+    {
+      "id": "c6f1067c-b9e9-43b2-ba88-c88939763232",
+      "path": "stories/NEW.json",
+      "aliases": [],
+      "title": null,
+      "createdAt": "2026-12-15T16:43:03.213Z",
+      "generatedAt": null,
+      "duration": null,
+      "creationDuration": null,
+      "exportPath": null
+    },
+    {
+      "id": "6e6ae990-b896-4679-b039-9d3455cfa989",
+      "path": "stories/playing-with-kids-in-park.json",
+      "aliases": [],
+      "title": "Playing With Kids in Park",
+      "createdAt": "2026-12-15T16:54:24.000Z",
+      "generatedAt": "2026-12-15T16:59:06.637Z",
+      "duration": 60,
+      "creationDuration": 60,
+      "exportPath": null
+    },
+    {
+      "id": "761af6a1-23ac-4b2d-8d07-0fdf71dea078",
+      "path": "stories/grandfather-paradox.json",
+      "aliases": [],
+      "title": "Grandfather Paradox",
+      "createdAt": "2026-12-15T20:12:13.907Z",
+      "generatedAt": "2026-12-15T20:16:33.009Z",
+      "duration": 40,
+      "creationDuration": 40,
+      "exportPath": null
     }
   ],
   "operations": [
@@ -262,6 +295,59 @@
           "output_tokens": 103900,
           "reasoning_output_tokens": 28718,
           "total_tokens": 18422217
+        }
+      }
+    },
+    {
+      "id": "1074357b-d788-403b-ae00-498cf2c67131",
+      "storyId": "c6f1067c-b9e9-43b2-ba88-c88939763232",
+      "type": "creation",
+      "startedAt": "2026-12-15T16:43:03.213Z",
+      "finishedAt": null,
+      "closedAt": null,
+      "outcome": "open",
+      "sessionId": null,
+      "baseline": null
+    },
+    {
+      "id": "03db17b5-2983-4d4b-9b61-7f1e423e9cb2",
+      "storyId": "6e6ae990-b896-4679-b039-9d3455cfa989",
+      "type": "creation",
+      "startedAt": "2026-12-15T16:54:24.000Z",
+      "finishedAt": "2026-12-15T16:59:06.637Z",
+      "closedAt": "2026-12-15T16:59:12.847Z",
+      "outcome": "succeeded",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "baseline": {
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "usage": {
+          "input_tokens": 32639647,
+          "cached_input_tokens": 32242783,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 164373,
+          "reasoning_output_tokens": 47624,
+          "total_tokens": 32804020
+        }
+      }
+    },
+    {
+      "id": "16a98e1b-0642-4a4b-b3cf-33bb2d66f97c",
+      "storyId": "761af6a1-23ac-4b2d-8d07-0fdf71dea078",
+      "type": "creation",
+      "startedAt": "2026-12-15T20:12:13.907Z",
+      "finishedAt": "2026-12-15T20:16:33.009Z",
+      "closedAt": "2026-12-15T20:16:37.198Z",
+      "outcome": "succeeded",
+      "sessionId": "c341d1abb508ebd749af7de6024444b8",
+      "baseline": {
+        "reference": "13145497c0af02289d0ea85e402bcd28",
+        "usage": {
+          "input_tokens": 486318,
+          "cached_input_tokens": 468460,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1403,
+          "reasoning_output_tokens": 66,
+          "total_tokens": 487721
         }
       }
     }
@@ -583,6 +669,64 @@
         "from": 18422217,
         "to": 21328393,
         "eventId": "1fcb5181a2ea4554381ca2644cde06e73a89f6b666f5ed749d93b365ac19e1fa"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "10cb5e554e1423c18b1e7180db605774cffb055385ab9676cfb3f235f6909a55",
+      "storyId": "6e6ae990-b896-4679-b039-9d3455cfa989",
+      "operationId": "03db17b5-2983-4d4b-9b61-7f1e423e9cb2",
+      "sessionId": "0ef0c8f00c95d633b1b9447c86440db4",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T16:59:12.847Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 5172070,
+        "cached_input_tokens": 5141514,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 13594,
+        "reasoning_output_tokens": 5060,
+        "total_tokens": 5185664
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "7c6ba65febbdbe52b2c9ee9124ca1974",
+        "from": 32804020,
+        "to": 37989684,
+        "eventId": "2aa62781190e4402c258278c800244958c021116304b8ebc57d3b6e4a8df8cf4"
+      },
+      "issue": null
+    },
+    {
+      "schemaVersion": 1,
+      "recordId": "6e2c8a7a23253170318a9df6e8c80686493683799bc2e0c179b3505edc4c603e",
+      "storyId": "761af6a1-23ac-4b2d-8d07-0fdf71dea078",
+      "operationId": "16a98e1b-0642-4a4b-b3cf-33bb2d66f97c",
+      "sessionId": "c341d1abb508ebd749af7de6024444b8",
+      "operationType": "creation",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-12-15T20:16:37.197Z",
+      "source": "codex-vscode-rollout",
+      "attributionStatus": "confirmed",
+      "completeness": "final",
+      "usage": {
+        "input_tokens": 1499311,
+        "cached_input_tokens": 1443945,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11479,
+        "reasoning_output_tokens": 1612,
+        "total_tokens": 1510790
+      },
+      "boundary": {
+        "scope": "cumulative",
+        "reference": "13145497c0af02289d0ea85e402bcd28",
+        "from": 487721,
+        "to": 1998511,
+        "eventId": "ea00704e1e6a11fd10d9fbc0c7d4dd0713400cf75e2b016320362e28271c8f7d"
       },
       "issue": null
     }

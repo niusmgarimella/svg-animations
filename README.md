@@ -36,4 +36,4 @@ Run `npm test` for compiler, runtime, Studio, showcase and standalone export reg
 
 ## Video export
 
-Open [Video Export](index.html#video-export) to choose settings for a saved Scene Engine story, or run `node generate-video.mjs stories/animation-engine-demo.json`. The local exporter uses Chromium, FFmpeg, and FFprobe to produce silent MP4 or WebM with the story's visual captions. [Video Export reference](docs/VIDEO-EXPORT-REFERENCE.md)
+Use [Video Export](index.html#video-export) or run `node generate-video.mjs stories/animation-engine-demo.json`. MP4 and WebM are silent by default and can include local narration and optional music and effects. [Local audio and video workflow](docs/PHASE-12-LOCAL-WORKFLOW.md)

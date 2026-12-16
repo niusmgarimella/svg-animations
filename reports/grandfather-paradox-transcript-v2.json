@@ -1,0 +1,756 @@
+{
+  "filename": "grandfather-paradox.wav",
+  "durationSeconds": 31.399,
+  "provider": "whisper.cpp",
+  "modelId": "ggml-base.en.bin",
+  "configuredLanguage": "en",
+  "detectedLanguage": null,
+  "transcript": " Imagine traveling back in time before your grandparents ever met.\n You see your grandfather walking towards your grandmother.\n But you intervene and stop them from meeting.\n Now, your grandparents never get married.\n Your parent is never born, and neither are you.\n But wait, if you were never born,\n how could you travel back in time to stop them?\n And if nobody stopped them, wouldn't you be born again?\n This is the grandfather paradox.\n Can you change the past without erasing your own existence?",
+  "segments": [
+    {
+      "id": "segment-1",
+      "startSeconds": 0,
+      "endSeconds": 4.8,
+      "durationSeconds": 4.8,
+      "text": " Imagine traveling back in time before your grandparents ever met.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 0.05,
+          "endSeconds": 0.61,
+          "text": " Imagine",
+          "confidence": 0.962404
+        },
+        {
+          "startSeconds": 0.61,
+          "endSeconds": 1.36,
+          "text": " traveling",
+          "confidence": 0.813181
+        },
+        {
+          "startSeconds": 1.38,
+          "endSeconds": 1.74,
+          "text": " back",
+          "confidence": 0.99927
+        },
+        {
+          "startSeconds": 1.74,
+          "endSeconds": 1.91,
+          "text": " in",
+          "confidence": 0.997307
+        },
+        {
+          "startSeconds": 1.91,
+          "endSeconds": 1.92,
+          "text": " time",
+          "confidence": 0.997556
+        },
+        {
+          "startSeconds": 2.33,
+          "endSeconds": 2.59,
+          "text": " before",
+          "confidence": 0.625618
+        },
+        {
+          "startSeconds": 2.59,
+          "endSeconds": 2.71,
+          "text": " your",
+          "confidence": 0.985487
+        },
+        {
+          "startSeconds": 2.8,
+          "endSeconds": 3.38,
+          "text": " grandparents",
+          "confidence": 0.956785
+        },
+        {
+          "startSeconds": 3.53,
+          "endSeconds": 3.75,
+          "text": " ever",
+          "confidence": 0.96075
+        },
+        {
+          "startSeconds": 3.75,
+          "endSeconds": 3.94,
+          "text": " met",
+          "confidence": 0.988321
+        },
+        {
+          "startSeconds": 4,
+          "endSeconds": 4.8,
+          "text": ".",
+          "confidence": 0.805786
+        }
+      ]
+    },
+    {
+      "id": "segment-2",
+      "startSeconds": 4.8,
+      "endSeconds": 7.98,
+      "durationSeconds": 3.18,
+      "text": " You see your grandfather walking towards your grandmother.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 4.86,
+          "endSeconds": 4.98,
+          "text": " You",
+          "confidence": 0.995714
+        },
+        {
+          "startSeconds": 4.98,
+          "endSeconds": 5.13,
+          "text": " see",
+          "confidence": 0.99834
+        },
+        {
+          "startSeconds": 5.18,
+          "endSeconds": 5.4,
+          "text": " your",
+          "confidence": 0.993193
+        },
+        {
+          "startSeconds": 5.4,
+          "endSeconds": 6.08,
+          "text": " grandfather",
+          "confidence": 0.987888
+        },
+        {
+          "startSeconds": 6.08,
+          "endSeconds": 6.51,
+          "text": " walking",
+          "confidence": 0.991962
+        },
+        {
+          "startSeconds": 6.51,
+          "endSeconds": 6.72,
+          "text": " towards",
+          "confidence": 0.884637
+        },
+        {
+          "startSeconds": 7.13,
+          "endSeconds": 7.18,
+          "text": " your",
+          "confidence": 0.994628
+        },
+        {
+          "startSeconds": 7.18,
+          "endSeconds": 7.9,
+          "text": " grandmother",
+          "confidence": 0.987643
+        },
+        {
+          "startSeconds": 7.92,
+          "endSeconds": 7.98,
+          "text": ".",
+          "confidence": 0.472911
+        }
+      ]
+    },
+    {
+      "id": "segment-3",
+      "startSeconds": 7.98,
+      "endSeconds": 10.72,
+      "durationSeconds": 2.74,
+      "text": " But you intervene and stop them from meeting.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 8.04,
+          "endSeconds": 8.18,
+          "text": " But",
+          "confidence": 0.996082
+        },
+        {
+          "startSeconds": 8.18,
+          "endSeconds": 8.38,
+          "text": " you",
+          "confidence": 0.993852
+        },
+        {
+          "startSeconds": 8.38,
+          "endSeconds": 8.99,
+          "text": " intervene",
+          "confidence": 0.98393
+        },
+        {
+          "startSeconds": 8.99,
+          "endSeconds": 9.19,
+          "text": " and",
+          "confidence": 0.959183
+        },
+        {
+          "startSeconds": 9.19,
+          "endSeconds": 9.46,
+          "text": " stop",
+          "confidence": 0.972965
+        },
+        {
+          "startSeconds": 9.46,
+          "endSeconds": 9.73,
+          "text": " them",
+          "confidence": 0.998778
+        },
+        {
+          "startSeconds": 9.73,
+          "endSeconds": 9.9,
+          "text": " from",
+          "confidence": 0.993779
+        },
+        {
+          "startSeconds": 10.31,
+          "endSeconds": 10.47,
+          "text": " meeting",
+          "confidence": 0.986763
+        },
+        {
+          "startSeconds": 10.47,
+          "endSeconds": 10.7,
+          "text": ".",
+          "confidence": 0.911
+        }
+      ]
+    },
+    {
+      "id": "segment-4",
+      "startSeconds": 10.72,
+      "endSeconds": 13.48,
+      "durationSeconds": 2.76,
+      "text": " Now, your grandparents never get married.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 10.78,
+          "endSeconds": 10.93,
+          "text": " Now",
+          "confidence": 0.999399
+        },
+        {
+          "startSeconds": 10.93,
+          "endSeconds": 11.05,
+          "text": ",",
+          "confidence": 0.420503
+        },
+        {
+          "startSeconds": 11.1,
+          "endSeconds": 11.35,
+          "text": " your",
+          "confidence": 0.99548
+        },
+        {
+          "startSeconds": 11.35,
+          "endSeconds": 12.19,
+          "text": " grandparents",
+          "confidence": 0.985479
+        },
+        {
+          "startSeconds": 12.19,
+          "endSeconds": 12.53,
+          "text": " never",
+          "confidence": 0.99878
+        },
+        {
+          "startSeconds": 12.53,
+          "endSeconds": 12.65,
+          "text": " get",
+          "confidence": 0.996039
+        },
+        {
+          "startSeconds": 13.05,
+          "endSeconds": 13.24,
+          "text": " married",
+          "confidence": 0.999558
+        },
+        {
+          "startSeconds": 13.24,
+          "endSeconds": 13.47,
+          "text": ".",
+          "confidence": 0.80826
+        }
+      ]
+    },
+    {
+      "id": "segment-5",
+      "startSeconds": 13.48,
+      "endSeconds": 16.96,
+      "durationSeconds": 3.48,
+      "text": " Your parent is never born, and neither are you.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 13.53,
+          "endSeconds": 13.81,
+          "text": " Your",
+          "confidence": 0.99693
+        },
+        {
+          "startSeconds": 13.86,
+          "endSeconds": 14.33,
+          "text": " parent",
+          "confidence": 0.946369
+        },
+        {
+          "startSeconds": 14.33,
+          "endSeconds": 14.5,
+          "text": " is",
+          "confidence": 0.998951
+        },
+        {
+          "startSeconds": 14.5,
+          "endSeconds": 14.92,
+          "text": " never",
+          "confidence": 0.999653
+        },
+        {
+          "startSeconds": 14.92,
+          "endSeconds": 15.25,
+          "text": " born",
+          "confidence": 0.993947
+        },
+        {
+          "startSeconds": 15.25,
+          "endSeconds": 15.4,
+          "text": ",",
+          "confidence": 0.413436
+        },
+        {
+          "startSeconds": 15.4,
+          "endSeconds": 15.64,
+          "text": " and",
+          "confidence": 0.98487
+        },
+        {
+          "startSeconds": 15.81,
+          "endSeconds": 16.23,
+          "text": " neither",
+          "confidence": 0.997421
+        },
+        {
+          "startSeconds": 16.23,
+          "endSeconds": 16.47,
+          "text": " are",
+          "confidence": 0.997931
+        },
+        {
+          "startSeconds": 16.47,
+          "endSeconds": 16.71,
+          "text": " you",
+          "confidence": 0.999531
+        },
+        {
+          "startSeconds": 16.71,
+          "endSeconds": 16.86,
+          "text": ".",
+          "confidence": 0.988474
+        }
+      ]
+    },
+    {
+      "id": "segment-6",
+      "startSeconds": 16.96,
+      "endSeconds": 19.28,
+      "durationSeconds": 2.32,
+      "text": " But wait, if you were never born,",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 17.01,
+          "endSeconds": 17.21,
+          "text": " But",
+          "confidence": 0.998548
+        },
+        {
+          "startSeconds": 17.21,
+          "endSeconds": 17.55,
+          "text": " wait",
+          "confidence": 0.95548
+        },
+        {
+          "startSeconds": 17.55,
+          "endSeconds": 17.72,
+          "text": ",",
+          "confidence": 0.670519
+        },
+        {
+          "startSeconds": 17.72,
+          "endSeconds": 17.89,
+          "text": " if",
+          "confidence": 0.993968
+        },
+        {
+          "startSeconds": 17.89,
+          "endSeconds": 18.14,
+          "text": " you",
+          "confidence": 0.999274
+        },
+        {
+          "startSeconds": 18.14,
+          "endSeconds": 18.46,
+          "text": " were",
+          "confidence": 0.978812
+        },
+        {
+          "startSeconds": 18.51,
+          "endSeconds": 18.82,
+          "text": " never",
+          "confidence": 0.996187
+        }
+      ]
+    },
+    {
+      "id": "segment-7",
+      "startSeconds": 19.28,
+      "endSeconds": 21.92,
+      "durationSeconds": 2.64,
+      "text": " how could you travel back in time to stop them?",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 19.34,
+          "endSeconds": 19.47,
+          "text": " how",
+          "confidence": 0.998372
+        },
+        {
+          "startSeconds": 19.47,
+          "endSeconds": 19.79,
+          "text": " could",
+          "confidence": 0.996504
+        },
+        {
+          "startSeconds": 19.79,
+          "endSeconds": 19.95,
+          "text": " you",
+          "confidence": 0.999596
+        },
+        {
+          "startSeconds": 19.98,
+          "endSeconds": 20.37,
+          "text": " travel",
+          "confidence": 0.998826
+        },
+        {
+          "startSeconds": 20.37,
+          "endSeconds": 20.58,
+          "text": " back",
+          "confidence": 0.999674
+        },
+        {
+          "startSeconds": 20.64,
+          "endSeconds": 20.76,
+          "text": " in",
+          "confidence": 0.997413
+        },
+        {
+          "startSeconds": 20.76,
+          "endSeconds": 21.02,
+          "text": " time",
+          "confidence": 0.99971
+        },
+        {
+          "startSeconds": 21.02,
+          "endSeconds": 21.14,
+          "text": " to",
+          "confidence": 0.998639
+        },
+        {
+          "startSeconds": 21.14,
+          "endSeconds": 21.28,
+          "text": " stop",
+          "confidence": 0.99964
+        },
+        {
+          "startSeconds": 21.61,
+          "endSeconds": 21.67,
+          "text": " them",
+          "confidence": 0.999451
+        },
+        {
+          "startSeconds": 21.67,
+          "endSeconds": 21.92,
+          "text": "?",
+          "confidence": 0.923592
+        }
+      ]
+    },
+    {
+      "id": "segment-8",
+      "startSeconds": 21.92,
+      "endSeconds": 25.36,
+      "durationSeconds": 3.44,
+      "text": " And if nobody stopped them, wouldn't you be born again?",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 21.98,
+          "endSeconds": 22.11,
+          "text": " And",
+          "confidence": 0.997143
+        },
+        {
+          "startSeconds": 22.11,
+          "endSeconds": 22.23,
+          "text": " if",
+          "confidence": 0.994063
+        },
+        {
+          "startSeconds": 22.23,
+          "endSeconds": 22.59,
+          "text": " nobody",
+          "confidence": 0.99467
+        },
+        {
+          "startSeconds": 22.59,
+          "endSeconds": 23.04,
+          "text": " stopped",
+          "confidence": 0.981119
+        },
+        {
+          "startSeconds": 23.04,
+          "endSeconds": 23.28,
+          "text": " them",
+          "confidence": 0.995767
+        },
+        {
+          "startSeconds": 23.3,
+          "endSeconds": 23.42,
+          "text": ",",
+          "confidence": 0.979968
+        },
+        {
+          "startSeconds": 23.47,
+          "endSeconds": 23.83,
+          "text": " wouldn",
+          "confidence": 0.952732
+        },
+        {
+          "startSeconds": 23.83,
+          "endSeconds": 24.04,
+          "text": "'t",
+          "confidence": 0.999661
+        },
+        {
+          "startSeconds": 24.25,
+          "endSeconds": 24.28,
+          "text": " you",
+          "confidence": 0.997946
+        },
+        {
+          "startSeconds": 24.28,
+          "endSeconds": 24.43,
+          "text": " be",
+          "confidence": 0.997817
+        },
+        {
+          "startSeconds": 24.43,
+          "endSeconds": 24.68,
+          "text": " born",
+          "confidence": 0.999533
+        },
+        {
+          "startSeconds": 24.76,
+          "endSeconds": 25.11,
+          "text": " again",
+          "confidence": 0.999321
+        },
+        {
+          "startSeconds": 25.11,
+          "endSeconds": 25.3,
+          "text": "?",
+          "confidence": 0.992343
+        }
+      ]
+    },
+    {
+      "id": "segment-9",
+      "startSeconds": 25.36,
+      "endSeconds": 27.96,
+      "durationSeconds": 2.6,
+      "text": " This is the grandfather paradox.",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 25.41,
+          "endSeconds": 25.69,
+          "text": " This",
+          "confidence": 0.993633
+        },
+        {
+          "startSeconds": 25.74,
+          "endSeconds": 25.87,
+          "text": " is",
+          "confidence": 0.99571
+        },
+        {
+          "startSeconds": 25.87,
+          "endSeconds": 26.13,
+          "text": " the",
+          "confidence": 0.993561
+        },
+        {
+          "startSeconds": 26.13,
+          "endSeconds": 27.07,
+          "text": " grandfather",
+          "confidence": 0.757854
+        },
+        {
+          "startSeconds": 27.07,
+          "endSeconds": 27.27,
+          "text": " paradox",
+          "confidence": 0.984207
+        },
+        {
+          "startSeconds": 27.69,
+          "endSeconds": 27.96,
+          "text": ".",
+          "confidence": 0.962087
+        }
+      ]
+    },
+    {
+      "id": "segment-10",
+      "startSeconds": 27.96,
+      "endSeconds": 31.26,
+      "durationSeconds": 3.3,
+      "text": " Can you change the past without erasing your own existence?",
+      "timingValid": true,
+      "tokens": [
+        {
+          "startSeconds": 28.02,
+          "endSeconds": 28.16,
+          "text": " Can",
+          "confidence": 0.905502
+        },
+        {
+          "startSeconds": 28.16,
+          "endSeconds": 28.36,
+          "text": " you",
+          "confidence": 0.998582
+        },
+        {
+          "startSeconds": 28.36,
+          "endSeconds": 28.77,
+          "text": " change",
+          "confidence": 0.998574
+        },
+        {
+          "startSeconds": 28.77,
+          "endSeconds": 28.97,
+          "text": " the",
+          "confidence": 0.995754
+        },
+        {
+          "startSeconds": 28.97,
+          "endSeconds": 29.26,
+          "text": " past",
+          "confidence": 0.998576
+        },
+        {
+          "startSeconds": 29.26,
+          "endSeconds": 29.71,
+          "text": " without",
+          "confidence": 0.975297
+        },
+        {
+          "startSeconds": 29.71,
+          "endSeconds": 29.82,
+          "text": " er",
+          "confidence": 0.987719
+        },
+        {
+          "startSeconds": 29.82,
+          "endSeconds": 29.96,
+          "text": "asing",
+          "confidence": 0.996817
+        },
+        {
+          "startSeconds": 30.29,
+          "endSeconds": 30.36,
+          "text": " your",
+          "confidence": 0.98212
+        },
+        {
+          "startSeconds": 30.45,
+          "endSeconds": 30.56,
+          "text": " own",
+          "confidence": 0.992305
+        },
+        {
+          "startSeconds": 30.56,
+          "endSeconds": 30.99,
+          "text": " existence",
+          "confidence": 0.998721
+        },
+        {
+          "startSeconds": 31.07,
+          "endSeconds": 31.26,
+          "text": "?",
+          "confidence": 0.986852
+        }
+      ]
+    }
+  ],
+  "processingDurationSeconds": 9.767,
+  "status": "ok",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "invalid-token-timestamp",
+      "message": "Some token times are invalid or overlap previous token timing.",
+      "segmentId": "segment-6"
+    }
+  ],
+  "audioFingerprint": "sha256:ad0300e97eec93b4b618dfc62a43fe45998611e3f1fce85c9a4e5f6dfbd38f73",
+  "cues": [
+    [
+      0,
+      4.8,
+      " Imagine traveling back in time before your grandparents ever met."
+    ],
+    [
+      4.8,
+      7.98,
+      " You see your grandfather walking towards your grandmother."
+    ],
+    [
+      7.98,
+      10.72,
+      " But you intervene and stop them from meeting."
+    ],
+    [
+      10.72,
+      13.48,
+      " Now, your grandparents never get married."
+    ],
+    [
+      13.48,
+      16.96,
+      " Your parent is never born, and neither are you."
+    ],
+    [
+      16.96,
+      19.28,
+      " But wait, if you were never born,"
+    ],
+    [
+      19.28,
+      21.92,
+      " how could you travel back in time to stop them?"
+    ],
+    [
+      21.92,
+      25.36,
+      " And if nobody stopped them, wouldn't you be born again?"
+    ],
+    [
+      25.36,
+      27.96,
+      " This is the grandfather paradox."
+    ],
+    [
+      27.96,
+      31.26,
+      " Can you change the past without erasing your own existence?"
+    ]
+  ]
+}

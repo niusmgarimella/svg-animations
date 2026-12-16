@@ -259,12 +259,21 @@ function buildStoryHtml(s,{assetDirectory=path.join(root,'assets'),capture=false
  const timing='const DURATION = '+duration+';\n'+
   (boundaries===shortScenes?'':'const FINAL_START = '+boundaries.at(-2)+';\n');
  const html=head+'<script>\nconst STORY='+data+';\n'+timing+narrationAudio+rigCore+sceneCore+actorCore+motionCore+timelineCore+cameraCore+interactionCore+animationCore+animation+'\n</script></body></html>';
- return {html,width,height,duration};
+ const sceneBoundaries=capture?(timeline?.scenes??s.scenes).map(({id,start,end})=>({id,start,end})):undefined;
+ return {html,width,height,duration,...(sceneBoundaries&&{sceneBoundaries})};
 }
 
 export function buildVideoCaptureHost(story,{assetDirectory}={}){
  if(story?.template!=='scene-engine')throw Error('Video export requires a Scene Engine story (template: scene-engine).');
  return buildStoryHtml(story,{assetDirectory,capture:true});
+}
+
+export function describeVideoStory(story,{assetDirectory=path.join(root,'assets')}={}){
+ if(story?.template!=='scene-engine')throw Error('Video export requires a Scene Engine story (template: scene-engine).');
+ const registry=(Object.keys(story.assets??{}).length||story.actors?.length)?loadAssetRegistry(assetDirectory):undefined;
+ const compiled=compileAnimationStory(story,{registry,profiles:sceneProfileFactories});
+ const sceneBoundaries=(compiled.timeline?.scenes??story.scenes).map(({id,start,end})=>({id,start,end}));
+ return {...storyOutputInfo(story,compiled),sceneBoundaries};
 }
 
 export function generate(file,out,{assetDirectory}={}){

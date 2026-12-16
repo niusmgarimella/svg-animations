@@ -22,7 +22,12 @@ Story idea → story JSON → local Node exporter → standalone HTML → Canvas
 | Animation | Compilation, preloading, playback transport, audio integration and frame capture | [Playback and lifecycle](docs/ANIMATION-REFERENCE.md#animation-engine) | [Animation demo](stories/animation-engine-demo.json) |
 | Interaction | Timed actor and prop contact, ownership, carry, seating and vehicle controls | [Interaction actions](docs/INTERACTION-REFERENCE.md#interaction-engine) | [Interaction demo](stories/interaction-engine-demo.json) |
 | Character Rig | Shared skeleton, poses and anchors for Stick, Rounded and the diagnostic renderer | [Articulated characters](docs/CHARACTER-REFERENCE.md#character-rig) | [Stick demo](stories/stick-character-demo.json) |
-| Video export | Offline frame capture, FFmpeg encoding, and FFprobe verification | [Video Export](docs/VIDEO-EXPORT-REFERENCE.md) | [Animation demo](stories/animation-engine-demo.json) |
+| Video export | Offline frame capture, optional recorded audio mixing, and FFprobe verification | [Video Export](docs/VIDEO-EXPORT-REFERENCE.md) | [Animation demo](stories/animation-engine-demo.json) |
+| Audio analysis | Local WAV and MP3 duration, narration fit, waveform buckets and audio activity intervals | [Audio Analysis](docs/AUDIO-ANALYSIS-REFERENCE.md) | [Dichotomy of Control](stories/dichotomy-of-control.json) |
+| Speech recognition | Local English and Telugu transcription, model timestamps, silence checks and cue candidates | [Speech Recognition](docs/SPEECH-RECOGNITION-REFERENCE.md) | [Dichotomy of Control](stories/dichotomy-of-control.json) |
+| Transcript alignment | Offline English and Telugu script matching, timing validation and cue candidates | [Transcript Alignment](docs/TRANSCRIPT-ALIGNMENT-REFERENCE.md) | — |
+| Studio Audio Timeline | Local external-audio preview, waveform and report tracks, cue review and JSON export | [Studio Audio Timeline](docs/STUDIO-AUDIO-TIMELINE-REFERENCE.md) | [Animation Studio](index.html#studio) |
+| Story synchronization | Offline planning for mapped scene and action timing, approved cues and compile-checked story output | [Story Synchronization](docs/STORY-SYNCHRONIZATION-REFERENCE.md) | [Animation Studio](index.html#studio) |
 | Asset pipeline | Asset selection, manifest validation, preloading, caching and rendering | [Asset reference](docs/ASSET-REFERENCE.md) | [PNG and SVG roadside pickup](stories/roadside-pickup-svg.json) |
 
 ## Authoring and verification

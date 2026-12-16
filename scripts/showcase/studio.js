@@ -61,23 +61,138 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   const file = input('file', '', {accept: '.json,application/json', hidden: true});
   const jsonView = el('pre', {}, '');
   const exportBox = el('details', {className: 'studio-export'});
-  const playButton = button('Play', () => engine.getState().status === 'playing' ? engine.pause() : engine.play(), 'primary');
+  const playButton = button('Play', togglePreview, 'primary');
   const seek = input('range', 0, {min: 0, max: duration(), step: .001, ariaLabel: 'Seek in seconds',
-    oninput: () => engine.seek(Number(seek.value))});
+    oninput: () => seekPreview(Number(seek.value))});
   const speed = select([[.25, '0.25×'], [.5, '0.5×'], [1, '1×'], [1.5, '1.5×'], [2, '2×']], 1);
-  const loop = input('checkbox', '', {ariaLabel: 'Loop playback', onchange: () => engine.setLoop(loop.checked)});
+  const loop = input('checkbox', '', {ariaLabel: 'Loop playback', onchange: () => {
+    audioTimeline.playback.setLoop(loop.checked);
+    if (engine?.getState().ready) engine.setLoop(loop.checked);
+  }});
   const zoom = input('range', 85, {min: 28, max: 220, step: 1, ariaLabel: 'Timeline zoom', oninput: drawTimeline});
-  const playControls = [playButton, button('Stop', () => engine.stop()), button('Replay', () => engine.replay()),
-    button('−1 frame', () => engine.step(-1)), button('+1 frame', () => engine.step(1)),
-    button('Mute', () => engine.getState().muted ? engine.unmute() : engine.mute()),
+  const playControls = [playButton, button('Stop', () => useExternal() ? audioTimeline.playback.stop() : engine.stop()),
+    button('Replay', restartPreview),
+    button('−1 frame', () => stepPreview(-1)), button('+1 frame', () => stepPreview(1)),
+    button('Mute', () => useExternal() ? audioTimeline.playback.mute(!audioTimeline.playback.state.muted) :
+      engine.getState().muted ? engine.unmute() : engine.mute()),
     button('Fullscreen', () => monitor.requestFullscreen().catch(() => announce('Fullscreen is unavailable.'))),
     seek, speed, loop];
-  speed.onchange = () => engine.setPlaybackSpeed(Number(speed.value));
+  speed.onchange = () => {
+    audioTimeline.playback.setSpeed(Number(speed.value));
+    if (engine?.getState().ready) engine.setPlaybackSpeed(Number(speed.value));
+  };
   const undo = button('Undo', () => { history.undo(); refresh(); });
   const redo = button('Redo', () => { history.redo(); refresh(); });
   let sceneId, actorId, actionId, placement, inspect = 'actor', groupTarget, currentPlan, timer, refreshTimer, disposed = false;
   let engine, recordingSource, position = 0, revision = 0;
-  let storageMessage = '', validatedStory;
+  let storageMessage = '', validatedStory, previewStory, previewAudioReference, baseAudioProject;
+  let synchronization;
+  const audioTimeline = studioAudioTimeline({el, button, field, input, select, status,
+    preview: {
+      ready: () => Boolean(engine?.getState().ready), playing: () => engine?.getState().status === 'playing',
+      duration: () => previewDuration(), time: () => position,
+      pause: () => { if (engine?.getState().status === 'playing') engine.pause(); },
+      show(time) {
+        if (!engine?.getState().ready) return false;
+        engine.seek(Math.min(engine.getDuration(), time));
+        return true;
+      }
+    },
+    controls: {
+      toggle: togglePreview, pause: pausePreview, restart: restartPreview, seek: seekPreview,
+      update: () => updateTime(engine?.getState() ?? {ready: false})
+    },
+    onTimelineChange() {
+      if (previewStory && JSON.stringify(audioTimeline.exportTimeline().audioReference) !== previewAudioReference) {
+        cancelSynchronizationPreview();
+        status(notice, 'Audio changed. The synchronized preview was stopped.');
+      }
+      synchronization?.timelineChanged();
+    }
+  });
+  synchronization = studioSynchronizationPanel({el, button, field, input, select, status, compile,
+    getLive: () => audioTimeline.exportTimeline(baseAudioProject),
+    preview: showSynchronizationPreview, stopPreview: cancelSynchronizationPreview,
+    apply(story) {
+      pausePreview();
+      history.replace(story);
+      refresh();
+    }
+  });
+  audioTimeline.root.querySelector('.studio-audio-content').append(synchronization.root);
+
+  function useExternal() { return audioTimeline.playback.state.active; }
+  function previewDuration() { return previewStory ? studioDuration(previewStory) : duration(); }
+
+  function audioProject(story, plan, fingerprint) {
+    const scenes = plan?.timeline?.scenes ?? story.scenes;
+    const scheduled = plan?.timeline?.getSchedule() ?? [];
+    const cueType = scheduled.some(action => action.type === 'subtitle') ? 'subtitle' :
+      story.subtitles === undefined ? 'narration' : null;
+    const compiledCues = scheduled.filter(action => action.type === cueType)
+      .map(action => [action.start, action.end, action.params.text]);
+    return {title: story.title, duration: studioDuration(story), storyFingerprint: fingerprint,
+      scenes: scenes.filter(scene => Number.isFinite(scene.start) && Number.isFinite(scene.end))
+        .map(({id, start, end}) => ({id, start, end, durationSeconds: end - start})),
+      subtitles: compiledCues.length ? compiledCues : story.subtitles ?? story.narration ?? []};
+  }
+
+  function showSynchronizationPreview(story, _plan, input) {
+    if (story.resolution.width > 4096 || story.resolution.height > 4096) return false;
+    const live = audioTimeline.exportTimeline(baseAudioProject);
+    if (useExternal() && live.audioReference &&
+        (Math.abs(live.audioDurationSeconds - input.audioDurationSeconds) > .05 ||
+          input.audioReference?.filename && input.audioReference.filename !== live.audioReference.filename)) return false;
+    clearTimeout(timer);
+    clearTimeout(refreshTimer);
+    pausePreview();
+    previewStory = story;
+    previewAudioReference = JSON.stringify(live.audioReference);
+    audioTimeline.setStory(audioProject(story, compile(story)), baseAudioProject);
+    loadPreview(story, ++revision);
+    return true;
+  }
+
+  function cancelSynchronizationPreview() {
+    if (!previewStory) return;
+    pausePreview();
+    previewStory = undefined;
+    previewAudioReference = undefined;
+    if (baseAudioProject) audioTimeline.setStory(baseAudioProject);
+    loadPreview(get(), ++revision);
+  }
+
+  function pausePreview() {
+    if (useExternal()) audioTimeline.playback.pause();
+    else if (engine?.getState().status === 'playing') engine.pause();
+  }
+
+  function togglePreview() {
+    if (useExternal()) {
+      if (audioTimeline.playback.state.playing) pausePreview();
+      else audioTimeline.playback.play();
+    } else if (engine?.getState().ready) {
+      if (engine.getState().status === 'playing') engine.pause();
+      else engine.play();
+    }
+  }
+
+  function seekPreview(time) {
+    if (useExternal()) audioTimeline.playback.seek(time);
+    else if (engine?.getState().ready) engine.seek(time);
+  }
+
+  function restartPreview() {
+    if (useExternal()) {
+      audioTimeline.playback.stop();
+      audioTimeline.playback.play();
+    } else if (engine?.getState().ready) engine.replay();
+  }
+
+  function stepPreview(frames) {
+    if (useExternal()) audioTimeline.playback.step(frames, get().playback?.frameRate ?? 30);
+    else if (engine?.getState().ready) engine.step(frames);
+  }
 
   function number(label, value, update, options = {}) {
     const {min, max, step = .1, optional = false} = options;
@@ -134,7 +249,8 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   }
 
   function replace(story) {
-    if (engine?.getState().status === 'playing') engine.pause();
+    pausePreview();
+    if (useExternal()) audioTimeline.playback.stop();
     history.replace(story);
     actorId = sceneId = actionId = groupTarget = placement = undefined;
     inspect = 'actor';
@@ -143,13 +259,18 @@ function animationStudio({el, button, field, input, select, status, copyText, an
   }
 
   function updateTime(state) {
-    if (state.ready) position = state.time;
-    timecode.textContent = (state.ready ? state.time : position).toFixed(2) + ' / ' + duration().toFixed(2) + ' s';
+    const external = audioTimeline.playback.state;
+    const total = previewDuration();
+    if (external.active) position = Math.min(external.time, total);
+    else if (state.ready) position = state.time;
+    timecode.textContent = position.toFixed(2) + ' / ' + total.toFixed(2) + ' s';
+    seek.max = Math.max(.01, total);
     seek.value = position;
     playhead.style.left = position * Number(zoom.value) + 'px';
-    playButton.textContent = state.status === 'playing' ? 'Pause' : 'Play';
-    playControls[5].textContent = state.muted ? 'Unmute' : 'Mute';
+    playButton.textContent = (external.active ? external.playing : state.status === 'playing') ? 'Pause' : 'Play';
+    playControls[5].textContent = (external.active ? external.muted : state.muted) ? 'Unmute' : 'Mute';
     for (const control of playControls) control.disabled = !state.ready;
+    audioTimeline.updateTransport();
   }
 
   function newEngine(story) {
@@ -160,15 +281,18 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       () => current.getState());
     current = createAnimationEngine(story, {registry, profiles, context: canvas.getContext('2d'), audio,
       loadAssets: (requirements, options) => loadEmbeddedArtwork({slots: requirements.slots, images: SHOWCASE.assets}, {...options, cache})});
-    for (const event of ['frame-rendered', 'play', 'pause', 'stop', 'ready', 'animation-complete']) {
-      current.subscribe(event, ({state} = {}) => { if (engine === current) updateTime(state ?? current.getState()); });
+    for (const event of ['frame-rendered', 'play', 'resume', 'pause', 'stop', 'ready', 'animation-complete']) {
+      current.subscribe(event, ({state} = {}) => {
+        if (engine === current && (event !== 'frame-rendered' || !useExternal())) updateTime(state ?? current.getState());
+      });
     }
     engine = current;
   }
 
   async function loadPreview(story, token) {
     if (disposed || token !== revision) return;
-    const target = Math.min(position, duration());
+    const target = Math.min(position, previewDuration());
+    if (useExternal()) audioTimeline.playback.pause();
     const ready = engine?.getState();
     const wasPlaying = ready?.status === 'playing';
     const muted = ready?.ready ? ready.muted : story.playback?.muted;
@@ -187,9 +311,13 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       current.setPlaybackSpeed(Number(speed.value));
       current.setLoop(loop.checked);
       if (muted) current.mute();
-      current.seek(target);
-      if (wasPlaying && target < duration()) current.play();
-      status(notice, storageMessage || 'Story valid. Preview ready.');
+      if (useExternal()) audioTimeline.playback.seek(audioTimeline.playback.state.time);
+      else {
+        current.seek(target);
+        if (wasPlaying && target < previewDuration()) current.play();
+      }
+      status(notice, previewStory === story ? 'Synchronized preview ready. The Studio draft is unchanged.' :
+        storageMessage || 'Story valid. Preview ready.');
       updateTime(current.getState());
     } catch (error) {
       if (token === revision && !disposed) status(notice, error.message, true);
@@ -207,18 +335,25 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       timer = setTimeout(() => loadPreview(story, token), 130);
     } catch (error) {
       currentPlan = undefined;
-      engine?.pause();
+      pausePreview();
       const detail = Number.isFinite(error.requiredDuration) ?
         titleCase(error.actionId) + ' needs at least ' + (Math.ceil(error.requiredDuration * 100) / 100) +
         ' s. Use Fit duration to actions to keep the full clip.' : error.message;
       status(notice, detail + (engine?.getState().ready ? ' The preview shows the last valid edit.' : ''), true);
     }
+    const fingerprint = synchronizationFingerprint(story);
+    baseAudioProject = audioProject(story, currentPlan, fingerprint);
+    synchronization.setSource(currentPlan ? story : undefined, baseAudioProject.scenes, fingerprint);
+    audioTimeline.setStory(baseAudioProject);
     drawTimeline();
     const action = actionEntry(story)?.action;
     if (inspect === 'action' && (independentMotionRegistry.has(action?.type) || canEditTransition(action))) drawRight();
   }
 
   function refresh() {
+    if (previewStory) pausePreview();
+    previewStory = undefined;
+    previewAudioReference = undefined;
     if (!actorAt(get())) actorId = actors()[0]?.id;
     if (!actionEntry(get())) actionId = undefined;
     sceneId = activeScene(get()).id;
@@ -492,7 +627,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
         value => transition(current.type, value, current.direction), {min: .01, step: .01}) : null,
       current.type === 'slide' ? choices('Slide direction', ['left', 'right', 'up', 'down'], current.direction,
         value => transition('slide', current.duration, value)) : null,
-      controls(button('Preview scene', () => engine?.getState().ready && engine.seek(resolved.start ?? 0)),
+      controls(button('Preview scene', () => seekPreview(resolved.start ?? 0)),
         story.scenes.length > 1 ? button('Delete scene', () => change(next => {
           studioRemoveScene(next, scene.id); placement = undefined;
         })) : null)
@@ -1164,7 +1299,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     function scrub(event) {
       const time = Math.max(0, Math.min(duration(), (event.clientX - ruler.getBoundingClientRect().left) / unit));
       position = time;
-      if (engine?.getState().ready) engine.seek(time);
+      if (engine?.getState().ready || useExternal()) seekPreview(time);
       else updateTime({time, ready: false});
     }
     ruler.onpointerdown = event => {
@@ -1262,6 +1397,7 @@ function animationStudio({el, button, field, input, select, status, copyText, an
       el('label', {className: 'studio-check'}, loop, 'Loop'), seek, timecode),
     notice,
     el('div', {className: 'studio-workspace'}, left, monitor, right),
+    audioTimeline.root,
     el('section', {className: 'studio-timeline-panel', ariaLabel: 'Multi-track timeline'},
       el('div', {className: 'studio-timeline-header'}, el('h2', {}, 'Timeline'), field('Timeline zoom', zoom), timelineStatus),
       timelineViewport),
@@ -1274,6 +1410,8 @@ function animationStudio({el, button, field, input, select, status, copyText, an
     revision++;
     clearTimeout(timer);
     clearTimeout(refreshTimer);
+    synchronization.destroy();
+    audioTimeline.destroy();
     engine?.destroy();
     cache.clear();
     window.speechSynthesis?.removeEventListener('voiceschanged', voicesChanged);

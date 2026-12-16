@@ -1,0 +1,289 @@
+{
+  "status": "ok",
+  "filename": "grandfather-paradox.wav",
+  "durationSeconds": 31.399,
+  "language": "en",
+  "originalScript": "Imagine travelling back in time, before your grandparents ever met.\n\nYou see your grandfather walking towards your grandmother.\n\nBut you intervene and stop them from meeting.\n\nNow, your grandparents never get married. Your parent is never born. And neither are you.\n\nBut wait! If you were never born, how could you travel back in time to stop them?\n\nAnd if nobody stopped them, wouldn't you be born again?\n\nThis is the Grandfather Paradox.\n\nCan you change the past without erasing your own existence?",
+  "recognizedTranscript": " Imagine traveling back in time before your grandparents ever met.\n You see your grandfather walking towards your grandmother.\n But you intervene and stop them from meeting.\n Now, your grandparents never get married.\n Your parent is never born, and neither are you.\n But wait, if you were never born,\n how could you travel back in time to stop them?\n And if nobody stopped them, wouldn't you be born again?\n This is the grandfather paradox.\n Can you change the past without erasing your own existence?",
+  "segments": [
+    {
+      "id": "script-1",
+      "text": "Imagine travelling back in time, before your grandparents ever met.",
+      "startOffset": 0,
+      "endOffset": 67,
+      "matchedRecognizedText": "Imagine traveling back in time before your grandparents ever met",
+      "startSeconds": 0.05,
+      "endSeconds": 3.94,
+      "timestampSource": "provider-token",
+      "matchStatus": "approximate-match",
+      "textSimilarity": 0.99,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "script-2",
+      "text": "You see your grandfather walking towards your grandmother.",
+      "startOffset": 69,
+      "endOffset": 127,
+      "matchedRecognizedText": "You see your grandfather walking towards your grandmother",
+      "startSeconds": 4.86,
+      "endSeconds": 7.9,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-3",
+      "text": "But you intervene and stop them from meeting.",
+      "startOffset": 129,
+      "endOffset": 174,
+      "matchedRecognizedText": "But you intervene and stop them from meeting",
+      "startSeconds": 8.04,
+      "endSeconds": 10.47,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-4",
+      "text": "Now, your grandparents never get married.",
+      "startOffset": 176,
+      "endOffset": 217,
+      "matchedRecognizedText": "Now, your grandparents never get married",
+      "startSeconds": 10.78,
+      "endSeconds": 13.24,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-5",
+      "text": "Your parent is never born.",
+      "startOffset": 218,
+      "endOffset": 244,
+      "matchedRecognizedText": "Your parent is never born",
+      "startSeconds": 13.53,
+      "endSeconds": 15.25,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-6",
+      "text": "And neither are you.",
+      "startOffset": 245,
+      "endOffset": 265,
+      "matchedRecognizedText": "and neither are you",
+      "startSeconds": 15.4,
+      "endSeconds": 16.71,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-7",
+      "text": "But wait!",
+      "startOffset": 267,
+      "endOffset": 276,
+      "matchedRecognizedText": "But wait",
+      "startSeconds": 17.01,
+      "endSeconds": 17.55,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-8",
+      "text": "If you were never born, how could you travel back in time to stop them?",
+      "startOffset": 277,
+      "endOffset": 348,
+      "matchedRecognizedText": "if you were never born,\n how could you travel back in time to stop them",
+      "startSeconds": 17.72,
+      "endSeconds": 21.67,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-9",
+      "text": "And if nobody stopped them, wouldn't you be born again?",
+      "startOffset": 350,
+      "endOffset": 405,
+      "matchedRecognizedText": "And if nobody stopped them, wouldn't you be born again",
+      "startSeconds": 21.98,
+      "endSeconds": 25.11,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-10",
+      "text": "This is the Grandfather Paradox.",
+      "startOffset": 407,
+      "endOffset": 439,
+      "matchedRecognizedText": "This is the grandfather paradox",
+      "startSeconds": 25.41,
+      "endSeconds": 27.27,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    },
+    {
+      "id": "script-11",
+      "text": "Can you change the past without erasing your own existence?",
+      "startOffset": 441,
+      "endOffset": 500,
+      "matchedRecognizedText": "Can you change the past without erasing your own existence",
+      "startSeconds": 28.02,
+      "endSeconds": 30.99,
+      "timestampSource": "provider-token",
+      "matchStatus": "exact-match",
+      "textSimilarity": 1,
+      "unmatchedScriptTokens": [],
+      "reviewRequired": false
+    }
+  ],
+  "metrics": {
+    "exactMatches": 82,
+    "approximateMatches": 1,
+    "insertions": 0,
+    "deletions": 0,
+    "substitutions": 1,
+    "matchedTokenCount": 83,
+    "unmatchedTokenCount": 0,
+    "scriptTokenCount": 83,
+    "recognizedTokenCount": 83,
+    "scriptCoverage": 1,
+    "wordErrorRate": 0.012048192771084338
+  },
+  "reviewRequired": true,
+  "warnings": [],
+  "errors": [],
+  "audioFingerprint": "sha256:ad0300e97eec93b4b618dfc62a43fe45998611e3f1fce85c9a4e5f6dfbd38f73",
+  "unmatchedScriptTokens": [],
+  "unmatchedRecognizedTokens": [],
+  "cues": {
+    "narration": [
+      [
+        4.86,
+        7.9,
+        "You see your grandfather walking towards your grandmother."
+      ],
+      [
+        8.04,
+        10.47,
+        "But you intervene and stop them from meeting."
+      ],
+      [
+        10.78,
+        13.24,
+        "Now, your grandparents never get married."
+      ],
+      [
+        13.53,
+        15.25,
+        "Your parent is never born."
+      ],
+      [
+        15.4,
+        16.71,
+        "And neither are you."
+      ],
+      [
+        17.01,
+        17.55,
+        "But wait!"
+      ],
+      [
+        17.72,
+        21.67,
+        "If you were never born, how could you travel back in time to stop them?"
+      ],
+      [
+        21.98,
+        25.11,
+        "And if nobody stopped them, wouldn't you be born again?"
+      ],
+      [
+        25.41,
+        27.27,
+        "This is the Grandfather Paradox."
+      ],
+      [
+        28.02,
+        30.99,
+        "Can you change the past without erasing your own existence?"
+      ]
+    ],
+    "subtitles": [
+      [
+        4.86,
+        7.9,
+        "You see your grandfather walking towards your grandmother."
+      ],
+      [
+        8.04,
+        10.47,
+        "But you intervene and stop them from meeting."
+      ],
+      [
+        10.78,
+        13.24,
+        "Now, your grandparents never get married."
+      ],
+      [
+        13.53,
+        15.25,
+        "Your parent is never born."
+      ],
+      [
+        15.4,
+        16.71,
+        "And neither are you."
+      ],
+      [
+        17.01,
+        17.55,
+        "But wait!"
+      ],
+      [
+        17.72,
+        21.67,
+        "If you were never born, how could you travel back in time to stop them?"
+      ],
+      [
+        21.98,
+        25.11,
+        "And if nobody stopped them, wouldn't you be born again?"
+      ],
+      [
+        25.41,
+        27.27,
+        "This is the Grandfather Paradox."
+      ],
+      [
+        28.02,
+        30.99,
+        "Can you change the past without erasing your own existence?"
+      ]
+    ]
+  }
+}

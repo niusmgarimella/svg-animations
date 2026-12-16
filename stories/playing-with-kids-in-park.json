@@ -1,0 +1,941 @@
+{
+  "template": "scene-engine",
+  "title": "Playing With Kids in Park",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "playback": {
+    "frameRate": 30
+  },
+  "voice": {
+    "lang": "en-IN",
+    "gender": "male",
+    "rate": 0.93
+  },
+  "narration": [
+    [1.24,7.05,"Sometimes, the most beautiful moments in life are the simplest ones."],
+    [10.57,14.4,"An evening walk with your children."],
+    [14.67,20.2,"Running together without worrying about who wins."],
+    [23.06,28.36,"Jumping, laughing, and celebrating the little things."],
+    [34.59,40.05,"For a moment, forget your deadlines, responsibilities, and worries."],
+    [40.24,43.53,"Because childhood doesn’t wait."],
+    [44.59,53.43,"One day, these little hands will grow bigger, and these playful evenings will become memories."],
+    [54.83,59.78,"The best gift you can give your children is your time."]
+  ],
+  "subtitles": [
+    [1.24,4.52,"Sometimes, the most beautiful moments in life"],
+    [4.52,7.05,"are the simplest ones."],
+    [10.57,14.4,"An evening walk with your children."],
+    [14.67,20.2,"Running together without worrying about who wins."],
+    [23.06,28.36,"Jumping, laughing, and celebrating the little things."],
+    [34.59,37.23,"For a moment, forget your deadlines,"],
+    [37.23,40.05,"responsibilities, and worries."],
+    [40.24,43.53,"Because childhood doesn’t wait."],
+    [44.59,48.68,"One day, these little hands will grow bigger,"],
+    [48.68,53.43,"and these playful evenings will become memories."],
+    [54.83,59.78,"The best gift you can give your children is your time."]
+  ],
+  "assets": {
+    "tall-tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#76A469",
+        "trim": "#4B7656"
+      }
+    },
+    "sunlit-tree": {
+      "id": "tree-large",
+      "config": {
+        "color": "#9CBA6C",
+        "trim": "#6D925C"
+      }
+    },
+    "small-tree": {
+      "id": "tree-small",
+      "config": {
+        "color": "#9EB786",
+        "trim": "#779970"
+      }
+    },
+    "distant-tree": {
+      "id": "tree-small",
+      "config": {
+        "color": "#A7C4A5",
+        "trim": "#86A88F"
+      }
+    },
+    "shrub": {
+      "id": "bush",
+      "config": {
+        "color": "#8BAF70",
+        "trim": "#5D8C5D"
+      }
+    },
+    "light-shrub": {
+      "id": "bush",
+      "config": {
+        "color": "#AEC483",
+        "trim": "#85A570"
+      }
+    },
+    "sun": {
+      "id": "garden-sun",
+      "config": {
+        "color": "#F7CB69"
+      }
+    },
+    "park-path": "walking-road",
+    "park-light": {
+      "id": "street-light",
+      "config": {
+        "color": "#D7AF79",
+        "trim": "#53665D"
+      }
+    },
+    "park-bin": {
+      "id": "dustbin",
+      "config": {
+        "color": "#829A7A",
+        "trim": "#4F695C"
+      }
+    },
+    "cloud": {
+      "id": "display-panel",
+      "config": {
+        "color": "#F8F5EA",
+        "trim": "#F8F5EA",
+        "panelWidth": 520,
+        "panelHeight": 96
+      }
+    },
+    "grass-shadow": {
+      "id": "display-panel",
+      "config": {
+        "color": "#92B17A",
+        "trim": "#92B17A",
+        "panelWidth": 610,
+        "panelHeight": 75
+      }
+    }
+  },
+  "actors": [
+    {"id":"father","x":-365,"y":839,"scale":2.58,"view":"right","expression":"happy","rig":{"renderer":"stick","preset":"adult-man","height":110},"appearance":{"bodyColor":"#203E69","headColor":"#D7A17A","hair":"#283341","hairStyle":"sweep","face":"happy","lineWidth":4,"jointColor":"#203E69"}},
+    {"id":"son","x":-210,"y":846,"scale":2.43,"view":"right","expression":"happy","rig":{"renderer":"stick","preset":"boy","height":84},"appearance":{"bodyColor":"#D77327","headColor":"#DAA37C","hair":"#2C3544","hairStyle":"short","face":"happy","lineWidth":3.85,"jointColor":"#D77327"}},
+    {"id":"daughter","x":-70,"y":840,"scale":2.4,"view":"right","expression":"happy","rig":{"renderer":"stick","preset":"girl","height":81},"appearance":{"bodyColor":"#784C9F","headColor":"#DCA580","hair":"#383044","hairStyle":"ponytail","face":"happy","lineWidth":3.85,"jointColor":"#784C9F"}},
+    {"id":"family-bench","asset":"bench","x":2360,"y":720,"scale":12.5,"appearance":{"color":"#B28B5F","trim":"#795D4B"}}
+  ],
+  "interaction": {
+    "anchors": {
+      "family-bench": {
+        "father-seat": [
+          -9.92,
+          3.5
+        ],
+        "son-seat": [
+          0,
+          3.5
+        ],
+        "daughter-seat": [
+          9.92,
+          3.5
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "entering-the-park",
+      "start": 0,
+      "end": 10,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#99BED5"
+          ],
+          [
+            0.44,
+            "#EEF0D8"
+          ],
+          [
+            0.475,
+            "#E7EDCE"
+          ],
+          [
+            0.478,
+            "#BCD098"
+          ],
+          [
+            0.68,
+            "#A9C589"
+          ],
+          [
+            1,
+            "#BBD093"
+          ]
+        ]
+      },
+      "camera": {
+        "x": 815,
+        "y": 531,
+        "zoom": 0.99
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"sun","x":378,"y":230,"scale":1.25},
+            {"asset":"cloud","x":65,"y":280,"scale":0.3,"opacity":0.86},
+            {"asset":"cloud","x":193,"y":273,"scale":0.22,"opacity":0.86},
+            {"asset":"cloud","x":891,"y":195,"scale":0.34,"opacity":0.86},
+            {"asset":"cloud","x":1063,"y":206,"scale":0.21,"opacity":0.86},
+            {"asset":"cloud","x":1715,"y":259,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":1885,"y":249,"scale":0.23,"opacity":0.86},
+            {"asset":"cloud","x":2589,"y":194,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":2741,"y":208,"scale":0.28,"opacity":0.86},
+            {"asset":"cloud","x":3300,"y":278,"scale":0.35,"opacity":0.86},
+            {"asset":"distant-tree","x":-180,"y":535,"scale":1.55,"opacity":0.87},
+            {"asset":"distant-tree","x":30,"y":520,"scale":1.81,"opacity":0.87},
+            {"asset":"distant-tree","x":252,"y":532,"scale":1.6,"opacity":0.87},
+            {"asset":"distant-tree","x":465,"y":522,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":705,"y":531,"scale":1.77,"opacity":0.87},
+            {"asset":"distant-tree","x":830,"y":528,"scale":1.41,"opacity":0.87},
+            {"asset":"distant-tree","x":1090,"y":527,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":1308,"y":521,"scale":1.76,"opacity":0.87},
+            {"asset":"distant-tree","x":1510,"y":535,"scale":1.42,"opacity":0.87},
+            {"asset":"distant-tree","x":1722,"y":527,"scale":1.9,"opacity":0.87},
+            {"asset":"distant-tree","x":1905,"y":527,"scale":1.35,"opacity":0.87},
+            {"asset":"distant-tree","x":2212,"y":527,"scale":1.75,"opacity":0.87},
+            {"asset":"distant-tree","x":2451,"y":530,"scale":1.51,"opacity":0.87},
+            {"asset":"distant-tree","x":2781,"y":525,"scale":1.72,"opacity":0.87},
+            {"asset":"distant-tree","x":3032,"y":529,"scale":1.52,"opacity":0.87},
+            {"asset":"distant-tree","x":3260,"y":520,"scale":1.66,"opacity":0.87},
+            {"asset":"small-tree","x":132,"y":563,"scale":2.18},
+            {"asset":"small-tree","x":465,"y":565,"scale":2.58},
+            {"asset":"small-tree","x":685,"y":552,"scale":2.28},
+            {"asset":"small-tree","x":1198,"y":560,"scale":2.4},
+            {"asset":"small-tree","x":1511,"y":559,"scale":2.14},
+            {"asset":"small-tree","x":1858,"y":573,"scale":2.56},
+            {"asset":"small-tree","x":2228,"y":555,"scale":2.39},
+            {"asset":"small-tree","x":2614,"y":578,"scale":2.43},
+            {"asset":"small-tree","x":3101,"y":572,"scale":2.57},
+            {"asset":"tall-tree","x":-36,"y":574,"scale":4.8},
+            {"asset":"sunlit-tree","x":352,"y":577,"scale":4},
+            {"asset":"tall-tree","x":874,"y":595,"scale":5.65},
+            {"asset":"sunlit-tree","x":1103,"y":574,"scale":3.65},
+            {"asset":"tall-tree","x":1451,"y":601,"scale":4.9},
+            {"asset":"sunlit-tree","x":1624,"y":584,"scale":3.84},
+            {"asset":"tall-tree","x":2056,"y":605,"scale":5.4},
+            {"asset":"sunlit-tree","x":2272,"y":584,"scale":4.1},
+            {"asset":"tall-tree","x":2706,"y":602,"scale":5.18},
+            {"asset":"sunlit-tree","x":2900,"y":592,"scale":4.8},
+            {"asset":"tall-tree","x":3235,"y":614,"scale":5.6},
+            {"asset":"light-shrub","x":92,"y":664,"scale":2.42},
+            {"asset":"shrub","x":309,"y":674,"scale":2.38},
+            {"asset":"shrub","x":779,"y":678,"scale":2.72},
+            {"asset":"light-shrub","x":1079,"y":673,"scale":2.39},
+            {"asset":"shrub","x":1388,"y":680,"scale":2.72},
+            {"asset":"shrub","x":1756,"y":683,"scale":2.36},
+            {"asset":"light-shrub","x":1988,"y":676,"scale":2.64},
+            {"asset":"shrub","x":2182,"y":689,"scale":2.41},
+            {"asset":"shrub","x":2515,"y":683,"scale":2.42},
+            {"asset":"light-shrub","x":2717,"y":695,"scale":2.82},
+            {"asset":"shrub","x":3008,"y":680,"scale":2.56},
+            {"asset":"shrub","x":3334,"y":694,"scale":2.42},
+            {"asset":"park-path","x":1430,"y":778,"scale":1.96},
+            {"asset":"grass-shadow","x":2360,"y":819,"scale":0.64,"opacity":0.84},
+            {"asset":"park-light","x":2582,"y":735,"scale":4.35},
+            {"asset":"park-bin","x":2686,"y":772,"scale":2.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"family-bench","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"father","x":0,"y":0},
+            {"actor":"son","x":0,"y":0},
+            {"actor":"daughter","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"shrub","x":-30,"y":995,"scale":3.8},
+            {"asset":"light-shrub","x":474,"y":1016,"scale":2.86},
+            {"asset":"shrub","x":1097,"y":1005,"scale":3.42},
+            {"asset":"light-shrub","x":1557,"y":1020,"scale":3.7},
+            {"asset":"shrub","x":2234,"y":1003,"scale":2.8},
+            {"asset":"light-shrub","x":2590,"y":999,"scale":3.25},
+            {"asset":"shrub","x":3087,"y":995,"scale":3.78},
+            {"asset":"tall-tree","x":3467,"y":963,"scale":5.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-me",
+      "start": 10,
+      "end": 22,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#99BED5"
+          ],
+          [
+            0.44,
+            "#EEF0D8"
+          ],
+          [
+            0.475,
+            "#E7EDCE"
+          ],
+          [
+            0.478,
+            "#BCD098"
+          ],
+          [
+            0.68,
+            "#A9C589"
+          ],
+          [
+            1,
+            "#BBD093"
+          ]
+        ]
+      },
+      "camera": {
+        "x": 955,
+        "y": 531,
+        "zoom": 0.99
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"sun","x":378,"y":230,"scale":1.25},
+            {"asset":"cloud","x":65,"y":280,"scale":0.3,"opacity":0.86},
+            {"asset":"cloud","x":193,"y":273,"scale":0.22,"opacity":0.86},
+            {"asset":"cloud","x":891,"y":195,"scale":0.34,"opacity":0.86},
+            {"asset":"cloud","x":1063,"y":206,"scale":0.21,"opacity":0.86},
+            {"asset":"cloud","x":1715,"y":259,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":1885,"y":249,"scale":0.23,"opacity":0.86},
+            {"asset":"cloud","x":2589,"y":194,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":2741,"y":208,"scale":0.28,"opacity":0.86},
+            {"asset":"cloud","x":3300,"y":278,"scale":0.35,"opacity":0.86},
+            {"asset":"distant-tree","x":-180,"y":535,"scale":1.55,"opacity":0.87},
+            {"asset":"distant-tree","x":30,"y":520,"scale":1.81,"opacity":0.87},
+            {"asset":"distant-tree","x":252,"y":532,"scale":1.6,"opacity":0.87},
+            {"asset":"distant-tree","x":465,"y":522,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":705,"y":531,"scale":1.77,"opacity":0.87},
+            {"asset":"distant-tree","x":830,"y":528,"scale":1.41,"opacity":0.87},
+            {"asset":"distant-tree","x":1090,"y":527,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":1308,"y":521,"scale":1.76,"opacity":0.87},
+            {"asset":"distant-tree","x":1510,"y":535,"scale":1.42,"opacity":0.87},
+            {"asset":"distant-tree","x":1722,"y":527,"scale":1.9,"opacity":0.87},
+            {"asset":"distant-tree","x":1905,"y":527,"scale":1.35,"opacity":0.87},
+            {"asset":"distant-tree","x":2212,"y":527,"scale":1.75,"opacity":0.87},
+            {"asset":"distant-tree","x":2451,"y":530,"scale":1.51,"opacity":0.87},
+            {"asset":"distant-tree","x":2781,"y":525,"scale":1.72,"opacity":0.87},
+            {"asset":"distant-tree","x":3032,"y":529,"scale":1.52,"opacity":0.87},
+            {"asset":"distant-tree","x":3260,"y":520,"scale":1.66,"opacity":0.87},
+            {"asset":"small-tree","x":132,"y":563,"scale":2.18},
+            {"asset":"small-tree","x":465,"y":565,"scale":2.58},
+            {"asset":"small-tree","x":685,"y":552,"scale":2.28},
+            {"asset":"small-tree","x":1198,"y":560,"scale":2.4},
+            {"asset":"small-tree","x":1511,"y":559,"scale":2.14},
+            {"asset":"small-tree","x":1858,"y":573,"scale":2.56},
+            {"asset":"small-tree","x":2228,"y":555,"scale":2.39},
+            {"asset":"small-tree","x":2614,"y":578,"scale":2.43},
+            {"asset":"small-tree","x":3101,"y":572,"scale":2.57},
+            {"asset":"tall-tree","x":-36,"y":574,"scale":4.8},
+            {"asset":"sunlit-tree","x":352,"y":577,"scale":4},
+            {"asset":"tall-tree","x":874,"y":595,"scale":5.65},
+            {"asset":"sunlit-tree","x":1103,"y":574,"scale":3.65},
+            {"asset":"tall-tree","x":1451,"y":601,"scale":4.9},
+            {"asset":"sunlit-tree","x":1624,"y":584,"scale":3.84},
+            {"asset":"tall-tree","x":2056,"y":605,"scale":5.4},
+            {"asset":"sunlit-tree","x":2272,"y":584,"scale":4.1},
+            {"asset":"tall-tree","x":2706,"y":602,"scale":5.18},
+            {"asset":"sunlit-tree","x":2900,"y":592,"scale":4.8},
+            {"asset":"tall-tree","x":3235,"y":614,"scale":5.6},
+            {"asset":"light-shrub","x":92,"y":664,"scale":2.42},
+            {"asset":"shrub","x":309,"y":674,"scale":2.38},
+            {"asset":"shrub","x":779,"y":678,"scale":2.72},
+            {"asset":"light-shrub","x":1079,"y":673,"scale":2.39},
+            {"asset":"shrub","x":1388,"y":680,"scale":2.72},
+            {"asset":"shrub","x":1756,"y":683,"scale":2.36},
+            {"asset":"light-shrub","x":1988,"y":676,"scale":2.64},
+            {"asset":"shrub","x":2182,"y":689,"scale":2.41},
+            {"asset":"shrub","x":2515,"y":683,"scale":2.42},
+            {"asset":"light-shrub","x":2717,"y":695,"scale":2.82},
+            {"asset":"shrub","x":3008,"y":680,"scale":2.56},
+            {"asset":"shrub","x":3334,"y":694,"scale":2.42},
+            {"asset":"park-path","x":1430,"y":778,"scale":1.96},
+            {"asset":"grass-shadow","x":2360,"y":819,"scale":0.64,"opacity":0.84},
+            {"asset":"park-light","x":2582,"y":735,"scale":4.35},
+            {"asset":"park-bin","x":2686,"y":772,"scale":2.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"family-bench","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"father","x":0,"y":0},
+            {"actor":"son","x":0,"y":0},
+            {"actor":"daughter","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"shrub","x":-30,"y":995,"scale":3.8},
+            {"asset":"light-shrub","x":474,"y":1016,"scale":2.86},
+            {"asset":"shrub","x":1097,"y":1005,"scale":3.42},
+            {"asset":"light-shrub","x":1557,"y":1020,"scale":3.7},
+            {"asset":"shrub","x":2234,"y":1003,"scale":2.8},
+            {"asset":"light-shrub","x":2590,"y":999,"scale":3.25},
+            {"asset":"shrub","x":3087,"y":995,"scale":3.78},
+            {"asset":"tall-tree","x":3467,"y":963,"scale":5.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jumping-challenge",
+      "start": 22,
+      "end": 34,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#99BED5"
+          ],
+          [
+            0.44,
+            "#EEF0D8"
+          ],
+          [
+            0.475,
+            "#E7EDCE"
+          ],
+          [
+            0.478,
+            "#BCD098"
+          ],
+          [
+            0.68,
+            "#A9C589"
+          ],
+          [
+            1,
+            "#BBD093"
+          ]
+        ]
+      },
+      "camera": {
+        "keyframes": [
+          {"at":0,"x":2099,"y":528,"zoom":0.99},
+          {"at":2.8,"x":1920,"y":532,"zoom":1.11,"easing":"ease-in-out"}
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"sun","x":378,"y":230,"scale":1.25},
+            {"asset":"cloud","x":65,"y":280,"scale":0.3,"opacity":0.86},
+            {"asset":"cloud","x":193,"y":273,"scale":0.22,"opacity":0.86},
+            {"asset":"cloud","x":891,"y":195,"scale":0.34,"opacity":0.86},
+            {"asset":"cloud","x":1063,"y":206,"scale":0.21,"opacity":0.86},
+            {"asset":"cloud","x":1715,"y":259,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":1885,"y":249,"scale":0.23,"opacity":0.86},
+            {"asset":"cloud","x":2589,"y":194,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":2741,"y":208,"scale":0.28,"opacity":0.86},
+            {"asset":"cloud","x":3300,"y":278,"scale":0.35,"opacity":0.86},
+            {"asset":"distant-tree","x":-180,"y":535,"scale":1.55,"opacity":0.87},
+            {"asset":"distant-tree","x":30,"y":520,"scale":1.81,"opacity":0.87},
+            {"asset":"distant-tree","x":252,"y":532,"scale":1.6,"opacity":0.87},
+            {"asset":"distant-tree","x":465,"y":522,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":705,"y":531,"scale":1.77,"opacity":0.87},
+            {"asset":"distant-tree","x":830,"y":528,"scale":1.41,"opacity":0.87},
+            {"asset":"distant-tree","x":1090,"y":527,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":1308,"y":521,"scale":1.76,"opacity":0.87},
+            {"asset":"distant-tree","x":1510,"y":535,"scale":1.42,"opacity":0.87},
+            {"asset":"distant-tree","x":1722,"y":527,"scale":1.9,"opacity":0.87},
+            {"asset":"distant-tree","x":1905,"y":527,"scale":1.35,"opacity":0.87},
+            {"asset":"distant-tree","x":2212,"y":527,"scale":1.75,"opacity":0.87},
+            {"asset":"distant-tree","x":2451,"y":530,"scale":1.51,"opacity":0.87},
+            {"asset":"distant-tree","x":2781,"y":525,"scale":1.72,"opacity":0.87},
+            {"asset":"distant-tree","x":3032,"y":529,"scale":1.52,"opacity":0.87},
+            {"asset":"distant-tree","x":3260,"y":520,"scale":1.66,"opacity":0.87},
+            {"asset":"small-tree","x":132,"y":563,"scale":2.18},
+            {"asset":"small-tree","x":465,"y":565,"scale":2.58},
+            {"asset":"small-tree","x":685,"y":552,"scale":2.28},
+            {"asset":"small-tree","x":1198,"y":560,"scale":2.4},
+            {"asset":"small-tree","x":1511,"y":559,"scale":2.14},
+            {"asset":"small-tree","x":1858,"y":573,"scale":2.56},
+            {"asset":"small-tree","x":2228,"y":555,"scale":2.39},
+            {"asset":"small-tree","x":2614,"y":578,"scale":2.43},
+            {"asset":"small-tree","x":3101,"y":572,"scale":2.57},
+            {"asset":"tall-tree","x":-36,"y":574,"scale":4.8},
+            {"asset":"sunlit-tree","x":352,"y":577,"scale":4},
+            {"asset":"tall-tree","x":874,"y":595,"scale":5.65},
+            {"asset":"sunlit-tree","x":1103,"y":574,"scale":3.65},
+            {"asset":"tall-tree","x":1451,"y":601,"scale":4.9},
+            {"asset":"sunlit-tree","x":1624,"y":584,"scale":3.84},
+            {"asset":"tall-tree","x":2056,"y":605,"scale":5.4},
+            {"asset":"sunlit-tree","x":2272,"y":584,"scale":4.1},
+            {"asset":"tall-tree","x":2706,"y":602,"scale":5.18},
+            {"asset":"sunlit-tree","x":2900,"y":592,"scale":4.8},
+            {"asset":"tall-tree","x":3235,"y":614,"scale":5.6},
+            {"asset":"light-shrub","x":92,"y":664,"scale":2.42},
+            {"asset":"shrub","x":309,"y":674,"scale":2.38},
+            {"asset":"shrub","x":779,"y":678,"scale":2.72},
+            {"asset":"light-shrub","x":1079,"y":673,"scale":2.39},
+            {"asset":"shrub","x":1388,"y":680,"scale":2.72},
+            {"asset":"shrub","x":1756,"y":683,"scale":2.36},
+            {"asset":"light-shrub","x":1988,"y":676,"scale":2.64},
+            {"asset":"shrub","x":2182,"y":689,"scale":2.41},
+            {"asset":"shrub","x":2515,"y":683,"scale":2.42},
+            {"asset":"light-shrub","x":2717,"y":695,"scale":2.82},
+            {"asset":"shrub","x":3008,"y":680,"scale":2.56},
+            {"asset":"shrub","x":3334,"y":694,"scale":2.42},
+            {"asset":"park-path","x":1430,"y":778,"scale":1.96},
+            {"asset":"grass-shadow","x":2360,"y":819,"scale":0.64,"opacity":0.84},
+            {"asset":"park-light","x":2582,"y":735,"scale":4.35},
+            {"asset":"park-bin","x":2686,"y":772,"scale":2.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"family-bench","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"father","x":0,"y":0},
+            {"actor":"son","x":0,"y":0},
+            {"actor":"daughter","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"shrub","x":-30,"y":995,"scale":3.8},
+            {"asset":"light-shrub","x":474,"y":1016,"scale":2.86},
+            {"asset":"shrub","x":1097,"y":1005,"scale":3.42},
+            {"asset":"light-shrub","x":1557,"y":1020,"scale":3.7},
+            {"asset":"shrub","x":2234,"y":1003,"scale":2.8},
+            {"asset":"light-shrub","x":2590,"y":999,"scale":3.25},
+            {"asset":"shrub","x":3087,"y":995,"scale":3.78},
+            {"asset":"tall-tree","x":3467,"y":963,"scale":5.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dancing-together",
+      "start": 34,
+      "end": 44,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#99BED5"
+          ],
+          [
+            0.44,
+            "#EEF0D8"
+          ],
+          [
+            0.475,
+            "#E7EDCE"
+          ],
+          [
+            0.478,
+            "#BCD098"
+          ],
+          [
+            0.68,
+            "#A9C589"
+          ],
+          [
+            1,
+            "#BBD093"
+          ]
+        ]
+      },
+      "camera": {
+        "x": 1920,
+        "y": 532,
+        "zoom": 1.11
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"sun","x":378,"y":230,"scale":1.25},
+            {"asset":"cloud","x":65,"y":280,"scale":0.3,"opacity":0.86},
+            {"asset":"cloud","x":193,"y":273,"scale":0.22,"opacity":0.86},
+            {"asset":"cloud","x":891,"y":195,"scale":0.34,"opacity":0.86},
+            {"asset":"cloud","x":1063,"y":206,"scale":0.21,"opacity":0.86},
+            {"asset":"cloud","x":1715,"y":259,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":1885,"y":249,"scale":0.23,"opacity":0.86},
+            {"asset":"cloud","x":2589,"y":194,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":2741,"y":208,"scale":0.28,"opacity":0.86},
+            {"asset":"cloud","x":3300,"y":278,"scale":0.35,"opacity":0.86},
+            {"asset":"distant-tree","x":-180,"y":535,"scale":1.55,"opacity":0.87},
+            {"asset":"distant-tree","x":30,"y":520,"scale":1.81,"opacity":0.87},
+            {"asset":"distant-tree","x":252,"y":532,"scale":1.6,"opacity":0.87},
+            {"asset":"distant-tree","x":465,"y":522,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":705,"y":531,"scale":1.77,"opacity":0.87},
+            {"asset":"distant-tree","x":830,"y":528,"scale":1.41,"opacity":0.87},
+            {"asset":"distant-tree","x":1090,"y":527,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":1308,"y":521,"scale":1.76,"opacity":0.87},
+            {"asset":"distant-tree","x":1510,"y":535,"scale":1.42,"opacity":0.87},
+            {"asset":"distant-tree","x":1722,"y":527,"scale":1.9,"opacity":0.87},
+            {"asset":"distant-tree","x":1905,"y":527,"scale":1.35,"opacity":0.87},
+            {"asset":"distant-tree","x":2212,"y":527,"scale":1.75,"opacity":0.87},
+            {"asset":"distant-tree","x":2451,"y":530,"scale":1.51,"opacity":0.87},
+            {"asset":"distant-tree","x":2781,"y":525,"scale":1.72,"opacity":0.87},
+            {"asset":"distant-tree","x":3032,"y":529,"scale":1.52,"opacity":0.87},
+            {"asset":"distant-tree","x":3260,"y":520,"scale":1.66,"opacity":0.87},
+            {"asset":"small-tree","x":132,"y":563,"scale":2.18},
+            {"asset":"small-tree","x":465,"y":565,"scale":2.58},
+            {"asset":"small-tree","x":685,"y":552,"scale":2.28},
+            {"asset":"small-tree","x":1198,"y":560,"scale":2.4},
+            {"asset":"small-tree","x":1511,"y":559,"scale":2.14},
+            {"asset":"small-tree","x":1858,"y":573,"scale":2.56},
+            {"asset":"small-tree","x":2228,"y":555,"scale":2.39},
+            {"asset":"small-tree","x":2614,"y":578,"scale":2.43},
+            {"asset":"small-tree","x":3101,"y":572,"scale":2.57},
+            {"asset":"tall-tree","x":-36,"y":574,"scale":4.8},
+            {"asset":"sunlit-tree","x":352,"y":577,"scale":4},
+            {"asset":"tall-tree","x":874,"y":595,"scale":5.65},
+            {"asset":"sunlit-tree","x":1103,"y":574,"scale":3.65},
+            {"asset":"tall-tree","x":1451,"y":601,"scale":4.9},
+            {"asset":"sunlit-tree","x":1624,"y":584,"scale":3.84},
+            {"asset":"tall-tree","x":2056,"y":605,"scale":5.4},
+            {"asset":"sunlit-tree","x":2272,"y":584,"scale":4.1},
+            {"asset":"tall-tree","x":2706,"y":602,"scale":5.18},
+            {"asset":"sunlit-tree","x":2900,"y":592,"scale":4.8},
+            {"asset":"tall-tree","x":3235,"y":614,"scale":5.6},
+            {"asset":"light-shrub","x":92,"y":664,"scale":2.42},
+            {"asset":"shrub","x":309,"y":674,"scale":2.38},
+            {"asset":"shrub","x":779,"y":678,"scale":2.72},
+            {"asset":"light-shrub","x":1079,"y":673,"scale":2.39},
+            {"asset":"shrub","x":1388,"y":680,"scale":2.72},
+            {"asset":"shrub","x":1756,"y":683,"scale":2.36},
+            {"asset":"light-shrub","x":1988,"y":676,"scale":2.64},
+            {"asset":"shrub","x":2182,"y":689,"scale":2.41},
+            {"asset":"shrub","x":2515,"y":683,"scale":2.42},
+            {"asset":"light-shrub","x":2717,"y":695,"scale":2.82},
+            {"asset":"shrub","x":3008,"y":680,"scale":2.56},
+            {"asset":"shrub","x":3334,"y":694,"scale":2.42},
+            {"asset":"park-path","x":1430,"y":778,"scale":1.96},
+            {"asset":"grass-shadow","x":2360,"y":819,"scale":0.64,"opacity":0.84},
+            {"asset":"park-light","x":2582,"y":735,"scale":4.35},
+            {"asset":"park-bin","x":2686,"y":772,"scale":2.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"family-bench","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"father","x":0,"y":0},
+            {"actor":"son","x":0,"y":0},
+            {"actor":"daughter","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"shrub","x":-30,"y":995,"scale":3.8},
+            {"asset":"light-shrub","x":474,"y":1016,"scale":2.86},
+            {"asset":"shrub","x":1097,"y":1005,"scale":3.42},
+            {"asset":"light-shrub","x":1557,"y":1020,"scale":3.7},
+            {"asset":"shrub","x":2234,"y":1003,"scale":2.8},
+            {"asset":"light-shrub","x":2590,"y":999,"scale":3.25},
+            {"asset":"shrub","x":3087,"y":995,"scale":3.78},
+            {"asset":"tall-tree","x":3467,"y":963,"scale":5.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resting-at-sunset",
+      "start": 44,
+      "end": 54,
+      "background": {
+        "type": "linear-gradient",
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          0,
+          1
+        ],
+        "stops": [
+          [
+            0,
+            "#99BED5"
+          ],
+          [
+            0.44,
+            "#EEF0D8"
+          ],
+          [
+            0.475,
+            "#E7EDCE"
+          ],
+          [
+            0.478,
+            "#BCD098"
+          ],
+          [
+            0.68,
+            "#A9C589"
+          ],
+          [
+            1,
+            "#BBD093"
+          ]
+        ]
+      },
+      "camera": {
+        "x": 1920,
+        "y": 532,
+        "zoom": 1.28
+      },
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset":"sun","x":378,"y":230,"scale":1.25},
+            {"asset":"cloud","x":65,"y":280,"scale":0.3,"opacity":0.86},
+            {"asset":"cloud","x":193,"y":273,"scale":0.22,"opacity":0.86},
+            {"asset":"cloud","x":891,"y":195,"scale":0.34,"opacity":0.86},
+            {"asset":"cloud","x":1063,"y":206,"scale":0.21,"opacity":0.86},
+            {"asset":"cloud","x":1715,"y":259,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":1885,"y":249,"scale":0.23,"opacity":0.86},
+            {"asset":"cloud","x":2589,"y":194,"scale":0.32,"opacity":0.86},
+            {"asset":"cloud","x":2741,"y":208,"scale":0.28,"opacity":0.86},
+            {"asset":"cloud","x":3300,"y":278,"scale":0.35,"opacity":0.86},
+            {"asset":"distant-tree","x":-180,"y":535,"scale":1.55,"opacity":0.87},
+            {"asset":"distant-tree","x":30,"y":520,"scale":1.81,"opacity":0.87},
+            {"asset":"distant-tree","x":252,"y":532,"scale":1.6,"opacity":0.87},
+            {"asset":"distant-tree","x":465,"y":522,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":705,"y":531,"scale":1.77,"opacity":0.87},
+            {"asset":"distant-tree","x":830,"y":528,"scale":1.41,"opacity":0.87},
+            {"asset":"distant-tree","x":1090,"y":527,"scale":1.61,"opacity":0.87},
+            {"asset":"distant-tree","x":1308,"y":521,"scale":1.76,"opacity":0.87},
+            {"asset":"distant-tree","x":1510,"y":535,"scale":1.42,"opacity":0.87},
+            {"asset":"distant-tree","x":1722,"y":527,"scale":1.9,"opacity":0.87},
+            {"asset":"distant-tree","x":1905,"y":527,"scale":1.35,"opacity":0.87},
+            {"asset":"distant-tree","x":2212,"y":527,"scale":1.75,"opacity":0.87},
+            {"asset":"distant-tree","x":2451,"y":530,"scale":1.51,"opacity":0.87},
+            {"asset":"distant-tree","x":2781,"y":525,"scale":1.72,"opacity":0.87},
+            {"asset":"distant-tree","x":3032,"y":529,"scale":1.52,"opacity":0.87},
+            {"asset":"distant-tree","x":3260,"y":520,"scale":1.66,"opacity":0.87},
+            {"asset":"small-tree","x":132,"y":563,"scale":2.18},
+            {"asset":"small-tree","x":465,"y":565,"scale":2.58},
+            {"asset":"small-tree","x":685,"y":552,"scale":2.28},
+            {"asset":"small-tree","x":1198,"y":560,"scale":2.4},
+            {"asset":"small-tree","x":1511,"y":559,"scale":2.14},
+            {"asset":"small-tree","x":1858,"y":573,"scale":2.56},
+            {"asset":"small-tree","x":2228,"y":555,"scale":2.39},
+            {"asset":"small-tree","x":2614,"y":578,"scale":2.43},
+            {"asset":"small-tree","x":3101,"y":572,"scale":2.57},
+            {"asset":"tall-tree","x":-36,"y":574,"scale":4.8},
+            {"asset":"sunlit-tree","x":352,"y":577,"scale":4},
+            {"asset":"tall-tree","x":874,"y":595,"scale":5.65},
+            {"asset":"sunlit-tree","x":1103,"y":574,"scale":3.65},
+            {"asset":"tall-tree","x":1451,"y":601,"scale":4.9},
+            {"asset":"sunlit-tree","x":1624,"y":584,"scale":3.84},
+            {"asset":"tall-tree","x":2056,"y":605,"scale":5.4},
+            {"asset":"sunlit-tree","x":2272,"y":584,"scale":4.1},
+            {"asset":"tall-tree","x":2706,"y":602,"scale":5.18},
+            {"asset":"sunlit-tree","x":2900,"y":592,"scale":4.8},
+            {"asset":"tall-tree","x":3235,"y":614,"scale":5.6},
+            {"asset":"light-shrub","x":92,"y":664,"scale":2.42},
+            {"asset":"shrub","x":309,"y":674,"scale":2.38},
+            {"asset":"shrub","x":779,"y":678,"scale":2.72},
+            {"asset":"light-shrub","x":1079,"y":673,"scale":2.39},
+            {"asset":"shrub","x":1388,"y":680,"scale":2.72},
+            {"asset":"shrub","x":1756,"y":683,"scale":2.36},
+            {"asset":"light-shrub","x":1988,"y":676,"scale":2.64},
+            {"asset":"shrub","x":2182,"y":689,"scale":2.41},
+            {"asset":"shrub","x":2515,"y":683,"scale":2.42},
+            {"asset":"light-shrub","x":2717,"y":695,"scale":2.82},
+            {"asset":"shrub","x":3008,"y":680,"scale":2.56},
+            {"asset":"shrub","x":3334,"y":694,"scale":2.42},
+            {"asset":"park-path","x":1430,"y":778,"scale":1.96},
+            {"asset":"grass-shadow","x":2360,"y":819,"scale":0.64,"opacity":0.84},
+            {"asset":"park-light","x":2582,"y":735,"scale":4.35},
+            {"asset":"park-bin","x":2686,"y":772,"scale":2.75}
+          ]
+        },
+        {
+          "zIndex": 1,
+          "elements": [
+            {"actor":"family-bench","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 2,
+          "elements": [
+            {"actor":"father","x":0,"y":0},
+            {"actor":"son","x":0,"y":0},
+            {"actor":"daughter","x":0,"y":0}
+          ]
+        },
+        {
+          "zIndex": 3,
+          "elements": [
+            {"asset":"shrub","x":-30,"y":995,"scale":3.8},
+            {"asset":"light-shrub","x":474,"y":1016,"scale":2.86},
+            {"asset":"shrub","x":1097,"y":1005,"scale":3.42},
+            {"asset":"light-shrub","x":1557,"y":1020,"scale":3.7},
+            {"asset":"shrub","x":2234,"y":1003,"scale":2.8},
+            {"asset":"light-shrub","x":2590,"y":999,"scale":3.25},
+            {"asset":"shrub","x":3087,"y":995,"scale":3.78},
+            {"asset":"tall-tree","x":3467,"y":963,"scale":5.3}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-best-gift",
+      "start": 54,
+      "end": 60,
+      "background": {
+        "type": "solid",
+        "color": "#173E35"
+      },
+      "transition": {
+        "type": "crossfade",
+        "duration": 0.85
+      },
+      "layers": []
+    }
+  ],
+  "timeline": {
+    "duration": 60,
+    "actions": [
+      {"id":"father-walk-into-park","type":"walk","actor":"father","start":0,"duration":10.52,"params":{"to":[515,839],"autoFace":false,"rig":{"speed":0.94},"keyframes":[{"at":0.1,"state":{"x":-307.8}},{"at":0.22,"state":{"x":-203.96}},{"at":0.48,"state":{"x":45.96}},{"at":0.75,"state":{"x":299.4}},{"at":0.91,"state":{"x":449}}]}},
+      {"id":"son-walk-into-park","type":"walk","actor":"son","start":0,"duration":10.13,"params":{"to":[670,846],"autoFace":false,"rig":{"speed":0.94},"keyframes":[{"at":0.1,"state":{"x":-152.8}},{"at":0.22,"state":{"x":-48.96}},{"at":0.48,"state":{"x":200.96}},{"at":0.75,"state":{"x":454.4}},{"at":0.91,"state":{"x":604}}]}},
+      {"id":"daughter-walk-into-park","type":"walk","actor":"daughter","start":0,"duration":10,"params":{"to":[810,840],"autoFace":false,"rig":{"speed":0.94},"keyframes":[{"at":0.1,"state":{"x":-12.8}},{"at":0.22,"state":{"x":91.04}},{"at":0.48,"state":{"x":340.96}},{"at":0.75,"state":{"x":594.4}},{"at":0.91,"state":{"x":744}}]}},
+      {"id":"opening-pan","type":"camera","start":0,"duration":10,"params":{"mode":"pan","to":[955,531],"easing":"ease-in-out"}},
+      {"id":"daughter-run-together","type":"run","actor":"daughter","start":10,"duration":9.13,"params":{"to":[1982,840],"autoFace":false,"rig":{"speed":0.73},"keyframes":[{"at":0.1,"state":{"x":900.244}},{"at":0.22,"state":{"x":1038.54}},{"at":0.48,"state":{"x":1386.624}},{"at":0.75,"state":{"x":1735.88}},{"at":0.91,"state":{"x":1911.68}}],"transition":{"duration":0.4}}},
+      {"id":"follow-the-running-family","type":"camera","start":10,"duration":12,"params":{"mode":"follow","target":"son","offset":[145,-318],"blend":1.18,"smoothing":0.32}},
+      {"id":"son-run-together","type":"run","actor":"son","start":10.13,"duration":8.87,"params":{"to":[1840,846],"autoFace":false,"rig":{"speed":0.73},"keyframes":[{"at":0.1,"state":{"x":760.09}},{"at":0.22,"state":{"x":898.15}},{"at":0.48,"state":{"x":1245.64}},{"at":0.75,"state":{"x":1594.3}},{"at":0.91,"state":{"x":1769.8}}],"transition":{"duration":0.4}}},
+      {"id":"father-run-together","type":"run","actor":"father","start":10.52,"duration":8.33,"params":{"to":[1635,839],"autoFace":false,"rig":{"speed":0.67},"keyframes":[{"at":0.1,"state":{"x":601.24}},{"at":0.22,"state":{"x":733.4}},{"at":0.48,"state":{"x":1066.04}},{"at":0.75,"state":{"x":1399.8}},{"at":0.91,"state":{"x":1567.8}}],"transition":{"duration":0.4}}},
+      {"id":"father-slow-to-walk","type":"walk","actor":"father","start":18.85,"duration":2.25,"params":{"to":[1750,839],"autoFace":false,"rig":{"speed":0.68},"keyframes":[{"at":0.17,"state":{"x":1670.65}},{"at":0.37,"state":{"x":1704}},{"at":0.58,"state":{"x":1729.3}},{"at":0.78,"state":{"x":1744.71}},{"at":0.91,"state":{"x":1749.31}}],"transition":{"duration":0.45}}},
+      {"id":"son-slow-to-walk","type":"walk","actor":"son","start":19,"duration":2.25,"params":{"to":[1954,846],"autoFace":false,"rig":{"speed":0.68},"keyframes":[{"at":0.17,"state":{"x":1875.34}},{"at":0.37,"state":{"x":1908.4}},{"at":0.58,"state":{"x":1933.48}},{"at":0.78,"state":{"x":1948.756}},{"at":0.91,"state":{"x":1953.316}}],"transition":{"duration":0.45}}},
+      {"id":"daughter-slow-to-walk","type":"walk","actor":"daughter","start":19.13,"duration":2.27,"params":{"to":[2098,840],"autoFace":false,"rig":{"speed":0.68},"keyframes":[{"at":0.17,"state":{"x":2017.96}},{"at":0.37,"state":{"x":2051.6}},{"at":0.58,"state":{"x":2077.12}},{"at":0.78,"state":{"x":2092.664}},{"at":0.91,"state":{"x":2097.304}}],"transition":{"duration":0.45}}},
+      {"id":"father-come-to-rest","type":"stand","actor":"father","start":21.1,"duration":0.9,"params":{"transition":{"duration":0.35}}},
+      {"id":"son-come-to-rest","type":"stand","actor":"son","start":21.25,"duration":0.75,"params":{"transition":{"duration":0.35}}},
+      {"id":"daughter-come-to-rest","type":"stand","actor":"daughter","start":21.4,"duration":0.6,"params":{"transition":{"duration":0.35}}},
+      {"id":"father-face-the-children","type":"pose","actor":"father","start":22.14,"duration":0.44,"params":{"to":"standing","initial":{"view":"front-right"}}},
+      {"id":"father-show-the-jump-challenge","type":"pose","actor":"father","start":22.6,"duration":0.71,"params":{"to":"pointing"}},
+      {"id":"son-first-vertical-jump","type":"jump","actor":"son","start":23.03,"duration":2.2,"params":{"autoFace":false,"rig":{"mode":"vertical","height":49}}},
+      {"id":"father-clap-for-first-jumps","type":"pose","actor":"father","start":23.53,"duration":3.07,"params":{"to":"clapping"}},
+      {"id":"daughter-first-vertical-jump","type":"jump","actor":"daughter","start":24.65,"duration":2.2,"params":{"autoFace":false,"rig":{"mode":"vertical","height":42}}},
+      {"id":"father-encouraging-nod","type":"pose","actor":"father","start":26.78,"duration":0.7,"params":{"to":"nodding"}},
+      {"id":"son-second-vertical-jump","type":"jump","actor":"son","start":27.58,"duration":2.2,"params":{"autoFace":false,"rig":{"mode":"vertical","height":53}}},
+      {"id":"father-clap-for-second-jumps","type":"pose","actor":"father","start":28.15,"duration":3.57,"params":{"to":"clapping"}},
+      {"id":"daughter-second-vertical-jump","type":"jump","actor":"daughter","start":29.17,"duration":2.2,"params":{"autoFace":false,"rig":{"mode":"vertical","height":46}}},
+      {"id":"father-turn-to-dance","type":"pose","actor":"father","start":33.52,"duration":0.4,"params":{"to":"standing","initial":{"view":"front"}}},
+      {"id":"son-turn-to-dance","type":"pose","actor":"son","start":33.58,"duration":0.38,"params":{"to":"standing","initial":{"view":"front"}}},
+      {"id":"daughter-turn-to-dance","type":"pose","actor":"daughter","start":33.63,"duration":0.36,"params":{"to":"standing","initial":{"view":"front"}}},
+      {"id":"dance-zoom","type":"camera","start":34,"duration":9.95,"params":{"mode":"zoom","to":1.28,"easing":"ease-in-out"}},
+      {"id":"father-dance","type":"dance","actor":"father","start":34.18,"duration":8.52,"params":{"rate":0.75}},
+      {"id":"father-dance-steps","type":"pose","actor":"father","start":34.33,"duration":8.31,"params":{"to":"dancing","rig":{"cycleDuration":1.38}}},
+      {"id":"son-dance","type":"dance","actor":"son","start":34.38,"duration":8.47,"params":{"rate":0.81}},
+      {"id":"son-dance-steps","type":"pose","actor":"son","start":34.53,"duration":8.26,"params":{"to":"dancing","rig":{"cycleDuration":1.5}}},
+      {"id":"daughter-dance","type":"dance","actor":"daughter","start":34.58,"duration":8.42,"params":{"rate":0.87}},
+      {"id":"daughter-dance-steps","type":"pose","actor":"daughter","start":34.73,"duration":8.21,"params":{"to":"dancing","rig":{"cycleDuration":1.6199999999999999}}},
+      {"id":"father-dance-wave","type":"wave","actor":"father","start":35.34,"duration":1.3,"params":{}},
+      {"id":"son-dance-wave","type":"wave","actor":"son","start":36.06,"duration":1.3,"params":{}},
+      {"id":"daughter-dance-wave","type":"wave","actor":"daughter","start":36.78,"duration":1.3,"params":{}},
+      {"id":"father-keep-dancing-with-both-hands","type":"pose","actor":"father","start":39.42,"duration":1.1,"params":{"to":"waving-both"}},
+      {"id":"son-keep-dancing-with-both-hands","type":"pose","actor":"son","start":39.63,"duration":1.13,"params":{"to":"waving-both"}},
+      {"id":"daughter-keep-dancing-with-both-hands","type":"pose","actor":"daughter","start":39.84,"duration":1.16,"params":{"to":"waving-both"}},
+      {"id":"father-face-the-path","type":"pose","actor":"father","start":43.63,"duration":0.35,"params":{"to":"standing","initial":{"view":"right"}}},
+      {"id":"son-face-the-path","type":"pose","actor":"son","start":43.63,"duration":0.35,"params":{"to":"standing","initial":{"view":"right"}}},
+      {"id":"daughter-face-the-path","type":"pose","actor":"daughter","start":43.63,"duration":0.35,"params":{"to":"standing","initial":{"view":"right"}}},
+      {"id":"father-walk-to-bench","type":"walk","actor":"father","start":44,"duration":4.77,"params":{"to":[2220,839],"autoFace":false,"rig":{"speed":0.9},"keyframes":[{"at":0.11,"state":{"x":1769.74}},{"at":0.23,"state":{"x":1820.5}},{"at":0.49,"state":{"x":1980.3}},{"at":0.75,"state":{"x":2144.8}},{"at":0.89,"state":{"x":2200.73}},{"at":0.96,"state":{"x":2217.18}}]}},
+      {"id":"son-walk-to-bench","type":"walk","actor":"son","start":44,"duration":4.58,"params":{"to":[2341,846],"autoFace":false,"rig":{"speed":0.9},"keyframes":[{"at":0.11,"state":{"x":1970.254}},{"at":0.23,"state":{"x":2012.05}},{"at":0.49,"state":{"x":2143.63}},{"at":0.75,"state":{"x":2279.08}},{"at":0.89,"state":{"x":2325.133}},{"at":0.96,"state":{"x":2338.678}}]}},
+      {"id":"daughter-walk-to-bench","type":"walk","actor":"daughter","start":44,"duration":4.4,"params":{"to":[2463,840],"autoFace":false,"rig":{"speed":0.9},"keyframes":[{"at":0.11,"state":{"x":2113.33}},{"at":0.23,"state":{"x":2152.75}},{"at":0.49,"state":{"x":2276.85}},{"at":0.75,"state":{"x":2404.6}},{"at":0.89,"state":{"x":2448.035}},{"at":0.96,"state":{"x":2460.81}}]}},
+      {"id":"pan-to-bench","type":"camera","start":44,"duration":6.3,"params":{"mode":"pan","to":[2295,534],"easing":"ease-in-out"}},
+      {"id":"widen-at-sunset","type":"camera","start":44,"duration":10,"params":{"mode":"zoom","to":0.97,"easing":"ease-in-out"}},
+      {"id":"sunset-light","type":"effect","start":44.4,"duration":9.6,"params":{"color":"#FFC870","opacity":0.22,"space":"screen"},"direction":"reverse"},
+      {"id":"daughter-turn-in-front-of-bench","type":"pose","actor":"daughter","start":48.41,"duration":0.32,"params":{"to":"standing","initial":{"view":"front","expression":"happy"}}},
+      {"id":"son-turn-in-front-of-bench","type":"pose","actor":"son","start":48.589999999999996,"duration":0.32,"params":{"to":"standing","initial":{"view":"front","expression":"happy"}}},
+      {"id":"daughter-sit-on-bench","type":"interaction","actor":"daughter","start":48.75,"duration":1.54,"params":{"kind":"sit-on-bench","target":"family-bench","targetAnchor":"daughter-seat","phases":{"approaching":0.18,"aligning":0.31,"reaching":0.43,"contact":0.12,"engaged":0.26,"recovering":0.24}}},
+      {"id":"father-turn-in-front-of-bench","type":"pose","actor":"father","start":48.779999999999994,"duration":0.32,"params":{"to":"standing","initial":{"view":"front","expression":"happy"}}},
+      {"id":"son-sit-on-bench","type":"interaction","actor":"son","start":48.93,"duration":1.54,"params":{"kind":"sit-on-bench","target":"family-bench","targetAnchor":"son-seat","phases":{"approaching":0.18,"aligning":0.31,"reaching":0.43,"contact":0.12,"engaged":0.26,"recovering":0.24}}},
+      {"id":"father-sit-on-bench","type":"interaction","actor":"father","start":49.12,"duration":1.54,"params":{"kind":"sit-on-bench","target":"family-bench","targetAnchor":"father-seat","phases":{"approaching":0.18,"aligning":0.31,"reaching":0.43,"contact":0.12,"engaged":0.26,"recovering":0.24}}},
+      {"id":"sunset-fades-with-the-park","type":"effect","start":54,"duration":0.85,"params":{"color":"#FFC870","opacity":0.22,"space":"screen"}},
+      {"id":"end-message-first-line","type":"text","start":54.73,"duration":5.27,"params":{"text":"The best gift you can give","x":960,"y":421,"size":92,"color":"#F6F2DA","maxWidth":1560}},
+      {"id":"end-message-second-line","type":"text","start":54.73,"duration":5.27,"params":{"text":"your children is your time.","x":960,"y":538,"size":92,"color":"#F6F2DA","maxWidth":1560}},
+      {"id":"end-message-secondary","type":"text","start":56.12,"duration":3.88,"params":{"text":"Make memories, not just money.","x":960,"y":718,"size":43,"color":"#D7E8C9","maxWidth":1560}}
+    ]
+  }
+}

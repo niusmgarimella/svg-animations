@@ -22,6 +22,30 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
   const fit = select([['contain', 'Contain (pad)'], ['cover', 'Cover (crop)'], ['stretch', 'Stretch']], 'contain');
   const rangeStart = input('number', '', {min: 0, step: 'any', placeholder: '0'});
   const rangeEnd = input('number', '', {min: 0, step: 'any'});
+  const narration = input('text', '');
+  const music = input('text', '');
+  const effects = input('text', '');
+  const storyNarration = input('checkbox', '');
+  const number = placeholder => input('number', '', {min: 0, step: 'any', placeholder});
+  const audioPolicy = select([['match-video', 'Match video'], ['strict-match', 'Strict match'], ['explicit-trim', 'Explicit trim']], 'match-video');
+  const audioBitrate = number('192 or 128');
+  const measuredNarration = number('');
+  const audioTimeline = input('text', '');
+  const syncReport = input('text', '');
+  const allowAudioTrim = input('checkbox', ''), loopMusic = input('checkbox', ''), duckMusic = input('checkbox', '');
+  const trackControl = (role, label, source, gain) => {
+    const fields = [['Gain', 'Gain', gain], ['Offset', 'Start offset (s)', '0'],
+      ['FadeIn', 'Fade-in (s)', '0'], ['FadeOut', 'Fade-out (s)', '0'],
+      ['TrimStart', 'Source trim start (s)', '0'], ['TrimEnd', 'Source trim end (s)', 'Source end']];
+    const controls = Object.fromEntries(fields.map(([key, _, placeholder]) => [role + key, number(placeholder)]));
+    return {controls: {[role]: source, ...controls}, node: el('fieldset', {className: 'video-export-track'},
+      el('legend', {}, label), field(label + ' WAV or MP3 path', source), el('div', {className: 'video-export-fields'},
+        fields.map(([key, caption]) => field(label + ' ' + caption, controls[role + key]))))};
+  };
+  const controls = [trackControl('narration', 'Narration', narration, '1'), trackControl('music', 'Music', music, '0.25'),
+    trackControl('effects', 'Sound effects', effects, '0.5')];
+  const audioValues = {...Object.assign({}, ...controls.map(track => track.controls)), audioPolicy, audioBitrate, audioTimeline, syncReport};
+  const audioFlags = {storyNarration, allowAudioTrim, loopMusic, duckMusic};
   const summary = el('dl', {className: 'video-export-summary', ariaLive: 'polite'});
   const audioNote = el('p', {className: 'video-export-notice'});
   const problem = el('p', {className: 'video-export-notice', role: 'status', hidden: true});
@@ -46,9 +70,6 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
     const story = selected();
     dimensions.hidden = presets.value !== 'custom';
     rangeEnd.placeholder = String(story.duration);
-    audioNote.textContent = videoStoryHasAudio(story.story)
-      ? 'This story contains audio cues. The video is silent and retains its visual captions.'
-      : 'This export produces a silent video.';
     try {
       const specification = {
         format: videoOutputFormat(output.value, format.value), fps: fps.value, quality: quality.value, fit: fit.value,
@@ -57,6 +78,25 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
       if (presets.value === 'custom') Object.assign(specification, {width: width.value, height: height.value});
       else if (presets.value !== 'authored') specification.preset = presets.value;
       const options = resolveVideoOptions(specification, story);
+      const audioSettings = Object.fromEntries([...Object.entries(audioValues).map(([key, control]) => [key, control.value.trim()]),
+        ...Object.entries(audioFlags).map(([key, control]) => [key, control.checked])].filter(([, value]) => value));
+      const audio = resolveVideoAudioOptions(audioSettings);
+      const policy = resolveVideoAudioPolicy(audioSettings, format.value, audio);
+      if (storyNarration.checked && !story.story.narrationAudio) throw Error('The selected story has no narrationAudio WAV.');
+      if (audio.some(track => (track.offset ?? 0) >= story.duration)) throw Error('Audio offsets must start inside the story.');
+      const narrationTrack = audio.find(track => track.role === 'narration');
+      const notes = [];
+      if (narrationTrack && measuredNarration.value) {
+        const measured = measuredNarration.valueAsNumber;
+        if (!(measured > 0)) throw Error('Measured narration duration must be positive.');
+        planVideoAudioTracks([{...narrationTrack, durationSeconds: measured}], story, options, policy, message => notes.push(message));
+      }
+      if (narrationTrack && !audioTimeline.value && !syncReport.value) notes.push('No saved review report is selected.');
+      if (narrationTrack && !measuredNarration.value) notes.push('The local exporter measures narration and rejects unapproved truncation.');
+      audioBitrate.placeholder = format.value === 'mp4' ? '192' : '128';
+      audioNote.textContent = audio.length ? 'The local export command mixes the selected recordings and preserves visual captions.' :
+        videoStoryHasAudio(story.story) ? 'Silent export with the story’s visual captions.' : 'Silent export.';
+      if (notes.length) audioNote.textContent += ' ' + notes.join(' ');
       const duration = seconds => Number(seconds.toFixed(3)) + ' s';
       summary.replaceChildren(...[
         ['Story duration', duration(story.duration)],
@@ -69,7 +109,10 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
         '--width', options.width, '--height', options.height, '--fps', options.fps,
         '--format', options.format, '--quality', options.quality, '--fit', options.fit,
         ...(rangeStart.value ? ['--start', rangeStart.value] : []),
-        ...(rangeEnd.value ? ['--end', rangeEnd.value] : [])
+        ...(rangeEnd.value ? ['--end', rangeEnd.value] : []),
+        ...Object.entries(videoAudioValueFlags).flatMap(([flag, key]) =>
+          audioSettings[key] && !(key === 'audioPolicy' && audioSettings[key] === 'match-video') ? [flag, quote(audioSettings[key])] : []),
+        ...Object.entries(videoAudioSwitchFlags).flatMap(([flag, key]) => audioSettings[key] ? [flag] : [])
       ].join(' ');
       problem.hidden = true;
       copy.disabled = false;
@@ -85,13 +128,16 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
   storyField.onchange = () => {
     output.value = defaultOutput(selected());
     rangeStart.value = rangeEnd.value = '';
+    narration.value = music.value = effects.value = '';
+    storyNarration.checked = false;
     refresh();
   };
   format.onchange = () => {
     output.value = output.value.replace(/\.(mp4|webm)$/i, '.' + format.value);
     refresh();
   };
-  for (const control of [output, presets, width, height, fps, quality, fit, rangeStart, rangeEnd]) control.oninput = refresh;
+  for (const control of [output, presets, width, height, fps, quality, fit, rangeStart, rangeEnd, measuredNarration,
+    ...Object.values(audioValues), ...Object.values(audioFlags)]) control.oninput = refresh;
   output.value = defaultOutput(selected());
   refresh();
   return [heading, el('div', {className: 'split video-export-layout'},
@@ -100,7 +146,16 @@ function videoExportPanel({el, title, card, field, input, select, button, link, 
       el('div', {className: 'video-export-fields'}, field('Frame rate', fps), field('Format', format),
         field('Quality', quality), field('Aspect ratio', fit)),
       el('details', {}, el('summary', {}, 'Export a time range'),
-        el('div', {className: 'video-export-fields'}, field('Start (seconds)', rangeStart), field('End (seconds)', rangeEnd)))),
+        el('div', {className: 'video-export-fields'}, field('Start (seconds)', rangeStart), field('End (seconds)', rangeEnd))),
+      el('details', {}, el('summary', {}, 'External audio'),
+        el('label', {className: 'studio-check'}, storyNarration, 'Use the story’s narration WAV'),
+        controls.map(track => track.node),
+        el('div', {className: 'video-export-fields'}, field('Audio duration policy', audioPolicy),
+          field('Audio bitrate (kbps)', audioBitrate), field('Measured narration duration (s), optional', measuredNarration),
+          field('Audio Timeline report path', audioTimeline), field('Synchronization report path', syncReport)),
+        el('label', {className: 'studio-check'}, allowAudioTrim, 'Allow narration truncation'),
+        el('label', {className: 'studio-check'}, loopMusic, 'Loop background music'),
+        el('label', {className: 'studio-check'}, duckMusic, 'Duck music under narration'))),
     card(el('h2', {}, 'Terminal command'), summary, audioNote, draftNote, problem,
       el('p', {}, 'Run the command from the project root.'), el('pre', {className: 'video-export-command'}, command),
       el('div', {className: 'actions'}, copy, link('Video Export reference', 'docs/VIDEO-EXPORT-REFERENCE.md'))))];

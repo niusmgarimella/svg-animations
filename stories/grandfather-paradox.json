@@ -1,0 +1,920 @@
+{
+  "template": "scene-engine",
+  "title": "Grandfather Paradox",
+  "resolution": {"width": 1920, "height": 1080},
+  "playback": {"frameRate": 30, "volume": 0.8},
+  "voice": {"lang": "en-IN", "gender": "male", "rate": 1.08},
+  "assets": {
+    "floor-light": {
+      "id": "display-panel",
+      "config": {"color": "#304A63", "trim": "#486581", "panelWidth": 864, "panelHeight": 75}
+    },
+    "canopy": {"id": "tree-large", "config": {"color": "#68A971", "trim": "#477A5A"}},
+    "distant-tree": {"id": "tree-small", "config": {"color": "#97BA87", "trim": "#699378"}},
+    "hedge": {"id": "bush", "config": {"color": "#A0C57E", "trim": "#669160"}},
+    "bench": {"id": "bench", "config": {"color": "#C89A68", "trim": "#74594B"}},
+    "loop-rim": {"id": "graphic-circle", "config": {"color": "#58B5D8", "trim": "#8DDFFF"}},
+    "loop-center": {"id": "graphic-circle", "config": {"color": "#122238", "trim": "#122238"}}
+  },
+  "actors": [
+    {
+      "id": "traveller",
+      "x": 625,
+      "y": 784,
+      "view": "right",
+      "rig": {"renderer": "stick", "preset": "adult-man", "height": 235},
+      "appearance": {
+        "bodyColor": "#2377CE",
+        "headColor": "#9BDBFF",
+        "jointColor": "#135798",
+        "lineWidth": 10,
+        "showJoints": true
+      }
+    },
+    {
+      "id": "grandfather",
+      "x": 450,
+      "y": 784,
+      "view": "right",
+      "rig": {"renderer": "stick", "preset": "adult-man", "height": 230},
+      "appearance": {
+        "bodyColor": "#26704C",
+        "headColor": "#A4D992",
+        "jointColor": "#1B523B",
+        "lineWidth": 10,
+        "showJoints": true
+      }
+    },
+    {
+      "id": "grandmother",
+      "x": 1495,
+      "y": 784,
+      "view": "left",
+      "rig": {"renderer": "stick", "preset": "adult-woman", "height": 216},
+      "appearance": {
+        "bodyColor": "#763CA1",
+        "headColor": "#DBC0F5",
+        "jointColor": "#512B7A",
+        "lineWidth": 10,
+        "showJoints": true
+      }
+    },
+    {
+      "id": "portal", "asset": "graphic-circle", "x": 1320, "y": 603, "scale": 2.36, "opacity": 0,
+      "appearance": {"color": "#2A80B2", "trim": "#86DFFF"}
+    },
+    {
+      "id": "portal-interior", "asset": "graphic-circle", "x": 1320, "y": 603, "scale": 2.2, "opacity": 0,
+      "appearance": {"color": "#102846", "trim": "#4AB9E8"}
+    },
+    {
+      "id": "portal-spark", "asset": "graphic-circle", "x": 1567, "y": 603, "scale": 0.072, "opacity": 0,
+      "appearance": {"color": "#A9EBFF", "trim": "#E9FAFF"}
+    },
+    {
+      "id": "portal-clock", "asset": "wall-clock", "x": 1320, "y": 603, "scale": 0.88, "opacity": 0,
+      "appearance": {"color": "#DAF3FC", "trim": "#27577C"}
+    },
+    {
+      "id": "arrival-rim", "asset": "graphic-circle", "x": 465, "y": 652, "scale": 0.95, "opacity": 0,
+      "appearance": {"color": "#2A80B2", "trim": "#86DFFF"}
+    },
+    {
+      "id": "arrival-field", "asset": "graphic-circle", "x": 465, "y": 652, "scale": 0.86, "opacity": 0,
+      "appearance": {"color": "#102846", "trim": "#4AB9E8"}
+    },
+    {
+      "id": "loop-spark", "asset": "graphic-circle", "x": 960, "y": 371, "scale": 0.067,
+      "appearance": {"color": "#A9EBFF", "trim": "#E9FAFF"}
+    }
+  ],
+  "camera": {"minZoom": 1, "maxZoom": 1.28, "bounds": {"minX": 0, "minY": 0, "maxX": 1920, "maxY": 1080}},
+  "scenes": [
+    {
+      "id": "time-travel",
+      "start": 0,
+      "end": 5,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#101D32",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [[0, "#101D32"], [0.68, "#233E59"], [0.68, "#16283C"], [1, "#121F32"]]
+      },
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "floor-light", "x": 960, "y": 806, "scale": 1.82, "opacity": 0.65}
+          ]
+        },
+        {
+          "zIndex": -2,
+          "elements": [
+            {"actor": "portal", "x": 0, "y": 0},
+            {"actor": "portal-interior", "x": 0, "y": 0},
+            {"actor": "portal-clock", "x": 0, "y": 0},
+            {"actor": "portal-spark", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 1, "elements": [{"actor": "traveller", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "the-past",
+      "start": 5,
+      "end": 12,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#A8C888",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#BEDFDB"],
+          [0.63, "#F1E9C8"],
+          [0.63, "#A8C888"],
+          [0.681, "#A8C888"],
+          [0.681, "#EADBBB"],
+          [0.78, "#E1CEAC"],
+          [0.78, "#A8C888"],
+          [1, "#769C69"]
+        ]
+      },
+      "transition": {"type": "crossfade", "duration": 0.36},
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "distant-tree", "x": 155, "y": 551, "scale": 7},
+            {"asset": "distant-tree", "x": 575, "y": 544, "scale": 6.4},
+            {"asset": "distant-tree", "x": 950, "y": 594, "scale": 5.3},
+            {"asset": "distant-tree", "x": 1236, "y": 555, "scale": 7.1},
+            {"asset": "distant-tree", "x": 1722, "y": 565, "scale": 5.9},
+            {"asset": "canopy", "x": 250, "y": 522, "scale": 8.2},
+            {"asset": "canopy", "x": 1580, "y": 508, "scale": 8.5},
+            {"asset": "canopy", "x": 1853, "y": 594, "scale": 5.6},
+            {"asset": "hedge", "x": 150, "y": 681, "scale": 6.3},
+            {"asset": "hedge", "x": 533, "y": 683, "scale": 5.2},
+            {"asset": "hedge", "x": 1360, "y": 681, "scale": 5.8},
+            {"asset": "hedge", "x": 1790, "y": 676, "scale": 6.2},
+            {"asset": "bench", "x": 977, "y": 668, "scale": 7}
+          ]
+        },
+        {
+          "zIndex": -2,
+          "elements": [{"actor": "arrival-rim", "x": 0, "y": 0}, {"actor": "arrival-field", "x": 0, "y": 0}]
+        },
+        {
+          "zIndex": 0,
+          "elements": [{"actor": "grandfather", "x": 0, "y": 0}, {"actor": "grandmother", "x": 0, "y": 0}]
+        },
+        {"zIndex": 1, "elements": [{"actor": "traveller", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "changing-history",
+      "start": 12,
+      "end": 19,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#A8C888",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#BEDFDB"],
+          [0.63, "#F1E9C8"],
+          [0.63, "#A8C888"],
+          [0.681, "#A8C888"],
+          [0.681, "#EADBBB"],
+          [0.78, "#E1CEAC"],
+          [0.78, "#A8C888"],
+          [1, "#769C69"]
+        ]
+      },
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "distant-tree", "x": 155, "y": 551, "scale": 7},
+            {"asset": "distant-tree", "x": 575, "y": 544, "scale": 6.4},
+            {"asset": "distant-tree", "x": 950, "y": 594, "scale": 5.3},
+            {"asset": "distant-tree", "x": 1236, "y": 555, "scale": 7.1},
+            {"asset": "distant-tree", "x": 1722, "y": 565, "scale": 5.9},
+            {"asset": "canopy", "x": 250, "y": 522, "scale": 8.2},
+            {"asset": "canopy", "x": 1580, "y": 508, "scale": 8.5},
+            {"asset": "canopy", "x": 1853, "y": 594, "scale": 5.6},
+            {"asset": "hedge", "x": 150, "y": 681, "scale": 6.3},
+            {"asset": "hedge", "x": 533, "y": 683, "scale": 5.2},
+            {"asset": "hedge", "x": 1360, "y": 681, "scale": 5.8},
+            {"asset": "hedge", "x": 1790, "y": 676, "scale": 6.2},
+            {"asset": "bench", "x": 977, "y": 668, "scale": 7}
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [{"actor": "grandfather", "x": 0, "y": 0}, {"actor": "grandmother", "x": 0, "y": 0}]
+        },
+        {"zIndex": 1, "elements": [{"actor": "traveller", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "disappearing-existence",
+      "start": 19,
+      "end": 26,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#91AC82",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#A8C4C2"],
+          [0.63, "#DCDCC4"],
+          [0.63, "#91AC82"],
+          [0.681, "#91AC82"],
+          [0.681, "#D9CBB1"],
+          [0.78, "#CDBB9D"],
+          [0.78, "#91AC82"],
+          [1, "#648773"]
+        ]
+      },
+      "transition": {"type": "crossfade", "duration": 0.5},
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "distant-tree", "x": 155, "y": 551, "scale": 7},
+            {"asset": "distant-tree", "x": 575, "y": 544, "scale": 6.4},
+            {"asset": "distant-tree", "x": 950, "y": 594, "scale": 5.3},
+            {"asset": "distant-tree", "x": 1236, "y": 555, "scale": 7.1},
+            {"asset": "distant-tree", "x": 1722, "y": 565, "scale": 5.9},
+            {"asset": "canopy", "x": 250, "y": 522, "scale": 8.2},
+            {"asset": "canopy", "x": 1580, "y": 508, "scale": 8.5},
+            {"asset": "canopy", "x": 1853, "y": 594, "scale": 5.6},
+            {"asset": "hedge", "x": 150, "y": 681, "scale": 6.3},
+            {"asset": "hedge", "x": 533, "y": 683, "scale": 5.2},
+            {"asset": "hedge", "x": 1360, "y": 681, "scale": 5.8},
+            {"asset": "hedge", "x": 1790, "y": 676, "scale": 6.2},
+            {"asset": "bench", "x": 977, "y": 668, "scale": 7}
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [{"actor": "grandfather", "x": 0, "y": 0}, {"actor": "grandmother", "x": 0, "y": 0}]
+        },
+        {"zIndex": 1, "elements": [{"actor": "traveller", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "the-contradiction-past",
+      "start": 26,
+      "end": 31.9,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#A8C888",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [
+          [0, "#BEDFDB"],
+          [0.63, "#F1E9C8"],
+          [0.63, "#A8C888"],
+          [0.681, "#A8C888"],
+          [0.681, "#EADBBB"],
+          [0.78, "#E1CEAC"],
+          [0.78, "#A8C888"],
+          [1, "#769C69"]
+        ]
+      },
+      "transition": {"type": "slide", "direction": "right", "duration": 0.42},
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "distant-tree", "x": 155, "y": 551, "scale": 7},
+            {"asset": "distant-tree", "x": 575, "y": 544, "scale": 6.4},
+            {"asset": "distant-tree", "x": 950, "y": 594, "scale": 5.3},
+            {"asset": "distant-tree", "x": 1236, "y": 555, "scale": 7.1},
+            {"asset": "distant-tree", "x": 1722, "y": 565, "scale": 5.9},
+            {"asset": "canopy", "x": 250, "y": 522, "scale": 8.2},
+            {"asset": "canopy", "x": 1580, "y": 508, "scale": 8.5},
+            {"asset": "canopy", "x": 1853, "y": 594, "scale": 5.6},
+            {"asset": "hedge", "x": 150, "y": 681, "scale": 6.3},
+            {"asset": "hedge", "x": 533, "y": 683, "scale": 5.2},
+            {"asset": "hedge", "x": 1360, "y": 681, "scale": 5.8},
+            {"asset": "hedge", "x": 1790, "y": 676, "scale": 6.2},
+            {"asset": "bench", "x": 977, "y": 668, "scale": 7}
+          ]
+        },
+        {
+          "zIndex": 0,
+          "elements": [{"actor": "grandfather", "x": 0, "y": 0}, {"actor": "grandmother", "x": 0, "y": 0}]
+        }
+      ]
+    },
+    {
+      "id": "the-contradiction-future",
+      "start": 31.9,
+      "end": 34,
+      "background": {
+        "type": "linear-gradient",
+        "space": "world",
+        "matte": "#101D32",
+        "from": [0, 0],
+        "to": [0, 1],
+        "stops": [[0, "#101D32"], [0.68, "#233E59"], [0.68, "#16283C"], [1, "#121F32"]]
+      },
+      "transition": {"type": "crossfade", "duration": 0.45},
+      "layers": [
+        {
+          "zIndex": -4,
+          "elements": [
+            {"asset": "floor-light", "x": 960, "y": 806, "scale": 1.82, "opacity": 0.65}
+          ]
+        },
+        {
+          "zIndex": -2,
+          "elements": [
+            {"actor": "portal", "x": 0, "y": 0},
+            {"actor": "portal-interior", "x": 0, "y": 0},
+            {"actor": "portal-clock", "x": 0, "y": 0},
+            {"actor": "portal-spark", "x": 0, "y": 0}
+          ]
+        },
+        {"zIndex": 1, "elements": [{"actor": "traveller", "x": 0, "y": 0}]}
+      ]
+    },
+    {
+      "id": "conclusion",
+      "start": 34,
+      "end": 40,
+      "background": {"type": "solid", "color": "#101D32"},
+      "transition": {"type": "fade", "duration": 0.32},
+      "layers": [
+        {
+          "zIndex": 0,
+          "elements": [
+            {"asset": "loop-rim", "x": 960, "y": 561, "scale": 1.73},
+            {"asset": "loop-center", "x": 960, "y": 561, "scale": 1.62},
+            {"actor": "loop-spark", "x": 0, "y": 0}
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "duration": 40,
+    "actions": [
+      {
+        "id": "present-label",
+        "type": "text",
+        "start": 0,
+        "duration": 4.74,
+        "params": {"text": "PRESENT DAY", "x": 960, "y": 156, "size": 35, "color": "#A8D4ED", "maxWidth": 550}
+      },
+      {
+        "id": "portal-ignite",
+        "type": "fade",
+        "actor": "portal",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0, "to": 0.97, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-expand",
+        "type": "scale",
+        "actor": "portal",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0.26, "to": 2.36, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-interior-ignite",
+        "type": "fade",
+        "actor": "portal-interior",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0, "to": 1, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-interior-expand",
+        "type": "scale",
+        "actor": "portal-interior",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0.24, "to": 2.2, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-clock-ignite",
+        "type": "fade",
+        "actor": "portal-clock",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0, "to": 0.94, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-clock-expand",
+        "type": "scale",
+        "actor": "portal-clock",
+        "start": 0.32,
+        "duration": 1.14,
+        "params": {"from": 0.24, "to": 0.88, "easing": "ease-in-out"}
+      },
+      {
+        "id": "clock-winds-back",
+        "type": "rotate",
+        "actor": "portal-clock",
+        "start": 0.35,
+        "duration": 4.5,
+        "params": {"from": 0, "to": -8.9, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-spark-orbit",
+        "type": "move",
+        "actor": "portal-spark",
+        "start": 1.24,
+        "duration": 3.56,
+        "params": {
+          "path": {"type": "circular", "center": [1320, 603], "radius": 260, "startAngle": 0, "endAngle": -9.8}
+        }
+      },
+      {
+        "id": "portal-spark-ignite",
+        "type": "fade",
+        "actor": "portal-spark",
+        "start": 1.24,
+        "duration": 0.48,
+        "params": {"from": 0, "to": 1, "easing": "ease-in-out"}
+      },
+      {
+        "id": "enter-portal",
+        "type": "walk",
+        "actor": "traveller",
+        "start": 0.86,
+        "duration": 3.97,
+        "params": {
+          "from": [625, 784],
+          "to": [1320, 784],
+          "initial": {"view": "right"},
+          "autoFace": false,
+          "rig": {"speed": 1.12},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "traveller-crosses-portal",
+        "type": "fade",
+        "actor": "traveller",
+        "start": 3.94,
+        "duration": 0.89,
+        "params": {"from": 1, "to": 0, "easing": "ease-in-out"}
+      },
+      {
+        "id": "clock-absorbed",
+        "type": "fade",
+        "actor": "portal-clock",
+        "start": 3.55,
+        "duration": 1.21,
+        "params": {"from": 0.94, "to": 0.14, "easing": "ease-in-out"}
+      },
+      {
+        "id": "portal-crossing",
+        "type": "effect",
+        "start": 4.64,
+        "duration": 0.46,
+        "params": {"color": "#C2EBFF", "opacity": 0.44}
+      },
+      {
+        "id": "past-label",
+        "type": "text",
+        "start": 5.24,
+        "duration": 3.85,
+        "params": {"text": "THE PAST", "x": 960, "y": 156, "size": 35, "color": "#253A4C", "maxWidth": 420}
+      },
+      {
+        "id": "grandfather-approaches",
+        "type": "walk",
+        "actor": "grandfather",
+        "start": 5.45,
+        "duration": 4.35,
+        "params": {
+          "from": [450, 784],
+          "to": [815, 784],
+          "initial": {"view": "right"},
+          "autoFace": false,
+          "rig": {"speed": 0.63},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "grandmother-approaches",
+        "type": "walk",
+        "actor": "grandmother",
+        "start": 5.45,
+        "duration": 4.31,
+        "params": {
+          "from": [1495, 784],
+          "to": [1190, 784],
+          "initial": {"view": "left"},
+          "autoFace": false,
+          "rig": {"speed": 0.64},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "grandfather-pauses",
+        "type": "pose",
+        "actor": "grandfather",
+        "start": 9.8,
+        "duration": 0.28,
+        "params": {"to": "standing", "transition": {"duration": 0.23, "easing": "smoothstep"}}
+      },
+      {
+        "id": "grandmother-pauses",
+        "type": "pose",
+        "actor": "grandmother",
+        "start": 9.76,
+        "duration": 0.28,
+        "params": {"to": "standing", "transition": {"duration": 0.23, "easing": "smoothstep"}}
+      },
+      {
+        "id": "arrival-rim-appears",
+        "type": "fade",
+        "actor": "arrival-rim",
+        "start": 7.42,
+        "duration": 0.39,
+        "params": {"from": 0, "to": 0.95, "easing": "ease-in-out"}
+      },
+      {
+        "id": "arrival-field-appears",
+        "type": "fade",
+        "actor": "arrival-field",
+        "start": 7.42,
+        "duration": 0.39,
+        "params": {"from": 0, "to": 1, "easing": "ease-in-out"}
+      },
+      {
+        "id": "arrival-rim-grows",
+        "type": "scale",
+        "actor": "arrival-rim",
+        "start": 7.42,
+        "duration": 0.65,
+        "params": {"from": 0.26, "to": 1.24, "easing": "ease-in-out"}
+      },
+      {
+        "id": "arrival-field-grows",
+        "type": "scale",
+        "actor": "arrival-field",
+        "start": 7.42,
+        "duration": 0.65,
+        "params": {"from": 0.22, "to": 1.11, "easing": "ease-in-out"}
+      },
+      {
+        "id": "arrival-rim-fades",
+        "type": "fade",
+        "actor": "arrival-rim",
+        "start": 8.04,
+        "duration": 0.8,
+        "params": {"from": 0.95, "to": 0, "easing": "ease-in-out"}
+      },
+      {
+        "id": "arrival-field-fades",
+        "type": "fade",
+        "actor": "arrival-field",
+        "start": 8.04,
+        "duration": 0.8,
+        "params": {"from": 1, "to": 0, "easing": "ease-in-out"}
+      },
+      {
+        "id": "traveller-arrives",
+        "type": "fade",
+        "actor": "traveller",
+        "start": 7.64,
+        "duration": 0.7,
+        "params": {"from": 0, "to": 1, "easing": "ease-in-out", "initial": {"x": 465, "y": 784, "view": "right"}}
+      },
+      {
+        "id": "traveller-regains-footing",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 7.64,
+        "duration": 0.46,
+        "params": {"to": "standing"}
+      },
+      {
+        "id": "intercept-grandfather",
+        "type": "walk",
+        "actor": "traveller",
+        "start": 12.03,
+        "duration": 1.25,
+        "params": {
+          "from": [465, 784],
+          "to": [679, 784],
+          "initial": {"view": "right"},
+          "autoFace": false,
+          "rig": {"speed": 1.08},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "get-his-attention",
+        "type": "interaction",
+        "actor": "traveller",
+        "start": 13.28,
+        "duration": 0.68,
+        "params": {"kind": "wave-toward", "target": "grandfather"}
+      },
+      {
+        "id": "grandfather-looks-at-traveller",
+        "type": "pose",
+        "actor": "grandfather",
+        "start": 13.29,
+        "duration": 0.55,
+        "params": {"to": "standing", "initial": {"view": "left"}}
+      },
+      {
+        "id": "traveller-points-away",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 13.96,
+        "duration": 1.55,
+        "params": {"to": "pointing", "initial": {"view": "left"}}
+      },
+      {
+        "id": "grandmother-waits",
+        "type": "pose",
+        "actor": "grandmother",
+        "start": 15.1,
+        "duration": 0.86,
+        "params": {"to": "shaking-head"}
+      },
+      {
+        "id": "grandfather-walks-away",
+        "type": "walk",
+        "actor": "grandfather",
+        "start": 15.46,
+        "duration": 3.28,
+        "params": {
+          "from": [815, 784],
+          "to": [235, 784],
+          "initial": {"view": "left"},
+          "autoFace": false,
+          "rig": {"speed": 1.05},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "grandfather-stops-at-distance",
+        "type": "pose",
+        "actor": "grandfather",
+        "start": 18.74,
+        "duration": 0.25,
+        "params": {"to": "standing", "transition": {"duration": 0.2, "easing": "smoothstep"}}
+      },
+      {
+        "id": "grandmother-settles",
+        "type": "pose",
+        "actor": "grandmother",
+        "start": 16,
+        "duration": 0.38,
+        "params": {"to": "standing"}
+      },
+      {
+        "id": "traveller-drops-arm",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 15.51,
+        "duration": 0.44,
+        "params": {"to": "standing"}
+      },
+      {
+        "id": "history-changed",
+        "type": "text",
+        "start": 16.45,
+        "duration": 2.4,
+        "params": {"text": "THEY NEVER MEET", "x": 960, "y": 156, "size": 38, "color": "#253A4C", "maxWidth": 700}
+      },
+      {
+        "id": "close-in-on-traveller",
+        "type": "camera",
+        "start": 19.1,
+        "duration": 2.32,
+        "params": {"mode": "pan", "to": [755, 594], "easing": "ease-in-out"}
+      },
+      {
+        "id": "push-in-as-history-changes",
+        "type": "camera",
+        "start": 19.1,
+        "duration": 2.32,
+        "params": {"mode": "zoom", "to": 1.28, "easing": "ease-in-out"}
+      },
+      {
+        "id": "traveller-looks-at-his-hands",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 19.18,
+        "duration": 1.54,
+        "params": {"to": "waving-both", "initial": {"view": "front", "expression": "surprised"}}
+      },
+      {
+        "id": "traveller-freezes",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 20.72,
+        "duration": 3.94,
+        "params": {"to": "standing"}
+      },
+      {
+        "id": "traveller-disappears",
+        "type": "fade",
+        "actor": "traveller",
+        "start": 20.84,
+        "duration": 4.02,
+        "params": {"from": 1, "to": 0, "easing": "ease-in-out"}
+      },
+      {
+        "id": "absence",
+        "type": "text",
+        "start": 24.75,
+        "duration": 1.25,
+        "params": {"text": "YOU WERE NEVER BORN", "x": 960, "y": 156, "size": 38, "color": "#253A4C", "maxWidth": 770}
+      },
+      {"id": "rewind-sound", "type": "sound", "start": 26, "duration": 1.96, "params": {"effect": "rewind"}},
+      {
+        "id": "rewind-flash",
+        "type": "effect",
+        "start": 26,
+        "duration": 0.76,
+        "params": {"color": "#C2EBFF", "opacity": 0.38}
+      },
+      {
+        "id": "rewind-label",
+        "type": "text",
+        "start": 26,
+        "duration": 1.7,
+        "params": {
+          "text": "↶  HISTORY REWINDS",
+          "x": 960,
+          "y": 156,
+          "size": 42,
+          "color": "#EAF9FF",
+          "maxWidth": 720,
+          "background": "#253D58"
+        }
+      },
+      {
+        "id": "rewind-grandfather",
+        "type": "move",
+        "actor": "grandfather",
+        "start": 26.2,
+        "duration": 0.73,
+        "params": {"from": [235, 784], "to": [680, 784], "easing": "ease-in-out"}
+      },
+      {
+        "id": "rewind-grandmother",
+        "type": "move",
+        "actor": "grandmother",
+        "start": 26.2,
+        "duration": 0.73,
+        "params": {"from": [1190, 784], "to": [1250, 784], "easing": "ease-in-out"}
+      },
+      {
+        "id": "grandfather-restored-path",
+        "type": "walk",
+        "actor": "grandfather",
+        "start": 26.93,
+        "duration": 2.38,
+        "params": {
+          "from": [680, 784],
+          "to": [897, 784],
+          "initial": {"view": "right"},
+          "autoFace": false,
+          "rig": {"speed": 0.72},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "grandmother-restored-path",
+        "type": "walk",
+        "actor": "grandmother",
+        "start": 26.93,
+        "duration": 2.38,
+        "params": {
+          "from": [1250, 784],
+          "to": [1023, 784],
+          "initial": {"view": "left"},
+          "autoFace": false,
+          "rig": {"speed": 0.72},
+          "easing": "linear"
+        }
+      },
+      {
+        "id": "grandfather-stands-to-greet",
+        "type": "pose",
+        "actor": "grandfather",
+        "start": 29.31,
+        "duration": 0.39,
+        "params": {"to": "standing", "transition": {"duration": 0.25, "easing": "smoothstep"}}
+      },
+      {
+        "id": "grandmother-stands-to-greet",
+        "type": "pose",
+        "actor": "grandmother",
+        "start": 29.31,
+        "duration": 0.39,
+        "params": {"to": "standing", "transition": {"duration": 0.25, "easing": "smoothstep"}}
+      },
+      {
+        "id": "grandparents-meet",
+        "type": "interaction",
+        "actor": "grandfather",
+        "start": 29.7,
+        "duration": 1.69,
+        "params": {"kind": "greet", "target": "grandmother"}
+      },
+      {
+        "id": "meeting-restored",
+        "type": "text",
+        "start": 29.8,
+        "duration": 2.1,
+        "params": {"text": "THIS TIME, THEY MEET", "x": 960, "y": 156, "size": 38, "color": "#253A4C", "maxWidth": 740}
+      },
+      {
+        "id": "traveller-exists-again",
+        "type": "fade",
+        "actor": "traveller",
+        "start": 31.9,
+        "duration": 0.85,
+        "params": {
+          "from": 0,
+          "to": 1,
+          "easing": "ease-in-out",
+          "initial": {"x": 625, "y": 784, "view": "front-right", "expression": "neutral"}
+        }
+      },
+      {
+        "id": "traveller-in-present",
+        "type": "pose",
+        "actor": "traveller",
+        "start": 31.9,
+        "duration": 0.54,
+        "params": {"to": "standing"}
+      },
+      {
+        "id": "present-restored",
+        "type": "text",
+        "start": 32.24,
+        "duration": 1.76,
+        "params": {"text": "PRESENT DAY", "x": 960, "y": 156, "size": 35, "color": "#A8D4ED", "maxWidth": 550}
+      },
+      {
+        "id": "paradox-title",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "text": "THE GRANDFATHER PARADOX",
+          "x": 960,
+          "y": 231,
+          "size": 76,
+          "color": "#EAF9FF",
+          "maxWidth": 1640
+        }
+      },
+      {
+        "id": "loop-question",
+        "type": "text",
+        "start": 34,
+        "duration": 6,
+        "params": {"text": "?", "x": 960, "y": 559, "size": 172, "color": "#EAF9FF", "maxWidth": 200}
+      },
+      {
+        "id": "time-loops",
+        "type": "move",
+        "actor": "loop-spark",
+        "start": 34,
+        "duration": 6,
+        "params": {
+          "path": {
+            "type": "circular",
+            "center": [960, 561],
+            "radius": 190,
+            "startAngle": -1.570796,
+            "endAngle": 10.995574
+          }
+        }
+      }
+    ]
+  },
+  "narration": [
+    [0.05, 4.95, "Imagine you could travel back in time, before your grandparents ever met."],
+    [5.22, 11.72, "You arrive in the past, just moments before your grandfather meets your grandmother."],
+    [12.16, 18.86, "You stop them from meeting. They never marry, and your parent is never born."],
+    [19.22, 25.15, "If your parent was never born, then neither were you."],
+    [27.63, 33.91, "But if you were never born, who travelled back in time to stop them from meeting?"],
+    [34.37, 39.84, "Can you change the past without changing the reason you went there?"]
+  ]
+}

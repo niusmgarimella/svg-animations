@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "invalid",
+  "strategy": "scene-based",
+  "sourceFingerprint": "story-fnv64-v1:e2359a995cf7544c",
+  "originalDurationSeconds": 40,
+  "targetDurationSeconds": null,
+  "audioDurationSeconds": null,
+  "originalScenes": [
+    {
+      "id": "time-travel",
+      "start": 0,
+      "end": 5
+    },
+    {
+      "id": "the-past",
+      "start": 5,
+      "end": 12
+    },
+    {
+      "id": "changing-history",
+      "start": 12,
+      "end": 19
+    },
+    {
+      "id": "disappearing-existence",
+      "start": 19,
+      "end": 26
+    },
+    {
+      "id": "the-contradiction-past",
+      "start": 26,
+      "end": 31.9
+    },
+    {
+      "id": "the-contradiction-future",
+      "start": 31.9,
+      "end": 34
+    },
+    {
+      "id": "conclusion",
+      "start": 34,
+      "end": 40
+    }
+  ],
+  "proposedScenes": [],
+  "sceneMappings": [],
+  "changes": [],
+  "preserved": [
+    "Scene and actor IDs",
+    "Assets, layer order and spatial properties",
+    "Action references and repeat counts",
+    "Motion provider selection, gait cadence, direction and path geometry",
+    "Sound envelopes, music tempo and existing audio asset reference"
+  ],
+  "unresolvedSegments": [],
+  "dependencyConflicts": [],
+  "motionWarnings": [],
+  "interactionWarnings": [],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "invalid-input",
+      "message": "Expected a Phase 12.5 Audio Timeline version 1 export with measured durations and review data."
+    }
+  ]
+}

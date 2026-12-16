@@ -1,0 +1,14 @@
+.studio-sync-panel{min-width:0;border:1px solid var(--border);border-radius:8px}
+.studio-sync-panel>summary{padding:8px 10px;font-weight:750;cursor:pointer}
+.studio-sync-content,.studio-sync-comparison{display:grid;gap:8px;min-width:0}
+.studio-sync-content{padding:0 10px 10px}
+.studio-sync-fields{display:flex;flex-wrap:wrap;gap:7px 12px;align-items:center}
+.studio-sync-fields .field{display:flex;gap:6px;align-items:center;font-size:.78rem}
+.studio-sync-fields input[type=number]{width:110px}
+.studio-sync-settings{display:grid;gap:5px;max-height:230px;overflow:auto;padding:7px;border:1px solid var(--border);border-radius:7px}
+.studio-sync-settings h4,.studio-sync-comparison h4{margin:0;font-size:.88rem}
+.studio-sync-settings>label{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,210px);align-items:center;gap:8px;font-size:.78rem}
+.studio-sync-settings>label span{overflow-wrap:anywhere}
+.studio-sync-comparison ul{margin:0;padding-left:18px;overflow-wrap:anywhere}
+.studio-sync-comparison table{width:100%;border-collapse:collapse;font-size:.8rem}
+.studio-sync-comparison th,.studio-sync-comparison td{padding:5px 7px;text-align:left;border-bottom:1px solid var(--border);overflow-wrap:anywhere}

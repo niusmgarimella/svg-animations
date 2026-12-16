@@ -1,0 +1,213 @@
+# Phase 12.2 — Waveform and Silence Detection Engine
+
+## Objective
+
+Extend the existing Audio Analysis Engine to support offline waveform extraction, silence detection and audio activity interval analysis.
+
+This phase prepares external voice-over files for speech recognition, transcript alignment and Animation Studio timeline synchronization.
+
+## Existing implementation
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse:
+
+- engine/audio/audio-analysis-engine.mjs
+- engine/media/ffprobe.mjs
+- engine/video/video-encoder.mjs
+- Existing FFmpeg discovery utilities.
+- Existing audio analysis CLI and tests.
+
+Do not duplicate Phase 12.1 functionality.
+
+## 1. Waveform extraction
+
+Implement a reusable waveform analysis module using FFmpeg and Node.js.
+
+Requirements:
+
+- Support local WAV and MP3 files.
+- Decode audio into PCM samples.
+- Generate normalized waveform amplitude data.
+- Calculate minimum, maximum, peak and RMS amplitude per time bucket.
+- Support configurable waveform resolution.
+- Preserve accurate timestamps.
+- Handle mono and stereo audio.
+- Process audio efficiently without unnecessarily loading large files into memory.
+- Preserve original audio files.
+
+## 2. Silence detection
+
+Use the FFmpeg silencedetect audio filter.
+
+Provide configurable parameters:
+
+- Silence threshold: default -35 dB.
+- Minimum silence duration: default 0.3 seconds.
+
+Extract:
+
+- Silence start time.
+- Silence end time.
+- Silence duration.
+- Leading silence.
+- Trailing silence.
+- Internal silent intervals.
+- Total silence duration.
+
+Handle silence continuing until the end of the audio file.
+
+Normalize and validate all timestamps against the actual audio duration.
+
+## 3. Audio activity interval detection
+
+Derive non-silent intervals from detected silence intervals.
+
+For each interval, provide:
+
+- Unique interval ID.
+- Start time.
+- End time.
+- Duration.
+
+Also calculate:
+
+- Total active audio duration.
+- Total silent duration.
+- Number of active intervals.
+- Number of silent intervals.
+- Percentage of active audio.
+- Percentage of silence.
+
+Do not classify non-silent intervals as confirmed speech.
+
+Do not assume that each interval represents a sentence.
+
+## 4. Structured analysis output
+
+Extend the existing audio analysis output with optional waveform and silence analysis sections.
+
+Include:
+
+- Existing audio metadata.
+- Actual audio duration.
+- Waveform resolution.
+- Waveform amplitude buckets.
+- Silence detection configuration.
+- Silent intervals.
+- Active audio intervals.
+- Analysis summary.
+- Warnings and errors.
+
+Maintain backward compatibility with Phase 12.1 consumers.
+
+Keep detailed waveform output optional to avoid unnecessarily large JSON files.
+
+## 5. CLI integration
+
+Extend the existing audio analysis CLI rather than introducing duplicate commands.
+
+Support options for:
+
+- Waveform analysis.
+- Silence detection.
+- Silence threshold.
+- Minimum silence duration.
+- Waveform resolution.
+- Optional JSON output file.
+
+Provide a concise help command and documented usage examples.
+
+Do not change the existing default CLI behavior.
+
+## 6. Architecture
+
+Create focused reusable modules following existing project conventions.
+
+Suggested modules:
+
+- engine/audio/waveform-engine.mjs
+- engine/audio/silence-detection-engine.mjs
+
+Integrate them through the existing audio-analysis-engine.mjs.
+
+Reuse shared FFmpeg and FFprobe utilities.
+
+## 7. Error handling
+
+Handle:
+
+- Missing FFmpeg installation.
+- Missing or corrupted audio files.
+- Unsupported formats.
+- Invalid configuration values.
+- Completely silent audio.
+- Audio without silent intervals.
+- Leading and trailing silence.
+- Very short audio.
+- FFmpeg execution failures and timeouts.
+
+Use safe process execution without shell interpolation.
+
+## 8. Testing
+
+Add deterministic local audio fixtures and focused tests covering:
+
+- Waveform amplitude normalization.
+- Waveform timestamp accuracy.
+- Known silent intervals.
+- Multiple active intervals.
+- Leading and trailing silence.
+- Completely silent audio.
+- Audio without silence.
+- Configurable detection thresholds.
+- WAV and MP3 analysis.
+- Invalid inputs.
+- Backward compatibility with Phase 12.1.
+
+Use generated audio fixtures with known durations and silence boundaries.
+
+Report actual test results.
+
+## Constraints
+
+- All processing must execute locally.
+- No external AI APIs.
+- No cloud services.
+- No Whisper or speech recognition in this phase.
+- No estimated sentence timestamps.
+- No transcript generation.
+- No automatic story modifications.
+- No Animation Studio UI changes in this phase.
+- No HTML or video generation.
+- Avoid unnecessary dependencies.
+- Preserve all existing animation functionality.
+
+## Documentation
+
+Update relevant engine documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Document:
+
+- Architecture.
+- Public APIs.
+- Configuration options.
+- JSON output structure.
+- CLI usage.
+- Limitations.
+- Integration readiness for Phase 12.3.
+
+## Completion report
+
+Provide:
+
+- Created files.
+- Modified files.
+- Implemented functionality.
+- CLI usage examples.
+- Sample analysis output.
+- Actual test results.
+- Known limitations.
+- Readiness for Phase 12.3.
+
+Stop after completing Phase 12.2.

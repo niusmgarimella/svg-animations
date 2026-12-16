@@ -136,14 +136,18 @@ export function generateProjectShowcase(output = path.join(root, 'index.html'), 
   ];
   const audio = inline('engine/shared/timeline-audio.js').split('// Road templates supply')[0];
   const narration = inline('engine/shared/narration.js').split('\n').filter(line => !line.startsWith('const VO=')).join('\n');
-  const studio = ['scripts/showcase/studio-model.js', 'scripts/showcase/studio.js',
+  const studio = ['scripts/showcase/studio-model.js', 'scripts/showcase/audio-timeline-model.js',
+    'scripts/showcase/audio-timeline-playback.js', 'scripts/showcase/audio-timeline-waveform.js',
+    'scripts/showcase/audio-timeline.js', 'engine/audio/synchronization-time.js', 'engine/audio/synchronization-input.js',
+    'engine/audio/synchronization-adapters.js', 'engine/audio/story-synchronization-engine.js',
+    'scripts/showcase/studio-synchronization.js', 'scripts/showcase/studio.js',
     'assets/static-artwork.js', 'scripts/showcase/asset-builder-model.js', 'scripts/showcase/asset-builder.js',
     'engine/video/video-options.mjs', 'scripts/showcase/video-export.js'];
   const source = '\nconst SHOWCASE = ' + json(data) + ';\n' + embeddedSvgSources(vectors) +
     bundleIndependentMotion() + modules.map(inline).join('\n') + '\n' + audio + '\n' + narration + '\n' + studio.map(inline).join('\n') +
     '\n' + inline('scripts/showcase/token-dashboard.js') + '\n' + read('scripts/showcase/dashboard.js');
   const html = read('scripts/showcase/dashboard.html')
-    .replace('/* SHOWCASE_STYLE */', () => ['dashboard', 'studio', 'token-dashboard', 'asset-builder', 'video-export']
+    .replace('/* SHOWCASE_STYLE */', () => ['dashboard', 'studio', 'audio-timeline', 'studio-synchronization', 'token-dashboard', 'asset-builder', 'video-export']
       .map(name => read('scripts/showcase/' + name + '.css')).join('\n'))
     .replace('/* SHOWCASE_SCRIPT */', () => source);
   fs.writeFileSync(output, html);

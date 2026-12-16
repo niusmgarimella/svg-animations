@@ -1,0 +1,263 @@
+# Phase 12.3 — Local Speech Recognition and Timestamps Engine
+
+## Objective
+
+Implement a reusable offline Speech Recognition Engine for the existing SVG Animation project.
+
+Convert externally generated voice-over files into recognized text with actual model-generated speech timestamps.
+
+This engine must prepare structured transcription data for Phase 12.4 Transcript Alignment and subsequent Animation Studio integration.
+
+## Existing project context
+
+Read AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Inspect and reuse the existing:
+
+- Phase 12.1 Audio Analysis Engine.
+- Phase 12.2 Waveform Engine.
+- Phase 12.2 Silence Detection Engine.
+- FFmpeg and FFprobe utilities.
+- Audio analysis CLI.
+- Existing narration and subtitle schemas.
+
+Verify that Phase 12.2 is implemented before integrating with it. Report missing prerequisites rather than silently implementing unrelated phases.
+
+## 1. Local speech recognition provider
+
+Implement a provider-based speech recognition architecture.
+
+Use whisper.cpp as the initial provider.
+
+Requirements:
+
+- Execute speech recognition entirely locally.
+- Support configurable executable and model paths.
+- Support macOS, including Apple Silicon where available.
+- Avoid hardcoded machine-specific paths.
+- Support multilingual Whisper models.
+- Allow model selection without modifying engine code.
+- Detect missing executables and models.
+- Provide clear installation and configuration instructions.
+- Do not automatically download large models or dependencies.
+- Do not use external speech recognition APIs.
+
+## 2. Audio preprocessing
+
+Support local WAV and MP3 input.
+
+Reuse existing audio analysis and FFmpeg utilities.
+
+When required by the provider:
+
+- Convert input into 16 kHz mono PCM WAV.
+- Preserve the original audio file.
+- Use temporary files.
+- Clean up temporary files after execution.
+- Preserve the original audio timeline.
+- Do not remove silence in a way that changes timestamps.
+- Validate audio duration before transcription.
+
+## 3. Language support
+
+Initially support:
+
+- English.
+- Telugu.
+- Automatic language detection.
+
+Allow explicit language configuration.
+
+Preserve recognized text in its original language and script.
+
+Do not translate unless explicitly requested in a future feature.
+
+Use multilingual models for Telugu.
+
+## 4. Speech recognition
+
+Extract:
+
+- Complete recognized transcript.
+- Detected or configured language.
+- Speech segments.
+- Segment start timestamps.
+- Segment end timestamps.
+- Segment duration.
+- Segment text.
+- Word or token timestamps when reliably available.
+- Confidence information only when supplied by the provider.
+
+Do not fabricate confidence scores or word timestamps.
+
+Preserve the distinction between model-generated speech segments and grammatical sentences.
+
+## 5. Timestamp validation
+
+Normalize timestamps into seconds with millisecond precision.
+
+Validate:
+
+- Non-negative timestamps.
+- Start time before end time.
+- Chronological ordering.
+- Audio duration boundaries.
+- Overlapping segments.
+- Empty transcription segments.
+
+Report suspicious or invalid timestamps.
+
+Do not silently invent missing timestamps or change recognized text.
+
+## 6. Structured JSON output
+
+Generate a reusable transcription result containing:
+
+- Audio filename.
+- Audio duration.
+- Recognition provider.
+- Model identifier.
+- Configured language.
+- Detected language when available.
+- Complete transcript.
+- Timestamped speech segments.
+- Optional word-level timestamps.
+- Processing duration.
+- Analysis status.
+- Errors and warnings.
+
+Provide optional conversion into the existing narration and subtitle cue format.
+
+Do not automatically modify story JSON files.
+
+## 7. Phase 12.2 integration
+
+Reuse waveform and silence analysis when available.
+
+Use detected silence intervals to help identify suspicious speech timestamps and possible hallucinations during silent periods.
+
+Do not assume every active audio interval contains speech.
+
+Do not treat silence boundaries as sentence boundaries.
+
+Keep speech recognition independently usable.
+
+## 8. CLI integration
+
+Extend the existing audio analysis CLI or introduce a dedicated transcription subcommand following project conventions.
+
+Support:
+
+- Audio input path.
+- Language selection.
+- Model path.
+- Provider executable path.
+- Optional word timestamps.
+- Optional JSON output path.
+- Configurable execution timeout.
+- Help and usage instructions.
+
+Preserve existing CLI behavior.
+
+## 9. Architecture
+
+Suggested modules:
+
+- engine/audio/speech-recognition-engine.mjs
+- engine/audio/providers/whisper-provider.mjs
+- engine/audio/transcription-normalizer.mjs
+
+Adapt filenames to existing project conventions.
+
+Keep provider execution separate from timestamp normalization and transcription validation.
+
+Use safe process execution without shell interpolation.
+
+## 10. Error handling
+
+Handle:
+
+- Missing Whisper executable.
+- Missing model files.
+- Invalid model configuration.
+- Unsupported language configuration.
+- Missing FFmpeg.
+- Missing or corrupted audio.
+- Completely silent audio.
+- Empty transcription.
+- Invalid provider output.
+- Invalid timestamps.
+- Recognition timeout.
+- Temporary file cleanup failures.
+
+Never return fabricated transcription data when recognition fails.
+
+## 11. Testing
+
+Add deterministic tests for:
+
+- Provider configuration.
+- Provider output parsing.
+- Timestamp normalization.
+- Language configuration.
+- English and Telugu Unicode text.
+- Empty transcription.
+- Invalid timestamps.
+- Missing executable and model.
+- Temporary file cleanup.
+- Narration cue conversion.
+- Backward compatibility.
+
+Use mocked provider output for deterministic unit tests.
+
+Add optional integration tests using a real local Whisper installation and actual English and Telugu audio fixtures.
+
+Clearly distinguish mocked test results from real speech recognition results.
+
+## Constraints
+
+- All speech recognition must execute locally.
+- Zero external AI API calls.
+- Zero cloud AI token consumption during engine execution.
+- No automatic model downloads.
+- No unnecessary dependencies.
+- No forced transcript alignment in this phase.
+- No automatic scene duration modifications.
+- No Animation Studio UI changes.
+- No HTML or video generation.
+- Preserve backward compatibility.
+- Do not modify existing stories.
+
+## Documentation
+
+Update relevant engine documentation, AGENTS.md and STORY-GENERATION-CONTEXT.md.
+
+Document:
+
+- Local installation instructions.
+- Whisper model configuration.
+- Supported languages.
+- Hardware considerations.
+- Public APIs.
+- CLI commands.
+- JSON output schema.
+- Offline execution requirements.
+- Accuracy limitations.
+- Phase 12.4 integration readiness.
+
+## Completion report
+
+Provide:
+
+- Created and modified files.
+- Implemented architecture.
+- Required local installations.
+- Model recommendations.
+- CLI usage examples.
+- Sample transcription JSON.
+- Actual test results.
+- English and Telugu recognition test results when available.
+- Known limitations.
+- Readiness for Phase 12.4.
+
+Stop after completing Phase 12.3.
