@@ -1,0 +1,14 @@
+.gitignore
+  h_66e6661b58dc06 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4fd232d72f542e21f31ed8f019182f5088efc7dc",
+  "prompts": {},
+  "humans": {
+    "h_66e6661b58dc06": {
+      "author": "tmw-sg366 <sg366@tmw.com>"
+    }
+  }
+}
